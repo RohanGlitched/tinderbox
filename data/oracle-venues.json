@@ -1,0 +1,14 @@
+{
+  "_note": "Hyperliquid's perp oracle is a weighted median of these spot venues (Hyperliquid docs, oracle page). We sum their ±2% depth: arbitrage links them, and the weights matter for the median price, not for depth. Coingecko exchange ids.",
+  "_source": "https://hyperliquid.gitbook.io/hyperliquid-docs/hypercore/oracle",
+  "venues": [
+    { "id": "binance", "name": "Binance", "weight": 3 },
+    { "id": "okex", "name": "OKX", "weight": 2 },
+    { "id": "bybit_spot", "name": "Bybit", "weight": 2 },
+    { "id": "kraken", "name": "Kraken", "weight": 1 },
+    { "id": "kucoin", "name": "KuCoin", "weight": 1 },
+    { "id": "gate", "name": "Gate", "weight": 1 },
+    { "id": "mxc", "name": "MEXC", "weight": 1 },
+    { "id": "hyperliquid-spot", "name": "Hyperliquid spot", "weight": 1 }
+  ]
+}

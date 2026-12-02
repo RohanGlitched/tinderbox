@@ -1,0 +1,151 @@
+{
+ "coin": "fight-2",
+ "symbol": "FIGHT",
+ "mint": "8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU",
+ "startedAt": 1796203868194,
+ "at": 1796203903878,
+ "source": "lite-api.jup.ag",
+ "rungs": [
+  100,
+  1000,
+  10000,
+  25000,
+  50000,
+  100000,
+  250000,
+  1000000
+ ],
+ "buy": [
+  {
+   "usd": 100,
+   "out": 3838456442182,
+   "route": [
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.004162028267359998
+  },
+  {
+   "usd": 1000,
+   "out": 38139309208555,
+   "route": [
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.010524858165615577
+  },
+  {
+   "usd": 10000,
+   "out": 355867531466351,
+   "route": [
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.07674762999394945
+  },
+  {
+   "usd": 25000,
+   "out": 605079711503206,
+   "route": [
+    "Raydium CLMM",
+    "Raydium CLMM",
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.36945515002062496
+  },
+  {
+   "usd": 50000,
+   "out": 602020107974409,
+   "route": [
+    "Meteora DLMM",
+    "Raydium CLMM",
+    "Raydium CLMM"
+   ],
+   "priceImpactPct": 0.6863217593891515
+  }
+ ],
+ "sell": [
+  {
+   "usd": 100,
+   "inAmount": 3838456442182,
+   "usdOut": 99.795252,
+   "route": [
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.004016380841585314
+  },
+  {
+   "usd": 1000,
+   "inAmount": 38384564421820,
+   "usdOut": 992.530226,
+   "route": [
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.011430910158792613
+  },
+  {
+   "usd": 10000,
+   "inAmount": 383845644218200,
+   "usdOut": 9302.746946,
+   "route": [
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.07343797503471494
+  },
+  {
+   "usd": 25000,
+   "inAmount": 959614110545500,
+   "usdOut": 21249.477558,
+   "route": [
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.15341312947014374
+  },
+  {
+   "usd": 50000,
+   "inAmount": 1919228221091000,
+   "usdOut": 25130.398186,
+   "route": [
+    "Meteora DLMM",
+    "Raydium CLMM",
+    "Raydium CLMM"
+   ],
+   "priceImpactPct": 0.4993979240810727
+  },
+  {
+   "usd": 100000,
+   "inAmount": 3838456442182000,
+   "usdOut": 25134.397985,
+   "route": [
+    "Raydium CLMM",
+    "Raydium CLMM",
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.7496591590670239
+  },
+  {
+   "usd": 250000,
+   "inAmount": 9596141105455000,
+   "usdOut": 25169.484778,
+   "route": [
+    "Raydium CLMM",
+    "Raydium CLMM",
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.8999282280016824
+  },
+  {
+   "usd": 1000000,
+   "inAmount": 38384564421820000,
+   "usdOut": 25177.787974,
+   "route": [
+    "Meteora DLMM",
+    "Raydium CLMM",
+    "Raydium CLMM"
+   ],
+   "priceImpactPct": 0.9749738051692061
+  }
+ ],
+ "errors": [
+  "buy 100000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU&amount=100000000000&slippageBps=5000&restrictIntermediateTokens=true",
+  "buy 250000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU&amount=250000000000&slippageBps=5000&restrictIntermediateTokens=true",
+  "buy 1000000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU&amount=1000000000000&slippageBps=5000&restrictIntermediateTokens=true"
+ ]
+}

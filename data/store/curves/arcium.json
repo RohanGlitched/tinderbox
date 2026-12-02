@@ -1,0 +1,119 @@
+{
+ "coin": "arcium",
+ "symbol": "ARX",
+ "mint": "ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs",
+ "startedAt": 1796204475369,
+ "at": 1796204511058,
+ "source": "lite-api.jup.ag",
+ "rungs": [
+  100,
+  1000,
+  10000,
+  25000,
+  50000,
+  100000,
+  250000,
+  1000000
+ ],
+ "buy": [
+  {
+   "usd": 100,
+   "out": 532035422275,
+   "route": [
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.013080022789029947
+  },
+  {
+   "usd": 1000,
+   "out": 4883206661605,
+   "route": [
+    "Byreal"
+   ],
+   "priceImpactPct": 0.09417042448413662
+  }
+ ],
+ "sell": [
+  {
+   "usd": 100,
+   "inAmount": 532035422275,
+   "usdOut": 97.516029,
+   "route": [
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.011915542782103628
+  },
+  {
+   "usd": 1000,
+   "inAmount": 5320354222750,
+   "usdOut": 912.732397,
+   "route": [
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.07517081619993518
+  },
+  {
+   "usd": 10000,
+   "inAmount": 53203542227500,
+   "usdOut": 7600.684998,
+   "route": [
+    "Meteora DLMM",
+    "Meteora DLMM",
+    "Whirlpool"
+   ],
+   "priceImpactPct": 0.22985802562437835
+  },
+  {
+   "usd": 25000,
+   "inAmount": 133008855568750,
+   "usdOut": 18263.106669,
+   "route": [
+    "Meteora DLMM",
+    "Meteora DLMM",
+    "Deriverse",
+    "Whirlpool"
+   ],
+   "priceImpactPct": 0.25979381953088315
+  },
+  {
+   "usd": 50000,
+   "inAmount": 266017711137500,
+   "usdOut": 35790.772539,
+   "route": [
+    "Meteora DLMM",
+    "Whirlpool",
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.2746975769981978
+  },
+  {
+   "usd": 100000,
+   "inAmount": 532035422275000,
+   "usdOut": 69949.091359,
+   "route": [
+    "Meteora DLMM",
+    "Meteora DLMM",
+    "Whirlpool"
+   ],
+   "priceImpactPct": 0.29123846943826476
+  },
+  {
+   "usd": 250000,
+   "inAmount": 1330088555687500,
+   "usdOut": 165728.68937,
+   "route": [
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.3282993831441196
+  }
+ ],
+ "errors": [
+  "buy 10000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&amount=10000000000&slippageBps=5000&restrictIntermediateTokens=true",
+  "buy 25000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&amount=25000000000&slippageBps=5000&restrictIntermediateTokens=true",
+  "buy 50000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&amount=50000000000&slippageBps=5000&restrictIntermediateTokens=true",
+  "buy 100000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&amount=100000000000&slippageBps=5000&restrictIntermediateTokens=true",
+  "buy 250000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&amount=250000000000&slippageBps=5000&restrictIntermediateTokens=true",
+  "buy 1000000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&amount=1000000000000&slippageBps=5000&restrictIntermediateTokens=true",
+  "sell 1000000: jupiter 400 /swap/v1/quote?inputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=5320354222750000&slippageBps=5000&restrictIntermediateTokens=true"
+ ]
+}

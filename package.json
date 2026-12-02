@@ -1,0 +1,38 @@
+{
+  "name": "tinderbox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fire-danger ratings for perpetual futures on Solana tokens: fuel (open interest) against firebreak (spot you can actually buy).",
+  "scripts": {
+    "dev": "next dev -p 3104",
+    "build": "next build",
+    "start": "next start -p 3104",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "scan": "tsx worker/scan.ts",
+    "ladders": "tsx worker/ladders.ts",
+    "rate": "tsx worker/rate.ts",
+    "casefiles": "tsx worker/casefiles.ts",
+    "commit:devnet": "tsx worker/commit.ts",
+    "reproduce": "tsx scripts/reproduce-board.ts",
+    "cg:usage": "tsx scripts/cg-usage.ts",
+    "shots": "tsx scripts/shots.ts"
+  },
+  "dependencies": {
+    "@solana/spl-token": "0.4.13",
+    "@solana/web3.js": "1.98.4",
+    "next": "^15.5.29",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "@types/react": "19.1.10",
+    "@types/react-dom": "19.1.7",
+    "playwright": "1.55.0",
+    "tsx": "4.20.5",
+    "typescript": "5.9.2",
+    "vitest": "3.2.4"
+  }
+}

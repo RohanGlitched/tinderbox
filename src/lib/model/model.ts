@@ -1,0 +1,364 @@
+// Tinderbox model v1: pure functions, no I/O. The same code runs in the scanner, the API, the
+// reproduce script and the browser (spark calculator), so every number on screen is recomputable.
+import { CLASSES, CLASS_INDEX, EXTREME_SOLANA_ONLY, type ClassId, type Params, type Side } from "./params";
+
+/** [move as a fraction, cumulative USD] pairs, move ascending */
+export type Curve = [number, number][];
+
+export type Ladder = {
+  /** buy rungs: USDC in → base units of token out */
+  buy: { usd: number; out: number }[];
+  /** sell rungs: token base units in (worth `usd` at the $100 reference price) → USDC out */
+  sell: { usd: number; inAmount: number; usdOut: number }[];
+  /** a larger rung returned "no routes found": Solana liquidity is exhausted beyond the last rung */
+  saturated?: { up: boolean; down: boolean };
+};
+
+export type VenueFuel = { id: string; name: string; oi: number; maxLev: number | null; solana: boolean; funding: number | null; symbols: string[] };
+
+export type MarketInputs = {
+  coin: string;
+  symbol: string;
+  price: number;
+  /** aggregate one-sided USD open interest (Coingecko underlyings, folds applied) */
+  oi: number;
+  venues: VenueFuel[];
+  /** hourly reference prices and volume weights, oldest first, last ≈ now */
+  entry: { t: number; p: number; v: number }[];
+  /** ±2% depth summed over the Hyperliquid oracle venues */
+  cex: { up: number; down: number };
+  /** Solana marginal price curves from the Jupiter ladder */
+  dex: { up: Curve; down: Curve };
+  /** Hyperliquid perp book (cumulative notional by distance), when the market trades there */
+  book?: { up: Curve; down: Curve; mid: number } | null;
+  hl?: { coin: string; oi: number; maxLev: number } | null;
+};
+
+// ---------- curves ----------
+
+/** Marginal price curve from a quote ladder: between rungs the marginal price is ΔS/ΔQ. */
+export function dexCurve(l: Ladder, side: Side): Curve {
+  const pts: Curve = [[0, 0]];
+  if (side === "up") {
+    const r = [...l.buy].filter((x) => x.out > 0).sort((a, b) => a.usd - b.usd);
+    if (r.length < 2) return pts;
+    const ref = r[0].out / r[0].usd; // tokens per $ at the reference rung
+    for (let i = 1; i < r.length; i++) {
+      const marg = (r[i].out - r[i - 1].out) / (r[i].usd - r[i - 1].usd);
+      if (marg <= 0) break;
+      pts.push([ref / marg - 1, r[i].usd]);
+    }
+  } else {
+    const r = [...l.sell].filter((x) => x.usdOut > 0).sort((a, b) => a.usd - b.usd);
+    if (r.length < 2) return pts;
+    const refPx = r[0].usdOut / r[0].inAmount;
+    for (let i = 1; i < r.length; i++) {
+      const marg = (r[i].usdOut - r[i - 1].usdOut) / (r[i].inAmount - r[i - 1].inAmount);
+      pts.push([1 - marg / refPx, r[i].usd]);
+    }
+  }
+  const out = monotone(pts);
+  // Beyond an exhausted route, Solana adds no more depth: the curve stays flat (no extrapolation).
+  if ((side === "up" ? l.saturated?.up : l.saturated?.down) && out.length > 1) out.push([10, out[out.length - 1][1]]);
+  return out;
+}
+
+/** average execution vs the $100 reference, per rung (what Jupiter "costs" at that size) */
+export function ladderImpacts(l: Ladder, side: Side): { usd: number; impact: number }[] {
+  if (side === "up") {
+    const r = [...l.buy].filter((x) => x.out > 0).sort((a, b) => a.usd - b.usd);
+    if (!r.length) return [];
+    const ref = r[0].out / r[0].usd;
+    return r.slice(1).map((x) => ({ usd: x.usd, impact: ref / (x.out / x.usd) - 1 }));
+  }
+  const r = [...l.sell].filter((x) => x.usdOut > 0).sort((a, b) => a.usd - b.usd);
+  if (!r.length) return [];
+  const ref = r[0].usdOut / r[0].inAmount;
+  return r.slice(1).map((x) => ({ usd: x.usd, impact: 1 - x.usdOut / x.inAmount / ref }));
+}
+
+function monotone(pts: Curve): Curve {
+  const out: Curve = [];
+  let best = -Infinity;
+  for (const [m, s] of pts) {
+    if (m > best) {
+      out.push([m, s]);
+      best = m;
+    }
+  }
+  return out;
+}
+
+/** USD needed to move the price x along a curve; linear between points, last slope beyond. */
+export function curveAt(c: Curve, x: number): number {
+  if (c.length < 2 || x <= 0) return 0;
+  for (let i = 1; i < c.length; i++) {
+    const [m0, s0] = c[i - 1];
+    const [m1, s1] = c[i];
+    if (x <= m1) return s0 + ((s1 - s0) * (x - m0)) / Math.max(m1 - m0, 1e-9);
+  }
+  const [m0, s0] = c[c.length - 2];
+  const [m1, s1] = c[c.length - 1];
+  return s1 + ((s1 - s0) * (x - m1)) / Math.max(m1 - m0, 1e-9);
+}
+
+/** Cumulative book notional within x of mid (√-extrapolated beyond the last level). */
+export function bookAt(c: Curve, x: number): number {
+  if (!c.length || x <= 0) return 0;
+  let last: [number, number] = [0, 0];
+  for (const p of c) {
+    if (p[0] > x) break;
+    last = p;
+  }
+  const [mEnd, sEnd] = c[c.length - 1];
+  if (x > mEnd && mEnd > 0) return sEnd * Math.sqrt(x / mEnd);
+  return last[1];
+}
+
+export function cexAt(d2: number, x: number, e: number) {
+  return x <= 0 ? 0 : d2 * Math.pow(x / 0.02, e);
+}
+
+export type FirebreakMode = "spot" | "solana" | "cex" | "book";
+
+export function firebreak(inp: MarketInputs, side: Side, p: Params, mode: FirebreakMode = "spot") {
+  const d2 = side === "up" ? inp.cex.up : inp.cex.down;
+  const dex = side === "up" ? inp.dex.up : inp.dex.down;
+  const book = inp.book ? (side === "up" ? inp.book.up : inp.book.down) : null;
+  return (x: number) => {
+    if (mode === "book") return book ? bookAt(book, x) : 0;
+    const c = mode === "solana" ? 0 : cexAt(d2, x, p.depthExp);
+    const j = mode === "cex" ? 0 : curveAt(dex, x);
+    return c + j;
+  };
+}
+
+export function invert(F: (x: number) => number, usd: number, xMax: number): number {
+  if (usd <= 0) return 0;
+  if (F(xMax) < usd) return xMax;
+  let lo = 0;
+  let hi = xMax;
+  for (let i = 0; i < 60; i++) {
+    const mid = (lo + hi) / 2;
+    if (F(mid) < usd) lo = mid;
+    else hi = mid;
+  }
+  return hi;
+}
+
+// ---------- fuel ----------
+
+function truncatedMix(mix: Record<number, number>, cap: number): [number, number][] {
+  const rows = Object.entries(mix).map(([l, w]) => [Number(l), w] as [number, number]).filter(([l]) => l <= cap);
+  const z = rows.reduce((a, [, w]) => a + w, 0) || 1;
+  return rows.map(([l, w]) => [l, w / z]);
+}
+
+/** Effective leverage mix across venues: each venue's OI share uses its own leverage cap. */
+export function effectiveMix(inp: Pick<MarketInputs, "oi" | "venues">, p: Params, scope?: "hl"): [number, number][] {
+  const acc = new Map<number, number>();
+  const add = (share: number, cap: number) => {
+    for (const [l, w] of truncatedMix(p.levMix, cap)) acc.set(l, (acc.get(l) ?? 0) + share * w);
+  };
+  if (scope === "hl") {
+    const hl = inp.venues.find((v) => v.id === "hyperliquid");
+    add(1, hl?.maxLev ?? p.cexCap);
+  } else {
+    const known = inp.venues.reduce((a, v) => a + v.oi, 0);
+    const total = Math.max(inp.oi, known, 1);
+    for (const v of inp.venues) add(v.oi / total, v.maxLev ?? p.cexCap);
+    if (total > known) add((total - known) / total, p.cexCap);
+  }
+  return [...acc.entries()].sort((a, b) => a[0] - b[0]);
+}
+
+export type FuelMap = {
+  /** sorted liquidation moves (fraction) with their USD amounts */
+  moves: number[];
+  cum: number[];
+  levOi: number;
+  /** USD sitting within the brink floor (assumed topped up, excluded) */
+  brinkUsd: number;
+};
+
+export function fuelMap(inp: MarketInputs, side: Side, p: Params, opts: { oi?: number; scope?: "hl" } = {}): FuelMap {
+  const oi = opts.oi ?? inp.oi;
+  const levOi = oi * (1 - p.hedged);
+  const mix = effectiveMix(inp, p, opts.scope);
+  const p0 = inp.price;
+  const tEnd = inp.entry.length ? inp.entry[inp.entry.length - 1].t : 0;
+  const window = inp.entry.filter((e) => e.t >= tEnd - p.entryDays * 86_400_000);
+  const vz = window.reduce((a, e) => a + e.v, 0) || 1;
+  const pos: [number, number][] = [];
+  let alive = 0;
+  for (const e of window) {
+    const wh = e.v / vz;
+    for (const [lev, wl] of mix) {
+      const d = 1 / lev - 1 / (2 * lev); // maintenance = half of initial margin at max leverage
+      const mv = side === "up" ? (e.p * (1 + d)) / p0 - 1 : 1 - (e.p * (1 - d)) / p0;
+      if (mv <= 0) continue; // already crossed: liquidated or closed, not part of today's OI
+      alive += wh * wl;
+      pos.push([mv, wh * wl]);
+    }
+  }
+  pos.sort((a, b) => a[0] - b[0]);
+  const moves: number[] = [];
+  const cum: number[] = [];
+  let c = 0;
+  let brinkUsd = 0;
+  for (const [mv, w] of pos) {
+    const usd = (w / (alive || 1)) * levOi;
+    if (mv < p.brink) {
+      brinkUsd += usd;
+      continue;
+    }
+    c += usd;
+    moves.push(mv);
+    cum.push(c);
+  }
+  return { moves, cum, levOi, brinkUsd };
+}
+
+export function fuelAt(f: FuelMap, x: number): number {
+  let lo = 0;
+  let hi = f.moves.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >> 1;
+    if (f.moves[mid] <= x) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo ? f.cum[lo - 1] : 0;
+}
+
+/** Liquidations per 1% band, for the fuel map chart */
+export function fuelBands(f: FuelMap, maxPct = 25): number[] {
+  const out = new Array(maxPct).fill(0);
+  for (let i = 0; i < f.moves.length; i++) {
+    const b = Math.floor(f.moves[i] * 100);
+    if (b < maxPct) out[b] += f.cum[i] - (i ? f.cum[i - 1] : 0);
+  }
+  return out;
+}
+
+// ---------- spark, ignition, spread ----------
+
+export function classOf(k: number): ClassId {
+  let id: ClassId = "low";
+  for (const c of CLASSES) if (k >= c.min) id = c.id;
+  return id;
+}
+
+export type SideResult = {
+  side: Side;
+  levOi: number;
+  q: number;
+  moveQ: number;
+  spark: number;
+  sparkSolana: number;
+  sparkCex: number;
+  k: number;
+  cls: ClassId;
+  solanaShare: number;
+  fuelRatio5: number;
+  firebreak2: number;
+  firebreak5: number;
+  solana2: number;
+  spread: { finalMove: number; burn: number; steps: { x: number; burn: number }[]; capped: boolean };
+  solanaOnlyOverride: boolean;
+};
+
+export function xMaxFor(side: Side) {
+  return side === "up" ? 3 : 0.95;
+}
+
+export function sparkAt(inp: MarketInputs, side: Side, p: Params, q?: number, mode: FirebreakMode = "spot") {
+  const f = fuelMap(inp, side, p);
+  const Q = q ?? p.qShare * f.levOi;
+  const idx = f.cum.findIndex((c) => c >= Q);
+  const moveQ = idx >= 0 ? f.moves[idx] : xMaxFor(side);
+  const F = firebreak(inp, side, p, mode);
+  const spark = F(moveQ);
+  return { f, Q, moveQ, spark, F };
+}
+
+export function cascade(F: (x: number) => number, f: FuelMap, S: number, p: Params, side: Side) {
+  const xMax = xMaxFor(side);
+  let x = invert(F, S, xMax);
+  const steps = [{ x, burn: fuelAt(f, x) }];
+  for (let i = 0; i < 40; i++) {
+    const nx = invert(F, S + (p.alpha * fuelAt(f, x)) / p.resilience, xMax);
+    if (Math.abs(nx - x) < 1e-5) break;
+    x = nx;
+    steps.push({ x, burn: fuelAt(f, x) });
+  }
+  return { finalMove: x, burn: fuelAt(f, x), steps, capped: x >= xMax - 1e-6 };
+}
+
+export function rateSide(inp: MarketInputs, side: Side, p: Params): SideResult {
+  const { f, Q, moveQ, spark, F } = sparkAt(inp, side, p);
+  const Fsol = firebreak(inp, side, p, "solana");
+  const Fcex = firebreak(inp, side, p, "cex");
+  const sparkSolana = Fsol(moveQ);
+  const sparkCex = Fcex(moveQ);
+  const k = spark > 0 ? Q / spark : Infinity;
+  let cls = classOf(k);
+  const d2 = side === "up" ? inp.cex.up : inp.cex.down;
+  const solanaOnlyOverride =
+    d2 < EXTREME_SOLANA_ONLY.minCexDepth && spark < EXTREME_SOLANA_ONLY.maxSpark && Q >= EXTREME_SOLANA_ONLY.minQ;
+  if (solanaOnlyOverride) cls = "extreme";
+  return {
+    side,
+    levOi: f.levOi,
+    q: Q,
+    moveQ,
+    spark,
+    sparkSolana,
+    sparkCex,
+    k,
+    cls,
+    solanaShare: spark > 0 ? sparkSolana / spark : 0,
+    fuelRatio5: inp.oi / Math.max(F(0.05), 1),
+    firebreak2: F(0.02),
+    firebreak5: F(0.05),
+    solana2: Fsol(0.02),
+    spread: cascade(F, f, spark, p, side),
+    solanaOnlyOverride,
+  };
+}
+
+export function worse(a: SideResult, b: SideResult): SideResult {
+  const ia = CLASS_INDEX[a.cls];
+  const ib = CLASS_INDEX[b.cls];
+  if (ia !== ib) return ia > ib ? a : b;
+  return a.k >= b.k ? a : b;
+}
+
+/** Book spark on Hyperliquid: HL's own OI and leverage cap against HL's perp book only. */
+export function bookSpark(inp: MarketInputs, side: Side, p: Params) {
+  if (!inp.book || !inp.hl) return null;
+  const f = fuelMap(inp, side, p, { oi: inp.hl.oi, scope: "hl" });
+  const Q = p.qShare * f.levOi;
+  const idx = f.cum.findIndex((c) => c >= Q);
+  const moveQ = idx >= 0 ? f.moves[idx] : xMaxFor(side);
+  const spark = bookAt(side === "up" ? inp.book.up : inp.book.down, moveQ);
+  return { levOi: f.levOi, q: Q, moveQ, spark, k: spark > 0 ? Q / spark : Infinity, cls: classOf(spark > 0 ? Q / spark : Infinity) };
+}
+
+/**
+ * Suggested OI cap. In this model Spark@Q does not depend on the OI level (Q and the fuel map
+ * scale together), while k scales linearly with OI. So the OI at which the worse side would rate
+ * at most `targetK` is OI × targetK / k.
+ */
+export function suggestedOiCap(oi: number, k: number, targetK = 1.5) {
+  return k > 0 && Number.isFinite(k) ? (oi * targetK) / k : null;
+}
+
+/** Spark calculator: what a given spend does (no cascade). */
+export function spend(inp: MarketInputs, side: Side, p: Params, usd: number, mode: FirebreakMode = "spot") {
+  const F = firebreak(inp, side, p, mode);
+  const f = fuelMap(inp, side, p);
+  const x = invert(F, usd, xMaxFor(side));
+  const burn = fuelAt(f, x);
+  const Fsol = firebreak(inp, side, p, "solana");
+  return { x, burn, k: usd > 0 ? burn / usd : 0, solanaLeg: mode === "cex" ? 0 : Fsol(x), F, f };
+}

@@ -1,0 +1,57 @@
+// Model v1 parameters. The three scenarios are the published assumption sets (SPEC §2.2–2.4).
+// Rating thresholds are frozen with the pre-registration; any later change ships as v2 beside v1.
+
+export type Side = "up" | "down"; // up: spot buying squeezes shorts; down: spot selling cascades longs
+export type ScenarioId = "cautious" | "central" | "hot";
+
+export type Params = {
+  /** share of OI that is hedged (basis, market makers, delta-neutral) and won't liquidate */
+  hedged: number;
+  /** share of leveraged OI by effective leverage, before truncation at each venue's cap */
+  levMix: Record<number, number>;
+  /** entry window in days: positions are assumed opened in proportion to volume over it */
+  entryDays: number;
+  /** CEX depth exponent beyond the ±2% Coingecko reports: D(x) = D2 · (x / 2%)^e */
+  depthExp: number;
+  /** share of forced liquidation flow that reaches spot (cascade only) */
+  alpha: number;
+  /** depth resilience: forced flow meets refilled books, so it moves price 1/R as much (cascade only) */
+  resilience: number;
+  /** positions closer than this to liquidation are assumed topped up or already closed */
+  brink: number;
+  /** Q, the liquidation amount the spark is quoted for, as a share of leveraged OI per side */
+  qShare: number;
+  /** assumed max leverage on venues whose bracket table is not loaded (CEX perps) */
+  cexCap: number;
+};
+
+const base = { brink: 0.01, qShare: 0.1, cexCap: 20, resilience: 2 };
+
+export const SCENARIOS: Record<ScenarioId, Params> = {
+  cautious: { ...base, hedged: 0.7, levMix: { 2: 0.45, 3: 0.25, 5: 0.18, 10: 0.09, 20: 0.03 }, entryDays: 14, depthExp: 0.8, alpha: 0.4 },
+  central: { ...base, hedged: 0.5, levMix: { 2: 0.35, 3: 0.25, 5: 0.2, 10: 0.12, 20: 0.08 }, entryDays: 7, depthExp: 0.5, alpha: 0.6 },
+  hot: { ...base, hedged: 0.3, levMix: { 2: 0.2, 3: 0.2, 5: 0.25, 10: 0.2, 20: 0.15 }, entryDays: 3, depthExp: 0.3, alpha: 0.9 },
+};
+
+export const SCENARIO_LABEL: Record<ScenarioId, string> = { cautious: "Cautious", central: "Central", hot: "Hot" };
+
+export type ClassId = "low" | "moderate" | "high" | "veryhigh" | "extreme";
+export const CLASSES: { id: ClassId; label: string; min: number; meaning: string }[] = [
+  { id: "low", label: "Low", min: 0, meaning: "Spot spark costs more than twice the liquidations it starts" },
+  { id: "moderate", label: "Moderate", min: 0.5, meaning: "About $1 of liquidations per $1 of spot" },
+  { id: "high", label: "High", min: 1.5, meaning: "Spot buys liquidations at a discount" },
+  { id: "veryhigh", label: "Very High", min: 4, meaning: "One wallet can start a fire" },
+  { id: "extreme", label: "Extreme", min: 10, meaning: "A squeeze pays for itself many times over" },
+];
+export const CLASS_INDEX: Record<ClassId, number> = { low: 0, moderate: 1, high: 2, veryhigh: 3, extreme: 4 };
+
+/** Extreme override: a Solana-only firebreak (no oracle-venue CEX depth) with a small spark */
+export const EXTREME_SOLANA_ONLY = { maxSpark: 100_000, minQ: 1_000_000, minCexDepth: 10_000 };
+
+/** "Danger today" counts markets with at least this much leveraged OI per side (Central) */
+export const DANGER_TODAY_MIN_LEV_OI = 5_000_000;
+
+/** A rating input older than this greys the market out */
+export const STALE_MS = 2 * 3600_000;
+
+export const MODEL_VERSION = "v1";

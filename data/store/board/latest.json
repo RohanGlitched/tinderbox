@@ -1,0 +1,6765 @@
+{
+ "version": "v1",
+ "at": 1796205005629,
+ "scanAt": 1796204900764,
+ "ladderAt": {
+  "min": 1796203868190,
+  "max": 1796204943574
+ },
+ "danger": {
+  "cls": "extreme",
+  "coin": "fight-2",
+  "symbol": "FIGHT",
+  "side": "up",
+  "sentence": "FIGHT on Binance, Bybit and MEXC: $131k of spot buying would trigger $18M of short liquidations."
+ },
+ "counts": {
+  "low": 1,
+  "moderate": 6,
+  "high": 6,
+  "veryhigh": 9,
+  "extreme": 7
+ },
+ "slats": [
+  {
+   "coin": "fight-2",
+   "symbol": "FIGHT",
+   "name": "FIGHT",
+   "image": "https://coin-images.coingecko.com/coins/images/70650/small/FIGHT_Token_Icon_200x200.png?1762972217",
+   "oi": 359283033,
+   "worst": {
+    "side": "up",
+    "cls": "extreme",
+    "k": 137.2533,
+    "q": 17964152,
+    "levOi": 179641517,
+    "moveQ": 0.0433,
+    "spark": 130883,
+    "sparkSolana": 5065,
+    "sparkCex": 125818,
+    "solanaShare": 0.0387,
+    "firebreak2": 87906,
+    "firebreak5": 140941,
+    "solana2": 2443,
+    "fuelRatio5": 2549.1703,
+    "spread": {
+     "finalMove": 3,
+     "burn": 175514575,
+     "steps": 2,
+     "capped": true
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 65.8249,
+     "q": 10778491,
+     "levOi": 107784910,
+     "moveQ": 0.0433,
+     "spark": 163745,
+     "sparkSolana": 5065,
+     "sparkCex": 158680,
+     "solanaShare": 0.0309,
+     "firebreak2": 87906,
+     "firebreak5": 183693,
+     "solana2": 2443,
+     "fuelRatio5": 1955.8835,
+     "spread": {
+      "finalMove": 3,
+      "burn": 105839384,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 137.2533,
+     "q": 17964152,
+     "levOi": 179641517,
+     "moveQ": 0.0433,
+     "spark": 130883,
+     "sparkSolana": 5065,
+     "sparkCex": 125818,
+     "solanaShare": 0.0387,
+     "firebreak2": 87906,
+     "firebreak5": 140941,
+     "solana2": 2443,
+     "fuelRatio5": 2549.1703,
+     "spread": {
+      "finalMove": 3,
+      "burn": 175514575,
+      "steps": 2,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 233.391,
+     "q": 25149812,
+     "levOi": 251498123,
+     "moveQ": 0.0377,
+     "spark": 107758,
+     "sparkSolana": 4427,
+     "sparkCex": 103332,
+     "solanaShare": 0.0411,
+     "firebreak2": 87906,
+     "firebreak5": 118314,
+     "solana2": 2443,
+     "fuelRatio5": 3036.6829,
+     "spread": {
+      "finalMove": 3,
+      "burn": 242770549,
+      "steps": 2,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 35.2008,
+     "q": 10778491,
+     "levOi": 107784910,
+     "moveQ": 0.1765,
+     "spark": 306200,
+     "sparkSolana": 21997,
+     "sparkCex": 284203,
+     "solanaShare": 0.0718,
+     "firebreak2": 52618,
+     "firebreak5": 110389,
+     "solana2": 2829,
+     "fuelRatio5": 3254.7065,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 107616670,
+      "steps": 2,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 111.9533,
+     "q": 17964152,
+     "levOi": 179641517,
+     "moveQ": 0.1592,
+     "spark": 160461,
+     "sparkSolana": 19967,
+     "sparkCex": 140494,
+     "solanaShare": 0.1244,
+     "firebreak2": 52618,
+     "firebreak5": 85482,
+     "solana2": 2829,
+     "fuelRatio5": 4203.0248,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 179261846,
+      "steps": 2,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 247.4749,
+     "q": 25149812,
+     "levOi": 251498123,
+     "moveQ": 0.1232,
+     "spark": 101626,
+     "sparkSolana": 15718,
+     "sparkCex": 85908,
+     "solanaShare": 0.1547,
+     "firebreak2": 52618,
+     "firebreak5": 72300,
+     "solana2": 2829,
+     "fuelRatio5": 4969.3366,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 250603700,
+      "steps": 2,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "extreme",
+    "central": "extreme",
+    "hot": "extreme"
+   },
+   "book": {
+    "up": null,
+    "down": null
+   },
+   "venues": [
+    "Binance",
+    "Bybit",
+    "MEXC",
+    "Bitget",
+    "Gate"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203772002,
+    "pools": 1796204885964,
+    "prices": 1796204885964,
+    "jupiter": 1796203903878
+   },
+   "sentence": "FIGHT on Binance, Bybit and MEXC: $131k of spot buying would trigger $18M of short liquidations."
+  },
+  {
+   "coin": "soon-2",
+   "symbol": "SOON",
+   "name": "SOON",
+   "image": "https://coin-images.coingecko.com/coins/images/55124/small/red_2.PNG?1743843131",
+   "oi": 30009168,
+   "worst": {
+    "side": "up",
+    "cls": "extreme",
+    "k": 107.8408,
+    "q": 1500458,
+    "levOi": 15004584,
+    "moveQ": 0.0413,
+    "spark": 13914,
+    "sparkSolana": 1000,
+    "sparkCex": 12914,
+    "solanaShare": 0.0719,
+    "firebreak2": 9573,
+    "firebreak5": 15206,
+    "solana2": 588,
+    "fuelRatio5": 1973.4845,
+    "spread": {
+     "finalMove": 3,
+     "burn": 14254656,
+     "steps": 2,
+     "capped": true
+    },
+    "solanaOnlyOverride": true
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 45.0844,
+     "q": 900275,
+     "levOi": 9002750,
+     "moveQ": 0.0509,
+     "spark": 19969,
+     "sparkSolana": 1000,
+     "sparkCex": 18969,
+     "solanaShare": 0.0501,
+     "firebreak2": 9573,
+     "firebreak5": 19701,
+     "solana2": 588,
+     "fuelRatio5": 1523.2486,
+     "spread": {
+      "finalMove": 3,
+      "burn": 8731236,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 107.8408,
+     "q": 1500458,
+     "levOi": 15004584,
+     "moveQ": 0.0413,
+     "spark": 13914,
+     "sparkSolana": 1000,
+     "sparkCex": 12914,
+     "solanaShare": 0.0719,
+     "firebreak2": 9573,
+     "firebreak5": 15206,
+     "solana2": 588,
+     "fuelRatio5": 1973.4845,
+     "spread": {
+      "finalMove": 3,
+      "burn": 14254656,
+      "steps": 2,
+      "capped": true
+     },
+     "solanaOnlyOverride": true
+    },
+    "hot": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 195.0285,
+     "q": 2100642,
+     "levOi": 21006418,
+     "moveQ": 0.0281,
+     "spark": 10771,
+     "sparkSolana": 825,
+     "sparkCex": 9946,
+     "solanaShare": 0.0766,
+     "firebreak2": 9573,
+     "firebreak5": 12827,
+     "solana2": 588,
+     "fuelRatio5": 2339.4576,
+     "spread": {
+      "finalMove": 3,
+      "burn": 20409626,
+      "steps": 2,
+      "capped": true
+     },
+     "solanaOnlyOverride": true
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 17.07,
+     "q": 900275,
+     "levOi": 9002750,
+     "moveQ": 0.0986,
+     "spark": 52740,
+     "sparkSolana": 3425,
+     "sparkCex": 49316,
+     "solanaShare": 0.0649,
+     "firebreak2": 14538,
+     "firebreak5": 30447,
+     "solana2": 778,
+     "fuelRatio5": 985.6246,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 8982652,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 44.9427,
+     "q": 1500458,
+     "levOi": 15004584,
+     "moveQ": 0.0955,
+     "spark": 33386,
+     "sparkSolana": 3320,
+     "sparkCex": 30066,
+     "solanaShare": 0.0995,
+     "firebreak2": 14538,
+     "firebreak5": 23564,
+     "solana2": 778,
+     "fuelRatio5": 1273.5373,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 14867759,
+      "steps": 2,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 113.6166,
+     "q": 2100642,
+     "levOi": 21006418,
+     "moveQ": 0.0405,
+     "spark": 18489,
+     "sparkSolana": 1490,
+     "sparkCex": 16998,
+     "solanaShare": 0.0806,
+     "firebreak2": 14538,
+     "firebreak5": 19921,
+     "solana2": 778,
+     "fuelRatio5": 1506.4347,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 20292060,
+      "steps": 2,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "extreme",
+    "central": "extreme",
+    "hot": "extreme"
+   },
+   "book": {
+    "up": null,
+    "down": null
+   },
+   "venues": [
+    "Binance",
+    "Bitget",
+    "OKX",
+    "Bybit",
+    "MEXC"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203791641,
+    "pools": 1796204895760,
+    "prices": 1796204895760,
+    "jupiter": 1796204368299
+   },
+   "sentence": "SOON on Binance, Bitget and OKX: $14k of spot buying would trigger $1.5M of short liquidations."
+  },
+  {
+   "coin": "arcium",
+   "symbol": "ARX",
+   "name": "Arcium",
+   "image": "https://coin-images.coingecko.com/coins/images/54948/small/Arcium_Logomark_04_400x400_circle.png?1782278429",
+   "oi": 17001974,
+   "worst": {
+    "side": "up",
+    "cls": "extreme",
+    "k": 49.3025,
+    "q": 850099,
+    "levOi": 8500987,
+    "moveQ": 0.0262,
+    "spark": 17243,
+    "sparkSolana": 261,
+    "sparkCex": 16981,
+    "solanaShare": 0.0152,
+    "firebreak2": 15022,
+    "firebreak5": 23934,
+    "solana2": 199,
+    "fuelRatio5": 710.3669,
+    "spread": {
+     "finalMove": 3,
+     "burn": 8163560,
+     "steps": 2,
+     "capped": true
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 21.6166,
+     "q": 510059,
+     "levOi": 5100592,
+     "moveQ": 0.0351,
+     "spark": 23596,
+     "sparkSolana": 349,
+     "sparkCex": 23246,
+     "solanaShare": 0.0148,
+     "firebreak2": 15022,
+     "firebreak5": 31349,
+     "solana2": 199,
+     "fuelRatio5": 542.3462,
+     "spread": {
+      "finalMove": 3,
+      "burn": 4932885,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 49.3025,
+     "q": 850099,
+     "levOi": 8500987,
+     "moveQ": 0.0262,
+     "spark": 17243,
+     "sparkSolana": 261,
+     "sparkCex": 16981,
+     "solanaShare": 0.0152,
+     "firebreak2": 15022,
+     "firebreak5": 23934,
+     "solana2": 199,
+     "fuelRatio5": 710.3669,
+     "spread": {
+      "finalMove": 3,
+      "burn": 8163560,
+      "steps": 2,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 75.1429,
+     "q": 1190138,
+     "levOi": 11901382,
+     "moveQ": 0.0237,
+     "spark": 15838,
+     "sparkSolana": 236,
+     "sparkCex": 15602,
+     "solanaShare": 0.0149,
+     "firebreak2": 15022,
+     "firebreak5": 20010,
+     "solana2": 199,
+     "fuelRatio5": 849.6856,
+     "spread": {
+      "finalMove": 3,
+      "burn": 11175144,
+      "steps": 2,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "veryhigh",
+     "k": 4.9183,
+     "q": 510059,
+     "levOi": 5100592,
+     "moveQ": 0.1222,
+     "spark": 103706,
+     "sparkSolana": 3756,
+     "sparkCex": 99950,
+     "solanaShare": 0.0362,
+     "firebreak2": 23772,
+     "firebreak5": 49596,
+     "solana2": 281,
+     "fuelRatio5": 342.8087,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 5098459,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 15.2739,
+     "q": 850099,
+     "levOi": 8500987,
+     "moveQ": 0.1018,
+     "spark": 55657,
+     "sparkSolana": 2655,
+     "sparkCex": 53002,
+     "solanaShare": 0.0477,
+     "firebreak2": 23772,
+     "firebreak5": 37845,
+     "solana2": 281,
+     "fuelRatio5": 449.2528,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 8500987,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 34.9063,
+     "q": 1190138,
+     "levOi": 11901382,
+     "moveQ": 0.0634,
+     "spark": 34095,
+     "sparkSolana": 891,
+     "sparkCex": 33204,
+     "solanaShare": 0.0261,
+     "firebreak2": 23772,
+     "firebreak5": 31626,
+     "solana2": 281,
+     "fuelRatio5": 537.6002,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 11901382,
+      "steps": 2,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "extreme",
+    "central": "extreme",
+    "hot": "extreme"
+   },
+   "book": {
+    "up": null,
+    "down": null
+   },
+   "venues": [
+    "Binance",
+    "Bybit",
+    "Bitget",
+    "OKX",
+    "Gate",
+    "MEXC"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203796659,
+    "pools": 1796204896644,
+    "prices": 1796204896644,
+    "jupiter": 1796204511058
+   },
+   "sentence": "ARX on Binance, Bybit and Bitget: $17k of spot buying would trigger $850k of short liquidations."
+  },
+  {
+   "coin": "stonk-3",
+   "symbol": "STONK",
+   "name": "STONK",
+   "image": "https://coin-images.coingecko.com/coins/images/102175239/small/tscmgapqpfx5j4hu8gbs3aj85s7a.?1785895603",
+   "oi": 24909662,
+   "worst": {
+    "side": "up",
+    "cls": "extreme",
+    "k": 49.2767,
+    "q": 1245483,
+    "levOi": 12454831,
+    "moveQ": 0.0312,
+    "spark": 25275,
+    "sparkSolana": 24622,
+    "sparkCex": 654,
+    "solanaShare": 0.9741,
+    "firebreak2": 17220,
+    "firebreak5": 37717,
+    "solana2": 16697,
+    "fuelRatio5": 660.4382,
+    "spread": {
+     "finalMove": 3,
+     "burn": 11964618,
+     "steps": 3,
+     "capped": true
+    },
+    "solanaOnlyOverride": true
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 29.4576,
+     "q": 747290,
+     "levOi": 7472898,
+     "moveQ": 0.0312,
+     "spark": 25368,
+     "sparkSolana": 24622,
+     "sparkCex": 747,
+     "solanaShare": 0.9706,
+     "firebreak2": 17220,
+     "firebreak5": 37979,
+     "solana2": 16697,
+     "fuelRatio5": 655.883,
+     "spread": {
+      "finalMove": 3,
+      "burn": 7065494,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 49.2767,
+     "q": 1245483,
+     "levOi": 12454831,
+     "moveQ": 0.0312,
+     "spark": 25275,
+     "sparkSolana": 24622,
+     "sparkCex": 654,
+     "solanaShare": 0.9741,
+     "firebreak2": 17220,
+     "firebreak5": 37717,
+     "solana2": 16697,
+     "fuelRatio5": 660.4382,
+     "spread": {
+      "finalMove": 3,
+      "burn": 11964618,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": true
+    },
+    "hot": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 69.9624,
+     "q": 1743676,
+     "levOi": 17436763,
+     "moveQ": 0.0307,
+     "spark": 24923,
+     "sparkSolana": 24327,
+     "sparkCex": 596,
+     "solanaShare": 0.9761,
+     "firebreak2": 17220,
+     "firebreak5": 37578,
+     "solana2": 16697,
+     "fuelRatio5": 662.8748,
+     "spread": {
+      "finalMove": 3,
+      "burn": 16602099,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": true
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "high",
+     "k": 2.7444,
+     "q": 747290,
+     "levOi": 7472898,
+     "moveQ": 0.219,
+     "spark": 272296,
+     "sparkSolana": 254536,
+     "sparkCex": 17759,
+     "solanaShare": 0.9348,
+     "firebreak2": 19068,
+     "firebreak5": 39031,
+     "solana2": 16451,
+     "fuelRatio5": 638.1971,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 7472898,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "veryhigh",
+     "k": 6.2494,
+     "q": 1245483,
+     "levOi": 12454831,
+     "moveQ": 0.1667,
+     "spark": 199297,
+     "sparkSolana": 191742,
+     "sparkCex": 7555,
+     "solanaShare": 0.9621,
+     "firebreak2": 19068,
+     "firebreak5": 37722,
+     "solana2": 16451,
+     "fuelRatio5": 660.3473,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 12454831,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 14.288,
+     "q": 1743676,
+     "levOi": 17436763,
+     "moveQ": 0.105,
+     "spark": 122038,
+     "sparkSolana": 117733,
+     "sparkCex": 4304,
+     "solanaShare": 0.9647,
+     "firebreak2": 19068,
+     "firebreak5": 37029,
+     "solana2": 16451,
+     "fuelRatio5": 672.7043,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 17436763,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "extreme",
+    "central": "extreme",
+    "hot": "extreme"
+   },
+   "book": {
+    "up": null,
+    "down": null
+   },
+   "venues": [
+    "Bybit",
+    "Gate",
+    "MEXC",
+    "Bitget",
+    "Phoenix"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203792606,
+    "pools": 1796204895764,
+    "prices": 1796204895764,
+    "jupiter": 1796204403924
+   },
+   "sentence": "STONK on Bybit, Gate and MEXC: $25k of spot buying would trigger $1.2M of short liquidations."
+  },
+  {
+   "coin": "pippin",
+   "symbol": "PIPPIN",
+   "name": "pippin",
+   "image": "https://coin-images.coingecko.com/coins/images/51589/small/pippin_logo.png?1731570163",
+   "oi": 14146932,
+   "worst": {
+    "side": "down",
+    "cls": "extreme",
+    "k": 24.3183,
+    "q": 707347,
+    "levOi": 7073466,
+    "moveQ": 0.0197,
+    "spark": 29087,
+    "sparkSolana": 22451,
+    "sparkCex": 6636,
+    "solanaShare": 0.7719,
+    "firebreak2": 29480,
+    "firebreak5": 64716,
+    "solana2": 22788,
+    "fuelRatio5": 218.6002,
+    "spread": {
+     "finalMove": 0.8495,
+     "burn": 6545257,
+     "steps": 4,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "moderate",
+     "k": 1.2144,
+     "q": 424408,
+     "levOi": 4244080,
+     "moveQ": 0.3074,
+     "spark": 349491,
+     "sparkSolana": 312182,
+     "sparkCex": 37309,
+     "solanaShare": 0.8932,
+     "firebreak2": 26852,
+     "firebreak5": 59986,
+     "solana2": 22660,
+     "fuelRatio5": 235.8376,
+     "spread": {
+      "finalMove": 1.0425,
+      "burn": 4243959,
+      "steps": 6,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "high",
+     "k": 3.9161,
+     "q": 707347,
+     "levOi": 7073466,
+     "moveQ": 0.1665,
+     "spark": 180625,
+     "sparkSolana": 168527,
+     "sparkCex": 12099,
+     "solanaShare": 0.933,
+     "firebreak2": 26852,
+     "firebreak5": 57889,
+     "solana2": 22660,
+     "fuelRatio5": 244.3823,
+     "spread": {
+      "finalMove": 2.1257,
+      "burn": 7070899,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 13.4575,
+     "q": 990285,
+     "levOi": 9902852,
+     "moveQ": 0.0657,
+     "spark": 73586,
+     "sparkSolana": 67595,
+     "sparkCex": 5991,
+     "solanaShare": 0.9186,
+     "firebreak2": 26852,
+     "firebreak5": 56778,
+     "solana2": 22660,
+     "fuelRatio5": 249.16,
+     "spread": {
+      "finalMove": 3,
+      "burn": 9881457,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 13.063,
+     "q": 424408,
+     "levOi": 4244080,
+     "moveQ": 0.0224,
+     "spark": 32489,
+     "sparkSolana": 25167,
+     "sparkCex": 7322,
+     "solanaShare": 0.7746,
+     "firebreak2": 29480,
+     "firebreak5": 68064,
+     "solana2": 22788,
+     "fuelRatio5": 207.8476,
+     "spread": {
+      "finalMove": 0.3919,
+      "burn": 3956136,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 24.3183,
+     "q": 707347,
+     "levOi": 7073466,
+     "moveQ": 0.0197,
+     "spark": 29087,
+     "sparkSolana": 22451,
+     "sparkCex": 6636,
+     "solanaShare": 0.7719,
+     "firebreak2": 29480,
+     "firebreak5": 64716,
+     "solana2": 22788,
+     "fuelRatio5": 218.6002,
+     "spread": {
+      "finalMove": 0.8495,
+      "burn": 6545257,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 32.2921,
+     "q": 990285,
+     "levOi": 9902852,
+     "moveQ": 0.0211,
+     "spark": 30666,
+     "sparkSolana": 23867,
+     "sparkCex": 6799,
+     "solanaShare": 0.7783,
+     "firebreak2": 29480,
+     "firebreak5": 62944,
+     "solana2": 22788,
+     "fuelRatio5": 224.7539,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 9398081,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "extreme",
+    "central": "extreme",
+    "hot": "extreme"
+   },
+   "book": {
+    "up": null,
+    "down": null
+   },
+   "venues": [
+    "Binance",
+    "OKX",
+    "Bybit",
+    "Bitget",
+    "Gate",
+    "MEXC",
+    "Pacifica"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203798507,
+    "pools": 1796204897451,
+    "prices": 1796204897451,
+    "jupiter": 1796204582626
+   },
+   "sentence": "PIPPIN on Binance, OKX and Bybit: $29k of spot selling would trigger $707k of long liquidations."
+  },
+  {
+   "coin": "swarms",
+   "symbol": "SWARMS",
+   "name": "Swarms",
+   "image": "https://coin-images.coingecko.com/coins/images/52988/small/swarms.jpg?1734921510",
+   "oi": 14474416,
+   "worst": {
+    "side": "up",
+    "cls": "extreme",
+    "k": 23.7651,
+    "q": 723721,
+    "levOi": 7237208,
+    "moveQ": 0.0396,
+    "spark": 30453,
+    "sparkSolana": 18034,
+    "sparkCex": 12419,
+    "solanaShare": 0.5922,
+    "firebreak2": 19525,
+    "firebreak5": 35888,
+    "solana2": 10698,
+    "fuelRatio5": 403.3204,
+    "spread": {
+     "finalMove": 3,
+     "burn": 6772936,
+     "steps": 3,
+     "capped": true
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 19.3711,
+     "q": 434232,
+     "levOi": 4342325,
+     "moveQ": 0.024,
+     "spark": 22417,
+     "sparkSolana": 12200,
+     "sparkCex": 10217,
+     "solanaShare": 0.5442,
+     "firebreak2": 19525,
+     "firebreak5": 40304,
+     "solana2": 10698,
+     "fuelRatio5": 359.1341,
+     "spread": {
+      "finalMove": 1.4548,
+      "burn": 3964668,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 23.7651,
+     "q": 723721,
+     "levOi": 7237208,
+     "moveQ": 0.0396,
+     "spark": 30453,
+     "sparkSolana": 18034,
+     "sparkCex": 12419,
+     "solanaShare": 0.5922,
+     "firebreak2": 19525,
+     "firebreak5": 35888,
+     "solana2": 10698,
+     "fuelRatio5": 403.3204,
+     "spread": {
+      "finalMove": 3,
+      "burn": 6772936,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 39.1258,
+     "q": 1013209,
+     "levOi": 10132091,
+     "moveQ": 0.0332,
+     "spark": 25896,
+     "sparkSolana": 15624,
+     "sparkCex": 10272,
+     "solanaShare": 0.6033,
+     "firebreak2": 19525,
+     "firebreak5": 33551,
+     "solana2": 10698,
+     "fuelRatio5": 431.4129,
+     "spread": {
+      "finalMove": 3,
+      "burn": 9790608,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": true
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "high",
+     "k": 3.7046,
+     "q": 434232,
+     "levOi": 4342325,
+     "moveQ": 0.1489,
+     "spark": 117214,
+     "sparkSolana": 69986,
+     "sparkCex": 47228,
+     "solanaShare": 0.5971,
+     "firebreak2": 20566,
+     "firebreak5": 43034,
+     "solana2": 11088,
+     "fuelRatio5": 336.3455,
+     "spread": {
+      "finalMove": 0.6532,
+      "burn": 4334447,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 14.8572,
+     "q": 723721,
+     "levOi": 7237208,
+     "moveQ": 0.0684,
+     "spark": 48712,
+     "sparkSolana": 31189,
+     "sparkCex": 17523,
+     "solanaShare": 0.6403,
+     "firebreak2": 20566,
+     "firebreak5": 38293,
+     "solana2": 11088,
+     "fuelRatio5": 377.9906,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 7192515,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 32.454,
+     "q": 1013209,
+     "levOi": 10132091,
+     "moveQ": 0.0406,
+     "spark": 31220,
+     "sparkSolana": 19495,
+     "sparkCex": 11725,
+     "solanaShare": 0.6245,
+     "firebreak2": 20566,
+     "firebreak5": 35784,
+     "solana2": 11088,
+     "fuelRatio5": 404.4975,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 9966207,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": true
+    }
+   },
+   "range": {
+    "cautious": "extreme",
+    "central": "extreme",
+    "hot": "extreme"
+   },
+   "book": {
+    "up": null,
+    "down": null
+   },
+   "venues": [
+    "Binance",
+    "Gate",
+    "MEXC"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203797576,
+    "pools": 1796204897436,
+    "prices": 1796204897436,
+    "jupiter": 1796204546831
+   },
+   "sentence": "SWARMS on Binance, Gate and MEXC: $30k of spot buying would trigger $724k of short liquidations."
+  },
+  {
+   "coin": "comedian",
+   "symbol": "BAN",
+   "name": "Comedian",
+   "image": "https://coin-images.coingecko.com/coins/images/51100/small/ban.jpg?1730085215",
+   "oi": 12469607,
+   "worst": {
+    "side": "up",
+    "cls": "extreme",
+    "k": 17.9783,
+    "q": 623480,
+    "levOi": 6234804,
+    "moveQ": 0.0323,
+    "spark": 34680,
+    "sparkSolana": 24249,
+    "sparkCex": 10430,
+    "solanaShare": 0.6992,
+    "firebreak2": 24461,
+    "firebreak5": 48978,
+    "solana2": 16252,
+    "fuelRatio5": 254.5939,
+    "spread": {
+     "finalMove": 2.4225,
+     "burn": 5972334,
+     "steps": 4,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 13.8834,
+     "q": 374088,
+     "levOi": 3740882,
+     "moveQ": 0.0225,
+     "spark": 26945,
+     "sparkSolana": 17910,
+     "sparkCex": 9035,
+     "solanaShare": 0.6647,
+     "firebreak2": 24461,
+     "firebreak5": 53085,
+     "solana2": 16252,
+     "fuelRatio5": 234.8989,
+     "spread": {
+      "finalMove": 0.7447,
+      "burn": 3268735,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 17.9783,
+     "q": 623480,
+     "levOi": 6234804,
+     "moveQ": 0.0323,
+     "spark": 34680,
+     "sparkSolana": 24249,
+     "sparkCex": 10430,
+     "solanaShare": 0.6992,
+     "firebreak2": 24461,
+     "firebreak5": 48978,
+     "solana2": 16252,
+     "fuelRatio5": 254.5939,
+     "spread": {
+      "finalMove": 2.4225,
+      "burn": 5972334,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 26.1301,
+     "q": 872873,
+     "levOi": 8728725,
+     "moveQ": 0.0319,
+     "spark": 33405,
+     "sparkSolana": 23966,
+     "sparkCex": 9439,
+     "solanaShare": 0.7174,
+     "firebreak2": 24461,
+     "firebreak5": 46805,
+     "solana2": 16252,
+     "fuelRatio5": 266.4162,
+     "spread": {
+      "finalMove": 3,
+      "burn": 8269145,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "high",
+     "k": 2.046,
+     "q": 374088,
+     "levOi": 3740882,
+     "moveQ": 0.172,
+     "spark": 182843,
+     "sparkSolana": 151532,
+     "sparkCex": 31310,
+     "solanaShare": 0.8288,
+     "firebreak2": 22548,
+     "firebreak5": 49830,
+     "solana2": 16949,
+     "fuelRatio5": 250.2454,
+     "spread": {
+      "finalMove": 0.5195,
+      "burn": 3739162,
+      "steps": 9,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "veryhigh",
+     "k": 7.469,
+     "q": 623480,
+     "levOi": 6234804,
+     "moveQ": 0.0922,
+     "spark": 83475,
+     "sparkSolana": 71452,
+     "sparkCex": 12023,
+     "solanaShare": 0.856,
+     "firebreak2": 22548,
+     "firebreak5": 47029,
+     "solana2": 16949,
+     "fuelRatio5": 265.1478,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 6224112,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 21.3513,
+     "q": 872873,
+     "levOi": 8728725,
+     "moveQ": 0.0439,
+     "spark": 40881,
+     "sparkSolana": 33796,
+     "sparkCex": 7086,
+     "solanaShare": 0.8267,
+     "firebreak2": 22548,
+     "firebreak5": 45547,
+     "solana2": 16949,
+     "fuelRatio5": 273.7767,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 8670835,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "extreme",
+    "central": "extreme",
+    "hot": "extreme"
+   },
+   "book": {
+    "up": null,
+    "down": null
+   },
+   "venues": [
+    "Binance",
+    "MEXC",
+    "Bybit",
+    "Gate",
+    "Bitget"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203804436,
+    "pools": 1796204897671,
+    "prices": 1796204897671,
+    "jupiter": 1796204725412
+   },
+   "sentence": "BAN on Binance, MEXC and Bybit: $35k of spot buying would trigger $623k of short liquidations."
+  },
+  {
+   "coin": "doublezero",
+   "symbol": "2Z",
+   "name": "DoubleZero",
+   "image": "https://coin-images.coingecko.com/coins/images/68339/small/Coingecko_-_PFP.png?1755694420",
+   "oi": 38408543,
+   "worst": {
+    "side": "up",
+    "cls": "veryhigh",
+    "k": 9.2704,
+    "q": 1920427,
+    "levOi": 19204271,
+    "moveQ": 0.0527,
+    "spark": 207157,
+    "sparkSolana": 50407,
+    "sparkCex": 156749,
+    "solanaShare": 0.2433,
+    "firebreak2": 121491,
+    "firebreak5": 201807,
+    "solana2": 24925,
+    "fuelRatio5": 190.323,
+    "spread": {
+     "finalMove": 3,
+     "burn": 18993808,
+     "steps": 3,
+     "capped": true
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "high",
+     "k": 3.8636,
+     "q": 1152256,
+     "levOi": 11522563,
+     "moveQ": 0.064,
+     "spark": 298236,
+     "sparkSolana": 53272,
+     "sparkCex": 244964,
+     "solanaShare": 0.1786,
+     "firebreak2": 121491,
+     "firebreak5": 250113,
+     "solana2": 24925,
+     "fuelRatio5": 153.5645,
+     "spread": {
+      "finalMove": 1.0401,
+      "burn": 11423558,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 9.2704,
+     "q": 1920427,
+     "levOi": 19204271,
+     "moveQ": 0.0527,
+     "spark": 207157,
+     "sparkSolana": 50407,
+     "sparkCex": 156749,
+     "solanaShare": 0.2433,
+     "firebreak2": 121491,
+     "firebreak5": 201807,
+     "solana2": 24925,
+     "fuelRatio5": 190.323,
+     "spread": {
+      "finalMove": 3,
+      "burn": 18993808,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 18.4576,
+     "q": 2688598,
+     "levOi": 26885980,
+     "moveQ": 0.0319,
+     "spark": 145663,
+     "sparkSolana": 34557,
+     "sparkCex": 111107,
+     "solanaShare": 0.2372,
+     "firebreak2": 121491,
+     "firebreak5": 176241,
+     "solana2": 24925,
+     "fuelRatio5": 217.9322,
+     "spread": {
+      "finalMove": 3,
+      "burn": 26054962,
+      "steps": 2,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "high",
+     "k": 2.8919,
+     "q": 1152256,
+     "levOi": 11522563,
+     "moveQ": 0.0677,
+     "spark": 398437,
+     "sparkSolana": 56609,
+     "sparkCex": 341828,
+     "solanaShare": 0.1421,
+     "firebreak2": 154846,
+     "firebreak5": 318969,
+     "solana2": 25939,
+     "fuelRatio5": 120.4147,
+     "spread": {
+      "finalMove": 0.6283,
+      "burn": 11430009,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "veryhigh",
+     "k": 7.6014,
+     "q": 1920427,
+     "levOi": 19204271,
+     "moveQ": 0.0492,
+     "spark": 252642,
+     "sparkSolana": 50404,
+     "sparkCex": 202237,
+     "solanaShare": 0.1995,
+     "firebreak2": 154846,
+     "firebreak5": 254484,
+     "solana2": 25939,
+     "fuelRatio5": 150.9271,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 18908246,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 14.2365,
+     "q": 2688598,
+     "levOi": 26885980,
+     "moveQ": 0.0339,
+     "spark": 188853,
+     "sparkSolana": 37858,
+     "sparkCex": 150995,
+     "solanaShare": 0.2005,
+     "firebreak2": 154846,
+     "firebreak5": 220355,
+     "solana2": 25939,
+     "fuelRatio5": 174.303,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 26683002,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "high",
+    "central": "veryhigh",
+    "hot": "extreme"
+   },
+   "book": {
+    "up": {
+     "levOi": 128767,
+     "q": 12877,
+     "moveQ": 0.1487,
+     "spark": 280454,
+     "k": 0.0459,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 128767,
+     "q": 12877,
+     "moveQ": 0.132,
+     "spark": 282013,
+     "k": 0.0457,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Binance",
+    "OKX",
+    "Bybit",
+    "Hyperliquid",
+    "Bitget",
+    "MEXC",
+    "Gate",
+    "Backpack",
+    "Pacifica"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203788486,
+    "pools": 1796204894195,
+    "prices": 1796204894195,
+    "jupiter": 1796204296787,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "2Z on Binance, OKX and Bybit: $207k of spot buying would trigger $1.9M of short liquidations."
+  },
+  {
+   "coin": "jelly-my-jelly",
+   "symbol": "JELLYJELLY",
+   "name": "Jelly-My-Jelly",
+   "image": "https://coin-images.coingecko.com/coins/images/54087/small/jellyjelly-logo.webp?1738218050",
+   "oi": 11296402,
+   "worst": {
+    "side": "down",
+    "cls": "veryhigh",
+    "k": 8.9851,
+    "q": 564820,
+    "levOi": 5648201,
+    "moveQ": 0.0472,
+    "spark": 62862,
+    "sparkSolana": 59699,
+    "sparkCex": 3162,
+    "solanaShare": 0.9497,
+    "firebreak2": 27811,
+    "firebreak5": 66337,
+    "solana2": 25753,
+    "fuelRatio5": 170.2878,
+    "spread": {
+     "finalMove": 0.7037,
+     "burn": 5571130,
+     "steps": 4,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 4.3162,
+     "q": 338892,
+     "levOi": 3388921,
+     "moveQ": 0.0604,
+     "spark": 78516,
+     "sparkSolana": 70814,
+     "sparkCex": 7703,
+     "solanaShare": 0.9019,
+     "firebreak2": 27451,
+     "firebreak5": 65222,
+     "solana2": 24270,
+     "fuelRatio5": 173.1992,
+     "spread": {
+      "finalMove": 0.5651,
+      "burn": 3352252,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 8.5521,
+     "q": 564820,
+     "levOi": 5648201,
+     "moveQ": 0.052,
+     "spark": 66045,
+     "sparkSolana": 60918,
+     "sparkCex": 5127,
+     "solanaShare": 0.9224,
+     "firebreak2": 27451,
+     "firebreak5": 63631,
+     "solana2": 24270,
+     "fuelRatio5": 177.5299,
+     "spread": {
+      "finalMove": 1.3545,
+      "burn": 5574176,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 23.7215,
+     "q": 790748,
+     "levOi": 7907482,
+     "moveQ": 0.025,
+     "spark": 33335,
+     "sparkSolana": 29934,
+     "sparkCex": 3401,
+     "solanaShare": 0.898,
+     "firebreak2": 27451,
+     "firebreak5": 62789,
+     "solana2": 24270,
+     "fuelRatio5": 179.9107,
+     "spread": {
+      "finalMove": 2.6719,
+      "burn": 7504106,
+      "steps": 3,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "high",
+     "k": 3.4328,
+     "q": 338892,
+     "levOi": 3388921,
+     "moveQ": 0.0743,
+     "spark": 98722,
+     "sparkSolana": 92842,
+     "sparkCex": 5881,
+     "solanaShare": 0.9404,
+     "firebreak2": 27811,
+     "firebreak5": 67367,
+     "solana2": 25753,
+     "fuelRatio5": 167.6857,
+     "spread": {
+      "finalMove": 0.3535,
+      "burn": 3374744,
+      "steps": 9,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "veryhigh",
+     "k": 8.9851,
+     "q": 564820,
+     "levOi": 5648201,
+     "moveQ": 0.0472,
+     "spark": 62862,
+     "sparkSolana": 59699,
+     "sparkCex": 3162,
+     "solanaShare": 0.9497,
+     "firebreak2": 27811,
+     "firebreak5": 66337,
+     "solana2": 25753,
+     "fuelRatio5": 170.2878,
+     "spread": {
+      "finalMove": 0.7037,
+      "burn": 5571130,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 13.961,
+     "q": 790748,
+     "levOi": 7907482,
+     "moveQ": 0.0426,
+     "spark": 56640,
+     "sparkSolana": 54058,
+     "sparkCex": 2582,
+     "solanaShare": 0.9544,
+     "firebreak2": 27811,
+     "firebreak5": 65792,
+     "solana2": 25753,
+     "fuelRatio5": 171.6978,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 7890685,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "veryhigh",
+    "central": "veryhigh",
+    "hot": "extreme"
+   },
+   "book": {
+    "up": null,
+    "down": null
+   },
+   "venues": [
+    "Binance",
+    "Gate",
+    "OKX",
+    "Bybit",
+    "MEXC"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203808188,
+    "pools": 1796204899202,
+    "prices": 1796204899202,
+    "jupiter": 1796204832592
+   },
+   "sentence": "JELLYJELLY on Binance, Gate and OKX: $63k of spot selling would trigger $565k of long liquidations."
+  },
+  {
+   "coin": "useless-3",
+   "symbol": "USELESS",
+   "name": "Useless Coin",
+   "image": "https://coin-images.coingecko.com/coins/images/55684/small/coingeckoupdate.png?1755203747",
+   "oi": 48629153,
+   "worst": {
+    "side": "up",
+    "cls": "veryhigh",
+    "k": 8.9668,
+    "q": 2431458,
+    "levOi": 24314576,
+    "moveQ": 0.0349,
+    "spark": 271162,
+    "sparkSolana": 97359,
+    "sparkCex": 173803,
+    "solanaShare": 0.359,
+    "firebreak2": 195894,
+    "firebreak5": 329932,
+    "solana2": 64230,
+    "fuelRatio5": 147.3915,
+    "spread": {
+     "finalMove": 3,
+     "burn": 23324790,
+     "steps": 3,
+     "capped": true
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 5.388,
+     "q": 1458875,
+     "levOi": 14588746,
+     "moveQ": 0.0303,
+     "spark": 270763,
+     "sparkSolana": 87204,
+     "sparkCex": 183559,
+     "solanaShare": 0.3221,
+     "firebreak2": 195894,
+     "firebreak5": 395796,
+     "solana2": 64230,
+     "fuelRatio5": 122.8642,
+     "spread": {
+      "finalMove": 0.6193,
+      "burn": 13850636,
+      "steps": 6,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 8.9668,
+     "q": 2431458,
+     "levOi": 24314576,
+     "moveQ": 0.0349,
+     "spark": 271162,
+     "sparkSolana": 97359,
+     "sparkCex": 173803,
+     "solanaShare": 0.359,
+     "firebreak2": 195894,
+     "firebreak5": 329932,
+     "solana2": 64230,
+     "fuelRatio5": 147.3915,
+     "spread": {
+      "finalMove": 3,
+      "burn": 23324790,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 14.5082,
+     "q": 3404041,
+     "levOi": 34040407,
+     "moveQ": 0.0298,
+     "spark": 234630,
+     "sparkSolana": 86177,
+     "sparkCex": 148453,
+     "solanaShare": 0.3673,
+     "firebreak2": 195894,
+     "firebreak5": 295073,
+     "solana2": 64230,
+     "fuelRatio5": 164.8039,
+     "spread": {
+      "finalMove": 3,
+      "burn": 32875660,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 1.1375,
+     "q": 1458875,
+     "levOi": 14588746,
+     "moveQ": 0.1339,
+     "spark": 1282545,
+     "sparkSolana": 247622,
+     "sparkCex": 1034924,
+     "solanaShare": 0.1931,
+     "firebreak2": 293817,
+     "firebreak5": 595680,
+     "solana2": 67693,
+     "fuelRatio5": 81.6364,
+     "spread": {
+      "finalMove": 0.5277,
+      "burn": 14552453,
+      "steps": 14,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "high",
+     "k": 3.1182,
+     "q": 2431458,
+     "levOi": 24314576,
+     "moveQ": 0.1196,
+     "spark": 779774,
+     "sparkSolana": 226770,
+     "sparkCex": 553004,
+     "solanaShare": 0.2908,
+     "firebreak2": 293817,
+     "firebreak5": 482563,
+     "solana2": 67693,
+     "fuelRatio5": 100.7727,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 24226214,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "veryhigh",
+     "k": 7.9953,
+     "q": 3404041,
+     "levOi": 34040407,
+     "moveQ": 0.0509,
+     "spark": 425754,
+     "sparkSolana": 126410,
+     "sparkCex": 299343,
+     "solanaShare": 0.2969,
+     "firebreak2": 293817,
+     "firebreak5": 422695,
+     "solana2": 67693,
+     "fuelRatio5": 115.0456,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 33607248,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "veryhigh",
+    "central": "veryhigh",
+    "hot": "extreme"
+   },
+   "book": {
+    "up": {
+     "levOi": 1075227,
+     "q": 107523,
+     "moveQ": 0.0385,
+     "spark": 340055,
+     "k": 0.3162,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 1075227,
+     "q": 107523,
+     "moveQ": 0.1859,
+     "spark": 786844,
+     "k": 0.1367,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Gate",
+    "Binance",
+    "Bybit",
+    "OKX",
+    "Hyperliquid",
+    "MEXC",
+    "Bitget",
+    "Pacifica"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203781204,
+    "pools": 1796204890890,
+    "prices": 1796204890890,
+    "jupiter": 1796204118280,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "USELESS on Gate, Binance and Bybit: $271k of spot buying would trigger $2.4M of short liquidations."
+  },
+  {
+   "coin": "melania-meme",
+   "symbol": "MELANIA",
+   "name": "Melania Meme",
+   "image": "https://coin-images.coingecko.com/coins/images/53775/small/melania-meme.png?1737329885",
+   "oi": 16938833,
+   "worst": {
+    "side": "up",
+    "cls": "veryhigh",
+    "k": 8.1681,
+    "q": 846942,
+    "levOi": 8469416,
+    "moveQ": 0.039,
+    "spark": 103689,
+    "sparkSolana": 21416,
+    "sparkCex": 82273,
+    "solanaShare": 0.2065,
+    "firebreak2": 71903,
+    "firebreak5": 119292,
+    "solana2": 13022,
+    "fuelRatio5": 141.9943,
+    "spread": {
+     "finalMove": 2.6327,
+     "burn": 8201307,
+     "steps": 4,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "high",
+     "k": 3.9861,
+     "q": 508165,
+     "levOi": 5081650,
+     "moveQ": 0.0413,
+     "spark": 127485,
+     "sparkSolana": 22392,
+     "sparkCex": 105093,
+     "solanaShare": 0.1756,
+     "firebreak2": 71903,
+     "firebreak5": 148747,
+     "solana2": 13022,
+     "fuelRatio5": 113.8768,
+     "spread": {
+      "finalMove": 0.5516,
+      "burn": 4962707,
+      "steps": 6,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 8.1681,
+     "q": 846942,
+     "levOi": 8469416,
+     "moveQ": 0.039,
+     "spark": 103689,
+     "sparkSolana": 21416,
+     "sparkCex": 82273,
+     "solanaShare": 0.2065,
+     "firebreak2": 71903,
+     "firebreak5": 119292,
+     "solana2": 13022,
+     "fuelRatio5": 141.9943,
+     "spread": {
+      "finalMove": 2.6327,
+      "burn": 8201307,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "extreme",
+     "k": 13.5589,
+     "q": 1185718,
+     "levOi": 11857183,
+     "moveQ": 0.0333,
+     "spark": 87449,
+     "sparkSolana": 18865,
+     "sparkCex": 68585,
+     "solanaShare": 0.2157,
+     "firebreak2": 71903,
+     "firebreak5": 103703,
+     "solana2": 13022,
+     "fuelRatio5": 163.3393,
+     "spread": {
+      "finalMove": 3,
+      "burn": 11410812,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "high",
+     "k": 1.7358,
+     "q": 508165,
+     "levOi": 5081650,
+     "moveQ": 0.1058,
+     "spark": 292758,
+     "sparkSolana": 11531,
+     "sparkCex": 281227,
+     "solanaShare": 0.0394,
+     "firebreak2": 79678,
+     "firebreak5": 164655,
+     "solana2": 5519,
+     "fuelRatio5": 102.875,
+     "spread": {
+      "finalMove": 0.7058,
+      "burn": 5075990,
+      "steps": 6,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "veryhigh",
+     "k": 5.2679,
+     "q": 846942,
+     "levOi": 8469416,
+     "moveQ": 0.0816,
+     "spark": 160775,
+     "sparkSolana": 10997,
+     "sparkCex": 149778,
+     "solanaShare": 0.0684,
+     "firebreak2": 79678,
+     "firebreak5": 127557,
+     "solana2": 5519,
+     "fuelRatio5": 132.794,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 8432181,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "extreme",
+     "k": 11.3783,
+     "q": 1185718,
+     "levOi": 11857183,
+     "moveQ": 0.0441,
+     "spark": 104208,
+     "sparkSolana": 10174,
+     "sparkCex": 94035,
+     "solanaShare": 0.0976,
+     "firebreak2": 79678,
+     "firebreak5": 107923,
+     "solana2": 5519,
+     "fuelRatio5": 156.9524,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 11653766,
+      "steps": 2,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "high",
+    "central": "veryhigh",
+    "hot": "extreme"
+   },
+   "book": {
+    "up": {
+     "levOi": 265632,
+     "q": 26563,
+     "moveQ": 0.0741,
+     "spark": 98488,
+     "k": 0.2697,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 265632,
+     "q": 26563,
+     "moveQ": 0.1662,
+     "spark": 169161,
+     "k": 0.157,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Binance",
+    "Hyperliquid",
+    "Bybit",
+    "Bitget",
+    "MEXC",
+    "Gate"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203795077,
+    "pools": 1796204897418,
+    "prices": 1796204897418,
+    "jupiter": 1796204475359,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "MELANIA on Binance, Hyperliquid and Bybit: $104k of spot buying would trigger $847k of short liquidations."
+  },
+  {
+   "coin": "book-of-meme",
+   "symbol": "BOME",
+   "name": "BOOK OF MEME",
+   "image": "https://coin-images.coingecko.com/coins/images/36071/small/bome.png?1710407255",
+   "oi": 37556899,
+   "worst": {
+    "side": "up",
+    "cls": "veryhigh",
+    "k": 5.3963,
+    "q": 1877845,
+    "levOi": 18778450,
+    "moveQ": 0.0378,
+    "spark": 347985,
+    "sparkSolana": 120935,
+    "sparkCex": 227049,
+    "solanaShare": 0.3475,
+    "firebreak2": 228871,
+    "firebreak5": 422772,
+    "solana2": 63686,
+    "fuelRatio5": 88.835,
+    "spread": {
+     "finalMove": 1.1506,
+     "burn": 17917320,
+     "steps": 4,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "high",
+     "k": 2.6551,
+     "q": 1126707,
+     "levOi": 11267070,
+     "moveQ": 0.0409,
+     "spark": 424355,
+     "sparkSolana": 131406,
+     "sparkCex": 292950,
+     "solanaShare": 0.3097,
+     "firebreak2": 228871,
+     "firebreak5": 505404,
+     "solana2": 63686,
+     "fuelRatio5": 74.3106,
+     "spread": {
+      "finalMove": 0.3049,
+      "burn": 10916779,
+      "steps": 9,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 5.3963,
+     "q": 1877845,
+     "levOi": 18778450,
+     "moveQ": 0.0378,
+     "spark": 347985,
+     "sparkSolana": 120935,
+     "sparkCex": 227049,
+     "solanaShare": 0.3475,
+     "firebreak2": 228871,
+     "firebreak5": 422772,
+     "solana2": 63686,
+     "fuelRatio5": 88.835,
+     "spread": {
+      "finalMove": 1.1506,
+      "burn": 17917320,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 8.8636,
+     "q": 2628983,
+     "levOi": 26289829,
+     "moveQ": 0.0329,
+     "spark": 296603,
+     "sparkSolana": 104766,
+     "sparkCex": 191837,
+     "solanaShare": 0.3532,
+     "firebreak2": 228871,
+     "firebreak5": 379038,
+     "solana2": 63686,
+     "fuelRatio5": 99.0849,
+     "spread": {
+      "finalMove": 2.6651,
+      "burn": 24092715,
+      "steps": 3,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 0.9839,
+     "q": 1126707,
+     "levOi": 11267070,
+     "moveQ": 0.1121,
+     "spark": 1145165,
+     "sparkSolana": 478271,
+     "sparkCex": 666895,
+     "solanaShare": 0.4176,
+     "firebreak2": 237545,
+     "firebreak5": 528445,
+     "solana2": 69548,
+     "fuelRatio5": 71.0706,
+     "spread": {
+      "finalMove": 0.1602,
+      "burn": 2385704,
+      "steps": 22,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "high",
+     "k": 2.5402,
+     "q": 1877845,
+     "levOi": 18778450,
+     "moveQ": 0.093,
+     "spark": 739242,
+     "sparkSolana": 376901,
+     "sparkCex": 362341,
+     "solanaShare": 0.5098,
+     "firebreak2": 237545,
+     "firebreak5": 444406,
+     "solana2": 69548,
+     "fuelRatio5": 84.5104,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 18762085,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "veryhigh",
+     "k": 7.0607,
+     "q": 2628983,
+     "levOi": 26289829,
+     "moveQ": 0.0446,
+     "spark": 372338,
+     "sparkSolana": 158679,
+     "sparkCex": 213659,
+     "solanaShare": 0.4262,
+     "firebreak2": 237545,
+     "firebreak5": 399928,
+     "solana2": 69548,
+     "fuelRatio5": 93.9093,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 26201282,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "high",
+    "central": "veryhigh",
+    "hot": "veryhigh"
+   },
+   "book": {
+    "up": {
+     "levOi": 50559,
+     "q": 5056,
+     "moveQ": 0.0639,
+     "spark": 76147,
+     "k": 0.0664,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 50559,
+     "q": 5056,
+     "moveQ": 0.1814,
+     "spark": 84848,
+     "k": 0.0596,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Binance",
+    "Bitget",
+    "OKX",
+    "Bybit",
+    "Gate",
+    "MEXC",
+    "Hyperliquid"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203785497,
+    "pools": 1796204894999,
+    "prices": 1796204894999,
+    "jupiter": 1796204225407,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "BOME on Binance, Bitget and OKX: $348k of spot buying would trigger $1.9M of short liquidations."
+  },
+  {
+   "coin": "fartcoin",
+   "symbol": "FARTCOIN",
+   "name": "Fartcoin",
+   "image": "https://coin-images.coingecko.com/coins/images/50891/small/fart.jpg?1729503972",
+   "oi": 57898976,
+   "worst": {
+    "side": "up",
+    "cls": "veryhigh",
+    "k": 4.8632,
+    "q": 2894949,
+    "levOi": 28949488,
+    "moveQ": 0.043,
+    "spark": 595277,
+    "sparkSolana": 105145,
+    "sparkCex": 490132,
+    "solanaShare": 0.1766,
+    "firebreak2": 395218,
+    "firebreak5": 649433,
+    "solana2": 60820,
+    "fuelRatio5": 89.1531,
+    "spread": {
+     "finalMove": 2.1223,
+     "burn": 27568939,
+     "steps": 4,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "high",
+     "k": 2.1555,
+     "q": 1736969,
+     "levOi": 17369693,
+     "moveQ": 0.0492,
+     "spark": 805847,
+     "sparkSolana": 118904,
+     "sparkCex": 686942,
+     "solanaShare": 0.1476,
+     "firebreak2": 395218,
+     "firebreak5": 816714,
+     "solana2": 60820,
+     "fuelRatio5": 70.8926,
+     "spread": {
+      "finalMove": 0.3519,
+      "burn": 16926897,
+      "steps": 9,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 4.8632,
+     "q": 2894949,
+     "levOi": 28949488,
+     "moveQ": 0.043,
+     "spark": 595277,
+     "sparkSolana": 105145,
+     "sparkCex": 490132,
+     "solanaShare": 0.1766,
+     "firebreak2": 395218,
+     "firebreak5": 649433,
+     "solana2": 60820,
+     "fuelRatio5": 89.1531,
+     "spread": {
+      "finalMove": 2.1223,
+      "burn": 27568939,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 8.7401,
+     "q": 4052928,
+     "levOi": 40529283,
+     "moveQ": 0.0311,
+     "spark": 463716,
+     "sparkSolana": 81915,
+     "sparkCex": 381802,
+     "solanaShare": 0.1766,
+     "firebreak2": 395218,
+     "firebreak5": 560899,
+     "solana2": 60820,
+     "fuelRatio5": 103.2253,
+     "spread": {
+      "finalMove": 3,
+      "burn": 39387011,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 1.1271,
+     "q": 1736969,
+     "levOi": 17369693,
+     "moveQ": 0.0968,
+     "spark": 1541164,
+     "sparkSolana": 213774,
+     "sparkCex": 1327390,
+     "solanaShare": 0.1387,
+     "firebreak2": 439968,
+     "firebreak5": 911603,
+     "solana2": 64104,
+     "fuelRatio5": 63.5134,
+     "spread": {
+      "finalMove": 0.2178,
+      "burn": 7745012,
+      "steps": 16,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "high",
+     "k": 2.9924,
+     "q": 2894949,
+     "levOi": 28949488,
+     "moveQ": 0.085,
+     "spark": 967439,
+     "sparkSolana": 192476,
+     "sparkCex": 774963,
+     "solanaShare": 0.199,
+     "firebreak2": 439968,
+     "firebreak5": 723579,
+     "solana2": 64104,
+     "fuelRatio5": 80.0175,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 28822123,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "veryhigh",
+     "k": 6.9,
+     "q": 4052928,
+     "levOi": 40529283,
+     "moveQ": 0.0426,
+     "spark": 587383,
+     "sparkSolana": 115893,
+     "sparkCex": 471490,
+     "solanaShare": 0.1973,
+     "firebreak2": 439968,
+     "firebreak5": 624067,
+     "solana2": 64104,
+     "fuelRatio5": 92.7769,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 39880469,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "high",
+    "central": "veryhigh",
+    "hot": "veryhigh"
+   },
+   "book": {
+    "up": {
+     "levOi": 2596944,
+     "q": 259694,
+     "moveQ": 0.0492,
+     "spark": 1416018,
+     "k": 0.1834,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 2596944,
+     "q": 259694,
+     "moveQ": 0.0945,
+     "spark": 1845697,
+     "k": 0.1407,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Gate",
+    "Binance",
+    "Hyperliquid",
+    "Bybit",
+    "MEXC",
+    "Bitget",
+    "OKX",
+    "Pacifica",
+    "Backpack",
+    "Phoenix"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203778161,
+    "pools": 1796204889488,
+    "prices": 1796204889488,
+    "jupiter": 1796204046851,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "FARTCOIN on Gate, Binance and Hyperliquid: $595k of spot buying would trigger $2.9M of short liquidations."
+  },
+  {
+   "coin": "popcat",
+   "symbol": "POPCAT",
+   "name": "Popcat",
+   "image": "https://coin-images.coingecko.com/coins/images/33760/small/image.jpg?1702964227",
+   "oi": 8750248,
+   "worst": {
+    "side": "up",
+    "cls": "veryhigh",
+    "k": 4.2081,
+    "q": 437512,
+    "levOi": 4375124,
+    "moveQ": 0.0415,
+    "spark": 103970,
+    "sparkSolana": 39145,
+    "sparkCex": 64825,
+    "solanaShare": 0.3765,
+    "firebreak2": 65774,
+    "firebreak5": 117624,
+    "solana2": 20749,
+    "fuelRatio5": 74.392,
+    "spread": {
+     "finalMove": 1.061,
+     "burn": 4210039,
+     "steps": 4,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "high",
+     "k": 2.4103,
+     "q": 262507,
+     "levOi": 2625074,
+     "moveQ": 0.037,
+     "spark": 108909,
+     "sparkSolana": 35313,
+     "sparkCex": 73596,
+     "solanaShare": 0.3242,
+     "firebreak2": 65774,
+     "firebreak5": 140147,
+     "solana2": 20749,
+     "fuelRatio5": 62.4362,
+     "spread": {
+      "finalMove": 0.258,
+      "burn": 2420864,
+      "steps": 27,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 4.2081,
+     "q": 437512,
+     "levOi": 4375124,
+     "moveQ": 0.0415,
+     "spark": 103970,
+     "sparkSolana": 39145,
+     "sparkCex": 64825,
+     "solanaShare": 0.3765,
+     "firebreak2": 65774,
+     "firebreak5": 117624,
+     "solana2": 20749,
+     "fuelRatio5": 74.392,
+     "spread": {
+      "finalMove": 1.061,
+      "burn": 4210039,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 7.1492,
+     "q": 612517,
+     "levOi": 6125173,
+     "moveQ": 0.0341,
+     "spark": 85677,
+     "sparkSolana": 32848,
+     "sparkCex": 52829,
+     "solanaShare": 0.3834,
+     "firebreak2": 65774,
+     "firebreak5": 105703,
+     "solana2": 20749,
+     "fuelRatio5": 82.7815,
+     "spread": {
+      "finalMove": 2.5934,
+      "burn": 5917122,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 0.7595,
+     "q": 262507,
+     "levOi": 2625074,
+     "moveQ": 0.1087,
+     "spark": 345632,
+     "sparkSolana": 114353,
+     "sparkCex": 231278,
+     "solanaShare": 0.3309,
+     "firebreak2": 80590,
+     "firebreak5": 173074,
+     "solana2": 20906,
+     "fuelRatio5": 50.5578,
+     "spread": {
+      "finalMove": 0.1365,
+      "burn": 421099,
+      "steps": 8,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "high",
+     "k": 2.4119,
+     "q": 437512,
+     "levOi": 4375124,
+     "moveQ": 0.0699,
+     "spark": 181401,
+     "sparkSolana": 69825,
+     "sparkCex": 111575,
+     "solanaShare": 0.3849,
+     "firebreak2": 80590,
+     "firebreak5": 143217,
+     "solana2": 20906,
+     "fuelRatio5": 61.0977,
+     "spread": {
+      "finalMove": 0.5713,
+      "burn": 4352874,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "veryhigh",
+     "k": 5.3721,
+     "q": 612517,
+     "levOi": 6125173,
+     "moveQ": 0.0407,
+     "spark": 114018,
+     "sparkSolana": 40149,
+     "sparkCex": 73869,
+     "solanaShare": 0.3521,
+     "firebreak2": 80590,
+     "firebreak5": 127415,
+     "solana2": 20906,
+     "fuelRatio5": 68.675,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 5963742,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "high",
+    "central": "veryhigh",
+    "hot": "veryhigh"
+   },
+   "book": {
+    "up": {
+     "levOi": 265318,
+     "q": 26532,
+     "moveQ": 0.1038,
+     "spark": 195019,
+     "k": 0.136,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 265318,
+     "q": 26532,
+     "moveQ": 0.1727,
+     "spark": 185318,
+     "k": 0.1432,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Bybit",
+    "Binance",
+    "Hyperliquid",
+    "Bitget",
+    "OKX",
+    "MEXC",
+    "Gate"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796204899678,
+    "pools": 1796204900760,
+    "prices": 1796204900760,
+    "jupiter": 1796204943574,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "POPCAT on Bybit, Binance and Hyperliquid: $104k of spot buying would trigger $438k of short liquidations."
+  },
+  {
+   "coin": "solana",
+   "symbol": "SOL",
+   "name": "Solana",
+   "image": "https://coin-images.coingecko.com/coins/images/4128/small/solana.png?1718769756",
+   "oi": 3967668478,
+   "worst": {
+    "side": "up",
+    "cls": "veryhigh",
+    "k": 4.0811,
+    "q": 198383424,
+    "levOi": 1983834239,
+    "moveQ": 0.036,
+    "spark": 48610621,
+    "sparkSolana": 10045091,
+    "sparkCex": 38565530,
+    "solanaShare": 0.2066,
+    "firebreak2": 34307081,
+    "firebreak5": 59447810,
+    "solana2": 5554052,
+    "fuelRatio5": 66.742,
+    "spread": {
+     "finalMove": 1.3871,
+     "burn": 1935405750,
+     "steps": 4,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "high",
+     "k": 1.5086,
+     "q": 119030054,
+     "levOi": 1190300543,
+     "moveQ": 0.0541,
+     "spark": 78900530,
+     "sparkSolana": 15142645,
+     "sparkCex": 63757884,
+     "solanaShare": 0.1919,
+     "firebreak2": 34307081,
+     "firebreak5": 73831345,
+     "solana2": 5554052,
+     "fuelRatio5": 53.7396,
+     "spread": {
+      "finalMove": 0.1128,
+      "burn": 337396179,
+      "steps": 16,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 4.0811,
+     "q": 198383424,
+     "levOi": 1983834239,
+     "moveQ": 0.036,
+     "spark": 48610621,
+     "sparkSolana": 10045091,
+     "sparkCex": 38565530,
+     "solanaShare": 0.2066,
+     "firebreak2": 34307081,
+     "firebreak5": 59447810,
+     "solana2": 5554052,
+     "fuelRatio5": 66.742,
+     "spread": {
+      "finalMove": 1.3871,
+      "burn": 1935405750,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 6.727,
+     "q": 277736793,
+     "levOi": 2777367934,
+     "moveQ": 0.0307,
+     "spark": 41286864,
+     "sparkSolana": 8574323,
+     "sparkCex": 32712541,
+     "solanaShare": 0.2077,
+     "firebreak2": 34307081,
+     "firebreak5": 51835255,
+     "solana2": 5554052,
+     "fuelRatio5": 76.5438,
+     "spread": {
+      "finalMove": 3,
+      "burn": 2715668930,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 1.0263,
+     "q": 119030054,
+     "levOi": 1190300543,
+     "moveQ": 0.0792,
+     "spark": 115976051,
+     "sparkSolana": 22440468,
+     "sparkCex": 93535582,
+     "solanaShare": 0.1935,
+     "firebreak2": 36780373,
+     "firebreak5": 78925098,
+     "solana2": 5669422,
+     "fuelRatio5": 50.2713,
+     "spread": {
+      "finalMove": 0.1312,
+      "burn": 306806318,
+      "steps": 13,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "high",
+     "k": 2.9993,
+     "q": 198383424,
+     "levOi": 1983834239,
+     "moveQ": 0.0536,
+     "spark": 66144111,
+     "sparkSolana": 15199653,
+     "sparkCex": 50944458,
+     "solanaShare": 0.2298,
+     "firebreak2": 36780373,
+     "firebreak5": 63362026,
+     "solana2": 5669422,
+     "fuelRatio5": 62.619,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 1981779087,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "veryhigh",
+     "k": 6.0485,
+     "q": 277736793,
+     "levOi": 2777367934,
+     "moveQ": 0.0337,
+     "spark": 45918656,
+     "sparkSolana": 9544549,
+     "sparkCex": 36374107,
+     "solanaShare": 0.2079,
+     "firebreak2": 36780373,
+     "firebreak5": 55125196,
+     "solana2": 5669422,
+     "fuelRatio5": 71.9756,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 2764447003,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "high",
+    "central": "veryhigh",
+    "hot": "veryhigh"
+   },
+   "book": {
+    "up": {
+     "levOi": 70643322,
+     "q": 7064332,
+     "moveQ": 0.036,
+     "spark": 48007633,
+     "k": 0.1472,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 70643322,
+     "q": 7064332,
+     "moveQ": 0.0536,
+     "spark": 60432460,
+     "k": 0.1169,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Binance",
+    "Gate",
+    "OKX",
+    "MEXC",
+    "Bybit",
+    "Bitget",
+    "Hyperliquid",
+    "Pacifica",
+    "Backpack",
+    "Phoenix"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203770700,
+    "pools": 1796204885957,
+    "prices": 1796204885957,
+    "jupiter": 1796203868190,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "SOL on Binance, Gate and OKX: $49M of spot buying would trigger $198M of short liquidations."
+  },
+  {
+   "coin": "pyth-network",
+   "symbol": "PYTH",
+   "name": "Pyth Network",
+   "image": "https://coin-images.coingecko.com/coins/images/31924/small/pyth.png?1701245725",
+   "oi": 30836932,
+   "worst": {
+    "side": "up",
+    "cls": "veryhigh",
+    "k": 4.009,
+    "q": 1541847,
+    "levOi": 15418466,
+    "moveQ": 0.0336,
+    "spark": 384598,
+    "sparkSolana": 35794,
+    "sparkCex": 348804,
+    "solanaShare": 0.0931,
+    "firebreak2": 290854,
+    "firebreak5": 478504,
+    "solana2": 21546,
+    "fuelRatio5": 64.4445,
+    "spread": {
+     "finalMove": 3,
+     "burn": 14834101,
+     "steps": 4,
+     "capped": true
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "moderate",
+     "k": 1.2917,
+     "q": 925108,
+     "levOi": 9251080,
+     "moveQ": 0.0606,
+     "spark": 716219,
+     "sparkSolana": 62616,
+     "sparkCex": 653603,
+     "solanaShare": 0.0874,
+     "firebreak2": 290854,
+     "firebreak5": 613224,
+     "solana2": 21546,
+     "fuelRatio5": 50.2866,
+     "spread": {
+      "finalMove": 0.1027,
+      "burn": 1906786,
+      "steps": 9,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 4.009,
+     "q": 1541847,
+     "levOi": 15418466,
+     "moveQ": 0.0336,
+     "spark": 384598,
+     "sparkSolana": 35794,
+     "sparkCex": 348804,
+     "solanaShare": 0.0931,
+     "firebreak2": 290854,
+     "firebreak5": 478504,
+     "solana2": 21546,
+     "fuelRatio5": 64.4445,
+     "spread": {
+      "finalMove": 3,
+      "burn": 14834101,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 7.0825,
+     "q": 2158585,
+     "levOi": 21585853,
+     "moveQ": 0.0228,
+     "spark": 304778,
+     "sparkSolana": 24570,
+     "sparkCex": 280209,
+     "solanaShare": 0.0806,
+     "firebreak2": 290854,
+     "firebreak5": 407203,
+     "solana2": 21546,
+     "fuelRatio5": 75.7287,
+     "spread": {
+      "finalMove": 3,
+      "burn": 20415446,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 0.9204,
+     "q": 925108,
+     "levOi": 9251080,
+     "moveQ": 0.0789,
+     "spark": 1005097,
+     "sparkSolana": 76531,
+     "sparkCex": 928566,
+     "solanaShare": 0.0761,
+     "firebreak2": 330798,
+     "firebreak5": 694526,
+     "solana2": 20933,
+     "fuelRatio5": 44.4,
+     "spread": {
+      "finalMove": 0.1137,
+      "burn": 1709678,
+      "steps": 7,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "high",
+     "k": 2.1653,
+     "q": 1541847,
+     "levOi": 15418466,
+     "moveQ": 0.0831,
+     "spark": 712072,
+     "sparkSolana": 80484,
+     "sparkCex": 631588,
+     "solanaShare": 0.113,
+     "firebreak2": 330798,
+     "firebreak5": 539518,
+     "solana2": 20933,
+     "fuelRatio5": 57.1564,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 15418466,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "veryhigh",
+     "k": 4.3631,
+     "q": 2158585,
+     "levOi": 21585853,
+     "moveQ": 0.0616,
+     "spark": 494737,
+     "sparkSolana": 60447,
+     "sparkCex": 434290,
+     "solanaShare": 0.1222,
+     "firebreak2": 330798,
+     "firebreak5": 457479,
+     "solana2": 20933,
+     "fuelRatio5": 67.4062,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 21585853,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "moderate",
+    "central": "veryhigh",
+    "hot": "veryhigh"
+   },
+   "book": {
+    "up": {
+     "levOi": 460431,
+     "q": 46043,
+     "moveQ": 0.0546,
+     "spark": 313041,
+     "k": 0.1471,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 460431,
+     "q": 46043,
+     "moveQ": 0.1301,
+     "spark": 535605,
+     "k": 0.086,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Binance",
+    "OKX",
+    "Bybit",
+    "Gate",
+    "MEXC",
+    "Bitget",
+    "Hyperliquid",
+    "Backpack"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203790179,
+    "pools": 1796204895751,
+    "prices": 1796204895751,
+    "jupiter": 1796204332494,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "PYTH on Binance, OKX and Bybit: $385k of spot buying would trigger $1.5M of short liquidations."
+  },
+  {
+   "coin": "official-trump",
+   "symbol": "TRUMP",
+   "name": "Official Trump",
+   "image": "https://coin-images.coingecko.com/coins/images/53746/small/trump.png?1737171561",
+   "oi": 162754457,
+   "worst": {
+    "side": "up",
+    "cls": "high",
+    "k": 3.4659,
+    "q": 8137723,
+    "levOi": 81377229,
+    "moveQ": 0.0498,
+    "spark": 2347912,
+    "sparkSolana": 109682,
+    "sparkCex": 2238230,
+    "solanaShare": 0.0467,
+    "firebreak2": 1482744,
+    "firebreak5": 2352709,
+    "solana2": 64293,
+    "fuelRatio5": 69.1775,
+    "spread": {
+     "finalMove": 3,
+     "burn": 80257515,
+     "steps": 4,
+     "capped": true
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "moderate",
+     "k": 1.0951,
+     "q": 4882634,
+     "levOi": 48826337,
+     "moveQ": 0.0802,
+     "spark": 4458443,
+     "sparkSolana": 148613,
+     "sparkCex": 4309830,
+     "solanaShare": 0.0333,
+     "firebreak2": 1482744,
+     "firebreak5": 3062281,
+     "solana2": 64293,
+     "fuelRatio5": 53.1481,
+     "spread": {
+      "finalMove": 0.1315,
+      "burn": 10772449,
+      "steps": 12,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "high",
+     "k": 3.4659,
+     "q": 8137723,
+     "levOi": 81377229,
+     "moveQ": 0.0498,
+     "spark": 2347912,
+     "sparkSolana": 109682,
+     "sparkCex": 2238230,
+     "solanaShare": 0.0467,
+     "firebreak2": 1482744,
+     "firebreak5": 2352709,
+     "solana2": 64293,
+     "fuelRatio5": 69.1775,
+     "spread": {
+      "finalMove": 3,
+      "burn": 80257515,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 6.2566,
+     "q": 11392812,
+     "levOi": 113928120,
+     "moveQ": 0.0385,
+     "spark": 1820925,
+     "sparkSolana": 94064,
+     "sparkCex": 1726862,
+     "solanaShare": 0.0517,
+     "firebreak2": 1482744,
+     "firebreak5": 1977165,
+     "solana2": 64293,
+     "fuelRatio5": 82.3171,
+     "spread": {
+      "finalMove": 3,
+      "burn": 112290309,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 1.0129,
+     "q": 4882634,
+     "levOi": 48826337,
+     "moveQ": 0.0517,
+     "spark": 4820287,
+     "sparkSolana": 161483,
+     "sparkCex": 4658804,
+     "solanaShare": 0.0335,
+     "firebreak2": 2292684,
+     "firebreak5": 4692360,
+     "solana2": 114594,
+     "fuelRatio5": 34.685,
+     "spread": {
+      "finalMove": 0.0687,
+      "burn": 6066519,
+      "steps": 6,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "high",
+     "k": 2.2269,
+     "q": 8137723,
+     "levOi": 81377229,
+     "moveQ": 0.0514,
+     "spark": 3654348,
+     "sparkSolana": 161056,
+     "sparkCex": 3493292,
+     "solanaShare": 0.0441,
+     "firebreak2": 2292684,
+     "firebreak5": 3602783,
+     "solana2": 114594,
+     "fuelRatio5": 45.1747,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 80469163,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "veryhigh",
+     "k": 4.2516,
+     "q": 11392812,
+     "levOi": 113928120,
+     "moveQ": 0.0336,
+     "spark": 2679661,
+     "sparkSolana": 134694,
+     "sparkCex": 2544967,
+     "solanaShare": 0.0503,
+     "firebreak2": 2292684,
+     "firebreak5": 3026119,
+     "solana2": 114594,
+     "fuelRatio5": 53.7832,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 110743774,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "moderate",
+    "central": "high",
+    "hot": "veryhigh"
+   },
+   "book": {
+    "up": {
+     "levOi": 3324206,
+     "q": 332421,
+     "moveQ": 0.0596,
+     "spark": 3310926,
+     "k": 0.1004,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 3324206,
+     "q": 332421,
+     "moveQ": 0.0517,
+     "spark": 2945965,
+     "k": 0.1128,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Binance",
+    "Gate",
+    "OKX",
+    "Bybit",
+    "Hyperliquid",
+    "MEXC",
+    "Bitget",
+    "Backpack",
+    "Pacifica"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203773387,
+    "pools": 1796204886764,
+    "prices": 1796204886764,
+    "jupiter": 1796203939622,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "TRUMP on Binance, Gate and OKX: $2.3M of spot buying would trigger $8.1M of short liquidations."
+  },
+  {
+   "coin": "huma-finance",
+   "symbol": "HUMA",
+   "name": "Huma Finance",
+   "image": "https://coin-images.coingecko.com/coins/images/29215/small/huma.png?1696528173",
+   "oi": 12556813,
+   "worst": {
+    "side": "down",
+    "cls": "high",
+    "k": 2.9707,
+    "q": 627841,
+    "levOi": 6278406,
+    "moveQ": 0.0427,
+    "spark": 211347,
+    "sparkSolana": 9433,
+    "sparkCex": 201914,
+    "solanaShare": 0.0446,
+    "firebreak2": 142396,
+    "firebreak5": 229261,
+    "solana2": 4219,
+    "fuelRatio5": 54.7709,
+    "spread": {
+     "finalMove": 0.9459,
+     "burn": 6143389,
+     "steps": 4,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "low",
+     "k": 0.4371,
+     "q": 376704,
+     "levOi": 3767044,
+     "moveQ": 0.2219,
+     "spark": 861737,
+     "sparkSolana": 33255,
+     "sparkCex": 828483,
+     "solanaShare": 0.0386,
+     "firebreak2": 124902,
+     "firebreak5": 261925,
+     "solana2": 4067,
+     "fuelRatio5": 47.9405,
+     "spread": {
+      "finalMove": 0.2575,
+      "burn": 545895,
+      "steps": 6,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "high",
+     "k": 2.5307,
+     "q": 627841,
+     "levOi": 6278406,
+     "moveQ": 0.0751,
+     "spark": 248087,
+     "sparkSolana": 13864,
+     "sparkCex": 234224,
+     "solanaShare": 0.0559,
+     "firebreak2": 124902,
+     "firebreak5": 201478,
+     "solana2": 4067,
+     "fuelRatio5": 62.3235,
+     "spread": {
+      "finalMove": 3,
+      "burn": 6222974,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "veryhigh",
+     "k": 6.5072,
+     "q": 878977,
+     "levOi": 8789769,
+     "moveQ": 0.0254,
+     "spark": 135078,
+     "sparkSolana": 5258,
+     "sparkCex": 129820,
+     "solanaShare": 0.0389,
+     "firebreak2": 124902,
+     "firebreak5": 169486,
+     "solana2": 4067,
+     "fuelRatio5": 74.0875,
+     "spread": {
+      "finalMove": 3,
+      "burn": 8548614,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "high",
+     "k": 2.3777,
+     "q": 376704,
+     "levOi": 3767044,
+     "moveQ": 0.0228,
+     "spark": 158434,
+     "sparkSolana": 4867,
+     "sparkCex": 153567,
+     "solanaShare": 0.0307,
+     "firebreak2": 142396,
+     "firebreak5": 298383,
+     "solana2": 4219,
+     "fuelRatio5": 42.0828,
+     "spread": {
+      "finalMove": 0.0863,
+      "burn": 1517252,
+      "steps": 10,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "high",
+     "k": 2.9707,
+     "q": 627841,
+     "levOi": 6278406,
+     "moveQ": 0.0427,
+     "spark": 211347,
+     "sparkSolana": 9433,
+     "sparkCex": 201914,
+     "solanaShare": 0.0446,
+     "firebreak2": 142396,
+     "firebreak5": 229261,
+     "solana2": 4219,
+     "fuelRatio5": 54.7709,
+     "spread": {
+      "finalMove": 0.9459,
+      "burn": 6143389,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "veryhigh",
+     "k": 5.0743,
+     "q": 878977,
+     "levOi": 8789769,
+     "moveQ": 0.0363,
+     "spark": 173222,
+     "sparkSolana": 7965,
+     "sparkCex": 165257,
+     "solanaShare": 0.046,
+     "firebreak2": 142396,
+     "firebreak5": 192677,
+     "solana2": 4219,
+     "fuelRatio5": 65.1702,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 8633712,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "high",
+    "central": "high",
+    "hot": "veryhigh"
+   },
+   "book": {
+    "up": null,
+    "down": null
+   },
+   "venues": [
+    "Binance",
+    "OKX",
+    "Bybit",
+    "Bitget",
+    "MEXC",
+    "Gate"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203800944,
+    "pools": 1796204897474,
+    "prices": 1796204897474,
+    "jupiter": 1796204653966
+   },
+   "sentence": "HUMA on Binance, OKX and Bybit: $211k of spot selling would trigger $628k of long liquidations."
+  },
+  {
+   "coin": "pump-fun",
+   "symbol": "PUMP",
+   "name": "Pump.fun",
+   "image": "https://coin-images.coingecko.com/coins/images/67164/small/pump.jpg?1751949376",
+   "oi": 130618823,
+   "worst": {
+    "side": "up",
+    "cls": "high",
+    "k": 2.5194,
+    "q": 6530941,
+    "levOi": 65309411,
+    "moveQ": 0.034,
+    "spark": 2592266,
+    "sparkSolana": 538108,
+    "sparkCex": 2054157,
+    "solanaShare": 0.2076,
+    "firebreak2": 1903754,
+    "firebreak5": 3271219,
+    "solana2": 327732,
+    "fuelRatio5": 39.9297,
+    "spread": {
+     "finalMove": 0.7593,
+     "burn": 61911871,
+     "steps": 5,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "high",
+     "k": 1.6442,
+     "q": 3918565,
+     "levOi": 39185647,
+     "moveQ": 0.0263,
+     "spark": 2383253,
+     "sparkSolana": 422296,
+     "sparkCex": 1960957,
+     "solanaShare": 0.1772,
+     "firebreak2": 1903754,
+     "firebreak5": 4059615,
+     "solana2": 327732,
+     "fuelRatio5": 32.1752,
+     "spread": {
+      "finalMove": 0.0595,
+      "burn": 11555632,
+      "steps": 10,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "high",
+     "k": 2.5194,
+     "q": 6530941,
+     "levOi": 65309411,
+     "moveQ": 0.034,
+     "spark": 2592266,
+     "sparkSolana": 538108,
+     "sparkCex": 2054157,
+     "solanaShare": 0.2076,
+     "firebreak2": 1903754,
+     "firebreak5": 3271219,
+     "solana2": 327732,
+     "fuelRatio5": 39.9297,
+     "spread": {
+      "finalMove": 0.7593,
+      "burn": 61911871,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "high",
+     "k": 3.6791,
+     "q": 9143318,
+     "levOi": 91433176,
+     "moveQ": 0.0372,
+     "spark": 2485229,
+     "sparkSolana": 586671,
+     "sparkCex": 1898558,
+     "solanaShare": 0.2361,
+     "firebreak2": 1903754,
+     "firebreak5": 2853957,
+     "solana2": 327732,
+     "fuelRatio5": 45.7676,
+     "spread": {
+      "finalMove": 2.3019,
+      "burn": 86077409,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "low",
+     "k": 0.283,
+     "q": 3918565,
+     "levOi": 39185647,
+     "moveQ": 0.161,
+     "spark": 13847083,
+     "sparkSolana": 3039393,
+     "sparkCex": 10807690,
+     "solanaShare": 0.2195,
+     "firebreak2": 2486619,
+     "firebreak5": 5240294,
+     "solana2": 449575,
+     "fuelRatio5": 24.9259,
+     "spread": {
+      "finalMove": 0.1767,
+      "burn": 5585713,
+      "steps": 11,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 0.8787,
+     "q": 6530941,
+     "levOi": 65309411,
+     "moveQ": 0.124,
+     "spark": 7432083,
+     "sparkSolana": 2359521,
+     "sparkCex": 5072562,
+     "solanaShare": 0.3175,
+     "firebreak2": 2486619,
+     "firebreak5": 4221275,
+     "solana2": 449575,
+     "fuelRatio5": 30.943,
+     "spread": {
+      "finalMove": 0.7746,
+      "burn": 65170011,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "high",
+     "k": 2.7265,
+     "q": 9143318,
+     "levOi": 91433176,
+     "moveQ": 0.0408,
+     "spark": 3353496,
+     "sparkSolana": 831080,
+     "sparkCex": 2522415,
+     "solanaShare": 0.2478,
+     "firebreak2": 2486619,
+     "firebreak5": 3681954,
+     "solana2": 449575,
+     "fuelRatio5": 35.4754,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 90387231,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "high",
+    "central": "high",
+    "hot": "high"
+   },
+   "book": {
+    "up": {
+     "levOi": 12357603,
+     "q": 1235760,
+     "moveQ": 0.0345,
+     "spark": 4655841,
+     "k": 0.2654,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 12357603,
+     "q": 1235760,
+     "moveQ": 0.1372,
+     "spark": 7042929,
+     "k": 0.1755,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Hyperliquid",
+    "OKX",
+    "Bybit",
+    "MEXC",
+    "Gate",
+    "Backpack",
+    "Pacifica",
+    "Phoenix"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203775120,
+    "pools": 1796204887646,
+    "prices": 1796204887646,
+    "jupiter": 1796203975419,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "PUMP on Hyperliquid, OKX and Bybit: $2.6M of spot buying would trigger $6.5M of short liquidations."
+  },
+  {
+   "coin": "pudgy-penguins",
+   "symbol": "PENGU",
+   "name": "Pudgy Penguins",
+   "image": "https://coin-images.coingecko.com/coins/images/52622/small/PUDGY_PENGUINS_PENGU_PFP.png?1733809110",
+   "oi": 75370852,
+   "worst": {
+    "side": "up",
+    "cls": "high",
+    "k": 2.2078,
+    "q": 3768543,
+    "levOi": 37685426,
+    "moveQ": 0.0417,
+    "spark": 1706920,
+    "sparkSolana": 147810,
+    "sparkCex": 1559110,
+    "solanaShare": 0.0866,
+    "firebreak2": 1162841,
+    "firebreak5": 1882796,
+    "solana2": 82806,
+    "fuelRatio5": 40.0313,
+    "spread": {
+     "finalMove": 1.3098,
+     "burn": 37104734,
+     "steps": 4,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "moderate",
+     "k": 0.7904,
+     "q": 2261126,
+     "levOi": 22611256,
+     "moveQ": 0.0614,
+     "spark": 2860650,
+     "sparkSolana": 212399,
+     "sparkCex": 2648250,
+     "solanaShare": 0.0742,
+     "firebreak2": 1162841,
+     "firebreak5": 2423077,
+     "solana2": 82806,
+     "fuelRatio5": 31.1054,
+     "spread": {
+      "finalMove": 0.0802,
+      "burn": 3461474,
+      "steps": 7,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "high",
+     "k": 2.2078,
+     "q": 3768543,
+     "levOi": 37685426,
+     "moveQ": 0.0417,
+     "spark": 1706920,
+     "sparkSolana": 147810,
+     "sparkCex": 1559110,
+     "solanaShare": 0.0866,
+     "firebreak2": 1162841,
+     "firebreak5": 1882796,
+     "solana2": 82806,
+     "fuelRatio5": 40.0313,
+     "spread": {
+      "finalMove": 1.3098,
+      "burn": 37104734,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "high",
+     "k": 3.9441,
+     "q": 5275960,
+     "levOi": 52759597,
+     "moveQ": 0.0305,
+     "spark": 1337668,
+     "sparkSolana": 111296,
+     "sparkCex": 1226372,
+     "solanaShare": 0.0832,
+     "firebreak2": 1162841,
+     "firebreak5": 1596850,
+     "solana2": 82806,
+     "fuelRatio5": 47.1997,
+     "spread": {
+      "finalMove": 3,
+      "burn": 51482847,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "low",
+     "k": 0.4716,
+     "q": 2261126,
+     "levOi": 22611256,
+     "moveQ": 0.076,
+     "spark": 4794319,
+     "sparkSolana": 217355,
+     "sparkCex": 4576963,
+     "solanaShare": 0.0453,
+     "firebreak2": 1696445,
+     "firebreak5": 3446590,
+     "solana2": 124148,
+     "fuelRatio5": 21.8682,
+     "spread": {
+      "finalMove": 0.0886,
+      "burn": 3078599,
+      "steps": 6,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 1.3718,
+     "q": 3768543,
+     "levOi": 37685426,
+     "moveQ": 0.0533,
+     "spark": 2747091,
+     "sparkSolana": 179579,
+     "sparkCex": 2567512,
+     "solanaShare": 0.0654,
+     "firebreak2": 1696445,
+     "firebreak5": 2660058,
+     "solana2": 124148,
+     "fuelRatio5": 28.3343,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 37383659,
+      "steps": 5,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "high",
+     "k": 2.62,
+     "q": 5275960,
+     "levOi": 52759597,
+     "moveQ": 0.0353,
+     "spark": 2013703,
+     "sparkSolana": 149557,
+     "sparkCex": 1864146,
+     "solanaShare": 0.0743,
+     "firebreak2": 1696445,
+     "firebreak5": 2243782,
+     "solana2": 124148,
+     "fuelRatio5": 33.591,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 51689225,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "moderate",
+    "central": "high",
+    "hot": "high"
+   },
+   "book": {
+    "up": {
+     "levOi": 670744,
+     "q": 67074,
+     "moveQ": 0.0827,
+     "spark": 1483206,
+     "k": 0.0452,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 670744,
+     "q": 67074,
+     "moveQ": 0.1023,
+     "spark": 1545213,
+     "k": 0.0434,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Binance",
+    "Gate",
+    "Bybit",
+    "OKX",
+    "Bitget",
+    "MEXC",
+    "Hyperliquid",
+    "Backpack",
+    "Pacifica"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203776657,
+    "pools": 1796204888406,
+    "prices": 1796204888406,
+    "jupiter": 1796204011093,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "PENGU on Binance, Gate and Bybit: $1.7M of spot buying would trigger $3.8M of short liquidations."
+  },
+  {
+   "coin": "dogwifcoin",
+   "symbol": "WIF",
+   "name": "dogwifhat",
+   "image": "https://coin-images.coingecko.com/coins/images/33566/small/dogwifhat.jpg?1702499428",
+   "oi": 44303889,
+   "worst": {
+    "side": "down",
+    "cls": "high",
+    "k": 2.0325,
+    "q": 2215194,
+    "levOi": 22151945,
+    "moveQ": 0.0462,
+    "spark": 1089912,
+    "sparkSolana": 63847,
+    "sparkCex": 1026065,
+    "solanaShare": 0.0586,
+    "firebreak2": 701476,
+    "firebreak5": 1136590,
+    "solana2": 26653,
+    "fuelRatio5": 38.9797,
+    "spread": {
+     "finalMove": 0.95,
+     "burn": 21749104,
+     "steps": 4,
+     "capped": true
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "moderate",
+     "k": 0.9947,
+     "q": 1329117,
+     "levOi": 13291167,
+     "moveQ": 0.047,
+     "spark": 1336218,
+     "sparkSolana": 65613,
+     "sparkCex": 1270605,
+     "solanaShare": 0.0491,
+     "firebreak2": 670530,
+     "firebreak5": 1403944,
+     "solana2": 29424,
+     "fuelRatio5": 31.5567,
+     "spread": {
+      "finalMove": 0.0677,
+      "burn": 2281529,
+      "steps": 11,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "high",
+     "k": 2.012,
+     "q": 2215194,
+     "levOi": 22151945,
+     "moveQ": 0.0516,
+     "spark": 1100967,
+     "sparkSolana": 71625,
+     "sparkCex": 1029341,
+     "solanaShare": 0.0651,
+     "firebreak2": 670530,
+     "firebreak5": 1083235,
+     "solana2": 29424,
+     "fuelRatio5": 40.8996,
+     "spread": {
+      "finalMove": 1.4802,
+      "burn": 21909674,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "high",
+     "k": 3.7525,
+     "q": 3101272,
+     "levOi": 31012722,
+     "moveQ": 0.0374,
+     "spark": 826444,
+     "sparkSolana": 52836,
+     "sparkCex": 773608,
+     "solanaShare": 0.0639,
+     "firebreak2": 670530,
+     "firebreak5": 913498,
+     "solana2": 29424,
+     "fuelRatio5": 48.4992,
+     "spread": {
+      "finalMove": 3,
+      "burn": 30912470,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 0.5724,
+     "q": 1329117,
+     "levOi": 13291167,
+     "moveQ": 0.0872,
+     "spark": 2321957,
+     "sparkSolana": 129563,
+     "sparkCex": 2192394,
+     "solanaShare": 0.0558,
+     "firebreak2": 701476,
+     "firebreak5": 1474166,
+     "solana2": 26653,
+     "fuelRatio5": 30.0535,
+     "spread": {
+      "finalMove": 0.1054,
+      "burn": 1940462,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "high",
+     "k": 2.0325,
+     "q": 2215194,
+     "levOi": 22151945,
+     "moveQ": 0.0462,
+     "spark": 1089912,
+     "sparkSolana": 63847,
+     "sparkCex": 1026065,
+     "solanaShare": 0.0586,
+     "firebreak2": 701476,
+     "firebreak5": 1136590,
+     "solana2": 26653,
+     "fuelRatio5": 38.9797,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 21749104,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "high",
+     "k": 3.9525,
+     "q": 3101272,
+     "levOi": 31012722,
+     "moveQ": 0.0281,
+     "spark": 784633,
+     "sparkSolana": 37610,
+     "sparkCex": 747023,
+     "solanaShare": 0.0479,
+     "firebreak2": 701476,
+     "firebreak5": 957926,
+     "solana2": 26653,
+     "fuelRatio5": 46.2498,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 29887114,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "moderate",
+    "central": "high",
+    "hot": "high"
+   },
+   "book": {
+    "up": {
+     "levOi": 504774,
+     "q": 50477,
+     "moveQ": 0.0987,
+     "spark": 662356,
+     "k": 0.0762,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 504774,
+     "q": 50477,
+     "moveQ": 0.0904,
+     "spark": 624892,
+     "k": 0.0808,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Binance",
+    "Bybit",
+    "OKX",
+    "Bitget",
+    "Hyperliquid",
+    "Gate",
+    "Backpack",
+    "Pacifica"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203602319,
+    "pools": 1796204891680,
+    "prices": 1796204891680,
+    "jupiter": 1796204153923,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "WIF on Binance, Bybit and OKX: $1.1M of spot selling would trigger $2.2M of long liquidations."
+  },
+  {
+   "coin": "bonk",
+   "symbol": "BONK",
+   "name": "Bonk",
+   "image": "https://coin-images.coingecko.com/coins/images/28600/small/bonk.jpg?1696527587",
+   "oi": 38793983,
+   "worst": {
+    "side": "up",
+    "cls": "high",
+    "k": 1.6901,
+    "q": 1939699,
+    "levOi": 19396991,
+    "moveQ": 0.0456,
+    "spark": 1147665,
+    "sparkSolana": 61644,
+    "sparkCex": 1086021,
+    "solanaShare": 0.0537,
+    "firebreak2": 758495,
+    "firebreak5": 1201455,
+    "solana2": 39495,
+    "fuelRatio5": 32.2892,
+    "spread": {
+     "finalMove": 1.6621,
+     "burn": 18983970,
+     "steps": 5,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "moderate",
+     "k": 0.6622,
+     "q": 1163819,
+     "levOi": 11638195,
+     "moveQ": 0.0581,
+     "spark": 1757554,
+     "sparkSolana": 70125,
+     "sparkCex": 1687429,
+     "solanaShare": 0.0399,
+     "firebreak2": 758495,
+     "firebreak5": 1561131,
+     "solana2": 39495,
+     "fuelRatio5": 24.8499,
+     "spread": {
+      "finalMove": 0.072,
+      "burn": 1624089,
+      "steps": 6,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "high",
+     "k": 1.6901,
+     "q": 1939699,
+     "levOi": 19396991,
+     "moveQ": 0.0456,
+     "spark": 1147665,
+     "sparkSolana": 61644,
+     "sparkCex": 1086021,
+     "solanaShare": 0.0537,
+     "firebreak2": 758495,
+     "firebreak5": 1201455,
+     "solana2": 39495,
+     "fuelRatio5": 32.2892,
+     "spread": {
+      "finalMove": 1.6621,
+      "burn": 18983970,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "high",
+     "k": 3.0908,
+     "q": 2715579,
+     "levOi": 27155788,
+     "moveQ": 0.0318,
+     "spark": 878610,
+     "sparkSolana": 52240,
+     "sparkCex": 826369,
+     "solanaShare": 0.0595,
+     "firebreak2": 758495,
+     "firebreak5": 1011095,
+     "solana2": 39495,
+     "fuelRatio5": 38.3683,
+     "spread": {
+      "finalMove": 3,
+      "burn": 25901314,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "low",
+     "k": 0.4721,
+     "q": 1163819,
+     "levOi": 11638195,
+     "moveQ": 0.0814,
+     "spark": 2465052,
+     "sparkSolana": 82828,
+     "sparkCex": 2382223,
+     "solanaShare": 0.0336,
+     "firebreak2": 821185,
+     "firebreak5": 1677918,
+     "solana2": 46501,
+     "fuelRatio5": 23.1203,
+     "spread": {
+      "finalMove": 0.0992,
+      "burn": 2086545,
+      "steps": 6,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 1.4344,
+     "q": 1939699,
+     "levOi": 19396991,
+     "moveQ": 0.0549,
+     "spark": 1352270,
+     "sparkSolana": 68229,
+     "sparkCex": 1284042,
+     "solanaShare": 0.0505,
+     "firebreak2": 821185,
+     "firebreak5": 1290387,
+     "solana2": 46501,
+     "fuelRatio5": 30.0638,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 19240548,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "high",
+     "k": 2.6337,
+     "q": 2715579,
+     "levOi": 27155788,
+     "moveQ": 0.0423,
+     "spark": 1031095,
+     "sparkSolana": 61257,
+     "sparkCex": 969838,
+     "solanaShare": 0.0594,
+     "firebreak2": 821185,
+     "firebreak5": 1085284,
+     "solana2": 46501,
+     "fuelRatio5": 35.7455,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 26985502,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "moderate",
+    "central": "high",
+    "hot": "high"
+   },
+   "book": {
+    "up": {
+     "levOi": 1240959,
+     "q": 124096,
+     "moveQ": 0.0553,
+     "spark": 538222,
+     "k": 0.2306,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 1240959,
+     "q": 124096,
+     "moveQ": 0.0809,
+     "spark": 558900,
+     "k": 0.222,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Binance",
+    "Hyperliquid",
+    "Bybit",
+    "MEXC",
+    "Bitget",
+    "OKX",
+    "Gate",
+    "Phoenix",
+    "Backpack",
+    "Pacifica"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203787038,
+    "pools": 1796204893508,
+    "prices": 1796204893508,
+    "jupiter": 1796204261074,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "BONK on Binance, Hyperliquid and Bybit: $1.1M of spot buying would trigger $1.9M of short liquidations."
+  },
+  {
+   "coin": "jupiter-exchange-solana",
+   "symbol": "JUP",
+   "name": "Jupiter",
+   "image": "https://coin-images.coingecko.com/coins/images/34188/small/jup.png?1704266489",
+   "oi": 55038664,
+   "worst": {
+    "side": "up",
+    "cls": "moderate",
+    "k": 1.3589,
+    "q": 2751933,
+    "levOi": 27519332,
+    "moveQ": 0.0537,
+    "spark": 2025175,
+    "sparkSolana": 334632,
+    "sparkCex": 1690543,
+    "solanaShare": 0.1652,
+    "firebreak2": 1175341,
+    "firebreak5": 1951480,
+    "solana2": 143412,
+    "fuelRatio5": 28.2035,
+    "spread": {
+     "finalMove": 0.8404,
+     "burn": 27202126,
+     "steps": 5,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "moderate",
+     "k": 0.6057,
+     "q": 1651160,
+     "levOi": 16511599,
+     "moveQ": 0.0568,
+     "spark": 2726007,
+     "sparkSolana": 347220,
+     "sparkCex": 2378786,
+     "solanaShare": 0.1274,
+     "firebreak2": 1175341,
+     "firebreak5": 2467697,
+     "solana2": 143412,
+     "fuelRatio5": 22.3037,
+     "spread": {
+      "finalMove": 0.0683,
+      "burn": 2115869,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "moderate",
+     "k": 1.3589,
+     "q": 2751933,
+     "levOi": 27519332,
+     "moveQ": 0.0537,
+     "spark": 2025175,
+     "sparkSolana": 334632,
+     "sparkCex": 1690543,
+     "solanaShare": 0.1652,
+     "firebreak2": 1175341,
+     "firebreak5": 1951480,
+     "solana2": 143412,
+     "fuelRatio5": 28.2035,
+     "spread": {
+      "finalMove": 0.8404,
+      "burn": 27202126,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "high",
+     "k": 2.3913,
+     "q": 3852706,
+     "levOi": 38527065,
+     "moveQ": 0.0446,
+     "spark": 1611141,
+     "sparkSolana": 298266,
+     "sparkCex": 1312875,
+     "solanaShare": 0.1851,
+     "firebreak2": 1175341,
+     "firebreak5": 1678270,
+     "solana2": 143412,
+     "fuelRatio5": 32.7949,
+     "spread": {
+      "finalMove": 3,
+      "burn": 38347990,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "low",
+     "k": 0.4639,
+     "q": 1651160,
+     "levOi": 16511599,
+     "moveQ": 0.0748,
+     "spark": 3559527,
+     "sparkSolana": 445810,
+     "sparkCex": 3113717,
+     "solanaShare": 0.1252,
+     "firebreak2": 1232159,
+     "firebreak5": 2587335,
+     "solana2": 148350,
+     "fuelRatio5": 21.2723,
+     "spread": {
+      "finalMove": 0.086,
+      "burn": 2090122,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 1.3456,
+     "q": 2751933,
+     "levOi": 27519332,
+     "moveQ": 0.05,
+     "spark": 2045165,
+     "sparkSolana": 331512,
+     "sparkCex": 1713653,
+     "solanaShare": 0.1621,
+     "firebreak2": 1232159,
+     "firebreak5": 2045165,
+     "solana2": 148350,
+     "fuelRatio5": 26.9116,
+     "spread": {
+      "finalMove": 0.7485,
+      "burn": 27117344,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "high",
+     "k": 2.9343,
+     "q": 3852706,
+     "levOi": 38527065,
+     "moveQ": 0.0234,
+     "spark": 1313008,
+     "sparkSolana": 176609,
+     "sparkCex": 1136399,
+     "solanaShare": 0.1345,
+     "firebreak2": 1232159,
+     "firebreak5": 1758220,
+     "solana2": 148350,
+     "fuelRatio5": 31.3036,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 37284852,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "moderate",
+    "central": "moderate",
+    "hot": "high"
+   },
+   "book": {
+    "up": {
+     "levOi": 1696057,
+     "q": 169606,
+     "moveQ": 0.0659,
+     "spark": 1466823,
+     "k": 0.1156,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 1696057,
+     "q": 169606,
+     "moveQ": 0.0653,
+     "spark": 1391032,
+     "k": 0.1219,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Binance",
+    "OKX",
+    "Hyperliquid",
+    "Bybit",
+    "Bitget",
+    "MEXC",
+    "Gate",
+    "Backpack",
+    "Phoenix",
+    "Pacifica"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203779704,
+    "pools": 1796204890053,
+    "prices": 1796204890053,
+    "jupiter": 1796204082565,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "JUP on Binance, OKX and Hyperliquid: $2.0M of spot buying would trigger $2.8M of short liquidations."
+  },
+  {
+   "coin": "raydium",
+   "symbol": "RAY",
+   "name": "Raydium",
+   "image": "https://coin-images.coingecko.com/coins/images/13928/small/PSigc4ie_400x400.jpg?1696513668",
+   "oi": 12876698,
+   "worst": {
+    "side": "up",
+    "cls": "moderate",
+    "k": 1.1629,
+    "q": 643835,
+    "levOi": 6438349,
+    "moveQ": 0.0379,
+    "spark": 553632,
+    "sparkSolana": 244477,
+    "sparkCex": 309155,
+    "solanaShare": 0.4416,
+    "firebreak2": 350278,
+    "firebreak5": 664949,
+    "solana2": 125705,
+    "fuelRatio5": 19.365,
+    "spread": {
+     "finalMove": 0.2869,
+     "burn": 6220215,
+     "steps": 15,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "low",
+     "k": 0.4773,
+     "q": 386301,
+     "levOi": 3863010,
+     "moveQ": 0.0525,
+     "spark": 809355,
+     "sparkSolana": 323228,
+     "sparkCex": 486127,
+     "solanaShare": 0.3994,
+     "firebreak2": 350278,
+     "firebreak5": 777289,
+     "solana2": 125705,
+     "fuelRatio5": 16.5662,
+     "spread": {
+      "finalMove": 0.0605,
+      "burn": 502355,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "moderate",
+     "k": 1.1629,
+     "q": 643835,
+     "levOi": 6438349,
+     "moveQ": 0.0379,
+     "spark": 553632,
+     "sparkSolana": 244477,
+     "sparkCex": 309155,
+     "solanaShare": 0.4416,
+     "firebreak2": 350278,
+     "firebreak5": 664949,
+     "solana2": 125705,
+     "fuelRatio5": 19.365,
+     "spread": {
+      "finalMove": 0.2869,
+      "burn": 6220215,
+      "steps": 15,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "high",
+     "k": 2.1845,
+     "q": 901369,
+     "levOi": 9013689,
+     "moveQ": 0.0264,
+     "spark": 412623,
+     "sparkSolana": 168433,
+     "sparkCex": 244190,
+     "solanaShare": 0.4082,
+     "firebreak2": 350278,
+     "firebreak5": 605492,
+     "solana2": 125705,
+     "fuelRatio5": 21.2665,
+     "spread": {
+      "finalMove": 0.6725,
+      "burn": 8556775,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "low",
+     "k": 0.2106,
+     "q": 386301,
+     "levOi": 3863010,
+     "moveQ": 0.0871,
+     "spark": 1834545,
+     "sparkSolana": 664625,
+     "sparkCex": 1169920,
+     "solanaShare": 0.3623,
+     "firebreak2": 498151,
+     "firebreak5": 1120502,
+     "solana2": 137675,
+     "fuelRatio5": 11.4919,
+     "spread": {
+      "finalMove": 0.0916,
+      "burn": 416025,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 0.527,
+     "q": 643835,
+     "levOi": 6438349,
+     "moveQ": 0.0714,
+     "spark": 1221583,
+     "sparkSolana": 540276,
+     "sparkCex": 681307,
+     "solanaShare": 0.4423,
+     "firebreak2": 498151,
+     "firebreak5": 940176,
+     "solana2": 137675,
+     "fuelRatio5": 13.696,
+     "spread": {
+      "finalMove": 0.1045,
+      "burn": 1350650,
+      "steps": 8,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 1.1091,
+     "q": 901369,
+     "levOi": 9013689,
+     "moveQ": 0.047,
+     "spark": 812724,
+     "sparkSolana": 346788,
+     "sparkCex": 465936,
+     "solanaShare": 0.4267,
+     "firebreak2": 498151,
+     "firebreak5": 844738,
+     "solana2": 137675,
+     "fuelRatio5": 15.2434,
+     "spread": {
+      "finalMove": 0.4968,
+      "burn": 8990406,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "low",
+    "central": "moderate",
+    "hot": "high"
+   },
+   "book": {
+    "up": null,
+    "down": null
+   },
+   "venues": [
+    "Binance",
+    "OKX",
+    "Bybit",
+    "Bitget",
+    "MEXC",
+    "Gate",
+    "Phoenix"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203799985,
+    "pools": 1796204897462,
+    "prices": 1796204897462,
+    "jupiter": 1796204618303
+   },
+   "sentence": "RAY on Binance, OKX and Bybit: $554k of spot buying would trigger $644k of short liquidations."
+  },
+  {
+   "coin": "meteora",
+   "symbol": "MET",
+   "name": "Meteora",
+   "image": "https://coin-images.coingecko.com/coins/images/69110/small/meteora.png?1757517561",
+   "oi": 12417596,
+   "worst": {
+    "side": "up",
+    "cls": "moderate",
+    "k": 1.1042,
+    "q": 620880,
+    "levOi": 6208798,
+    "moveQ": 0.0456,
+    "spark": 562313,
+    "sparkSolana": 113199,
+    "sparkCex": 449113,
+    "solanaShare": 0.2013,
+    "firebreak2": 340315,
+    "firebreak5": 597362,
+    "solana2": 42769,
+    "fuelRatio5": 20.7874,
+    "spread": {
+     "finalMove": 0.1309,
+     "burn": 2134156,
+     "steps": 12,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "low",
+     "k": 0.2899,
+     "q": 372528,
+     "levOi": 3725279,
+     "moveQ": 0.0932,
+     "spark": 1285229,
+     "sparkSolana": 265776,
+     "sparkCex": 1019453,
+     "solanaShare": 0.2068,
+     "firebreak2": 340315,
+     "firebreak5": 746208,
+     "solana2": 42769,
+     "fuelRatio5": 16.6409,
+     "spread": {
+      "finalMove": 0.0994,
+      "burn": 413260,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "moderate",
+     "k": 1.1042,
+     "q": 620880,
+     "levOi": 6208798,
+     "moveQ": 0.0456,
+     "spark": 562313,
+     "sparkSolana": 113199,
+     "sparkCex": 449113,
+     "solanaShare": 0.2013,
+     "firebreak2": 340315,
+     "firebreak5": 597362,
+     "solana2": 42769,
+     "fuelRatio5": 20.7874,
+     "spread": {
+      "finalMove": 0.1309,
+      "burn": 2134156,
+      "steps": 12,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "high",
+     "k": 2.2355,
+     "q": 869232,
+     "levOi": 8692317,
+     "moveQ": 0.0273,
+     "spark": 388825,
+     "sparkSolana": 62275,
+     "sparkCex": 326549,
+     "solanaShare": 0.1602,
+     "firebreak2": 340315,
+     "firebreak5": 518584,
+     "solana2": 42769,
+     "fuelRatio5": 23.9452,
+     "spread": {
+      "finalMove": 0.7302,
+      "burn": 8280840,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 0.5948,
+     "q": 372528,
+     "levOi": 3725279,
+     "moveQ": 0.0331,
+     "spark": 626270,
+     "sparkSolana": 78616,
+     "sparkCex": 547654,
+     "solanaShare": 0.1255,
+     "firebreak2": 409514,
+     "firebreak5": 890324,
+     "solana2": 43541,
+     "fuelRatio5": 13.9473,
+     "spread": {
+      "finalMove": 0.0396,
+      "burn": 512734,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 0.8297,
+     "q": 620880,
+     "levOi": 6208798,
+     "moveQ": 0.0546,
+     "spark": 748283,
+     "sparkSolana": 143396,
+     "sparkCex": 604887,
+     "solanaShare": 0.1916,
+     "firebreak2": 409514,
+     "firebreak5": 707248,
+     "solana2": 43541,
+     "fuelRatio5": 17.5576,
+     "spread": {
+      "finalMove": 0.0876,
+      "burn": 886675,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 1.4325,
+     "q": 869232,
+     "levOi": 8692317,
+     "moveQ": 0.0494,
+     "spark": 606779,
+     "sparkSolana": 126720,
+     "sparkCex": 480059,
+     "solanaShare": 0.2088,
+     "firebreak2": 409514,
+     "firebreak5": 610354,
+     "solana2": 43541,
+     "fuelRatio5": 20.3449,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 8692317,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "moderate",
+    "central": "moderate",
+    "hot": "high"
+   },
+   "book": {
+    "up": {
+     "levOi": 459657,
+     "q": 45966,
+     "moveQ": 0.065,
+     "spark": 249818,
+     "k": 0.184,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 459657,
+     "q": 45966,
+     "moveQ": 0.0988,
+     "spark": 401060,
+     "k": 0.1146,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Binance",
+    "OKX",
+    "Hyperliquid",
+    "Bybit",
+    "MEXC",
+    "Bitget",
+    "Gate",
+    "Backpack",
+    "Phoenix"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203802147,
+    "pools": 1796204898319,
+    "prices": 1796204898319,
+    "jupiter": 1796204689709,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "MET on Binance, OKX and Hyperliquid: $562k of spot buying would trigger $621k of short liquidations."
+  },
+  {
+   "coin": "wormhole",
+   "symbol": "W",
+   "name": "Wormhole",
+   "image": "https://coin-images.coingecko.com/coins/images/35087/small/W_Token_%283%29.png?1758122686",
+   "oi": 11857599,
+   "worst": {
+    "side": "up",
+    "cls": "moderate",
+    "k": 1.0856,
+    "q": 592880,
+    "levOi": 5928799,
+    "moveQ": 0.0538,
+    "spark": 546122,
+    "sparkSolana": 11274,
+    "sparkCex": 534848,
+    "solanaShare": 0.0206,
+    "firebreak2": 331429,
+    "firebreak5": 526552,
+    "solana2": 5329,
+    "fuelRatio5": 22.5193,
+    "spread": {
+     "finalMove": 0.9418,
+     "burn": 5856344,
+     "steps": 5,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "moderate",
+     "k": 0.509,
+     "q": 355728,
+     "levOi": 3557280,
+     "moveQ": 0.0508,
+     "spark": 698837,
+     "sparkSolana": 11015,
+     "sparkCex": 687822,
+     "solanaShare": 0.0158,
+     "firebreak2": 331429,
+     "firebreak5": 689682,
+     "solana2": 5329,
+     "fuelRatio5": 17.1928,
+     "spread": {
+      "finalMove": 0.0595,
+      "burn": 467198,
+      "steps": 6,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "moderate",
+     "k": 1.0856,
+     "q": 592880,
+     "levOi": 5928799,
+     "moveQ": 0.0538,
+     "spark": 546122,
+     "sparkSolana": 11274,
+     "sparkCex": 534848,
+     "solanaShare": 0.0206,
+     "firebreak2": 331429,
+     "firebreak5": 526552,
+     "solana2": 5329,
+     "fuelRatio5": 22.5193,
+     "spread": {
+      "finalMove": 0.9418,
+      "burn": 5856344,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "high",
+     "k": 2.0676,
+     "q": 830032,
+     "levOi": 8300319,
+     "moveQ": 0.0369,
+     "spark": 401454,
+     "sparkSolana": 9448,
+     "sparkCex": 392006,
+     "solanaShare": 0.0235,
+     "firebreak2": 331429,
+     "firebreak5": 440215,
+     "solana2": 5329,
+     "fuelRatio5": 26.9359,
+     "spread": {
+      "finalMove": 3,
+      "burn": 8213958,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "low",
+     "k": 0.2586,
+     "q": 355728,
+     "levOi": 3557280,
+     "moveQ": 0.0859,
+     "spark": 1375634,
+     "sparkSolana": 14099,
+     "sparkCex": 1361535,
+     "solanaShare": 0.0102,
+     "firebreak2": 427906,
+     "firebreak5": 892857,
+     "solana2": 3815,
+     "fuelRatio5": 13.2805,
+     "spread": {
+      "finalMove": 0.0921,
+      "burn": 389996,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 0.8522,
+     "q": 592880,
+     "levOi": 5928799,
+     "moveQ": 0.0522,
+     "spark": 695707,
+     "sparkSolana": 10406,
+     "sparkCex": 685302,
+     "solanaShare": 0.015,
+     "firebreak2": 427906,
+     "firebreak5": 680708,
+     "solana2": 3815,
+     "fuelRatio5": 17.4195,
+     "spread": {
+      "finalMove": 0.6204,
+      "burn": 5838327,
+      "steps": 7,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "high",
+     "k": 1.6985,
+     "q": 830032,
+     "levOi": 8300319,
+     "moveQ": 0.0308,
+     "spark": 488698,
+     "sparkSolana": 6148,
+     "sparkCex": 482549,
+     "solanaShare": 0.0126,
+     "firebreak2": 427906,
+     "firebreak5": 568427,
+     "solana2": 3815,
+     "fuelRatio5": 20.8604,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 8095979,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "moderate",
+    "central": "moderate",
+    "hot": "high"
+   },
+   "book": {
+    "up": {
+     "levOi": 322986,
+     "q": 32299,
+     "moveQ": 0.0903,
+     "spark": 640313,
+     "k": 0.0504,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 322986,
+     "q": 32299,
+     "moveQ": 0.0855,
+     "spark": 584749,
+     "k": 0.0552,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Binance",
+    "Bybit",
+    "OKX",
+    "Gate",
+    "Hyperliquid",
+    "Bitget",
+    "MEXC",
+    "Backpack"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203806594,
+    "pools": 1796204899196,
+    "prices": 1796204899196,
+    "jupiter": 1796204796820,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "W on Binance, Bybit and OKX: $546k of spot buying would trigger $593k of short liquidations."
+  },
+  {
+   "coin": "grass",
+   "symbol": "GRASS",
+   "name": "Grass",
+   "image": "https://coin-images.coingecko.com/coins/images/40094/small/Grass.jpg?1725697048",
+   "oi": 43574534,
+   "worst": {
+    "side": "up",
+    "cls": "moderate",
+    "k": 1.0256,
+    "q": 2178727,
+    "levOi": 21787267,
+    "moveQ": 0.0502,
+    "spark": 2124352,
+    "sparkSolana": 33788,
+    "sparkCex": 2090564,
+    "solanaShare": 0.0159,
+    "firebreak2": 1341832,
+    "firebreak5": 2119825,
+    "solana2": 22464,
+    "fuelRatio5": 20.5557,
+    "spread": {
+     "finalMove": 0.824,
+     "burn": 21444912,
+     "steps": 6,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "low",
+     "k": 0.3181,
+     "q": 1307236,
+     "levOi": 13072360,
+     "moveQ": 0.0817,
+     "spark": 4110117,
+     "sparkSolana": 43709,
+     "sparkCex": 4066408,
+     "solanaShare": 0.0106,
+     "firebreak2": 1341832,
+     "firebreak5": 2779831,
+     "solana2": 22464,
+     "fuelRatio5": 15.6752,
+     "spread": {
+      "finalMove": 0.0892,
+      "burn": 1494737,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "moderate",
+     "k": 1.0256,
+     "q": 2178727,
+     "levOi": 21787267,
+     "moveQ": 0.0502,
+     "spark": 2124352,
+     "sparkSolana": 33788,
+     "sparkCex": 2090564,
+     "solanaShare": 0.0159,
+     "firebreak2": 1341832,
+     "firebreak5": 2119825,
+     "solana2": 22464,
+     "fuelRatio5": 20.5557,
+     "spread": {
+      "finalMove": 0.824,
+      "burn": 21444912,
+      "steps": 6,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "high",
+     "k": 1.8313,
+     "q": 3050217,
+     "levOi": 30502174,
+     "moveQ": 0.0409,
+     "spark": 1665626,
+     "sparkSolana": 30840,
+     "sparkCex": 1634786,
+     "solanaShare": 0.0185,
+     "firebreak2": 1341832,
+     "firebreak5": 1770513,
+     "solana2": 22464,
+     "fuelRatio5": 24.6112,
+     "spread": {
+      "finalMove": 3,
+      "burn": 29035006,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "low",
+     "k": 0.3301,
+     "q": 1307236,
+     "levOi": 13072360,
+     "moveQ": 0.0677,
+     "spark": 3960117,
+     "sparkSolana": 25000,
+     "sparkCex": 3935117,
+     "solanaShare": 0.0063,
+     "firebreak2": 1508110,
+     "firebreak5": 3111919,
+     "solana2": 25000,
+     "fuelRatio5": 14.0025,
+     "spread": {
+      "finalMove": 0.074,
+      "burn": 1447322,
+      "steps": 4,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 0.8104,
+     "q": 2178727,
+     "levOi": 21787267,
+     "moveQ": 0.0645,
+     "spark": 2688333,
+     "sparkSolana": 25000,
+     "sparkCex": 2663333,
+     "solanaShare": 0.0093,
+     "firebreak2": 1508110,
+     "firebreak5": 2370002,
+     "solana2": 25000,
+     "fuelRatio5": 18.3859,
+     "spread": {
+      "finalMove": 0.7574,
+      "burn": 21545766,
+      "steps": 6,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "high",
+     "k": 1.5935,
+     "q": 3050217,
+     "levOi": 30502174,
+     "moveQ": 0.0448,
+     "spark": 1914154,
+     "sparkSolana": 25000,
+     "sparkCex": 1889154,
+     "solanaShare": 0.0131,
+     "firebreak2": 1508110,
+     "firebreak5": 1977339,
+     "solana2": 25000,
+     "fuelRatio5": 22.037,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 30042565,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "low",
+    "central": "moderate",
+    "hot": "high"
+   },
+   "book": {
+    "up": {
+     "levOi": 2764585,
+     "q": 276458,
+     "moveQ": 0.1117,
+     "spark": 562175,
+     "k": 0.4918,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 2764585,
+     "q": 276458,
+     "moveQ": 0.1529,
+     "spark": 661159,
+     "k": 0.4181,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Binance",
+    "Bybit",
+    "Hyperliquid",
+    "OKX",
+    "Bitget",
+    "Gate",
+    "MEXC"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203783946,
+    "pools": 1796204892484,
+    "prices": 1796204892484,
+    "jupiter": 1796204189620,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "GRASS on Binance, Bybit and Hyperliquid: $2.1M of spot buying would trigger $2.2M of short liquidations."
+  },
+  {
+   "coin": "jito-governance-token",
+   "symbol": "JTO",
+   "name": "Jito",
+   "image": "https://coin-images.coingecko.com/coins/images/33228/small/jto.png?1701137022",
+   "oi": 19073161,
+   "worst": {
+    "side": "up",
+    "cls": "moderate",
+    "k": 0.9845,
+    "q": 953658,
+    "levOi": 9536580,
+    "moveQ": 0.0509,
+    "spark": 968680,
+    "sparkSolana": 39195,
+    "sparkCex": 929486,
+    "solanaShare": 0.0405,
+    "firebreak2": 598798,
+    "firebreak5": 959782,
+    "solana2": 16100,
+    "fuelRatio5": 19.8724,
+    "spread": {
+     "finalMove": 0.6298,
+     "burn": 9413347,
+     "steps": 6,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "low",
+     "k": 0.3378,
+     "q": 572195,
+     "levOi": 5721948,
+     "moveQ": 0.0728,
+     "spark": 1694093,
+     "sparkSolana": 56929,
+     "sparkCex": 1637164,
+     "solanaShare": 0.0336,
+     "firebreak2": 598798,
+     "firebreak5": 1251273,
+     "solana2": 16100,
+     "fuelRatio5": 15.243,
+     "spread": {
+      "finalMove": 0.08,
+      "burn": 672167,
+      "steps": 5,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "moderate",
+     "k": 0.9845,
+     "q": 953658,
+     "levOi": 9536580,
+     "moveQ": 0.0509,
+     "spark": 968680,
+     "sparkSolana": 39195,
+     "sparkCex": 929486,
+     "solanaShare": 0.0405,
+     "firebreak2": 598798,
+     "firebreak5": 959782,
+     "solana2": 16100,
+     "fuelRatio5": 19.8724,
+     "spread": {
+      "finalMove": 0.6298,
+      "burn": 9413347,
+      "steps": 6,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "high",
+     "k": 1.9309,
+     "q": 1335121,
+     "levOi": 13351212,
+     "moveQ": 0.0315,
+     "spark": 691446,
+     "sparkSolana": 23525,
+     "sparkCex": 667920,
+     "solanaShare": 0.034,
+     "firebreak2": 598798,
+     "firebreak5": 805509,
+     "solana2": 16100,
+     "fuelRatio5": 23.6784,
+     "spread": {
+      "finalMove": 3,
+      "burn": 12974917,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "low",
+     "k": 0.2954,
+     "q": 572195,
+     "levOi": 5721948,
+     "moveQ": 0.0683,
+     "spark": 1937308,
+     "sparkSolana": 41521,
+     "sparkCex": 1895787,
+     "solanaShare": 0.0214,
+     "firebreak2": 723523,
+     "firebreak5": 1508465,
+     "solana2": 13789,
+     "fuelRatio5": 12.6441,
+     "spread": {
+      "finalMove": 0.0748,
+      "burn": 731817,
+      "steps": 6,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 0.8004,
+     "q": 953658,
+     "levOi": 9536580,
+     "moveQ": 0.0533,
+     "spark": 1191501,
+     "sparkSolana": 33081,
+     "sparkCex": 1158420,
+     "solanaShare": 0.0278,
+     "firebreak2": 723523,
+     "firebreak5": 1153425,
+     "solana2": 13789,
+     "fuelRatio5": 16.5361,
+     "spread": {
+      "finalMove": 0.5073,
+      "burn": 9411109,
+      "steps": 8,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 1.477,
+     "q": 1335121,
+     "levOi": 13351212,
+     "moveQ": 0.0406,
+     "spark": 903966,
+     "sparkSolana": 25978,
+     "sparkCex": 877988,
+     "solanaShare": 0.0287,
+     "firebreak2": 723523,
+     "firebreak5": 965518,
+     "solana2": 13789,
+     "fuelRatio5": 19.7543,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 13191339,
+      "steps": 3,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "low",
+    "central": "moderate",
+    "hot": "high"
+   },
+   "book": {
+    "up": {
+     "levOi": 310392,
+     "q": 31039,
+     "moveQ": 0.0893,
+     "spark": 328922,
+     "k": 0.0944,
+     "cls": "low"
+    },
+    "down": {
+     "levOi": 310392,
+     "q": 31039,
+     "moveQ": 0.0893,
+     "spark": 346357,
+     "k": 0.0896,
+     "cls": "low"
+    }
+   },
+   "venues": [
+    "Binance",
+    "OKX",
+    "Gate",
+    "Bybit",
+    "Hyperliquid",
+    "Bitget",
+    "MEXC",
+    "Backpack",
+    "Phoenix"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203793589,
+    "pools": 1796204896552,
+    "prices": 1796204896552,
+    "jupiter": 1796204439643,
+    "hyperliquid": 1796204885198
+   },
+   "sentence": "JTO on Binance, OKX and Gate: $969k of spot buying would trigger $954k of short liquidations."
+  },
+  {
+   "coin": "kamino",
+   "symbol": "KMNO",
+   "name": "Kamino",
+   "image": "https://coin-images.coingecko.com/coins/images/35801/small/Kamino_200x200.png?1767944671",
+   "oi": 12122080,
+   "worst": {
+    "side": "down",
+    "cls": "low",
+    "k": 0.4555,
+    "q": 606104,
+    "levOi": 6061040,
+    "moveQ": 0.0421,
+    "spark": 1330728,
+    "sparkSolana": 48974,
+    "sparkCex": 1281754,
+    "solanaShare": 0.0368,
+    "firebreak2": 914343,
+    "firebreak5": 1446743,
+    "solana2": 30965,
+    "fuelRatio5": 8.3789,
+    "spread": {
+     "finalMove": 0.0592,
+     "burn": 797479,
+     "steps": 6,
+     "capped": false
+    },
+    "solanaOnlyOverride": false
+   },
+   "up": {
+    "cautious": {
+     "side": "up",
+     "cls": "low",
+     "k": 0.129,
+     "q": 363662,
+     "levOi": 3636624,
+     "moveQ": 0.0866,
+     "spark": 2818909,
+     "sparkSolana": 59314,
+     "sparkCex": 2759596,
+     "solanaShare": 0.021,
+     "firebreak2": 884528,
+     "firebreak5": 1828989,
+     "solana2": 30472,
+     "fuelRatio5": 6.6278,
+     "spread": {
+      "finalMove": 0.0897,
+      "burn": 389220,
+      "steps": 3,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "up",
+     "cls": "low",
+     "k": 0.4151,
+     "q": 606104,
+     "levOi": 6061040,
+     "moveQ": 0.0543,
+     "spark": 1460078,
+     "sparkSolana": 52311,
+     "sparkCex": 1407767,
+     "solanaShare": 0.0358,
+     "firebreak2": 884528,
+     "firebreak5": 1401752,
+     "solana2": 30472,
+     "fuelRatio5": 8.6478,
+     "spread": {
+      "finalMove": 0.0935,
+      "burn": 1490253,
+      "steps": 11,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "up",
+     "cls": "moderate",
+     "k": 0.8379,
+     "q": 848546,
+     "levOi": 8485456,
+     "moveQ": 0.0309,
+     "spark": 1012765,
+     "sparkSolana": 39476,
+     "sparkCex": 973290,
+     "solanaShare": 0.039,
+     "firebreak2": 884528,
+     "firebreak5": 1175635,
+     "solana2": 30472,
+     "fuelRatio5": 10.3111,
+     "spread": {
+      "finalMove": 3,
+      "burn": 8309595,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "down": {
+    "cautious": {
+     "side": "down",
+     "cls": "low",
+     "k": 0.1812,
+     "q": 363662,
+     "levOi": 3636624,
+     "moveQ": 0.0541,
+     "spark": 2006962,
+     "sparkSolana": 50000,
+     "sparkCex": 1956962,
+     "solanaShare": 0.0249,
+     "firebreak2": 914343,
+     "firebreak5": 1888648,
+     "solana2": 30965,
+     "fuelRatio5": 6.4184,
+     "spread": {
+      "finalMove": 0.0568,
+      "burn": 390892,
+      "steps": 3,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "central": {
+     "side": "down",
+     "cls": "low",
+     "k": 0.4555,
+     "q": 606104,
+     "levOi": 6061040,
+     "moveQ": 0.0421,
+     "spark": 1330728,
+     "sparkSolana": 48974,
+     "sparkCex": 1281754,
+     "solanaShare": 0.0368,
+     "firebreak2": 914343,
+     "firebreak5": 1446743,
+     "solana2": 30965,
+     "fuelRatio5": 8.3789,
+     "spread": {
+      "finalMove": 0.0592,
+      "burn": 797479,
+      "steps": 6,
+      "capped": false
+     },
+     "solanaOnlyOverride": false
+    },
+    "hot": {
+     "side": "down",
+     "cls": "moderate",
+     "k": 0.7976,
+     "q": 848546,
+     "levOi": 8485456,
+     "moveQ": 0.0326,
+     "spark": 1063862,
+     "sparkSolana": 41214,
+     "sparkCex": 1022647,
+     "solanaShare": 0.0387,
+     "firebreak2": 914343,
+     "firebreak5": 1212863,
+     "solana2": 30965,
+     "fuelRatio5": 9.9946,
+     "spread": {
+      "finalMove": 0.95,
+      "burn": 8409218,
+      "steps": 4,
+      "capped": true
+     },
+     "solanaOnlyOverride": false
+    }
+   },
+   "range": {
+    "cautious": "low",
+    "central": "low",
+    "hot": "moderate"
+   },
+   "book": {
+    "up": null,
+    "down": null
+   },
+   "venues": [
+    "Binance",
+    "Bybit",
+    "OKX",
+    "Bitget",
+    "MEXC",
+    "Gate",
+    "Backpack"
+   ],
+   "stale": [],
+   "ages": {
+    "underlyings": 1796204876038,
+    "venues": 1796204878840,
+    "depth": 1796203805543,
+    "pools": 1796204898326,
+    "prices": 1796204898326,
+    "jupiter": 1796204761096
+   },
+   "sentence": "KMNO on Binance, Bybit and OKX: $1.3M of spot selling would trigger $606k of long liquidations."
+  }
+ ],
+ "excluded": [
+  {
+   "id": "chainlink",
+   "symbol": "LINK",
+   "oi": 435471159.15,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "aave",
+   "symbol": "AAVE",
+   "oi": 316120792.78,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "pax-gold",
+   "symbol": "PAXG",
+   "oi": 279826717.25,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "ethena",
+   "symbol": "ENA",
+   "oi": 250908529.6,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "injective-protocol",
+   "symbol": "INJ",
+   "oi": 162830667.18,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "world-liberty-financial",
+   "symbol": "WLFI",
+   "oi": 144009750.77,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "bless-2",
+   "symbol": "BLESS",
+   "oi": 63774400.79,
+   "reason": "no Solana pool with ≥ $50k reserve (largest $4,622)"
+  },
+  {
+   "id": "starknet",
+   "symbol": "STRK",
+   "oi": 61341146.5,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "render-token",
+   "symbol": "RENDER",
+   "oi": 42577381.3,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "virtual-protocol",
+   "symbol": "VIRTUAL",
+   "oi": 33704759.25,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "euro-coin",
+   "symbol": "EURC",
+   "oi": 30190808.86,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "nvidia-ondo-tokenized-stock",
+   "symbol": "NVDAON",
+   "oi": 26414114.06,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "fluent-network",
+   "symbol": "BLEND",
+   "oi": 25215091.75,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "pancakeswap-token",
+   "symbol": "CAKE",
+   "oi": 24924089.62,
+   "reason": "bridged: home chain binance-smart-chain, spot is not on Solana"
+  },
+  {
+   "id": "usd-coin",
+   "symbol": "USDC",
+   "oi": 24728751.63,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "ordinals",
+   "symbol": "ORDI",
+   "oi": 23188367.46,
+   "reason": "bridged: home chain ordinals, spot is not on Solana"
+  },
+  {
+   "id": "chip-2",
+   "symbol": "CHIP",
+   "oi": 20046264.73,
+   "reason": "bridged: home chain arbitrum-one, spot is not on Solana"
+  },
+  {
+   "id": "apecoin",
+   "symbol": "APE",
+   "oi": 18731102.25,
+   "reason": "bridged: home chain own L1, spot is not on Solana"
+  },
+  {
+   "id": "zama",
+   "symbol": "ZAMA",
+   "oi": 17045794.83,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "spx6900",
+   "symbol": "SPX",
+   "oi": 16607234.65,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "gala",
+   "symbol": "GALA",
+   "oi": 14818588.98,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "basic-attention-token",
+   "symbol": "BAT",
+   "oi": 13849038.79,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "sushi",
+   "symbol": "SUSHI",
+   "oi": 13613734.57,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "perle",
+   "symbol": "PRL",
+   "oi": 12502561.61,
+   "reason": "no Solana pool with ≥ $50k reserve (largest $10,311)"
+  },
+  {
+   "id": "portal-2",
+   "symbol": "PORTAL",
+   "oi": 12299500.36,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "chiliz",
+   "symbol": "CHZ",
+   "oi": 11644316.87,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "nvidia-xstock",
+   "symbol": "NVDAX",
+   "oi": 11466308.03,
+   "reason": "bridged: home chain arbitrum-one, spot is not on Solana"
+  },
+  {
+   "id": "orderly-network",
+   "symbol": "ORDER",
+   "oi": 11253575.73,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  },
+  {
+   "id": "woo-network",
+   "symbol": "WOO",
+   "oi": 10738910.94,
+   "reason": "bridged: home chain ethereum, spot is not on Solana"
+  }
+ ],
+ "folds": [
+  "underlying 1000bonk ($22.5M) → bonk ×1000",
+  "Binance 1000BONK → bonk ×1000",
+  "Bybit 1000BONK → bonk ×1000",
+  "Hyperliquid KBONK → bonk ×1000",
+  "Bitget 1000BONK → bonk ×1000",
+  "MEXC 1000BONK → bonk ×1000",
+  "Pacifica KBONK → bonk ×1000",
+  "Phoenix KBONK → bonk ×1000",
+  "Backpack KBONK → bonk ×1000"
+ ],
+ "hlConvention": {
+  "n": 174,
+  "median": 1.9907342228083718,
+  "p10": 1.9807693922514131,
+  "p90": 2.0018777492669475,
+  "at": 1796204885198
+ },
+ "calibration": {
+  "sweeps": 1,
+  "entries": 29,
+  "maeAll": 0.23070899470899486,
+  "maeTo250k": 0.058994817073170724,
+  "byToken": [
+   {
+    "coin": "solana",
+    "symbol": "SOL",
+    "dominant": "clmm",
+    "cpmmShare": 0,
+    "mae": 0.0002416666666666667,
+    "bias": -0.000008333333333333337,
+    "n": 12
+   },
+   {
+    "coin": "pippin",
+    "symbol": "PIPPIN",
+    "dominant": "cpmm",
+    "cpmmShare": 0.9828,
+    "mae": 0.0011916666666666666,
+    "bias": -0.0005083333333333333,
+    "n": 12
+   },
+   {
+    "coin": "popcat",
+    "symbol": "POPCAT",
+    "dominant": "cpmm",
+    "cpmmShare": 0.976,
+    "mae": 0.0014833333333333332,
+    "bias": -0.0014833333333333332,
+    "n": 12
+   },
+   {
+    "coin": "book-of-meme",
+    "symbol": "BOME",
+    "dominant": "cpmm",
+    "cpmmShare": 0.9941,
+    "mae": 0.0017666666666666664,
+    "bias": -0.0017666666666666664,
+    "n": 12
+   },
+   {
+    "coin": "dogwifcoin",
+    "symbol": "WIF",
+    "dominant": "cpmm",
+    "cpmmShare": 0.9644,
+    "mae": 0.0022,
+    "bias": -0.00205,
+    "n": 12
+   },
+   {
+    "coin": "pump-fun",
+    "symbol": "PUMP",
+    "dominant": "cpmm",
+    "cpmmShare": 0.7625,
+    "mae": 0.002775,
+    "bias": 0.002625,
+    "n": 12
+   },
+   {
+    "coin": "raydium",
+    "symbol": "RAY",
+    "dominant": "cpmm",
+    "cpmmShare": 0.8447,
+    "mae": 0.0027833333333333334,
+    "bias": 0.0026666666666666666,
+    "n": 12
+   },
+   {
+    "coin": "comedian",
+    "symbol": "BAN",
+    "dominant": "cpmm",
+    "cpmmShare": 0.9315,
+    "mae": 0.004391666666666666,
+    "bias": -0.004391666666666666,
+    "n": 12
+   },
+   {
+    "coin": "fartcoin",
+    "symbol": "FARTCOIN",
+    "dominant": "cpmm",
+    "cpmmShare": 0.8345,
+    "mae": 0.004458333333333333,
+    "bias": 0.004124999999999999,
+    "n": 12
+   },
+   {
+    "coin": "jelly-my-jelly",
+    "symbol": "JELLYJELLY",
+    "dominant": "cpmm",
+    "cpmmShare": 0.884,
+    "mae": 0.0048,
+    "bias": -0.0048,
+    "n": 12
+   },
+   {
+    "coin": "official-trump",
+    "symbol": "TRUMP",
+    "dominant": "dlmm",
+    "cpmmShare": 0.0076,
+    "mae": 0.008425,
+    "bias": -0.0009249999999999999,
+    "n": 12
+   },
+   {
+    "coin": "meteora",
+    "symbol": "MET",
+    "dominant": "dlmm",
+    "cpmmShare": 0.4602,
+    "mae": 0.009691666666666668,
+    "bias": 0.008941666666666667,
+    "n": 12
+   },
+   {
+    "coin": "pudgy-penguins",
+    "symbol": "PENGU",
+    "dominant": "clmm",
+    "cpmmShare": 0.1745,
+    "mae": 0.013850000000000001,
+    "bias": 0.013850000000000001,
+    "n": 12
+   },
+   {
+    "coin": "useless-3",
+    "symbol": "USELESS",
+    "dominant": "cpmm",
+    "cpmmShare": 0.7622,
+    "mae": 0.017883333333333334,
+    "bias": 0.017883333333333334,
+    "n": 12
+   },
+   {
+    "coin": "swarms",
+    "symbol": "SWARMS",
+    "dominant": "cpmm",
+    "cpmmShare": 0.7011,
+    "mae": 0.030225,
+    "bias": -0.030225,
+    "n": 12
+   },
+   {
+    "coin": "huma-finance",
+    "symbol": "HUMA",
+    "dominant": "cpmm",
+    "cpmmShare": 0.8523,
+    "mae": 0.03215833333333333,
+    "bias": -0.03215833333333333,
+    "n": 12
+   },
+   {
+    "coin": "doublezero",
+    "symbol": "2Z",
+    "dominant": "clmm",
+    "cpmmShare": 0.2594,
+    "mae": 0.032308333333333335,
+    "bias": -0.017608333333333333,
+    "n": 12
+   },
+   {
+    "coin": "jupiter-exchange-solana",
+    "symbol": "JUP",
+    "dominant": "dlmm",
+    "cpmmShare": 0.0166,
+    "mae": 0.032975,
+    "bias": 0.032975,
+    "n": 12
+   },
+   {
+    "coin": "jito-governance-token",
+    "symbol": "JTO",
+    "dominant": "clmm",
+    "cpmmShare": 0.0058,
+    "mae": 0.061049999999999986,
+    "bias": 0.06068333333333332,
+    "n": 12
+   },
+   {
+    "coin": "stonk-3",
+    "symbol": "STONK",
+    "dominant": "other",
+    "cpmmShare": 0.0005,
+    "mae": 0.06833333333333333,
+    "bias": -0.06833333333333333,
+    "n": 12
+   },
+   {
+    "coin": "wormhole",
+    "symbol": "W",
+    "dominant": "cpmm",
+    "cpmmShare": 0.5658,
+    "mae": 0.08504166666666667,
+    "bias": 0.08504166666666667,
+    "n": 12
+   },
+   {
+    "coin": "grass",
+    "symbol": "GRASS",
+    "dominant": "clmm",
+    "cpmmShare": 0.0247,
+    "mae": 0.10245555555555556,
+    "bias": 0.10245555555555556,
+    "n": 9
+   },
+   {
+    "coin": "arcium",
+    "symbol": "ARX",
+    "dominant": "dlmm",
+    "cpmmShare": 0,
+    "mae": 0.11422857142857144,
+    "bias": -0.041171428571428574,
+    "n": 7
+   },
+   {
+    "coin": "bonk",
+    "symbol": "BONK",
+    "dominant": "clmm",
+    "cpmmShare": 0.0189,
+    "mae": 0.11805,
+    "bias": 0.10506666666666666,
+    "n": 12
+   },
+   {
+    "coin": "soon-2",
+    "symbol": "SOON",
+    "dominant": "dlmm",
+    "cpmmShare": 0,
+    "mae": 0.15807500000000002,
+    "bias": -0.15807500000000002,
+    "n": 4
+   },
+   {
+    "coin": "pyth-network",
+    "symbol": "PYTH",
+    "dominant": "clmm",
+    "cpmmShare": 0.0145,
+    "mae": 0.16180000000000003,
+    "bias": 0.16180000000000003,
+    "n": 12
+   },
+   {
+    "coin": "kamino",
+    "symbol": "KMNO",
+    "dominant": "clmm",
+    "cpmmShare": 0,
+    "mae": 0.23789000000000002,
+    "bias": -0.21615,
+    "n": 10
+   },
+   {
+    "coin": "fight-2",
+    "symbol": "FIGHT",
+    "dominant": "dlmm",
+    "cpmmShare": 0.0606,
+    "mae": 0.28220999999999996,
+    "bias": -0.26880999999999994,
+    "n": 10
+   },
+   {
+    "coin": "melania-meme",
+    "symbol": "MELANIA",
+    "dominant": "dlmm",
+    "cpmmShare": 0.0023,
+    "mae": 0.28505833333333336,
+    "bias": -0.2849916666666667,
+    "n": 12
+   }
+  ],
+  "byType": [
+   {
+    "type": "clmm",
+    "mae": 0.08734725274725276,
+    "bias": 0.029076923076923066,
+    "n": 91
+   },
+   {
+    "type": "dlmm",
+    "mae": 0.12011304347826088,
+    "bias": -0.09473333333333332,
+    "n": 69
+   },
+   {
+    "type": "cpmm",
+    "mae": 0.014704487179487172,
+    "bias": 0.002689102564102564,
+    "n": 156
+   },
+   {
+    "type": "other",
+    "mae": 0.06833333333333333,
+    "bias": -0.06833333333333333,
+    "n": 12
+   }
+  ],
+  "bySize": [
+   {
+    "usd": 1000,
+    "mae": 0.004398275862068964,
+    "bias": -0.003229310344827586,
+    "n": 58
+   },
+   {
+    "usd": 10000,
+    "mae": 0.0161875,
+    "bias": -0.0017875000000000007,
+    "n": 56
+   },
+   {
+    "usd": 25000,
+    "mae": 0.04166785714285713,
+    "bias": -0.00941428571428571,
+    "n": 56
+   },
+   {
+    "usd": 50000,
+    "mae": 0.07985185185185185,
+    "bias": -0.02933333333333332,
+    "n": 54
+   },
+   {
+    "usd": 100000,
+    "mae": 0.06865192307692308,
+    "bias": 0.002901923076923077,
+    "n": 52
+   },
+   {
+    "usd": 250000,
+    "mae": 0.15333461538461532,
+    "bias": -0.03929615384615384,
+    "n": 52
+   },
+   {
+    "usd": 1000000,
+    "mae": 1.3571540000000002,
+    "bias": -1.3069100000000002,
+    "n": 50
+   }
+  ]
+ },
+ "merkle": {
+  "root": "48eb712bfbd568f8677d3df4f446ddd8824c6e8c1c245bd0f21d4c25d9a0ca18",
+  "leaves": [
+   {
+    "coin": "arcium",
+    "hash": "85f051076536a5afa0d39349e4138946a78feb6837e5cf7cf86c7d4f12bd04d2"
+   },
+   {
+    "coin": "bonk",
+    "hash": "dfdcb32805a595fda7622dfe606346d1c6bc092706b1f3b2d3715afb3b0efb67"
+   },
+   {
+    "coin": "book-of-meme",
+    "hash": "7acee537a707ce7adb4b49530ef159c22489ec611fe4a29427aa27f4ca006992"
+   },
+   {
+    "coin": "comedian",
+    "hash": "814d4c357dcd33d9c6615b9fec4651eeef238503f3ecf9b189208646a3f22e52"
+   },
+   {
+    "coin": "dogwifcoin",
+    "hash": "f3cb858ff595bab851de841c1be87584bda95ec4f649a5b78af7ac31d8aec7fe"
+   },
+   {
+    "coin": "doublezero",
+    "hash": "8cfab6b191f90f7a2a3f32f59f7e29dcaf03a0dbd92ac73f1dc9bcc5dc9c5409"
+   },
+   {
+    "coin": "fartcoin",
+    "hash": "f3ef6c86ae9d78179c8e2a3a388c292c79cf46d0855ea2f9fdeda6b2cac56485"
+   },
+   {
+    "coin": "fight-2",
+    "hash": "b1af65b0f4be44526a6d7ee0c97fed5dc5db0446f48b948e874cb0b8a440bf8a"
+   },
+   {
+    "coin": "grass",
+    "hash": "ebbf261b44e17b0b0bbb015f069e99e45c1e62d744e3d193d5acc9d43f2befd3"
+   },
+   {
+    "coin": "huma-finance",
+    "hash": "7078ca25393c4eea626aca0d2603317309f23e7ef0fabd6619f37ff04063dd2e"
+   },
+   {
+    "coin": "jelly-my-jelly",
+    "hash": "7e2fe27dffee93df4bc4a135bedbf0523918dbe0f6a0794d255e3432011a845a"
+   },
+   {
+    "coin": "jito-governance-token",
+    "hash": "f4e9013445dd59ebe760f8207e4bf939028182e1f59d7090b15a3842d543c2fb"
+   },
+   {
+    "coin": "jupiter-exchange-solana",
+    "hash": "be78a329d6c4fc877f2ebba122b90958455809b507452f47e848407658ba23e3"
+   },
+   {
+    "coin": "kamino",
+    "hash": "bc7b01525027f951b75a35eb812795d5fdc4b96f55f80a0639907b7c203f5e9b"
+   },
+   {
+    "coin": "melania-meme",
+    "hash": "7e96e0868a013b84149f8d93737f03fc00b42d6b0923adfbb009c8ca7a9e6ccc"
+   },
+   {
+    "coin": "meteora",
+    "hash": "2fcdb8405dfed6e7ca930bda0c337ea85004de7a0be072f1bff40c0f1eda5fb1"
+   },
+   {
+    "coin": "official-trump",
+    "hash": "64780ed5e0ecac2fbcc61dc82ea6cbd6eef6663a3a74e1dd48ea96a6d02e9072"
+   },
+   {
+    "coin": "pippin",
+    "hash": "8fffba8c186e5906db26b466489f579da93e5b9ab6b7d070b0bc1b034533a055"
+   },
+   {
+    "coin": "popcat",
+    "hash": "4fd10c2525d767e1f8db373c8d42728860dd31766d8526276f0efe3a0ac56319"
+   },
+   {
+    "coin": "pudgy-penguins",
+    "hash": "09c8aec39d58ff44807bd90b762666f61cc20f07849e452c51d7112321d0fa5d"
+   },
+   {
+    "coin": "pump-fun",
+    "hash": "d8706924347d32b7c7ad870ab718c79202a39142ea2f57f6e586aafaa09602c3"
+   },
+   {
+    "coin": "pyth-network",
+    "hash": "dcec86f627fe7f4e99c3091c499e5e7e7a46835e07fd102590871e397d6cc953"
+   },
+   {
+    "coin": "raydium",
+    "hash": "b8543592b28c40df222dcc30678116cc4f6a0ac0d29e22569cb2c9c57b9ff9d2"
+   },
+   {
+    "coin": "solana",
+    "hash": "7edcdfea36b51c360d7e77f9631d7d84d25e1618d08f8fb6bf3aec282a4947e9"
+   },
+   {
+    "coin": "soon-2",
+    "hash": "c9d0c98010cb14230f336f27e842c9594532a5c2ab1611d9dbccbf41bdcd9643"
+   },
+   {
+    "coin": "stonk-3",
+    "hash": "1840242831551a09e870de407edd9031a60ea5051e7a6551b854e4b7426a2546"
+   },
+   {
+    "coin": "swarms",
+    "hash": "5187571a30c6f86455131e1dced4091696120f6df9d30596d0b581f45056ea45"
+   },
+   {
+    "coin": "useless-3",
+    "hash": "6456c2f5755bb3383ef1afd74ba16b59e5420873c91b5c7517aff7ec230577a3"
+   },
+   {
+    "coin": "wormhole",
+    "hash": "454d26edbc115d9f0b1b9af9286eb121a61b86db9e3c2e1a0e769ce1724e8ed1"
+   }
+  ]
+ },
+ "callsToday": {
+  "coingecko": 172,
+  "jupiter": 465,
+  "hyperliquid": 72,
+  "solana-mainnet": 35
+ }
+}
