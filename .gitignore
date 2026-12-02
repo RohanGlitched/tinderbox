@@ -11,3 +11,10 @@ spikes/__pycache__/
 spikes/raw/
 probe.tmp.mjs
 worker/*.log
+
+# infra: secrets, keypairs, local deploy links
+.env*
+!.env.example
+*keypair*.json
+.keys/
+.vercel
