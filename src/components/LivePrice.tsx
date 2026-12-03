@@ -11,12 +11,13 @@ const POLL_MS = 20_000;
 export function LivePrice({ coin, symbol, price, at }: { coin: string; symbol: string; price: number | null; at: number }) {
   const [p, setP] = useState<{ v: number | null; at: number; live: boolean; src?: string }>({ v: price, at, live: false });
   const [flash, setFlash] = useState<"up" | "down" | null>(null);
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState<number | null>(null);
   const last = useRef<number | null>(price);
   const dead = useRef(false);
 
   useEffect(() => {
     let stop = false;
+    setNow(Date.now());
     let timer: ReturnType<typeof setTimeout> | null = null;
     const tick = async () => {
       if (stop || dead.current) return;
@@ -48,12 +49,12 @@ export function LivePrice({ coin, symbol, price, at }: { coin: string; symbol: s
   }, [coin, symbol]);
 
   if (p.v == null) return null;
-  const age = Math.max(0, Math.round((now - p.at) / 1000));
-  const ago = age < 90 ? `${age}s ago` : age < 5400 ? `${Math.round(age / 60)} min ago` : `${Math.round(age / 3600)} h ago`;
+  const age = now == null ? 0 : Math.max(0, Math.round((now - p.at) / 1000));
+  const ago = now == null ? "" : age < 90 ? `${age}s ago` : age < 5400 ? `${Math.round(age / 60)} min ago` : `${Math.round(age / 3600)} h ago`;
   return (
     <span className={`lp${flash ? ` lp-${flash}` : ""}`} title={p.live ? "Live price, refreshed about every 20 seconds while this tab is open" : "The price used in the latest rating"}>
       <span className="lp-v num">${fmtPx(p.v)}</span>
-      <span className="lp-a">{p.live ? `live, ${p.src === "hyperliquid" ? "Hyperliquid" : p.src === "jupiter" ? "Jupiter" : p.src}` : "at rating"} · {ago}</span>
+      <span className="lp-a">{p.live ? `live, ${p.src === "hyperliquid" ? "Hyperliquid" : p.src === "jupiter" ? "Jupiter" : p.src}` : "at rating"}{ago ? ` · ${ago}` : ""}</span>
     </span>
   );
 }
