@@ -30,6 +30,8 @@ const config: NextConfig = {
         ],
       },
       { source: "/actions.json", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }] },
+      // a backstop for Actions responses the route code does not build itself (a platform error, a 404): browsers and Blink clients still get CORS
+      { source: "/api/actions/:path*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }, { key: "Access-Control-Allow-Methods", value: "GET,POST,PUT,OPTIONS" }, { key: "Access-Control-Allow-Headers", value: "Content-Type, Authorization, Content-Encoding, Accept-Encoding, X-Action-Version, X-Blockchain-Ids" }, { key: "Access-Control-Expose-Headers", value: "X-Action-Version, X-Blockchain-Ids" }] },
     ];
   },
 };

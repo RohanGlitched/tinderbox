@@ -22,8 +22,10 @@ export function rpcFor(c = cluster()) {
 export function blockchainId(c = cluster()) {
   return c === "mainnet-beta" ? "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp" : "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1";
 }
+/** Tinderbox's devnet test-USDC: 6 decimals, no value, minted by the /faucet so anyone can try the paid Fire Watch Blink. Circle's devnet USDC needs a human faucet, so it cannot be used for a judge-run flow. */
+export const TEST_USDC_DEVNET = "7njmtyKbJoyEmVwkkco5io7TfxFtPamWEBAk6u9uPUj9";
 export function usdcMint(c = cluster()) {
-  return new PublicKey(c === "mainnet-beta" ? "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" : process.env.USDC_MINT_DEVNET || "Gh9ZwEmdLJ8DscKNTkTqPbNwLNNBjuSzaG9Vp2KGtKJr");
+  return new PublicKey(c === "mainnet-beta" ? "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" : process.env.USDC_MINT_DEVNET || TEST_USDC_DEVNET);
 }
 
 export const ACTION_HEADERS: Record<string, string> = {
