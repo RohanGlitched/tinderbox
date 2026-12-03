@@ -4,6 +4,7 @@ import { bookSpark, dexCurve, fuelBands, fuelMap, ladderImpacts, rateSide, sugge
 import { classOf } from "./model/model";
 import { STALE_BY_SOURCE, STALE_MS, paramsFor, type ScenarioId, type Side, CLASS_INDEX, type Params } from "./model/params";
 import { MODEL_VERSION } from "./model/params";
+import { cannotRate, gateMarket } from "./gate";
 import { cpmmImpact, reserveSummary } from "./model/poolmath";
 import type { BookSummary, CalEntry, MarketFile, SideSummary, Slat } from "./types";
 
@@ -126,6 +127,8 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
     sentence: sentenceFor(s.symbol, venuesSorted, worstSum),
     unscannedShare: r4(unscannedShare(s)),
   };
+  slat.flags = gateMarket(s, c, worstSum, now, slat.unscannedShare ?? 0);
+  slat.cannotRate = cannotRate(slat.flags);
 
   // "without this source" ablations (PLAYBOOK N1): does each source change the class?
   const C = PS.central;
@@ -137,6 +140,7 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
   };
   const ablations = [
     ab("All sources (the rating)", (i) => i),
+    ab("Oracle-venue spot only (Hyperliquid’s reference set)", (i) => ({ ...i, cex: { up: s.depth.oracleUp ?? i.cex.up, down: s.depth.oracleDown ?? i.cex.down } })),
     ab("Without Solana spot (Jupiter)", (i) => ({ ...i, dex: { up: [[0, 0]], down: [[0, 0]] } })),
     ab("Solana spot only (no CEX depth)", (i) => ({ ...i, cex: { up: 0, down: 0 } })),
     ab("Only the ten venues we scan (no long-tail venues)", (i) => ({ ...i, oi: Math.min(i.oi, i.venues.reduce((a, v) => a + v.oi, 0)) })),

@@ -4,12 +4,14 @@
 import { log } from "./env";
 import { refreshDepth, refreshUnderlyings } from "./pipeline";
 import { flushLedger } from "../src/lib/sources/http";
+import { syncLedger } from "./ledger";
 
 async function main() {
   const limit = Number(process.argv[process.argv.indexOf("--limit") + 1]) || 999;
   await refreshDepth({ limit });
   await refreshUnderlyings();
   await flushLedger();
+  await syncLedger();
   log("scan done");
 }
 

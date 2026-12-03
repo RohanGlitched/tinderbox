@@ -5,6 +5,7 @@
 import { log } from "./env";
 import { jupQuote, jupMode, USDC_MINT } from "../src/lib/sources/jup";
 import { flushLedger } from "../src/lib/sources/http";
+import { syncLedger } from "./ledger";
 import { getStore } from "../src/lib/store";
 
 export const RUNGS = [100, 1_000, 10_000, 25_000, 50_000, 100_000, 250_000, 1_000_000];
@@ -58,6 +59,7 @@ export async function runLadders(opts: { only?: Set<string> | null; between?: ()
     await flushLedger();
     if (opts.between) await opts.between();
   }
+  await syncLedger();
   log("ladders done");
 }
 

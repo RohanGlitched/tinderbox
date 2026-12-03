@@ -9,7 +9,7 @@
 import { log } from "./env";
 import folds from "../data/symbol-folds.json";
 import oracle from "../data/oracle-venues.json";
-import { cgApi, cg, HOUR, type DxTicker, type Underlying } from "../src/lib/sources/cg";
+import { cgApi, cg, HOUR, type DxTicker, type SpotTicker, type Underlying } from "../src/lib/sources/cg";
 import { hlApi, type HlLevel } from "../src/lib/sources/hl";
 import { solanaApi } from "../src/lib/sources/solana";
 import { getStore } from "../src/lib/store";
@@ -299,10 +299,9 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
     const h = hl.byName.get(sym);
     if (hlRow && h) hlRow.maxLev = h.maxLev;
 
-    const depth = await cgApi.depthTickers(m.id, venueNames);
-    const dv = depth.data.tickers
-      .filter((t) => !t.is_anomaly && !t.is_stale && venueNames.includes(t.market.identifier))
-      .map((t) => ({ id: t.market.identifier, name: t.market.name, pair: `${t.base}/${t.target}`, up: t.cost_to_move_up_usd ?? 0, down: t.cost_to_move_down_usd ?? 0, volumeUsd: t.converted_volume?.usd ?? 0, spreadPct: t.bid_ask_spread_percentage, lastFetch: t.last_fetch_at }));
+    const depth = await cgApi.depthAll(m.id);
+    const dd = depthSet(depth.data.tickers, m.id, m.symbol, venueNames);
+    const dv = dd.venues;
     // days=14 returns hourly points: 7 d (Central), 3 d (Hot) and 14 d (Cautious) entry windows
     let chart: { prices: [number, number][]; total_volumes: [number, number][] } | null = null;
     let chartAt = 0;
@@ -342,7 +341,7 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
       coin: m.id, symbol: m.symbol, name: m.name, image: m.image, mint: m.mint, mintInfo,
       underlying: { oi: m.oi, oiCh1h: m.oiCh1h, oiCh24h: m.oiCh24h, funding: m.funding, volume: m.volume, price: m.price, parts: m.parts, at: und.fetchedAt },
       venues, venuesAt: Math.min(...Object.values(venueAt)),
-      depth: { venues: dv, up: dv.reduce((s, v) => s + v.up, 0), down: dv.reduce((s, v) => s + v.down, 0), at: depth.fetchedAt },
+      depth: { venues: dv, up: dd.up, down: dd.down, at: depth.fetchedAt, oracleUp: dd.oracleUp, oracleDown: dd.oracleDown, listed: dd.listed, usable: dd.usable, binanceSpot: dd.binanceSpot },
       pools: m.pools, poolsDropped: m.dropped, poolsAt: Date.now(),
       chart: chart ? { prices: chart.prices, vols: chart.total_volumes } : null, chartAt,
       hl: h ? { coin: h.name, maxLev: h.maxLev, oiApiUsd: h.oiApiUsd, oiCgUsd: hlRow?.oi ?? null, markPx: h.markPx, oraclePx: h.oraclePx, funding: h.funding, impactPxs: h.impactPxs, dayNtlVlm: h.dayNtlVlm, at: hl.at } : null,
@@ -365,6 +364,33 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
     if (gone.length || added.length) log(`universe changed: +[${added.join(",")}] -[${gone.join(",")}]`);
   }
   log(`depth job done in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+}
+
+/**
+ * The spot firebreak on centralised venues. Every USD-stable spot book Coingecko lists counts, except
+ * anomalies, stale books, books under $5k of daily volume and books with no measured cost. (Until
+ * Dec 3 only Hyperliquid's oracle venue set counted; for tokens Binance lists only as a perp that left
+ * two or three small books, e.g. SOON at $1.9k against $64k across all books. That sum is now kept as
+ * oracleUp/oracleDown, an ablation.) Decentralised pairs are left out: the Solana leg comes from Jupiter.
+ */
+export function depthSet(tickers: SpotTicker[], coinId: string, symbol: string, oracleIds: string[]) {
+  const sym = symbol.toUpperCase();
+  const stable = /^(USDT|USDC|USD|FDUSD|TUSD)$/;
+  const mine = tickers.filter((t) => (t.coin_id === coinId || t.base.toUpperCase() === sym) && stable.test(t.target.toUpperCase()));
+  const seen = new Set<string>();
+  const venues: StoredInputs["depth"]["venues"] = [];
+  for (const t of mine) {
+    const up = t.cost_to_move_up_usd ?? 0, down = t.cost_to_move_down_usd ?? 0;
+    const vol = t.converted_volume?.usd ?? 0;
+    if (t.is_anomaly || t.is_stale || vol < 5_000 || (up <= 0 && down <= 0)) continue;
+    const key = t.market.identifier + "|" + t.target;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    venues.push({ id: t.market.identifier, name: t.market.name, pair: `${t.base}/${t.target}`, up, down, volumeUsd: vol, spreadPct: t.bid_ask_spread_percentage, lastFetch: t.last_fetch_at, oracleSet: oracleIds.includes(t.market.identifier) });
+  }
+  const sum = (vs: typeof venues, k: "up" | "down") => vs.reduce((a, v) => a + v[k], 0);
+  const orc = venues.filter((v) => v.oracleSet);
+  return { venues, up: sum(venues, "up"), down: sum(venues, "down"), oracleUp: sum(orc, "up"), oracleDown: sum(orc, "down"), listed: mine.length, usable: venues.length, binanceSpot: mine.some((t) => t.market.identifier === "binance") };
 }
 
 /**

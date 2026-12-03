@@ -37,7 +37,7 @@ async function main() {
       }
     }
   }
-  const leaves = markets.map(leafFor).sort((a, b) => a.coin.localeCompare(b.coin));
+  const leaves = markets.filter((m) => !m.slat.cannotRate).map(leafFor).sort((a, b) => a.coin.localeCompare(b.coin));
   const mk = await merkleRoot(leaves, nodeHash);
   const rootOk = mk.root === board.merkle.root;
   console.log(`board ${new Date(board.at).toISOString()}  markets ${markets.length}  model checks ${checks - bad.length}/${checks} match`);

@@ -1,6 +1,8 @@
 // Stored JSON shapes shared by the worker and the web app.
 import type { ClassId, Params, ScenarioId, Side } from "./model/params";
 import type { MarketInputs } from "./model/model";
+import type { Flag } from "./gate";
+export type { Flag } from "./gate";
 
 export type SideSummary = {
   side: Side;
@@ -39,6 +41,10 @@ export type Slat = {
   sentence: string;
   /** share of the aggregate OI that sits on venues Tinderbox does not scan (counted in the rating, flagged here) */
   unscannedShare?: number;
+  /** sanity-gate findings, each with a reason; empty means nothing was flagged */
+  flags?: Flag[];
+  /** true when a blocking flag applies: the market is shown as Cannot rate, not counted, not committed, not scored */
+  cannotRate?: boolean;
 };
 
 export type BookSummary = { levOi: number; q: number; moveQ: number; spark: number; k: number; cls: ClassId };
@@ -57,6 +63,8 @@ export type Board = {
   calibration: CalibrationSummary;
   merkle: { root: string; leaves: { coin: string; hash: string }[] };
   callsToday: Record<string, number>;
+  /** markets the gate refused to rate, with every reason */
+  unrated?: { coin: string; symbol: string; reasons: string[] }[];
 };
 
 export type Wind = {
@@ -96,7 +104,15 @@ export type MarketFile = {
   slat: Slat;
   underlying: { oi: number; oiCh1h: number | null; oiCh24h: number | null; funding: number | null; volume: number | null; price: number; parts: { id: string; oi: number; multiplier: number }[]; at: number };
   venues: { id: string; name: string; oi: number; maxLev: number | null; solana: boolean; funding: number | null; symbols: string[] }[];
-  depth: { venues: { id: string; name: string; pair: string; up: number; down: number; volumeUsd: number; spreadPct: number | null; lastFetch: string }[]; up: number; down: number; at: number };
+  depth: {
+    venues: { id: string; name: string; pair: string; up: number; down: number; volumeUsd: number; spreadPct: number | null; lastFetch: string; oracleSet?: boolean }[];
+    /** sum over every usable CEX spot book (what the rating uses) */
+    up: number; down: number; at: number;
+    /** the same sum over Hyperliquid's oracle venue set only (the old rule, kept as an ablation) */
+    oracleUp?: number; oracleDown?: number;
+    /** how many spot tickers Coingecko lists, how many were usable, and whether Binance lists spot */
+    listed?: number; usable?: number; binanceSpot?: boolean;
+  };
   pools: { address: string; name: string; dex: string; type: string; reserveUsd: number; vol24: number }[];
   ladder: { at: number; source: string; buy: { usd: number; impact: number; route: string[] }[]; sell: { usd: number; impact: number; route: string[] }[]; errors: string[] } | null;
   hl: { coin: string; maxLev: number; oiApiUsd: number; oiCgUsd: number | null; markPx: number; oraclePx: number; funding: number; at: number } | null;

@@ -5,6 +5,7 @@ import { log } from "./env";
 import { createHash } from "node:crypto";
 import { getStore } from "../src/lib/store";
 import { buildMarket, classRank, type StoredCurves, type StoredInputs } from "../src/lib/build";
+import { callsOn, syncLedger } from "./ledger";
 import { merkleRoot } from "../src/lib/model/merkle";
 import { leafFor } from "../src/lib/leaf";
 import { CLASSES, CLASS_INDEX, DANGER_TODAY_MIN_LEV_OI, MODEL_VERSION, type ClassId } from "../src/lib/model/params";
@@ -108,27 +109,28 @@ export async function rateAll(opts: { now?: number; quiet?: boolean } = {}) {
   const calibration = summariseCal(logRows);
   await store.putJSON("calibration/summary.json", { at: now, ...calibration });
 
-  const slats = markets.map((m) => m.slat).sort(classRank);
+  const rated = markets.filter((m) => !m.slat.cannotRate);
+  const unrated = markets.filter((m) => m.slat.cannotRate).map((m) => ({ coin: m.coin, symbol: m.symbol, reasons: (m.slat.flags ?? []).filter((x) => x.severity === "block").map((x) => x.message) }));
+  const slats = rated.map((m) => m.slat).sort(classRank);
   const counts = Object.fromEntries(CLASSES.map((c) => [c.id, 0])) as Record<ClassId, number>;
   for (const s of slats) counts[s.worst.cls]++;
   const eligible = slats.filter((s) => s.worst.levOi >= DANGER_TODAY_MIN_LEV_OI && !s.stale.some((x) => x.startsWith("no Jupiter")));
   const top = eligible.sort(classRank)[0];
   const danger = top ? { cls: top.worst.cls, coin: top.coin, symbol: top.symbol, side: top.worst.side, sentence: top.sentence } : null;
 
-  const leaves = markets.map(leafFor).sort((a, b) => a.coin.localeCompare(b.coin));
+  const leaves = rated.map(leafFor).sort((a, b) => a.coin.localeCompare(b.coin));
   const mk = await merkleRoot(leaves, nodeHash);
 
-  // call ledger for today
+  // calls today (UTC), all sources and all hosts: the worker VM and any laptop run both upload a ledger
   const day = new Date(now).toISOString().slice(0, 10);
-  const lrows = (await store.getJSON<{ source: string }[]>(`ledger/${day}.jsonl`)) ?? [];
-  const callsToday: Record<string, number> = {};
-  for (const r of lrows) callsToday[r.source] = (callsToday[r.source] ?? 0) + 1;
+  await syncLedger();
+  const callsToday = await callsOn(day);
 
   const ladderTimes = markets.map((m) => m.ladder?.at ?? 0).filter(Boolean);
   const board: Board = {
     version: MODEL_VERSION, at: now, scanAt: uni.at,
     ladderAt: { min: Math.min(...ladderTimes), max: Math.max(...ladderTimes) },
-    danger, counts, slats: markets.map((m) => m.slat).sort(classRank),
+    danger, counts, slats: markets.map((m) => m.slat).sort(classRank), unrated,
     excluded: uni.excluded, folds: uni.folds, hlConvention: uni.hlConvention, calibration,
     merkle: { root: mk.root, leaves: leaves.map((l, i) => ({ coin: l.coin, hash: mk.leaves[i] })) },
     callsToday,

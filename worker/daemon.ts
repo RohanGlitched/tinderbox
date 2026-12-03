@@ -10,15 +10,14 @@
 // Last-run times live in the store, so a restart never re-runs a job that ran recently (that would
 // burn Coingecko credits). A hard daily cap on Coingecko calls is enforced in src/lib/sources/cg.ts
 // (CG_DAILY_CAP). Usage: npx tsx worker/daemon.ts
-import { promises as fs } from "node:fs";
-import path from "node:path";
-import { log, ROOT } from "./env";
+import { log } from "./env";
 import { refreshDepth, refreshUnderlyings, refreshVenues } from "./pipeline";
 import { runLadders } from "./ladders";
 import { rateAll } from "./rate";
+import { syncLedger } from "./ledger";
 import { commitBoard } from "./commit";
 import { getStore } from "../src/lib/store";
-import { BudgetExceeded, callsToday, flushLedger } from "../src/lib/sources/http";
+import { BudgetExceeded, callsToday } from "../src/lib/sources/http";
 import { cgApi } from "../src/lib/sources/cg";
 
 const MIN = 60_000;
@@ -59,18 +58,6 @@ async function loadState() {
 }
 async function saveState() {
   await getStore().putJSON("worker/state.json", state);
-}
-
-async function syncLedger() {
-  if (process.env.STORE !== "gcs") return;
-  await flushLedger();
-  try {
-    const day = new Date().toISOString().slice(0, 10);
-    const text = await fs.readFile(path.join(ROOT, "data", "store", "ledger", `${day}.jsonl`), "utf8");
-    await getStore().putText(`ledger/${day}.jsonl`, text);
-  } catch {
-    /* no ledger yet */
-  }
 }
 
 async function runJob(j: Job) {

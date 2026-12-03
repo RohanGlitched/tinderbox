@@ -62,6 +62,8 @@ export const cgApi = {
       `/coins/${id}?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false`, 6 * 24 * HOUR),
   depthTickers: (id: string, exchanges: string[]) =>
     cg<{ tickers: SpotTicker[] }>(`/coins/${id}/tickers?depth=true&order=volume_desc&exchange_ids=${exchanges.join(",")}`, 110 * MIN),
+  /** every spot ticker Coingecko lists for the coin (page 1, by volume), with the +-2% cost to move */
+  depthAll: (id: string) => cg<{ tickers: SpotTicker[] }>(`/coins/${id}/tickers?depth=true&order=volume_desc`, 110 * MIN),
   solanaPools: (mint: string) => cg<{ data: GtPool[] }>(`/onchain/networks/solana/tokens/${mint}/pools?page=1&include=dex`, 110 * MIN),
   chart14: (id: string) => cg<{ prices: [number, number][]; total_volumes: [number, number][] }>(`/coins/${id}/market_chart?vs_currency=usd&days=14`, 4 * HOUR),
   chartRange: (id: string, from: number, to: number) =>

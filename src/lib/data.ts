@@ -38,15 +38,15 @@ export async function getCommits() {
 
 export async function getLedgerTotals() {
   const store = getStore();
-  const keys = await store.list("ledger");
-  const out: { day: string; bySource: Record<string, number> }[] = [];
-  for (const k of keys.filter((x) => x.endsWith(".jsonl"))) {
-    const rows = (await store.getJSON<{ source: string }[]>(k)) ?? [];
-    const by: Record<string, number> = {};
-    for (const r of rows) by[r.source] = (by[r.source] ?? 0) + 1;
-    out.push({ day: k.split("/").pop()!.replace(".jsonl", ""), bySource: by });
+  const keys = (await store.list("ledger")).filter((x) => x.endsWith(".jsonl"));
+  const byDay = new Map<string, Record<string, number>>();
+  for (const k of keys) {
+    const day = k.split("/").pop()!.slice(0, 10);
+    const by = byDay.get(day) ?? {};
+    for (const r of (await store.getJSON<{ source: string }[]>(k)) ?? []) by[r.source] = (by[r.source] ?? 0) + 1;
+    byDay.set(day, by);
   }
-  return out;
+  return [...byDay].sort().map(([day, bySource]) => ({ day, bySource }));
 }
 
 /** Forward test (Loop C): counts, base rates, groups, events. Written by worker/forward.ts. */
