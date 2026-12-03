@@ -48,7 +48,7 @@ export function buildScoreboard(f: ForwardResult | null, now: number): Scoreboar
     : null;
   const secondary = (f?.v2?.summaries ?? []).filter((s) => s !== prim && s.scored > 0).map((s) => ({ event: s.kind, horizonH: s.horizonH, scored: s.scored, events: s.events, auc: s.k }));
   let headline: string;
-  if (state === "waiting") headline = `No scored window yet. The first scored board is ${new Date(first).toISOString().slice(0, 16).replace("T", " ")} UTC; its first 24 h window closes a day later. This page fills in from then, whatever the result is.`;
+  if (state === "waiting") headline = `No scored window yet. The first scored board is the first one after 5 Dec 00:00 UTC (the 00:05 board); its first 24 h window closes a day later. This page fills in from then, whatever the result is.`;
   else if (state === "open") headline = `${scoredUnits.length} scored board${scoredUnits.length === 1 ? "" : "s"}, no window closed yet. The first 24 h window closes ${windows[0].nextCloseAt ? new Date(windows[0].nextCloseAt).toISOString().slice(0, 16).replace("T", " ") + " UTC" : "a day after the first scored board"}.`;
   else {
     const p = prim!;
