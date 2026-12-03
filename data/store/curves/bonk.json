@@ -2,9 +2,9 @@
  "coin": "bonk",
  "symbol": "BONK",
  "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
- "startedAt": 1796204225410,
- "at": 1796204261074,
- "source": "lite-api.jup.ag",
+ "startedAt": 1796289760129,
+ "at": 1796289775385,
+ "source": "api.jup.ag (keyless)",
  "rungs": [
   100,
   1000,
@@ -18,183 +18,180 @@
  "buy": [
   {
    "usd": 100,
-   "out": 4610180000000,
+   "out": 4845330000000,
    "route": [
-    "Phoenix",
     "Scorch"
    ],
    "priceImpactPct": 0
   },
   {
    "usd": 1000,
-   "out": 46063600000000,
+   "out": 48416250000000,
    "route": [
-    "Deriverse",
     "Scorch"
    ],
    "priceImpactPct": 0
   },
   {
    "usd": 10000,
-   "out": 458718334715992,
+   "out": 482124437463321,
    "route": [
-    "Scorch",
     "BisonFi",
-    "Whirlpool"
+    "Whirlpool",
+    "Scorch"
    ],
-   "priceImpactPct": 0.004082208059846538
+   "priceImpactPct": 0.002740268253288657
   },
   {
    "usd": 25000,
-   "out": 1144584478325900,
-   "route": [
-    "BisonFi",
-    "Whirlpool",
-    "Meteora DLMM",
-    "Scorch"
-   ],
-   "priceImpactPct": 0.00600262943572048
-  },
-  {
-   "usd": 50000,
-   "out": 2265177814124436,
-   "route": [
-    "BisonFi",
-    "Whirlpool",
-    "Meteora DLMM",
-    "Scorch"
-   ],
-   "priceImpactPct": 0.016420004929013965
-  },
-  {
-   "usd": 100000,
-   "out": 4356886995471270,
+   "out": 1202642674685450,
    "route": [
     "Scorch",
     "BisonFi",
     "Whirlpool",
+    "Whirlpool"
+   ],
+   "priceImpactPct": 0.004948085640066252
+  },
+  {
+   "usd": 50000,
+   "out": 2381309236193198,
+   "route": [
+    "Meteora DLMM",
+    "BisonFi",
+    "Whirlpool",
+    "Scorch"
+   ],
+   "priceImpactPct": 0.014866857781850889
+  },
+  {
+   "usd": 100000,
+   "out": 4566895620611449,
+   "route": [
+    "BisonFi",
+    "Whirlpool",
+    "Scorch",
     "Meteora DLMM"
    ],
-   "priceImpactPct": 0.05408156860592881
+   "priceImpactPct": 0.05535153424520364
   },
   {
    "usd": 250000,
-   "out": 8745743934995531,
+   "out": 9517669741217498,
    "route": [
     "BisonFi",
     "Whirlpool",
     "Meteora DLMM",
-    "Meteora DLMM"
+    "Scorch"
    ],
-   "priceImpactPct": 0.24048887263183677
+   "priceImpactPct": 0.21251958743929436
   },
   {
    "usd": 1000000,
-   "out": 10255852934028198,
+   "out": 9955136042821996,
    "route": [
     "Meteora DLMM",
-    "Whirlpool",
-    "Bonkswap",
+    "Raydium",
+    "Scorch",
     "Bonkswap"
    ],
-   "priceImpactPct": 0.7773318384603638
+   "priceImpactPct": 0.7940810394967385
   }
  ],
  "sell": [
   {
    "usd": 100,
-   "inAmount": 4610180000000,
-   "usdOut": 99.905,
+   "inAmount": 4845330000000,
+   "usdOut": 99.876912,
    "route": [
-    "Whirlpool",
-    "Phoenix"
-   ],
-   "priceImpactPct": 0.0018794367677315309
-  },
-  {
-   "usd": 1000,
-   "inAmount": 46101800000000,
-   "usdOut": 998.573819,
-   "route": [
-    "Scorch",
-    "Byreal",
-    "Deriverse",
-    "Whirlpool",
-    "Phoenix"
-   ],
-   "priceImpactPct": 0.0023551747667511043
-  },
-  {
-   "usd": 10000,
-   "inAmount": 461018000000000,
-   "usdOut": 9948.392023,
-   "route": [
-    "Meteora DLMM",
-    "Scorch",
     "Whirlpool",
     "BisonFi"
    ],
-   "priceImpactPct": 0.006086317076005532
+   "priceImpactPct": 0.0034648826105897557
+  },
+  {
+   "usd": 1000,
+   "inAmount": 48453300000000,
+   "usdOut": 998.177091,
+   "route": [
+    "Whirlpool",
+    "BisonFi",
+    "Scorch",
+    "Deriverse"
+   ],
+   "priceImpactPct": 0.004055587386297014
+  },
+  {
+   "usd": 10000,
+   "inAmount": 484533000000000,
+   "usdOut": 9961.579339,
+   "route": [
+    "Scorch",
+    "Whirlpool",
+    "BisonFi",
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.006070228124965587
   },
   {
    "usd": 25000,
-   "inAmount": 1152545000000000,
-   "usdOut": 24806.047878,
-   "route": [
-    "Whirlpool",
-    "BisonFi",
-    "Meteora DLMM",
-    "Scorch"
-   ],
-   "priceImpactPct": 0.00868118794630987
-  },
-  {
-   "usd": 50000,
-   "inAmount": 2305090000000000,
-   "usdOut": 49236.220026,
-   "route": [
-    "Whirlpool",
-    "BisonFi",
-    "Meteora DLMM",
-    "Scorch"
-   ],
-   "priceImpactPct": 0.01619170884782511
-  },
-  {
-   "usd": 100000,
-   "inAmount": 4610180000000000,
-   "usdOut": 93563.748652,
+   "inAmount": 1211332500000000,
+   "usdOut": 24819.741784,
    "route": [
     "Whirlpool",
     "BisonFi",
     "Scorch",
     "Meteora DLMM"
    ],
-   "priceImpactPct": 0.06523295628190141
+   "priceImpactPct": 0.00943095668423187
   },
   {
-   "usd": 250000,
-   "inAmount": 11525450000000000,
-   "usdOut": 120941.715488,
+   "usd": 50000,
+   "inAmount": 2422665000000000,
+   "usdOut": 49270.561324,
+   "route": [
+    "Meteora DLMM",
+    "Whirlpool",
+    "BisonFi",
+    "Scorch"
+   ],
+   "priceImpactPct": 0.016792897784936
+  },
+  {
+   "usd": 100000,
+   "inAmount": 4845330000000000,
+   "usdOut": 77945.864072,
    "route": [
     "Meteora DLMM",
     "Bonkswap",
     "Whirlpool",
     "BisonFi"
    ],
-   "priceImpactPct": 0.516683196311859
+   "priceImpactPct": 0.22228481790656948
+  },
+  {
+   "usd": 250000,
+   "inAmount": 12113325000000000,
+   "usdOut": 92818.332312,
+   "route": [
+    "Bonkswap",
+    "Bonkswap",
+    "BisonFi",
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.6295571185203315
   },
   {
    "usd": 1000000,
-   "inAmount": 46101800000000000,
-   "usdOut": 130083.014648,
+   "inAmount": 48453300000000000,
+   "usdOut": 109623.525671,
    "route": [
-    "Bonkswap",
     "Meteora DLMM",
+    "Bonkswap",
     "Bonkswap",
     "BisonFi"
    ],
-   "priceImpactPct": 0.8700380042566306
+   "priceImpactPct": 0.8906216753846063
   }
  ],
  "errors": []

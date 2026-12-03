@@ -9,30 +9,30 @@
   "freezeAuthority": null,
   "isInitialized": true,
   "mintAuthority": null,
-  "supply": "76722768878388901",
+  "supply": "76722768828943789",
   "program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
  },
  "underlying": {
-  "oi": 75370852.23,
-  "oiCh1h": 0.03025493348731994,
-  "oiCh24h": -5.1513715491225405,
-  "funding": 0.015187779675663855,
-  "volume": 422721361.04,
-  "price": 0.0044086733682494285,
+  "oi": 73980712.8,
+  "oiCh1h": -1.9781827409910178,
+  "oiCh24h": -0.7914391077972687,
+  "funding": 0.001028306211827503,
+  "volume": 188841257.59,
+  "price": 0.004005657914423261,
   "parts": [
    {
     "id": "pudgy-penguins",
-    "oi": 75370852.23,
+    "oi": 73980712.8,
     "multiplier": 1
    }
   ],
-  "at": 1796204876038
+  "at": 1796296765351
  },
  "venues": [
   {
    "id": "binance_futures",
    "name": "Binance",
-   "oi": 18666818.86274378,
+   "oi": 17006977.58940005,
    "maxLev": null,
    "solana": false,
    "funding": 0.005,
@@ -44,18 +44,29 @@
   {
    "id": "gate_futures",
    "name": "Gate",
-   "oi": 7961946.519599999,
+   "oi": 7194071.808,
    "maxLev": null,
    "solana": false,
-   "funding": 0.005,
+   "funding": -0.001,
    "symbols": [
     "PENGU_USDT"
    ]
   },
   {
+   "id": "okex_swap",
+   "name": "OKX",
+   "oi": 4441171.573500001,
+   "maxLev": null,
+   "solana": false,
+   "funding": 0.004,
+   "symbols": [
+    "PENGU-USDT-SWAP"
+   ]
+  },
+  {
    "id": "bybit",
    "name": "Bybit",
-   "oi": 4770133.98686,
+   "oi": 4347698.608870001,
    "maxLev": null,
    "solana": false,
    "funding": 0.005,
@@ -65,20 +76,9 @@
    ]
   },
   {
-   "id": "okex_swap",
-   "name": "OKX",
-   "oi": 4598510.3252,
-   "maxLev": null,
-   "solana": false,
-   "funding": 0.005,
-   "symbols": [
-    "PENGU-USDT-SWAP"
-   ]
-  },
-  {
    "id": "bitget_futures",
    "name": "Bitget",
-   "oi": 3198564.6172775,
+   "oi": 2917533.517652,
    "maxLev": null,
    "solana": false,
    "funding": 0.005,
@@ -90,10 +90,10 @@
   {
    "id": "mxc_futures",
    "name": "MEXC",
-   "oi": 2417229.16734,
+   "oi": 1882134.756085,
    "maxLev": null,
    "solana": false,
-   "funding": 0.001,
+   "funding": -0.003,
    "symbols": [
     "PENGU_USDT"
    ]
@@ -101,10 +101,10 @@
   {
    "id": "hyperliquid",
    "name": "Hyperliquid",
-   "oi": 1341488.997448,
+   "oi": 1146098.817091,
    "maxLev": 5,
    "solana": false,
-   "funding": 0.001,
+   "funding": -0.001,
    "symbols": [
     "PENGU-USD"
    ]
@@ -112,10 +112,10 @@
   {
    "id": "backpack-futures",
    "name": "Backpack",
-   "oi": 25828.592183999997,
+   "oi": 23783.88315,
    "maxLev": null,
    "solana": true,
-   "funding": 0.001,
+   "funding": -0.002,
    "symbols": [
     "PENGU_USDC_PERP"
    ]
@@ -123,7 +123,7 @@
   {
    "id": "pacifica",
    "name": "Pacifica",
-   "oi": 7603.952004,
+   "oi": 10872.974544,
    "maxLev": null,
    "solana": true,
    "funding": 0.001,
@@ -132,173 +132,975 @@
    ]
   }
  ],
- "venuesAt": 1796204878840,
+ "venuesAt": 1796296057526,
  "depth": {
   "venues": [
+   {
+    "id": "bullish_com",
+    "name": "Bullish",
+    "pair": "PENGU/USDC",
+    "up": 591.3883528969213,
+    "down": 71.42424243711727,
+    "volumeUsd": 8012345,
+    "spreadPct": 2.439024,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bullish_com",
+    "name": "Bullish",
+    "pair": "PENGU/USDT",
+    "up": 524.3312759002831,
+    "down": 43727.03839307535,
+    "volumeUsd": 7689665,
+    "spreadPct": 0.014979,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "hotcoin_global",
+    "name": "Hotcoin",
+    "pair": "PENGU/USDT",
+    "up": 416130.1355965726,
+    "down": 296218.7324954062,
+    "volumeUsd": 5336746,
+    "spreadPct": 0.074664,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
    {
     "id": "binance",
     "name": "Binance",
     "pair": "PENGU/USDT",
-    "up": 227463.70513861702,
-    "down": 270676.38924126,
-    "volumeUsd": 1378472,
-    "spreadPct": 0.022502,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "up": 179708.38656010816,
+    "down": 225386.87151210106,
+    "volumeUsd": 3541346,
+    "spreadPct": 0.024925,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "btcc",
+    "name": "BTCC",
+    "pair": "PENGU/USDT",
+    "up": 2716237.6866875677,
+    "down": 1661669.5485881637,
+    "volumeUsd": 1767211,
+    "spreadPct": 0.024944,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 3,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "bitdelta",
+    "name": "BitDelta",
+    "pair": "PENGU/USDT",
+    "up": 35865.883180542834,
+    "down": 2551.1699556231492,
+    "volumeUsd": 1728241,
+    "spreadPct": -7.562189,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
    },
    {
     "id": "okex",
     "name": "OKX",
     "pair": "PENGU/USDT",
-    "up": 119276.69436081994,
-    "down": 240928.46861001765,
-    "volumeUsd": 593389,
-    "spreadPct": 0.089787,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "up": 99295.9044828353,
+    "down": 199957.95152825536,
+    "volumeUsd": 1658691,
+    "spreadPct": 0.024925,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "gdax",
+    "name": "Coinbase Exchange",
+    "pair": "PENGU/USD",
+    "up": 157770.101644,
+    "down": 126416.354522,
+    "volumeUsd": 1257882,
+    "spreadPct": 0.074888,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
    },
    {
     "id": "bybit_spot",
     "name": "Bybit",
     "pair": "PENGU/USDT",
-    "up": 97724.21644836865,
-    "down": 160120.00026044893,
-    "volumeUsd": 453733,
-    "spreadPct": 0.045015,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "up": 94398.90229765444,
+    "down": 131759.12899915737,
+    "volumeUsd": 1142974,
+    "spreadPct": 0.07472,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": true,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
    },
    {
-    "id": "binance",
-    "name": "Binance",
-    "pair": "PENGU/TRY",
-    "up": 21311.30406532394,
-    "down": 21426.968594044345,
-    "volumeUsd": 299718,
-    "spreadPct": 0.088652,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "id": "orangex",
+    "name": "OrangeX",
+    "pair": "PENGU/USDT",
+    "up": 22583.87942576405,
+    "down": 23053.144642875504,
+    "volumeUsd": 835709,
+    "spreadPct": 0.049776,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 4,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "deepcoin",
+    "name": "Deepcoin",
+    "pair": "PENGU/USDT",
+    "up": 91423.14290857398,
+    "down": 181956.7045057054,
+    "volumeUsd": 835624,
+    "spreadPct": 0.024882,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bitvenus_spot",
+    "name": "BVOX",
+    "pair": "PENGU/USDT",
+    "up": 64572.801225335796,
+    "down": 232063.27455479835,
+    "volumeUsd": 832783,
+    "spreadPct": 0.099527,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 5,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "aivora-exchange",
+    "name": "Aivora Exchange",
+    "pair": "PENGU/USDT",
+    "up": 706520.0555384217,
+    "down": 660932.7333611724,
+    "volumeUsd": 829708,
+    "spreadPct": 0.049776,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "ourbit",
+    "name": "Ourbit",
+    "pair": "PENGU/USDT",
+    "up": 171147.06590060255,
+    "down": 209335.17542421212,
+    "volumeUsd": 827722,
+    "spreadPct": 0.024907,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "whitebit",
+    "name": "WhiteBIT",
+    "pair": "PENGU/USDT",
+    "up": 90035.2946399315,
+    "down": 162610.29643778948,
+    "volumeUsd": 784409,
+    "spreadPct": 0.248818,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
    },
    {
     "id": "binance",
     "name": "Binance",
     "pair": "PENGU/USDC",
-    "up": 53125.46193205441,
-    "down": 77280.28695719595,
-    "volumeUsd": 275669,
-    "spreadPct": 0.09007,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "up": 40219.039497535756,
+    "down": 64688.27386230491,
+    "volumeUsd": 770913,
+    "spreadPct": 0.12475,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "xt",
+    "name": "XT.COM",
+    "pair": "PENGU/USDT",
+    "up": 142733.21427782366,
+    "down": 96249.34085562632,
+    "volumeUsd": 684788,
+    "spreadPct": 0.049875,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
    },
    {
     "id": "kraken",
     "name": "Kraken",
     "pair": "PENGU/USD",
-    "up": 95582.495601602,
-    "down": 146039.289822057,
-    "volumeUsd": 246611,
-    "spreadPct": 0.045055,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "up": 76359.152796536,
+    "down": 120100.60679139,
+    "volumeUsd": 576450,
+    "spreadPct": 0.04995,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
    },
    {
-    "id": "kucoin",
-    "name": "KuCoin",
+    "id": "toobit",
+    "name": "Toobit",
     "pair": "PENGU/USDT",
-    "up": 35926.27839336729,
-    "down": 65265.44114557282,
-    "volumeUsd": 163092,
-    "spreadPct": 0.045005,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "up": 300026.5741587154,
+    "down": 322463.5855942185,
+    "volumeUsd": 512482,
+    "spreadPct": 0.024907,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "blofin_spot",
+    "name": "BloFin",
+    "pair": "PENGU/USDT",
+    "up": 144436.15960081975,
+    "down": 248451.72751581875,
+    "volumeUsd": 491520,
+    "spreadPct": 0.099478,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "phemex",
+    "name": "Phemex",
+    "pair": "PENGU/USDT",
+    "up": 107361.47003803847,
+    "down": 92824.65379951058,
+    "volumeUsd": 477885,
+    "spreadPct": 0.174129,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "coinstore",
+    "name": "Coinstore",
+    "pair": "PENGU/USDT",
+    "up": 108203.62249214914,
+    "down": 111222.53541265569,
+    "volumeUsd": 413496,
+    "spreadPct": 0.645802,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "lbank",
+    "name": "LBank",
+    "pair": "PENGU/USDT",
+    "up": 148739.37876770945,
+    "down": 186598.69628519515,
+    "volumeUsd": 404269,
+    "spreadPct": 0.049838,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "hibt",
+    "name": "Hibt",
+    "pair": "PENGU/USDT",
+    "up": 67078.45339940133,
+    "down": 61739.35475540281,
+    "volumeUsd": 398044,
+    "spreadPct": 0.049788,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "biconomy",
+    "name": "Biconomy.com",
+    "pair": "PENGU/USDT",
+    "up": 20145.750329724386,
+    "down": 20145.75032972443,
+    "volumeUsd": 360495,
+    "spreadPct": 0.099552,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bydfi",
+    "name": "BYDFi",
+    "pair": "PENGU/USDT",
+    "up": 15850.943827336556,
+    "down": 25683.64472939121,
+    "volumeUsd": 355829,
+    "spreadPct": 0.298211,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 5,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "coinw",
+    "name": "CoinW",
+    "pair": "PENGU/USDT",
+    "up": 30497.039550555102,
+    "down": 63640.30521264395,
+    "volumeUsd": 329864,
+    "spreadPct": 0.174173,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bigone",
+    "name": "BigONE",
+    "pair": "PENGU/USDT",
+    "up": 24.896902979469104,
+    "down": 196.47535046713506,
+    "volumeUsd": 293939,
+    "spreadPct": 0.645161,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 5,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "whitebit",
+    "name": "WhiteBIT",
+    "pair": "PENGU/USDC",
+    "up": 16374.750247908096,
+    "down": 30560.284683757985,
+    "volumeUsd": 284353,
+    "spreadPct": 0.522648,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
    },
    {
     "id": "gate",
     "name": "Gate",
     "pair": "PENGU/USDT",
-    "up": 239905.52799339427,
-    "down": 404813.28194003913,
-    "volumeUsd": 149668,
-    "spreadPct": 0.045005,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "up": 184048.18547563412,
+    "down": 213970.5498597812,
+    "volumeUsd": 254792,
+    "spreadPct": 0.049838,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
    },
    {
-    "id": "mxc",
-    "name": "MEXC",
+    "id": "biconomy",
+    "name": "Biconomy.com",
     "pair": "PENGU/USDC",
-    "up": 51324.08555436352,
-    "down": 42111.25392440513,
-    "volumeUsd": 55116,
-    "spreadPct": 0.404767,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "up": 1078.2175018747773,
+    "down": 1138.400500350397,
+    "volumeUsd": 239783,
+    "spreadPct": 0.348606,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
    },
    {
-    "id": "mxc",
-    "name": "MEXC",
+    "id": "bitget",
+    "name": "Bitget",
     "pair": "PENGU/USDT",
-    "up": 49418.34281302161,
-    "down": 38780.700694840445,
-    "volumeUsd": 44729,
-    "spreadPct": 0.067507,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "up": 32097.6376692229,
+    "down": 58902.59930082834,
+    "volumeUsd": 230966,
+    "spreadPct": 0.049801,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "bitstamp",
+    "name": "Bitstamp by Robinhood",
+    "pair": "PENGU/USD",
+    "up": 41822.0389525,
+    "down": 88153.1968772,
+    "volumeUsd": 205632,
+    "spreadPct": 0.049901,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "kcex",
+    "name": "KCEX",
+    "pair": "PENGU/USDT",
+    "up": 754845.7454413986,
+    "down": 212964.7771077121,
+    "volumeUsd": 203817,
+    "spreadPct": 0.049249,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "tapbit",
+    "name": "Tapbit",
+    "pair": "PENGU/USDT",
+    "up": 2418.0864185927153,
+    "down": 2037.400478441696,
+    "volumeUsd": 197843,
+    "spreadPct": 0.323142,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "bitunix",
+    "name": "Bitunix",
+    "pair": "PENGU/USDT",
+    "up": 207556.1899085612,
+    "down": 294397.79938087304,
+    "volumeUsd": 176902,
+    "spreadPct": 0.0249,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bitkan",
+    "name": "BitKan",
+    "pair": "PENGU/USDT",
+    "up": 64604.72750681821,
+    "down": 93561.85298962906,
+    "volumeUsd": 166304,
+    "spreadPct": 0.0249,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "bitrue",
+    "name": "Bitrue",
+    "pair": "PENGU/USDT",
+    "up": 81872.2344409689,
+    "down": 44655.84471109276,
+    "volumeUsd": 147707,
+    "spreadPct": 0.422675,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bigone",
+    "name": "BigONE",
+    "pair": "PENGU/USDC",
+    "up": 3072.728742539151,
+    "down": 2035.2587184482736,
+    "volumeUsd": 135088,
+    "spreadPct": 0.323786,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 5,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "kucoin",
+    "name": "KuCoin",
+    "pair": "PENGU/USDT",
+    "up": 34643.27485961882,
+    "down": 61847.76250643255,
+    "volumeUsd": 131952,
+    "spreadPct": 0.074776,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": true,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "bitbaby-exchange",
+    "name": "Bitbaby",
+    "pair": "PENGU/USDT",
+    "up": 874627.7152758009,
+    "down": 529522.702807692,
+    "volumeUsd": 114392,
+    "spreadPct": 0.049764,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "digifinex",
+    "name": "DigiFinex",
+    "pair": "PENGU/USDT",
+    "up": 160526.82099156358,
+    "down": 226343.56389667554,
+    "volumeUsd": 103053,
+    "spreadPct": 0.074664,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
    },
    {
     "id": "okex",
     "name": "OKX",
     "pair": "PENGU/USDC",
-    "up": 17233.631012125756,
-    "down": 16869.396259669917,
-    "volumeUsd": 25590,
-    "spreadPct": 0.179695,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "up": 16567.838858234412,
+    "down": 19393.97668756368,
+    "volumeUsd": 99422,
+    "spreadPct": 0.299177,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
    },
    {
-    "id": "kraken",
-    "name": "Kraken",
-    "pair": "PENGU/EUR",
-    "up": 27495.180303972793,
-    "down": 28689.220741966838,
-    "volumeUsd": 12310.31,
-    "spreadPct": 0.073368,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "id": "cointr",
+    "name": "CoinTR",
+    "pair": "PENGU/USDT",
+    "up": 76773.38809404272,
+    "down": 104888.47920922367,
+    "volumeUsd": 99178,
+    "spreadPct": 1.065147,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bingx",
+    "name": "BingX",
+    "pair": "PENGU/USDT",
+    "up": 142509.6441613338,
+    "down": 189907.92899312,
+    "volumeUsd": 97330,
+    "spreadPct": 0.049826,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "bitrue",
+    "name": "Bitrue",
+    "pair": "PENGU/USDC",
+    "up": 5218.055798277468,
+    "down": 4517.719353063612,
+    "volumeUsd": 81141,
+    "spreadPct": 0.373506,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "mxc",
+    "name": "MEXC",
+    "pair": "PENGU/USDC",
+    "up": 37202.99568902707,
+    "down": 50259.076461032084,
+    "volumeUsd": 49742,
+    "spreadPct": 0.379507,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": true,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "mxc",
+    "name": "MEXC",
+    "pair": "PENGU/USDT",
+    "up": 27334.413528912522,
+    "down": 33922.885347364296,
+    "volumeUsd": 40240,
+    "spreadPct": 0.074757,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": true,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "weex",
+    "name": "WEEX",
+    "pair": "PENGU/USDT",
+    "up": 1172358.9187416036,
+    "down": 896923.1254732475,
+    "volumeUsd": 38973,
+    "spreadPct": 0.049801,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
    },
    {
     "id": "hyperliquid-spot",
     "name": "Hyperliquid",
     "pair": "HPENGU/USDC",
-    "up": 15076.563392823102,
-    "down": 14564.515782940614,
-    "volumeUsd": 5212.67,
-    "spreadPct": 0.045065,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "up": 15436.643149859929,
+    "down": 5439.737234524514,
+    "volumeUsd": 34145,
+    "spreadPct": 0.224327,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": true,
+    "trust": 2,
+    "weight": 0.1,
+    "dupOf": null
    },
    {
-    "id": "kraken",
-    "name": "Kraken",
+    "id": "btcturk",
+    "name": "BtcTurk | Kripto",
     "pair": "PENGU/USDT",
-    "up": 12538.348778140622,
-    "down": 22595.20862787769,
-    "volumeUsd": 5094.01,
-    "spreadPct": 0.089989,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "up": 3994.0895897661003,
+    "down": 14448.214861305856,
+    "volumeUsd": 30389,
+    "spreadPct": 0.54046,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bittime",
+    "name": "Bittime",
+    "pair": "PENGU/USDT",
+    "up": 4035.9160057567096,
+    "down": 2764.9727167432843,
+    "volumeUsd": 27858,
+    "spreadPct": 0.372949,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "toko_crypto",
+    "name": "TokoCrypto",
+    "pair": "PENGU/USDT",
+    "up": 178321.95444308917,
+    "down": 222634.6131607089,
+    "volumeUsd": 25713,
+    "spreadPct": 0.024907,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 4,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "bybit-eu",
+    "name": "Bybit EU",
+    "pair": "PENGU/USDC",
+    "up": 75652.9564488381,
+    "down": 247383.68141868932,
+    "volumeUsd": 19472.56,
+    "spreadPct": 0.074794,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "paribu",
+    "name": "Paribu",
+    "pair": "PENGU/USDT",
+    "up": 30995.21697490563,
+    "down": 25299.478268586954,
+    "volumeUsd": 19379.74,
+    "spreadPct": 0.941176,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "levex",
+    "name": "LeveX",
+    "pair": "PENGU/USDT",
+    "up": 105090.12538766595,
+    "down": 96373.6587660372,
+    "volumeUsd": 18771.91,
+    "spreadPct": 0.049788,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "binance_us",
+    "name": "Binance US",
+    "pair": "PENGU/USDT",
+    "up": 37242.47829643375,
+    "down": 38197.025288349054,
+    "volumeUsd": 18367.47,
+    "spreadPct": 0.074664,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
    },
    {
     "id": "kraken",
     "name": "Kraken",
     "pair": "PENGU/USDC",
-    "up": 9669.368229178266,
-    "down": 15111.668665740724,
-    "volumeUsd": 4156.24,
-    "spreadPct": 0.09007,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "up": 5305.162926002398,
+    "down": 17305.107208602465,
+    "volumeUsd": 14967.39,
+    "spreadPct": 0.398307,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
    },
    {
-    "id": "okex",
-    "name": "OKX",
-    "pair": "PENGU/EUR",
-    "up": 6963.912974023719,
-    "down": 7024.7656378958345,
-    "volumeUsd": 889.38,
-    "spreadPct": 0.219566,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "id": "byte-exchange",
+    "name": "Byte Exchange",
+    "pair": "PENGU/USDC",
+    "up": 10473.065327730634,
+    "down": 12336.100701688594,
+    "volumeUsd": 14043.38,
+    "spreadPct": 0.149626,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "crypto_com",
+    "name": "Crypto.com Exchange",
+    "pair": "PENGU/USD",
+    "up": 2708.2753399999997,
+    "down": 8396.58552,
+    "volumeUsd": 12884.38,
+    "spreadPct": 0.074832,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "pointpay",
+    "name": "PointPay",
+    "pair": "PENGU/USDT",
+    "up": 58592.05926825467,
+    "down": 83365.10416444228,
+    "volumeUsd": 11302,
+    "spreadPct": 0.298211,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 4,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "kanga",
+    "name": "Kanga Global",
+    "pair": "PENGU/USDT",
+    "up": 2042.1811199520348,
+    "down": 1735.0013996358393,
+    "volumeUsd": 9684.91,
+    "spreadPct": 2.900688,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 4,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "bitazza",
+    "name": "Bitazza",
+    "pair": "PENGU/USDT",
+    "up": 40571.559838380446,
+    "down": 32718.908868323047,
+    "volumeUsd": 9424.48,
+    "spreadPct": 0.0249,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "byte-exchange",
+    "name": "Byte Exchange",
+    "pair": "PENGU/USDT",
+    "up": 31746.979269757536,
+    "down": 34735.50643151824,
+    "volumeUsd": 9341.19,
+    "spreadPct": 0.074701,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "btse",
+    "name": "BTSE",
+    "pair": "PENGU/USDT",
+    "up": 20583.793613971207,
+    "down": 20418.052803851402,
+    "volumeUsd": 9314.17,
+    "spreadPct": 0.149254,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "kanga",
+    "name": "Kanga Global",
+    "pair": "PENGU/USDC",
+    "up": 845.0637024426914,
+    "down": 1023.7587662509856,
+    "volumeUsd": 8045.87,
+    "spreadPct": 3.449963,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 4,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "pionex",
+    "name": "Pionex",
+    "pair": "PENGU/USDT",
+    "up": 115857.84951646908,
+    "down": 244861.43954809685,
+    "volumeUsd": 6592.63,
+    "spreadPct": 0.024894,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "xbo_com",
+    "name": "XBO.com",
+    "pair": "PENGU/USDT",
+    "up": 77101.29909699482,
+    "down": 186393.05796849055,
+    "volumeUsd": 6034.2,
+    "spreadPct": 0.074664,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
    }
   ],
-  "up": 1080035.1169911972,
-  "down": 1572296.856905973,
-  "at": 1796203776657
+  "up": 5075426.7427133,
+  "down": 5528864.687281011,
+  "at": 1796296781168,
+  "oracleUp": 810519.9001219589,
+  "oracleDown": 1144031.9279985093,
+  "rawUp": 10802630.932976736,
+  "rawDown": 10027449.690096494,
+  "liquidUp": 1590962.7328747446,
+  "liquidDown": 2081233.8618470184,
+  "listed": 74,
+  "usable": 68,
+  "duplicates": 0,
+  "binanceSpot": true
  },
  "pools": [
   {
@@ -306,181 +1108,86 @@
    "name": "PENGU / SOL",
    "dex": "orca",
    "type": "clmm",
-   "reserveUsd": 2368491.4142,
-   "vol24": 58210.3219226898
+   "reserveUsd": 2122146.5635,
+   "vol24": 281424.148131106
   },
   {
    "address": "DdMA1cHcHEqYfttc1z1sJEY978CcU1pyjNuTWTNmdvzU",
    "name": "PENGU / USDC",
    "dex": "meteora",
    "type": "dlmm",
-   "reserveUsd": 1804128.0259,
-   "vol24": 994.1726024346
+   "reserveUsd": 1633490.8549,
+   "vol24": 2258.0592839868
   },
   {
    "address": "9qKxzRejsV6Bp2zkefXWCbGvg61c3hHei7ShXJ4FythA",
    "name": "PENGU / SOL",
    "dex": "pumpswap",
    "type": "cpmm",
-   "reserveUsd": 917869.4552,
-   "vol24": 10416.9251006998
+   "reserveUsd": 823133.374,
+   "vol24": 31216.0876214765
   },
   {
    "address": "2866MvCKPGz9LdnPcmPueoV3mA2Ac1ceEQ8Xqb9VNefu",
    "name": "PENGU / USDC",
    "dex": "humidifi",
    "type": "other",
-   "reserveUsd": 240658.4397,
-   "vol24": 183428.094875836
+   "reserveUsd": 229996.6871,
+   "vol24": 283437.266168346
   },
   {
    "address": "A3N64gxHQL8b2cQ75JM3nVqoRFYWmntaEUFfDmhYe1Nv",
    "name": "PENGU / SOL",
    "dex": "meteora",
    "type": "dlmm",
-   "reserveUsd": 43001.8302,
-   "vol24": 4050.8695217436
+   "reserveUsd": 38617.1374,
+   "vol24": 9023.517165926
   },
   {
    "address": "ByKfqBGyHQj1hmEUouXfueLJEU1SHdJz3uMtd1yXGunS",
    "name": "PENGU / POLLY",
    "dex": "raydium",
    "type": "cpmm",
-   "reserveUsd": 41776.795,
-   "vol24": 1674.9091409074
+   "reserveUsd": 33615.9003,
+   "vol24": 13945.3943907174
   },
   {
    "address": "C3bBWcHHWpfpmevH8MAnKTRED1tVcAwDGC9TY89UZEtd",
    "name": "PENGU / Coinomi",
    "dex": "orca",
    "type": "clmm",
-   "reserveUsd": 26230.742,
-   "vol24": 63.1061500415
+   "reserveUsd": 23462.5842,
+   "vol24": 173.6726822962
   },
   {
    "address": "D4J77RpC5k8Nkh6h8bUw2CJBJrykSRqMuNz49f2Fbx3a",
    "name": "PENGU / USDC",
    "dex": "zerofi",
    "type": "other",
-   "reserveUsd": 22590.1889,
-   "vol24": 182751.891099434
+   "reserveUsd": 21637.9294,
+   "vol24": 329566.217392439
+  },
+  {
+   "address": "4r2AGQRjuLpGL9o1vuW1mkcVHvE4DTi7YZJhqGHj2qeR",
+   "name": "PENGU / SOL",
+   "dex": "raydium-clmm",
+   "type": "clmm",
+   "reserveUsd": 19271.8377,
+   "vol24": 62.1293409995
   },
   {
    "address": "9uX6G8ZaRVxGSVybyYwqjHdgA1hgQqsospqD4m1sG3u2",
    "name": "PENGU / USDC",
    "dex": "meteora",
    "type": "dlmm",
-   "reserveUsd": 20578.6935,
-   "vol24": 182.9485735756
-  },
-  {
-   "address": "B4Vwozy1FGtp8SELXSXydWSzavPUGnJ77DURV2k4MhUV",
-   "name": "PENGU / SOL",
-   "dex": "raydium-clmm",
-   "type": "clmm",
-   "reserveUsd": 14613.1126,
-   "vol24": 2120.4110745666
+   "reserveUsd": 18628.3379,
+   "vol24": 216.7963110259
   }
  ],
- "poolsAt": 1796204888406,
+ "poolsDropped": [],
+ "poolsAt": 1796296781836,
  "chart": {
   "prices": [
-   [
-    1794996000000,
-    0.004783325074680742
-   ],
-   [
-    1794999600000,
-    0.0047865296466504965
-   ],
-   [
-    1795003200000,
-    0.004784457465128521
-   ],
-   [
-    1795006800000,
-    0.004748139505944289
-   ],
-   [
-    1795010400000,
-    0.004783148460024799
-   ],
-   [
-    1795014000000,
-    0.004754065572788307
-   ],
-   [
-    1795017600000,
-    0.0047458267931064025
-   ],
-   [
-    1795021200000,
-    0.004704699860187728
-   ],
-   [
-    1795024800000,
-    0.00471950084408619
-   ],
-   [
-    1795028400000,
-    0.004739225130445124
-   ],
-   [
-    1795032000000,
-    0.00469433672813264
-   ],
-   [
-    1795035600000,
-    0.004695259989680966
-   ],
-   [
-    1795039200000,
-    0.004692421447239429
-   ],
-   [
-    1795042800000,
-    0.004634623463886995
-   ],
-   [
-    1795046400000,
-    0.004711026178002374
-   ],
-   [
-    1795050000000,
-    0.004723582884444322
-   ],
-   [
-    1795053600000,
-    0.0046903163843524855
-   ],
-   [
-    1795057200000,
-    0.004679608498000832
-   ],
-   [
-    1795060800000,
-    0.004764981483664071
-   ],
-   [
-    1795064400000,
-    0.0047381039967285335
-   ],
-   [
-    1795068000000,
-    0.004724367649098009
-   ],
-   [
-    1795071600000,
-    0.004738284366092781
-   ],
-   [
-    1795075200000,
-    0.004738592473405346
-   ],
-   [
-    1795078800000,
-    0.004783056523056912
-   ],
    [
     1795082400000,
     0.004788180386428399
@@ -1730,107 +2437,107 @@
     0.004445405544424552
    ],
    [
-    1796203680000,
-    0.004434657052854385
+    1796205600000,
+    0.004409688298647832
+   ],
+   [
+    1796209200000,
+    0.004402259893418212
+   ],
+   [
+    1796212800000,
+    0.004443871593197006
+   ],
+   [
+    1796216400000,
+    0.004462413831229257
+   ],
+   [
+    1796220000000,
+    0.004489450822886437
+   ],
+   [
+    1796223600000,
+    0.004504527786538517
+   ],
+   [
+    1796227200000,
+    0.004463809568844002
+   ],
+   [
+    1796230800000,
+    0.004480874928690796
+   ],
+   [
+    1796234400000,
+    0.0044904180396619486
+   ],
+   [
+    1796238000000,
+    0.004447220005548756
+   ],
+   [
+    1796241600000,
+    0.00446195277510488
+   ],
+   [
+    1796245200000,
+    0.0044758565928259995
+   ],
+   [
+    1796248800000,
+    0.0044454772258406905
+   ],
+   [
+    1796252400000,
+    0.004444322070906657
+   ],
+   [
+    1796256000000,
+    0.0043919766584584585
+   ],
+   [
+    1796259600000,
+    0.004430499102678877
+   ],
+   [
+    1796263200000,
+    0.004453912266681268
+   ],
+   [
+    1796266800000,
+    0.004459028262476152
+   ],
+   [
+    1796270400000,
+    0.004482312344972988
+   ],
+   [
+    1796274000000,
+    0.0044295795581896875
+   ],
+   [
+    1796277600000,
+    0.00425149148503163
+   ],
+   [
+    1796281200000,
+    0.0042478600592507736
+   ],
+   [
+    1796284800000,
+    0.004202574608364146
+   ],
+   [
+    1796288400000,
+    0.004221946621373852
+   ],
+   [
+    1796289410000,
+    0.004197118285840831
    ]
   ],
   "vols": [
-   [
-    1794996000000,
-    112099845.26763095
-   ],
-   [
-    1794999600000,
-    110517229.96938217
-   ],
-   [
-    1795003200000,
-    105702167.2869384
-   ],
-   [
-    1795006800000,
-    90312354.30474246
-   ],
-   [
-    1795010400000,
-    98237538.95612715
-   ],
-   [
-    1795014000000,
-    84711349.45905317
-   ],
-   [
-    1795017600000,
-    80474018.97065912
-   ],
-   [
-    1795021200000,
-    85159193.7215048
-   ],
-   [
-    1795024800000,
-    83651771.33956288
-   ],
-   [
-    1795028400000,
-    73212442.92428364
-   ],
-   [
-    1795032000000,
-    62254242.58809004
-   ],
-   [
-    1795035600000,
-    55175279.23060913
-   ],
-   [
-    1795039200000,
-    54669559.634494364
-   ],
-   [
-    1795042800000,
-    46480061.0869054
-   ],
-   [
-    1795046400000,
-    55347219.611558154
-   ],
-   [
-    1795050000000,
-    47099744.586823024
-   ],
-   [
-    1795053600000,
-    58004572.882769674
-   ],
-   [
-    1795057200000,
-    60304853.67972058
-   ],
-   [
-    1795060800000,
-    64748036.87154746
-   ],
-   [
-    1795064400000,
-    52009314.07901374
-   ],
-   [
-    1795068000000,
-    52344439.540113024
-   ],
-   [
-    1795071600000,
-    53735916.69720964
-   ],
-   [
-    1795075200000,
-    54169187.54337976
-   ],
-   [
-    1795078800000,
-    75243205.70421404
-   ],
    [
     1795082400000,
     75238507.92695601
@@ -3080,337 +3787,776 @@
     31465928.977014966
    ],
    [
-    1796203680000,
-    31071003.467484683
+    1796205600000,
+    43228327.320224956
+   ],
+   [
+    1796209200000,
+    42271175.532555
+   ],
+   [
+    1796212800000,
+    29836463.347662967
+   ],
+   [
+    1796216400000,
+    29217622.90696461
+   ],
+   [
+    1796220000000,
+    39094697.91910665
+   ],
+   [
+    1796223600000,
+    37416293.835257195
+   ],
+   [
+    1796227200000,
+    27455342.469961572
+   ],
+   [
+    1796230800000,
+    36498576.72930976
+   ],
+   [
+    1796234400000,
+    35582345.46358845
+   ],
+   [
+    1796238000000,
+    25801315.30702818
+   ],
+   [
+    1796241600000,
+    25088920.776939176
+   ],
+   [
+    1796245200000,
+    31321248.72336817
+   ],
+   [
+    1796248800000,
+    25350541.56717285
+   ],
+   [
+    1796252400000,
+    24469211.86772735
+   ],
+   [
+    1796256000000,
+    30047765.71439418
+   ],
+   [
+    1796259600000,
+    25383506.548157465
+   ],
+   [
+    1796263200000,
+    25212031.559561685
+   ],
+   [
+    1796266800000,
+    25483976.45517132
+   ],
+   [
+    1796270400000,
+    30882393.86066446
+   ],
+   [
+    1796274000000,
+    26139189.62596135
+   ],
+   [
+    1796277600000,
+    28051274.92831018
+   ],
+   [
+    1796281200000,
+    31011005.480976056
+   ],
+   [
+    1796284800000,
+    40183073.24593854
+   ],
+   [
+    1796288400000,
+    43687626.49421612
+   ],
+   [
+    1796289410000,
+    44640063.893990986
    ]
   ]
  },
- "chartAt": 1796204888406,
+ "chartAt": 1796289480760,
  "hl": {
   "coin": "PENGU",
   "maxLev": 5,
-  "oiApiUsd": 2666331.50634,
-  "oiCgUsd": 1341488.997448,
-  "markPx": 0.004415,
-  "oraclePx": 0.004419,
-  "funding": 0.000002373,
+  "oiApiUsd": 2307937.033728,
+  "oiCgUsd": 1146098.817091,
+  "markPx": 0.004029,
+  "oraclePx": 0.004032,
+  "funding": 0.0000102673,
   "impactPxs": [
-   "0.004412",
-   "0.004417"
+   "0.004028",
+   "0.004031"
   ],
-  "dayNtlVlm": 529466.0472609998,
-  "at": 1796204885198
+  "dayNtlVlm": 819373.2396259998,
+  "at": 1796296777399
  },
  "book": {
-  "mid": 0.0044150000000000005,
+  "mid": 0.0040275,
   "up": [
    [
-    0.00022650056625117543,
-    1224.477312
+    0.00012414649286163204,
+    400.00054000000006
    ],
    [
-    0.00045300113250279495,
-    4393.732233
+    0.0003724394785846741,
+    1286.827759
    ],
    [
-    0.0006795016987541924,
-    18771.640507
+    0.0006207324643079382,
+    5445.1872889999995
    ],
    [
-    0.0009060022650055899,
-    23246.708779
+    0.0008690254500309802,
+    7698.310707999999
    ],
    [
-    0.0011325028312569874,
-    37047.336659
+    0.0011173184357542443,
+    21391.498804
    ],
    [
-    0.0013590033975083848,
-    53568.41029299999
+    0.0013656114214775084,
+    25711.906516
    ],
    [
-    0.0015855039637597823,
-    67538.551885
+    0.0016139044072005504,
+    26921.807999999997
    ],
    [
-    0.0018120045300111798,
-    82204.246825
+    0.0018621973929238145,
+    38860.42881
    ],
    [
-    0.0020385050962625773,
-    102259.287313
+    0.0021104903786468565,
+    56587.52155799999
    ],
    [
-    0.0022650056625139747,
-    107596.067413
+    0.0023587833643698985,
+    63222.63383299999
    ],
    [
-    0.0024915062287655942,
-    116219.544181
+    0.0026070763500931626,
+    66750.89286499999
    ],
    [
-    0.0027180067950169917,
-    128285.199871
+    0.0028553693358164267,
+    71350.38489499998
    ],
    [
-    0.002944507361268167,
-    149281.013527
+    0.0031036623215394687,
+    83355.99229499997
    ],
    [
-    0.0031710079275195646,
-    156609.53367
+    0.003351955307262733,
+    85118.70882299998
    ],
    [
-    0.003397508493771184,
-    170525.17371
+    0.003600248292985553,
+    86331.00971499998
    ],
    [
-    0.0036240090600225816,
-    175928.104698
+    0.003848541278708817,
+    91384.57777999998
    ],
    [
-    0.003850509626273979,
-    195949.615946
+    0.004096834264432081,
+    91410.62922799998
    ],
    [
-    0.0040770101925253766,
-    203683.22382800002
+    0.004345127250155123,
+    97711.59449299998
    ],
    [
-    0.004303510758776774,
-    212115.66314000002
+    0.004841713221601651,
+    107419.31550799999
    ],
    [
-    0.0045300113250281715,
-    218450.38652000003
+    0.005090006207324693,
+    110630.49675599998
    ],
    [
-    0.005662514156285381,
-    365028.47550000006
+    0.005586592178770999,
+    126983.64426
    ],
    [
-    0.007927519818799356,
-    432115.54075000004
+    0.00806952203600253,
+    396549.13472
    ],
    [
-    0.010192525481313774,
-    660123.4695900001
+    0.01055245189323406,
+    415838.25259
    ],
    [
-    0.01245753114382775,
-    776654.0988300001
+    0.013035381750465591,
+    448178.67043
    ],
    [
-    0.014722536806341724,
-    784579.5503500002
+    0.015518311607697122,
+    473948.52116
    ],
    [
-    0.016987542468856143,
-    802638.8377200002
+    0.018001241464928652,
+    486824.50556
    ],
    [
-    0.019252548131370117,
-    819042.5662200002
+    0.020484171322160183,
+    499179.31352
    ],
    [
-    0.021517553793884314,
-    823283.0666600001
+    0.022967101179391713,
+    535336.24812
    ],
    [
-    0.02378255945639851,
-    846367.2445400001
+    0.025450031036623244,
+    552114.83981
    ],
    [
-    0.026047565118912708,
-    863355.2337800001
+    0.027932960893854775,
+    557175.5551100001
    ],
    [
-    0.028312570781426682,
-    867105.0604000001
+    0.030415890751086305,
+    561716.5183100001
    ],
    [
-    0.0305775764439411,
-    878413.7578
+    0.032898820608317836,
+    580999.22071
    ],
    [
-    0.032842582106455076,
-    905743.21036
+    0.035381750465549366,
+    584046.9152500001
    ],
    [
-    0.03737259343148347,
-    913070.96762
+    0.0378646803227809,
+    584384.0907700001
    ],
    [
-    0.039637599093997666,
-    1024662.12044
+    0.04034761018001243,
+    681810.9177100002
    ],
    [
-    0.04190260475651164,
-    1024752.34944
+    0.04531346989447549,
+    687873.8355400002
    ],
    [
-    0.04416761041902606,
-    1108272.26342
+    0.05027932960893855,
+    691053.0781600003
    ],
    [
-    0.046432616081540035,
-    1111275.01856
+    0.05276225946617008,
+    705304.0319200002
    ]
   ],
   "down": [
    [
-    0.00022650056625139747,
-    14.394054
+    0.00012414649286152102,
+    400.00191
    ],
    [
-    0.00045300113250290597,
-    5166.633336000001
+    0.0003724394785846741,
+    2193.556728
    ],
    [
-    0.0006795016987543034,
-    12886.653872
+    0.0006207324643078271,
+    15942.755478
    ],
    [
-    0.0009060022650058119,
-    24170.044804
+    0.0008690254500310912,
+    20441.752461999997
    ],
    [
-    0.0011325028312572094,
-    24975.143224
+    0.0011173184357542443,
+    22042.512207999996
    ],
    [
-    0.001359003397508718,
-    36001.082244
+    0.0013656114214771753,
+    29996.025252
    ],
    [
-    0.0015855039637601154,
-    60622.91396399999
+    0.0016139044072004394,
+    35836.483521
    ],
    [
-    0.0020385050962627993,
-    76557.697624
+    0.0018621973929235924,
+    38523.359061
    ],
    [
-    0.002265005662514308,
-    84774.81105399999
+    0.0021104903786467455,
+    54722.320366
    ],
    [
-    0.0024915062287657053,
-    89196.559174
+    0.0023587833643698985,
+    67827.232284
    ],
    [
-    0.0027180067950171027,
-    109746.05584799999
+    0.0026070763500931626,
+    74988.498864
    ],
    [
-    0.0029445073612686112,
-    123527.71859399999
+    0.0028553693358163157,
+    80385.81009599999
    ],
    [
-    0.0031710079275198977,
-    129785.606118
+    0.0031036623215392467,
+    97195.07333599999
    ],
    [
-    0.003397508493771295,
-    140059.284918
+    0.003351955307262511,
+    101032.29276199998
    ],
    [
-    0.0036240090600226926,
-    157680.92229
+    0.003600248292985664,
+    111672.53753399999
    ],
    [
-    0.003850509626274201,
-    169981.640112
+    0.003848541278708817,
+    115617.557194
    ],
    [
-    0.004077010192525599,
-    172291.296272
+    0.004096834264432081,
+    126375.063205
    ],
    [
-    0.004303510758777107,
-    180596.57115200002
+    0.004345127250155234,
+    136983.987375
    ],
    [
-    0.0045300113250285046,
-    190996.48602200003
+    0.004593420235878165,
+    143931.54027599999
    ],
    [
-    0.004756511891279791,
-    291904.6389
+    0.004841713221601429,
+    244780.411428
    ],
    [
-    0.005662514156285603,
-    315984.44091
+    0.006828057107386654,
+    287096.54748
    ],
    [
-    0.007927519818799578,
-    603507.05745
+    0.009310986964618295,
+    309735.32469
    ],
    [
-    0.010192525481313885,
-    640462.1110299999
+    0.011793916821849715,
+    656165.8597299999
    ],
    [
-    0.012457531143827971,
-    760397.3049499999
+    0.014276846679081356,
+    691638.9094199999
    ],
    [
-    0.014722536806342168,
-    764952.5509999999
+    0.016759776536312776,
+    695920.8296999999
    ],
    [
-    0.016987542468856254,
-    782610.1664999998
+    0.019242706393544196,
+    715613.5546999999
    ],
    [
-    0.01925254813137056,
-    815590.8195699998
+    0.021725636250775948,
+    748997.9981599998
    ],
    [
-    0.021517553793884536,
-    824020.6342899998
+    0.024208566108007368,
+    769686.2766499999
    ],
    [
-    0.023782559456398844,
-    845391.7822199998
+    0.02669149596523901,
+    772551.2556899999
    ],
    [
-    0.02604756511891293,
-    856083.1603199998
+    0.02917442582247043,
+    775799.9261099999
    ],
    [
-    0.028312570781427016,
-    857969.4089699998
+    0.03165735567970207,
+    886221.4100099999
    ],
    [
-    0.030577576443941212,
-    957505.9364099997
+    0.0341402855369336,
+    906074.3867799998
    ],
    [
-    0.0328425821064553,
-    976707.0460999997
+    0.03662321539416502,
+    911586.8230599998
    ],
    [
-    0.035107587768969606,
-    1063598.7304399996
+    0.03910614525139655,
+    911973.8230599998
    ],
    [
-    0.03963759909399789,
-    1063658.7264399996
+    0.04158907510862808,
+    911993.7753999998
    ],
    [
-    0.041902604756511974,
-    1078389.9594699997
+    0.04407200496585961,
+    914832.6036999999
    ],
    [
-    0.04416761041902617,
-    1079881.6957099997
+    0.04655493482309114,
+    929800.0251399998
    ],
    [
-    0.05096262740656865,
-    1090687.8146499996
+    0.049037864680322674,
+    1012635.9698599998
    ]
   ],
-  "at": 1796204886750
- }
+  "at": 1796296780883
+ },
+ "perp": {
+  "books": [
+   {
+    "venue": "gate_futures",
+    "symbol": "PENGU_USDT",
+    "mid": 0.004019,
+    "up": [
+     [
+      0.0025,
+      18912.8404
+     ],
+     [
+      0.005,
+      39597.492900000005
+     ],
+     [
+      0.01,
+      86719.56689999998
+     ],
+     [
+      0.02,
+      103927.87129999998
+     ],
+     [
+      0.03,
+      132499.7649
+     ],
+     [
+      0.05,
+      158950.88169999997
+     ],
+     [
+      0.1,
+      166062.56870000006
+     ]
+    ],
+    "down": [
+     [
+      0.0025,
+      25147.3116
+     ],
+     [
+      0.005,
+      50624.6165
+     ],
+     [
+      0.01,
+      82071.0458
+     ],
+     [
+      0.02,
+      131066.93830000002
+     ],
+     [
+      0.03,
+      159151.48900000003
+     ],
+     [
+      0.05,
+      191056.2518
+     ]
+    ],
+    "reachUp": 0.11993033092809147,
+    "reachDown": 0.06344861905946753,
+    "at": 1796296708646
+   },
+   {
+    "venue": "bitget_futures",
+    "symbol": "PENGUUSDT",
+    "mid": 0.004021,
+    "up": [
+     [
+      0.0025,
+      51725.57623500001
+     ],
+     [
+      0.005,
+      214627.34745
+     ],
+     [
+      0.01,
+      457833.696661
+     ],
+     [
+      0.02,
+      743171.6503630001
+     ],
+     [
+      0.03,
+      817238.722203
+     ],
+     [
+      0.05,
+      841627.801957
+     ]
+    ],
+    "down": [
+     [
+      0.0025,
+      89266.492732
+     ],
+     [
+      0.005,
+      195592.510291
+     ],
+     [
+      0.01,
+      425738.69408100005
+     ],
+     [
+      0.02,
+      708670.8033460003
+     ],
+     [
+      0.03,
+      807812.0910950002
+     ],
+     [
+      0.05,
+      842997.226976
+     ]
+    ],
+    "reachUp": 0.06789355881621484,
+    "reachDown": 0.05496145237503114,
+    "at": 1796296708413
+   },
+   {
+    "venue": "binance_futures",
+    "symbol": "PENGUUSDT",
+    "mid": 0.0040205,
+    "up": [
+     [
+      0.0025,
+      106407.55571499998
+     ],
+     [
+      0.005,
+      261829.053134
+     ],
+     [
+      0.01,
+      458606.77911899996
+     ],
+     [
+      0.02,
+      967401.1014539999
+     ],
+     [
+      0.03,
+      1335261.458068
+     ],
+     [
+      0.05,
+      2046526.3943379999
+     ],
+     [
+      0.1,
+      3549782.9466939988
+     ]
+    ],
+    "down": [
+     [
+      0.0025,
+      86547.54680299999
+     ],
+     [
+      0.005,
+      240004.17182699998
+     ],
+     [
+      0.01,
+      471483.63650499994
+     ],
+     [
+      0.02,
+      1107081.0341749997
+     ],
+     [
+      0.03,
+      1510207.7740900004
+     ],
+     [
+      0.05,
+      2760471.175128
+     ],
+     [
+      0.1,
+      3786231.8369229985
+     ]
+    ],
+    "reachUp": 11.153960950130582,
+    "reachDown": 0.999751274717075,
+    "at": 1796295750629
+   },
+   {
+    "venue": "bybit",
+    "symbol": "PENGUUSDT",
+    "mid": 0.0040184999999999995,
+    "up": [
+     [
+      0.0025,
+      48581.27349
+     ],
+     [
+      0.005,
+      170975.12537
+     ],
+     [
+      0.01,
+      659031.51461
+     ],
+     [
+      0.02,
+      715843.2953199999
+     ],
+     [
+      0.03,
+      762149.3498500001
+     ],
+     [
+      0.05,
+      797333.4836899999
+     ],
+     [
+      0.1,
+      866101.7601999998
+     ]
+    ],
+    "down": [
+     [
+      0.0025,
+      27699.96486
+     ],
+     [
+      0.005,
+      86337.22732000002
+     ],
+     [
+      0.01,
+      669379.7692999999
+     ],
+     [
+      0.02,
+      739117.6783399998
+     ],
+     [
+      0.03,
+      785653.6111899996
+     ],
+     [
+      0.05,
+      834797.5064899999
+     ],
+     [
+      0.1,
+      899573.6417600001
+     ]
+    ],
+    "reachUp": 0.25295508274231704,
+    "reachDown": 0.8755754634813985,
+    "at": 1796295750770
+   }
+  ],
+  "at": 1796296709175
+ },
+ "ls": {
+  "at": 1796296708646,
+  "topPositionsLong": {
+   "gate": 0.5026336746125628,
+   "binance": 0.7149
+  },
+  "accountsLong": {
+   "gate": 0.5339622641509434,
+   "binance": 0.4504,
+   "bybit": 0.6557
+  }
+ },
+ "index": [
+  {
+   "venue": "Binance",
+   "constituents": [
+    {
+     "exchange": "binance",
+     "weight": 0.4494382
+    },
+    {
+     "exchange": "okex",
+     "weight": 0.13483146
+    },
+    {
+     "exchange": "coinbase",
+     "weight": 0.13483146
+    },
+    {
+     "exchange": "gateio",
+     "weight": 0.04494382
+    },
+    {
+     "exchange": "mexc",
+     "weight": 0.06741573
+    },
+    {
+     "exchange": "binance_cross2",
+     "weight": 0.03370787
+    },
+    {
+     "exchange": "bitget",
+     "weight": 0.06741573
+    },
+    {
+     "exchange": "bybit",
+     "weight": 0.06741573
+    }
+   ],
+   "at": 1796295751426
+  },
+  {
+   "venue": "Bybit",
+   "constituents": [
+    {
+     "exchange": "OkEx",
+     "weight": 0.2543
+    },
+    {
+     "exchange": "Binance",
+     "weight": 0.5322
+    },
+    {
+     "exchange": "GateIO",
+     "weight": 0.0375
+    },
+    {
+     "exchange": "Mexc",
+     "weight": 0.0066
+    },
+    {
+     "exchange": "Bybit",
+     "weight": 0.1694
+    }
+   ],
+   "at": 1796295751591
+  }
+ ]
 }

@@ -2,9 +2,9 @@
  "coin": "arcium",
  "symbol": "ARX",
  "mint": "ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs",
- "startedAt": 1796204475369,
- "at": 1796204511058,
- "source": "lite-api.jup.ag",
+ "startedAt": 1796289882330,
+ "at": 1796289897526,
+ "source": "api.jup.ag (keyless)",
  "rungs": [
   100,
   1000,
@@ -18,93 +18,90 @@
  "buy": [
   {
    "usd": 100,
-   "out": 532035422275,
+   "out": 626231781313,
    "route": [
     "Meteora DLMM"
    ],
-   "priceImpactPct": 0.013080022789029947
+   "priceImpactPct": 0.016365099623969294
   },
   {
    "usd": 1000,
-   "out": 4883206661605,
+   "out": 5916758416376,
    "route": [
-    "Byreal"
+    "Meteora DLMM"
    ],
-   "priceImpactPct": 0.09417042448413662
+   "priceImpactPct": 0.07064281163779518
   }
  ],
  "sell": [
   {
    "usd": 100,
-   "inAmount": 532035422275,
-   "usdOut": 97.516029,
+   "inAmount": 626231781313,
+   "usdOut": 98.224958,
    "route": [
     "Meteora DLMM"
    ],
-   "priceImpactPct": 0.011915542782103628
+   "priceImpactPct": 0.0014083684662887785
   },
   {
    "usd": 1000,
-   "inAmount": 5320354222750,
-   "usdOut": 912.732397,
+   "inAmount": 6262317813130,
+   "usdOut": 934.303359,
    "route": [
     "Meteora DLMM"
    ],
-   "priceImpactPct": 0.07517081619993518
+   "priceImpactPct": 0.05015228857492948
   },
   {
    "usd": 10000,
-   "inAmount": 53203542227500,
-   "usdOut": 7600.684998,
+   "inAmount": 62623178131300,
+   "usdOut": 8524.399027,
    "route": [
     "Meteora DLMM",
     "Meteora DLMM",
-    "Whirlpool"
+    "GoonFi V2"
    ],
-   "priceImpactPct": 0.22985802562437835
+   "priceImpactPct": 0.13337773764013108
   },
   {
    "usd": 25000,
-   "inAmount": 133008855568750,
-   "usdOut": 18263.106669,
+   "inAmount": 156557945328250,
+   "usdOut": 21039.342668,
    "route": [
     "Meteora DLMM",
     "Meteora DLMM",
-    "Deriverse",
-    "Whirlpool"
+    "Deriverse"
    ],
-   "priceImpactPct": 0.25979381953088315
+   "priceImpactPct": 0.14442471856348588
   },
   {
    "usd": 50000,
-   "inAmount": 266017711137500,
-   "usdOut": 35790.772539,
+   "inAmount": 313115890656500,
+   "usdOut": 41542.310347,
    "route": [
     "Meteora DLMM",
-    "Whirlpool",
+    "Quantum",
     "Meteora DLMM"
    ],
-   "priceImpactPct": 0.2746975769981978
+   "priceImpactPct": 0.155330695746584
   },
   {
    "usd": 100000,
-   "inAmount": 532035422275000,
-   "usdOut": 69949.091359,
-   "route": [
-    "Meteora DLMM",
-    "Meteora DLMM",
-    "Whirlpool"
-   ],
-   "priceImpactPct": 0.29123846943826476
-  },
-  {
-   "usd": 250000,
-   "inAmount": 1330088555687500,
-   "usdOut": 165728.68937,
+   "inAmount": 626231781313000,
+   "usdOut": 81304.499503,
    "route": [
     "Meteora DLMM"
    ],
-   "priceImpactPct": 0.3282993831441196
+   "priceImpactPct": 0.17342807303890542
+  },
+  {
+   "usd": 250000,
+   "inAmount": 1565579453282500,
+   "usdOut": 192002.782795,
+   "route": [
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.21921118202861709
   }
  ],
  "errors": [
@@ -114,6 +111,6 @@
   "buy 100000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&amount=100000000000&slippageBps=5000&restrictIntermediateTokens=true",
   "buy 250000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&amount=250000000000&slippageBps=5000&restrictIntermediateTokens=true",
   "buy 1000000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&amount=1000000000000&slippageBps=5000&restrictIntermediateTokens=true",
-  "sell 1000000: jupiter 400 /swap/v1/quote?inputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=5320354222750000&slippageBps=5000&restrictIntermediateTokens=true"
+  "sell 1000000: jupiter 400 /swap/v1/quote?inputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=6262317813130000&slippageBps=5000&restrictIntermediateTokens=true"
  ]
 }

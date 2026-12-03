@@ -1,6 +1,59 @@
 {
- "version": "v1",
- "at": 1796205005629,
+ "version": "v1.3",
+ "at": 1796296904820,
+ "params": {
+  "cautious": {
+   "brink": 0.01,
+   "qShare": 0.1,
+   "cexCap": 20,
+   "resilience": 2,
+   "hedged": 0.7,
+   "levMix": {
+    "2": 0.45,
+    "3": 0.25,
+    "5": 0.18,
+    "10": 0.09,
+    "20": 0.03
+   },
+   "entryDays": 14,
+   "depthExp": 0.8,
+   "alpha": 0.4
+  },
+  "central": {
+   "brink": 0.01,
+   "qShare": 0.1,
+   "cexCap": 20,
+   "resilience": 2,
+   "hedged": 0.5,
+   "levMix": {
+    "2": 0.35,
+    "3": 0.25,
+    "5": 0.2,
+    "10": 0.12,
+    "20": 0.08
+   },
+   "entryDays": 7,
+   "depthExp": 0.5,
+   "alpha": 0.6
+  },
+  "hot": {
+   "brink": 0.01,
+   "qShare": 0.1,
+   "cexCap": 20,
+   "resilience": 2,
+   "hedged": 0.3,
+   "levMix": {
+    "2": 0.2,
+    "3": 0.2,
+    "5": 0.25,
+    "10": 0.2,
+    "20": 0.15
+   },
+   "entryDays": 3,
+   "depthExp": 0.3,
+   "alpha": 0.9
+  }
+ },
  "coin": "stonk-3",
  "symbol": "STONK",
  "name": "STONK",
@@ -11,22 +64,23 @@
   "freezeAuthority": null,
   "isInitialized": true,
   "mintAuthority": null,
-  "supply": "765532677334272974",
+  "supply": "762997993020874865",
   "program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
  },
  "inputs": {
   "coin": "stonk-3",
   "symbol": "STONK",
-  "price": 0.0484344007269019,
-  "oi": 24909661.58,
+  "price": 0.053938754567044035,
+  "oi": 2208599.44104,
+  "oiAggregate": 36244913.59,
   "venues": [
    {
     "id": "bybit",
     "name": "Bybit",
-    "oi": 1032482.6457999999,
+    "oi": 1119180.3887,
     "maxLev": null,
     "solana": false,
-    "funding": -0.126,
+    "funding": 0.237,
     "symbols": [
      "STONKUSDT"
     ]
@@ -34,10 +88,10 @@
    {
     "id": "gate_futures",
     "name": "Gate",
-    "oi": 343973.32749,
+    "oi": 471282.61714,
     "maxLev": null,
     "solana": false,
-    "funding": -0.168,
+    "funding": 0.005,
     "symbols": [
      "STONK_USDT"
     ]
@@ -45,10 +99,10 @@
    {
     "id": "mxc_futures",
     "name": "MEXC",
-    "oi": 222170.62,
+    "oi": 354335.625,
     "maxLev": null,
     "solana": false,
-    "funding": 0.005,
+    "funding": 0.031,
     "symbols": [
      "STONK_USDT"
     ]
@@ -56,10 +110,10 @@
    {
     "id": "bitget_futures",
     "name": "Bitget",
-    "oi": 198628.44468,
+    "oi": 241198.6693,
     "maxLev": null,
     "solana": false,
-    "funding": 0.005,
+    "funding": 0.031,
     "symbols": [
      "STONKUSDT_UMCBL"
     ]
@@ -67,136 +121,16 @@
    {
     "id": "phoenix",
     "name": "Phoenix",
-    "oi": 3215.1444,
+    "oi": 22602.1409,
     "maxLev": null,
     "solana": true,
-    "funding": -0.001,
+    "funding": 0.031,
     "symbols": [
      "STONK"
     ]
    }
   ],
   "entry": [
-   {
-    "t": 1794996000000,
-    "p": 0.045350981120764494,
-    "v": 3275611.21632794
-   },
-   {
-    "t": 1794999600000,
-    "p": 0.044865899372207994,
-    "v": 3273735.4616153995
-   },
-   {
-    "t": 1795003200000,
-    "p": 0.04465877262450115,
-    "v": 3414855.9891517665
-   },
-   {
-    "t": 1795006800000,
-    "p": 0.04388353100866053,
-    "v": 3209631.0241786498
-   },
-   {
-    "t": 1795010400000,
-    "p": 0.044371636788417136,
-    "v": 3209142.543850676
-   },
-   {
-    "t": 1795014000000,
-    "p": 0.043928670769961264,
-    "v": 3083338.852389563
-   },
-   {
-    "t": 1795017600000,
-    "p": 0.04342098461444746,
-    "v": 3133830.5477945427
-   },
-   {
-    "t": 1795021200000,
-    "p": 0.04124463885153213,
-    "v": 3021566.2080404665
-   },
-   {
-    "t": 1795024800000,
-    "p": 0.04222071055929444,
-    "v": 2797051.249787696
-   },
-   {
-    "t": 1795028400000,
-    "p": 0.04220404341461958,
-    "v": 2710893.1773189213
-   },
-   {
-    "t": 1795032000000,
-    "p": 0.04118965144290815,
-    "v": 2618213.9048094186
-   },
-   {
-    "t": 1795035600000,
-    "p": 0.04114660667191395,
-    "v": 2733458.1654171245
-   },
-   {
-    "t": 1795039200000,
-    "p": 0.04082358621626028,
-    "v": 2692890.937249499
-   },
-   {
-    "t": 1795042800000,
-    "p": 0.040447591140386846,
-    "v": 2667325.2522912505
-   },
-   {
-    "t": 1795046400000,
-    "p": 0.04121389226023273,
-    "v": 2571438.6670155735
-   },
-   {
-    "t": 1795050000000,
-    "p": 0.040518867342548955,
-    "v": 2351954.26033626
-   },
-   {
-    "t": 1795053600000,
-    "p": 0.04020248398534134,
-    "v": 2526112.614221163
-   },
-   {
-    "t": 1795057200000,
-    "p": 0.04021437913151946,
-    "v": 2574189.5661290744
-   },
-   {
-    "t": 1795060800000,
-    "p": 0.040988392288661094,
-    "v": 2635954.8911301373
-   },
-   {
-    "t": 1795064400000,
-    "p": 0.041546568734320756,
-    "v": 2576143.0117715443
-   },
-   {
-    "t": 1795068000000,
-    "p": 0.04176369704166103,
-    "v": 2579577.0931773414
-   },
-   {
-    "t": 1795071600000,
-    "p": 0.04208424807566999,
-    "v": 2544660.268308211
-   },
-   {
-    "t": 1795075200000,
-    "p": 0.04185667712135998,
-    "v": 2288842.494895279
-   },
-   {
-    "t": 1795078800000,
-    "p": 0.04137701933797868,
-    "v": 2457520.6732395925
-   },
    {
     "t": 1795082400000,
     "p": 0.041558359239131565,
@@ -1758,14 +1692,139 @@
     "v": 19977585.035504058
    },
    {
-    "t": 1796203710000,
-    "p": 0.0484344007269019,
-    "v": 19445019.754476566
+    "t": 1796205600000,
+    "p": 0.05110856076571755,
+    "v": 20771531.47214162
+   },
+   {
+    "t": 1796209200000,
+    "p": 0.04779566123853907,
+    "v": 20620331.025908906
+   },
+   {
+    "t": 1796212800000,
+    "p": 0.0476703806951352,
+    "v": 20771399.6994939
+   },
+   {
+    "t": 1796216400000,
+    "p": 0.050426491378204145,
+    "v": 21495664.483155034
+   },
+   {
+    "t": 1796220000000,
+    "p": 0.04665907084531236,
+    "v": 21065633.830744144
+   },
+   {
+    "t": 1796223600000,
+    "p": 0.048439030189481556,
+    "v": 20694451.365485534
+   },
+   {
+    "t": 1796227200000,
+    "p": 0.047687024744950283,
+    "v": 18575766.54177597
+   },
+   {
+    "t": 1796230800000,
+    "p": 0.05167781974996322,
+    "v": 19728955.36058189
+   },
+   {
+    "t": 1796234400000,
+    "p": 0.054798018584437,
+    "v": 21091515.064943563
+   },
+   {
+    "t": 1796238000000,
+    "p": 0.05378206377943349,
+    "v": 20198927.41162342
+   },
+   {
+    "t": 1796241600000,
+    "p": 0.053822692083989536,
+    "v": 19504409.1117418
+   },
+   {
+    "t": 1796245200000,
+    "p": 0.06127289174966283,
+    "v": 22236676.292540655
+   },
+   {
+    "t": 1796248800000,
+    "p": 0.06334361176394605,
+    "v": 21002942.072611492
+   },
+   {
+    "t": 1796252400000,
+    "p": 0.061404077750939125,
+    "v": 20610513.507246386
+   },
+   {
+    "t": 1796256000000,
+    "p": 0.060112419244222524,
+    "v": 20502659.689169206
+   },
+   {
+    "t": 1796259600000,
+    "p": 0.06525939061793011,
+    "v": 23745478.104207408
+   },
+   {
+    "t": 1796263200000,
+    "p": 0.07013452249988175,
+    "v": 27596856.439811442
+   },
+   {
+    "t": 1796266800000,
+    "p": 0.0744539311862474,
+    "v": 30384161.277497392
+   },
+   {
+    "t": 1796270400000,
+    "p": 0.072729936449799,
+    "v": 30702561.011243224
+   },
+   {
+    "t": 1796274000000,
+    "p": 0.06757986978712707,
+    "v": 29562663.008886915
+   },
+   {
+    "t": 1796277600000,
+    "p": 0.05995849450892418,
+    "v": 26667371.753587116
+   },
+   {
+    "t": 1796281200000,
+    "p": 0.06154676166149942,
+    "v": 28278759.684974857
+   },
+   {
+    "t": 1796284800000,
+    "p": 0.05492327862039573,
+    "v": 26154280.667583525
+   },
+   {
+    "t": 1796288400000,
+    "p": 0.0546979984719224,
+    "v": 26354823.929060016
+   },
+   {
+    "t": 1796289430000,
+    "p": 0.05672052326582908,
+    "v": 26938703.138464484
+   },
+   {
+    "t": 1796296765351,
+    "p": 0.053938754567044035,
+    "v": 0
    }
   ],
   "cex": {
-   "up": 523.6498918018918,
-   "down": 2617.203809689508
+   "up": 7254.485364859462,
+   "down": 6932.202545167593
   },
   "dex": {
    "up": [
@@ -1774,31 +1833,27 @@
      0
     ],
     [
-     0.003609258766990253,
-     1000
-    ],
-    [
-     0.010566421194523556,
+     0.007596255327387391,
      10000
     ],
     [
-     0.03169712163437888,
+     0.021117712955744272,
      25000
     ],
     [
-     0.07018443210279801,
+     0.04418486946070699,
      50000
     ],
     [
-     0.14530482027891845,
+     0.10791315873543295,
      100000
     ],
     [
-     0.5480064053490383,
+     0.3479128304592505,
      250000
     ],
     [
-     2.157596220509316,
+     1.7019071354164392,
      1000000
     ]
    ],
@@ -1808,213 +1863,315 @@
      0
     ],
     [
-     0.0035991694849122347,
+     0.0004839451430344033,
      1000
     ],
     [
-     0.011344466407266385,
+     0.006758149360475363,
      10000
     ],
     [
-     0.03146960054037551,
+     0.01961354671019122,
      25000
     ],
     [
-     0.08543808987770563,
+     0.04038749441740186,
      50000
     ],
     [
-     0.09023862915573067,
+     0.07683719951259804,
      100000
     ],
     [
-     0.21520066228849977,
+     0.15818087492626431,
      250000
     ],
     [
-     0.8490454680922384,
+     0.8831513763205036,
      1000000
     ]
    ]
   },
   "book": null,
-  "hl": null
+  "hl": null,
+  "perp": {
+   "oi": 1831661.67514,
+   "up": [
+    [
+     0.0025,
+     2484.0922
+    ],
+    [
+     0.005,
+     5295.612499999999
+    ],
+    [
+     0.01,
+     25259.310179999997
+    ],
+    [
+     0.02,
+     44168.278289999995
+    ],
+    [
+     0.03,
+     68662.47866999998
+    ],
+    [
+     0.05,
+     96577.06725999998
+    ],
+    [
+     0.1,
+     140971.37871999998
+    ]
+   ],
+   "down": [
+    [
+     0.0025,
+     614.1257999999999
+    ],
+    [
+     0.005,
+     3843.74888
+    ],
+    [
+     0.01,
+     25896.992020000005
+    ],
+    [
+     0.02,
+     48388.41984000001
+    ],
+    [
+     0.03,
+     70559.96240000002
+    ],
+    [
+     0.05,
+     116040.05256000001
+    ],
+    [
+     0.1,
+     176343.4087988057
+    ]
+   ]
+  },
+  "skew": {
+   "longShare": 0.5030629751919818,
+   "source": "Gate top-trader sizes"
+  }
  },
  "slat": {
   "coin": "stonk-3",
   "symbol": "STONK",
   "name": "STONK",
   "image": "https://coin-images.coingecko.com/coins/images/102175239/small/tscmgapqpfx5j4hu8gbs3aj85s7a.?1785895603",
-  "oi": 24909662,
+  "oi": 36244914,
   "worst": {
    "side": "up",
-   "cls": "extreme",
-   "k": 49.2767,
-   "q": 1245483,
-   "levOi": 12454831,
-   "moveQ": 0.0312,
-   "spark": 25275,
-   "sparkSolana": 24622,
-   "sparkCex": 654,
-   "solanaShare": 0.9741,
-   "firebreak2": 17220,
-   "firebreak5": 37717,
-   "solana2": 16697,
-   "fuelRatio5": 660.4382,
+   "cls": "high",
+   "k": 1.6229,
+   "q": 109753,
+   "levOi": 1097535,
+   "moveQ": 0.0518,
+   "spark": 67629,
+   "sparkSolana": 55956,
+   "sparkCex": 11672,
+   "solanaShare": 0.8274,
+   "firebreak2": 31015,
+   "firebreak5": 66033,
+   "solana2": 23760,
+   "fuelRatio5": 33.447,
    "spread": {
-    "finalMove": 3,
-    "burn": 11964618,
-    "steps": 3,
-    "capped": true
+    "finalMove": 0.3644,
+    "burn": 741600,
+    "steps": 11,
+    "capped": false
    },
-   "solanaOnlyOverride": true
+   "solanaOnlyOverride": false,
+   "path": "spot",
+   "kSpot": 1.6229,
+   "kPerp": 0.9425,
+   "sparkPerp": 96577,
+   "perpOi": 1831662
   },
   "up": {
    "cautious": {
     "side": "up",
-    "cls": "extreme",
-    "k": 29.4576,
-    "q": 747290,
-    "levOi": 7472898,
-    "moveQ": 0.0312,
-    "spark": 25368,
-    "sparkSolana": 24622,
-    "sparkCex": 747,
-    "solanaShare": 0.9706,
-    "firebreak2": 17220,
-    "firebreak5": 37979,
-    "solana2": 16697,
-    "fuelRatio5": 655.883,
+    "cls": "moderate",
+    "k": 0.8708,
+    "q": 65852,
+    "levOi": 658521,
+    "moveQ": 0.0558,
+    "spark": 75625,
+    "sparkSolana": 59134,
+    "sparkCex": 16491,
+    "solanaShare": 0.7819,
+    "firebreak2": 31015,
+    "firebreak5": 69662,
+    "solana2": 23760,
+    "fuelRatio5": 31.7046,
     "spread": {
-     "finalMove": 3,
-     "burn": 7065494,
+     "finalMove": 0.0728,
+     "burn": 86319,
      "steps": 3,
-     "capped": true
+     "capped": false
     },
-    "solanaOnlyOverride": false
+    "solanaOnlyOverride": false,
+    "path": "spot",
+    "kSpot": 0.8708,
+    "kPerp": 0.5655,
+    "sparkPerp": 96577,
+    "perpOi": 1831662
    },
    "central": {
     "side": "up",
-    "cls": "extreme",
-    "k": 49.2767,
-    "q": 1245483,
-    "levOi": 12454831,
-    "moveQ": 0.0312,
-    "spark": 25275,
-    "sparkSolana": 24622,
-    "sparkCex": 654,
-    "solanaShare": 0.9741,
-    "firebreak2": 17220,
-    "firebreak5": 37717,
-    "solana2": 16697,
-    "fuelRatio5": 660.4382,
+    "cls": "high",
+    "k": 1.6229,
+    "q": 109753,
+    "levOi": 1097535,
+    "moveQ": 0.0518,
+    "spark": 67629,
+    "sparkSolana": 55956,
+    "sparkCex": 11672,
+    "solanaShare": 0.8274,
+    "firebreak2": 31015,
+    "firebreak5": 66033,
+    "solana2": 23760,
+    "fuelRatio5": 33.447,
     "spread": {
-     "finalMove": 3,
-     "burn": 11964618,
-     "steps": 3,
-     "capped": true
+     "finalMove": 0.3644,
+     "burn": 741600,
+     "steps": 11,
+     "capped": false
     },
-    "solanaOnlyOverride": true
+    "solanaOnlyOverride": false,
+    "path": "spot",
+    "kSpot": 1.6229,
+    "kPerp": 0.9425,
+    "sparkPerp": 96577,
+    "perpOi": 1831662
    },
    "hot": {
     "side": "up",
-    "cls": "extreme",
-    "k": 69.9624,
-    "q": 1743676,
-    "levOi": 17436763,
-    "moveQ": 0.0307,
-    "spark": 24923,
-    "sparkSolana": 24327,
-    "sparkCex": 596,
-    "solanaShare": 0.9761,
-    "firebreak2": 17220,
-    "firebreak5": 37578,
-    "solana2": 16697,
-    "fuelRatio5": 662.8748,
+    "cls": "high",
+    "k": 2.471,
+    "q": 153655,
+    "levOi": 1536549,
+    "moveQ": 0.0477,
+    "spark": 62183,
+    "sparkSolana": 52766,
+    "sparkCex": 9416,
+    "solanaShare": 0.8486,
+    "firebreak2": 31015,
+    "firebreak5": 64112,
+    "solana2": 23760,
+    "fuelRatio5": 34.449,
     "spread": {
-     "finalMove": 3,
-     "burn": 16602099,
-     "steps": 3,
-     "capped": true
+     "finalMove": 1.1934,
+     "burn": 1513012,
+     "steps": 5,
+     "capped": false
     },
-    "solanaOnlyOverride": true
+    "solanaOnlyOverride": false,
+    "path": "spot",
+    "kSpot": 2.471,
+    "kPerp": 1.8559,
+    "sparkPerp": 68662,
+    "perpOi": 1831662
    }
   },
   "down": {
    "cautious": {
     "side": "down",
-    "cls": "high",
-    "k": 2.7444,
-    "q": 747290,
-    "levOi": 7472898,
-    "moveQ": 0.219,
-    "spark": 272296,
-    "sparkSolana": 254536,
-    "sparkCex": 17759,
-    "solanaShare": 0.9348,
-    "firebreak2": 19068,
-    "firebreak5": 39031,
-    "solana2": 16451,
-    "fuelRatio5": 638.1971,
+    "cls": "low",
+    "k": 0.3849,
+    "q": 66664,
+    "levOi": 666639,
+    "moveQ": 0.1026,
+    "spark": 173180,
+    "sparkSolana": 147534,
+    "sparkCex": 25646,
+    "solanaShare": 0.8519,
+    "firebreak2": 32397,
+    "firebreak5": 77615,
+    "solana2": 25465,
+    "fuelRatio5": 28.456,
     "spread": {
-     "finalMove": 0.95,
-     "burn": 7472898,
-     "steps": 4,
-     "capped": true
+     "finalMove": 0.1091,
+     "burn": 66669,
+     "steps": 2,
+     "capped": false
     },
-    "solanaOnlyOverride": false
+    "solanaOnlyOverride": false,
+    "path": "spot",
+    "kSpot": 0.3849,
+    "kPerp": 0.3095,
+    "sparkPerp": 178634,
+    "perpOi": 1831662
    },
    "central": {
     "side": "down",
-    "cls": "veryhigh",
-    "k": 6.2494,
-    "q": 1245483,
-    "levOi": 12454831,
-    "moveQ": 0.1667,
-    "spark": 199297,
-    "sparkSolana": 191742,
-    "sparkCex": 7555,
-    "solanaShare": 0.9621,
-    "firebreak2": 19068,
-    "firebreak5": 37722,
-    "solana2": 16451,
-    "fuelRatio5": 660.3473,
+    "cls": "moderate",
+    "k": 0.9868,
+    "q": 111106,
+    "levOi": 1111065,
+    "moveQ": 0.0762,
+    "spark": 112597,
+    "sparkSolana": 99069,
+    "sparkCex": 13527,
+    "solanaShare": 0.8799,
+    "firebreak2": 32397,
+    "firebreak5": 74147,
+    "solana2": 25465,
+    "fuelRatio5": 29.7869,
     "spread": {
-     "finalMove": 0.95,
-     "burn": 12454831,
-     "steps": 3,
-     "capped": true
+     "finalMove": 0.1006,
+     "burn": 156015,
+     "steps": 4,
+     "capped": false
     },
-    "solanaOnlyOverride": false
+    "solanaOnlyOverride": false,
+    "path": "spot",
+    "kSpot": 0.9868,
+    "kPerp": 0.7941,
+    "sparkPerp": 116040,
+    "perpOi": 1831662
    },
    "hot": {
     "side": "down",
-    "cls": "extreme",
-    "k": 14.288,
-    "q": 1743676,
-    "levOi": 17436763,
-    "moveQ": 0.105,
-    "spark": 122038,
-    "sparkSolana": 117733,
-    "sparkCex": 4304,
-    "solanaShare": 0.9647,
-    "firebreak2": 19068,
-    "firebreak5": 37029,
-    "solana2": 16451,
-    "fuelRatio5": 672.7043,
+    "cls": "high",
+    "k": 1.7879,
+    "q": 155549,
+    "levOi": 1555490,
+    "moveQ": 0.0603,
+    "spark": 87003,
+    "sparkSolana": 77349,
+    "sparkCex": 9654,
+    "solanaShare": 0.889,
+    "firebreak2": 32397,
+    "firebreak5": 72311,
+    "solana2": 25465,
+    "fuelRatio5": 30.5429,
     "spread": {
-     "finalMove": 0.95,
-     "burn": 17436763,
-     "steps": 3,
-     "capped": true
+     "finalMove": 0.6454,
+     "burn": 1525881,
+     "steps": 9,
+     "capped": false
     },
-    "solanaOnlyOverride": false
+    "solanaOnlyOverride": false,
+    "path": "spot",
+    "kSpot": 1.7879,
+    "kPerp": 1.1117,
+    "sparkPerp": 116040,
+    "perpOi": 1831662
    }
   },
   "range": {
-   "cautious": "extreme",
-   "central": "extreme",
-   "hot": "extreme"
+   "cautious": "moderate",
+   "central": "high",
+   "hot": "high"
   },
   "book": {
    "up": null,
@@ -2029,39 +2186,67 @@
   ],
   "stale": [],
   "ages": {
-   "underlyings": 1796204876038,
-   "venues": 1796204878840,
-   "depth": 1796203792606,
-   "pools": 1796204895764,
-   "prices": 1796204895764,
-   "jupiter": 1796204403924
+   "underlyings": 1796296765351,
+   "venues": 1796296057526,
+   "depth": 1796296787391,
+   "pools": 1796296787623,
+   "prices": 1796289496502,
+   "jupiter": 1796289758042
   },
-  "sentence": "STONK on Bybit, Gate and MEXC: $25k of spot buying would trigger $1.2M of short liquidations."
+  "sentence": "STONK on Bybit, Gate and MEXC: $68k of spot buying would trigger $110k of short liquidations.",
+  "unscannedShare": 0.9391,
+  "tracedOi": 2208599,
+  "aggregateOi": 36244914,
+  "tracedShare": 0.0609,
+  "solanaPerp": {
+   "oi": 22602,
+   "share": 0.0102,
+   "venues": [
+    {
+     "id": "phoenix",
+     "name": "Phoenix",
+     "oi": 22602
+    }
+   ]
+  },
+  "skew": {
+   "measured": true,
+   "longShare": 0.5031,
+   "source": "Gate top-trader sizes"
+  },
+  "flags": [
+   {
+    "code": "oi_mostly_unscanned",
+    "severity": "warn",
+    "message": "94% of the aggregate open interest ($36.2M) cannot be traced to a venue Tinderbox reads. The rating uses the $2.2M it can trace; the rest is shown as context, and the true fuel may be larger."
+   }
+  ],
+  "cannotRate": false
  },
  "underlying": {
-  "oi": 24909661.58,
-  "oiCh1h": 0.9837010563765206,
-  "oiCh24h": 66.76004374779708,
-  "funding": -0.23447000740557047,
-  "volume": 99900132.06,
-  "price": 0.04771515044768109,
+  "oi": 36244913.59,
+  "oiCh1h": -2.1370735489507084,
+  "oiCh24h": 39.177374590635765,
+  "funding": 0.10840393260079137,
+  "volume": 65115194.59,
+  "price": 0.053938754567044035,
   "parts": [
    {
     "id": "stonk-3",
-    "oi": 24909661.58,
+    "oi": 36244913.59,
     "multiplier": 1
    }
   ],
-  "at": 1796204876038
+  "at": 1796296765351
  },
  "venues": [
   {
    "id": "bybit",
    "name": "Bybit",
-   "oi": 1032482.6457999999,
+   "oi": 1119180.3887,
    "maxLev": null,
    "solana": false,
-   "funding": -0.126,
+   "funding": 0.237,
    "symbols": [
     "STONKUSDT"
    ]
@@ -2069,10 +2254,10 @@
   {
    "id": "gate_futures",
    "name": "Gate",
-   "oi": 343973.32749,
+   "oi": 471282.61714,
    "maxLev": null,
    "solana": false,
-   "funding": -0.168,
+   "funding": 0.005,
    "symbols": [
     "STONK_USDT"
    ]
@@ -2080,10 +2265,10 @@
   {
    "id": "mxc_futures",
    "name": "MEXC",
-   "oi": 222170.62,
+   "oi": 354335.625,
    "maxLev": null,
    "solana": false,
-   "funding": 0.005,
+   "funding": 0.031,
    "symbols": [
     "STONK_USDT"
    ]
@@ -2091,10 +2276,10 @@
   {
    "id": "bitget_futures",
    "name": "Bitget",
-   "oi": 198628.44468,
+   "oi": 241198.6693,
    "maxLev": null,
    "solana": false,
-   "funding": 0.005,
+   "funding": 0.031,
    "symbols": [
     "STONKUSDT_UMCBL"
    ]
@@ -2102,10 +2287,10 @@
   {
    "id": "phoenix",
    "name": "Phoenix",
-   "oi": 3215.1444,
+   "oi": 22602.1409,
    "maxLev": null,
    "solana": true,
-   "funding": -0.001,
+   "funding": 0.031,
    "symbols": [
     "STONK"
    ]
@@ -2117,116 +2302,201 @@
     "id": "gate",
     "name": "Gate",
     "pair": "STONK/USDT",
-    "up": 523.6498918018918,
-    "down": 2617.203809689508,
-    "volumeUsd": 2301740,
-    "spreadPct": 0.414594,
-    "lastFetch": "2026-12-02T09:27:50+00:00"
+    "up": 3266.8904475020363,
+    "down": 1493.7658556577358,
+    "volumeUsd": 2828393,
+    "spreadPct": 0.147738,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "lbank",
+    "name": "LBank",
+    "pair": "STONK/USDT",
+    "up": 2.191445570584679,
+    "down": 1682.70755934467,
+    "volumeUsd": 643460,
+    "spreadPct": 0.070967,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "blofin_spot",
+    "name": "BloFin",
+    "pair": "STONK/USDT",
+    "up": 3975.1106982930423,
+    "down": 3477.1874484730943,
+    "volumeUsd": 299632,
+    "spreadPct": 0.30722,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "kcex",
+    "name": "KCEX",
+    "pair": "STONK/USDT",
+    "up": 1397.406200911262,
+    "down": 2312.022521345645,
+    "volumeUsd": 176649,
+    "spreadPct": 0.282912,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "bingx",
+    "name": "BingX",
+    "pair": "STONK/USDT",
+    "up": 29.945822537636175,
+    "down": 29.945744677635922,
+    "volumeUsd": 95040,
+    "spreadPct": 3.107861,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "crypto_com",
+    "name": "Crypto.com Exchange",
+    "pair": "STONK/USD",
+    "up": 1151.16937,
+    "down": 945.8641600000001,
+    "volumeUsd": 16440.46,
+    "spreadPct": 2.316176,
+    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
    }
   ],
-  "up": 523.6498918018918,
-  "down": 2617.203809689508,
-  "at": 1796203792606
+  "up": 7254.485364859462,
+  "down": 6932.202545167593,
+  "at": 1796296787391,
+  "oracleUp": 3266.8904475020363,
+  "oracleDown": 1493.7658556577358,
+  "rawUp": 9822.713984814562,
+  "rawDown": 9941.493289498783,
+  "liquidUp": 4450.197085610257,
+  "liquidDown": 4152.283319680042,
+  "listed": 7,
+  "usable": 6,
+  "duplicates": 0,
+  "binanceSpot": false
  },
  "pools": [
-  {
-   "address": "GJ349iNoEq9akK5z2w1YKTMaTvfXpz6uRD5vNSrZAPh8",
-   "name": "STONK / STONK",
-   "dex": "stonkfun",
-   "type": "other",
-   "reserveUsd": 347909214.53,
-   "vol24": 8225.7966970125
-  },
-  {
-   "address": "DRjjBaJHX4za7qSCDbFbanod9mgfn9LkPaBoc81keb2w",
-   "name": "STONK / STONK",
-   "dex": "stonkfun",
-   "type": "other",
-   "reserveUsd": 98659871.1055,
-   "vol24": 3840.9789140127
-  },
   {
    "address": "7a8xxAJBELDo6P9dikSYctdw6ce8F4mWr3ahcAD8Ao49",
    "name": "STONK / SPYx",
    "dex": "raydium-clmm",
    "type": "clmm",
-   "reserveUsd": 889345.0473,
-   "vol24": 529119.14060957
+   "reserveUsd": 931027.5775,
+   "vol24": 1242762.43343341
   },
   {
    "address": "AfrddTGYwCVEQB1gxCAhR8i48o6qtxYqksdVkeLudEhg",
    "name": "STONK / SOL",
    "dex": "orca",
    "type": "clmm",
-   "reserveUsd": 591453.8758,
-   "vol24": 1163367.47270934
+   "reserveUsd": 648260.4183,
+   "vol24": 3663974.53330474
   },
   {
    "address": "zxTpi4BtaWX3mgdAPoezkMD1hxx8CdeCfrqXMWvSCLX",
    "name": "STONK / SOL",
    "dex": "meteora",
    "type": "dlmm",
-   "reserveUsd": 453810.1393,
-   "vol24": 7243985.71316522
-  },
-  {
-   "address": "5BQCndqT4ZHv4PDqVX4kXD2rZNLfDb64akKd1ATrVwsz",
-   "name": "STONK / USDC",
-   "dex": "orca",
-   "type": "clmm",
-   "reserveUsd": 193395.0411,
-   "vol24": 3931718.38429903
+   "reserveUsd": 524179.7832,
+   "vol24": 10358341.4922822
   },
   {
    "address": "BUVzsLLLG7GWoyJVoU31pXiBveazA6GXTavZ9VD3CwS9",
    "name": "STONK / KNOTS",
    "dex": "raydium",
    "type": "cpmm",
-   "reserveUsd": 158818.1505,
-   "vol24": 51874.2240877435
+   "reserveUsd": 174585.668,
+   "vol24": 286956.944408102
   },
   {
    "address": "G4G5SzkbLFMhoSgHiQNeyJFt75sSDsL1rD8LVyT5xZbU",
    "name": "STONK / USDC",
    "dex": "raydium-clmm",
    "type": "clmm",
-   "reserveUsd": 151205.9309,
-   "vol24": 233301.474230344
+   "reserveUsd": 172305.1693,
+   "vol24": 579853.100179975
   },
   {
-   "address": "48M3tRdbVYmEbf5rCTFVAgqCCaZdChVmeg3VPBrmgT8m",
-   "name": "STONK / SOL",
+   "address": "J53MM7eg423d2TCnxFcD1ZQVg5V1WaBayt3sVLiac1xN",
+   "name": "STONK / USDC",
    "dex": "meteora",
    "type": "dlmm",
-   "reserveUsd": 105727.1733,
-   "vol24": 133559.145697061
+   "reserveUsd": 135995.38,
+   "vol24": 511840.717274871
+  },
+  {
+   "address": "5BQCndqT4ZHv4PDqVX4kXD2rZNLfDb64akKd1ATrVwsz",
+   "name": "STONK / USDC",
+   "dex": "orca",
+   "type": "clmm",
+   "reserveUsd": 112039.4015,
+   "vol24": 6913452.69923173
   },
   {
    "address": "6hYFMyE2BYYScTErqUeCKhihQ5X9j2WD2z9waTdwy38N",
    "name": "STANK / STONK",
    "dex": "raydium",
    "type": "cpmm",
-   "reserveUsd": 59055.3302,
-   "vol24": 105937.144204615
+   "reserveUsd": 68116.0909,
+   "vol24": 248896.00038973
+  },
+  {
+   "address": "3sAkC4WCr1YgHeAXbVhaFtzCxbq7nVAuPrd8J3q1K5zt",
+   "name": "STONK / 🟢",
+   "dex": "raydium",
+   "type": "cpmm",
+   "reserveUsd": 54378.1977,
+   "vol24": 247057.950833763
+  },
+  {
+   "address": "48M3tRdbVYmEbf5rCTFVAgqCCaZdChVmeg3VPBrmgT8m",
+   "name": "STONK / SOL",
+   "dex": "meteora",
+   "type": "dlmm",
+   "reserveUsd": 38376.9545,
+   "vol24": 210899.626004135
   }
  ],
  "ladder": {
-  "at": 1796204403924,
-  "source": "lite-api.jup.ag",
+  "at": 1796289758042,
+  "source": "api.jup.ag (keyless)",
   "errors": [],
   "buy": [
    {
     "usd": 1000,
-    "impact": 0.0032,
+    "impact": -0.0003,
     "route": [
-     "Whirlpool"
+     "Quantum",
+     "Meteora DLMM"
     ]
    },
    {
     "usd": 10000,
-    "impact": 0.0098,
+    "impact": 0.0068,
     "route": [
-     "Whirlpool",
+     "Meteora DLMM",
      "BisonFi",
      "Whirlpool",
      "Meteora DLMM"
@@ -2234,52 +2504,50 @@
    },
    {
     "usd": 25000,
-    "impact": 0.0228,
+    "impact": 0.0153,
     "route": [
      "BisonFi",
      "Whirlpool",
      "Meteora DLMM",
-     "Whirlpool"
+     "Meteora DLMM"
     ]
    },
    {
     "usd": 50000,
-    "impact": 0.046,
+    "impact": 0.0296,
+    "route": [
+     "BisonFi",
+     "Whirlpool",
+     "Meteora DLMM",
+     "Meteora DLMM"
+    ]
+   },
+   {
+    "usd": 100000,
+    "impact": 0.0673,
     "route": [
      "Whirlpool",
+     "GoonFi V2",
      "BisonFi",
      "Meteora DLMM",
      "Whirlpool"
     ]
    },
    {
-    "usd": 100000,
-    "impact": 0.0934,
+    "usd": 250000,
+    "impact": 0.2196,
     "route": [
-     "Whirlpool",
-     "Whirlpool",
-     "BisonFi",
+     "Raydium CLMM",
+     "Scorch",
      "Whirlpool",
      "Meteora DLMM"
     ]
    },
    {
-    "usd": 250000,
-    "impact": 0.3273,
-    "route": [
-     "BisonFi",
-     "Whirlpool",
-     "Scorch",
-     "Meteora DLMM",
-     "Whirlpool"
-    ]
-   },
-   {
     "usd": 1000000,
-    "impact": 1.3481,
+    "impact": 1.0723,
     "route": [
-     "Whirlpool",
-     "Scorch",
+     "Raydium CLMM",
      "BisonFi",
      "Meteora DLMM",
      "Whirlpool"
@@ -2289,75 +2557,72 @@
   "sell": [
    {
     "usd": 1000,
-    "impact": 0.0032,
+    "impact": 0.0004,
     "route": [
      "Meteora DLMM",
-     "Scorch"
+     "BisonFi"
     ]
    },
    {
     "usd": 10000,
-    "impact": 0.0105,
+    "impact": 0.0061,
     "route": [
+     "Whirlpool",
      "Meteora DLMM",
-     "Whirlpool",
-     "Whirlpool",
-     "Scorch",
-     "BisonFi"
+     "BisonFi",
+     "Meteora DLMM"
     ]
    },
    {
     "usd": 25000,
-    "impact": 0.0231,
+    "impact": 0.0142,
     "route": [
-     "Whirlpool",
+     "Meteora DLMM",
      "Meteora DLMM",
      "Whirlpool",
-     "BisonFi",
-     "Deriverse"
+     "BisonFi"
     ]
    },
    {
     "usd": 50000,
-    "impact": 0.0543,
+    "impact": 0.0273,
     "route": [
      "Meteora DLMM",
+     "Meteora DLMM",
      "Whirlpool",
-     "Whirlpool",
-     "BisonFi",
-     "Deriverse"
+     "BisonFi"
     ]
    },
    {
     "usd": 100000,
-    "impact": 0.0723,
+    "impact": 0.0521,
     "route": [
-     "Whirlpool",
+     "Meteora DLMM",
      "Whirlpool",
      "BisonFi",
-     "Raydium CLMM",
-     "Raydium CLMM"
+     "Meteora DLMM"
     ]
    },
    {
     "usd": 250000,
-    "impact": 0.158,
+    "impact": 0.1157,
     "route": [
+     "Meteora DLMM",
      "Whirlpool",
-     "Raydium CLMM",
-     "Raydium CLMM",
-     "Whirlpool",
-     "BisonFi"
+     "WhaleStreet",
+     "BisonFi",
+     "Meteora DLMM"
     ]
    },
    {
     "usd": 1000000,
-    "impact": 0.6763,
+    "impact": 0.6913,
     "route": [
-     "Raydium CLMM",
-     "Raydium CLMM",
-     "Raydium CLMM",
-     "BisonFi"
+     "Whirlpool",
+     "Manifest",
+     "Meteora DLMM",
+     "BisonFi",
+     "GoonFi V2"
     ]
    }
   ]
@@ -2367,235 +2632,670 @@
   {
    "label": "All sources (the rating)",
    "up": {
-    "cls": "extreme",
-    "k": 49.2767
+    "cls": "high",
+    "k": 1.6229
    },
    "down": {
-    "cls": "veryhigh",
-    "k": 6.2494
+    "cls": "moderate",
+    "k": 0.9868
+   }
+  },
+  {
+   "label": "Aggregate OI of all venues (v1.2: the untraced share assumed to look like the traced one)",
+   "up": {
+    "cls": "extreme",
+    "k": 26.6329
+   },
+   "down": {
+    "cls": "extreme",
+    "k": 16.1936
+   }
+  },
+  {
+   "label": "Spot firebreak only (no perp-book path)",
+   "up": {
+    "cls": "high",
+    "k": 1.6229
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 0.9868
+   }
+  },
+  {
+   "label": "Plain sum of every spot book (v1.2: no de-duplication, no venue weights)",
+   "up": {
+    "cls": "high",
+    "k": 1.5294
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 0.9379
+   }
+  },
+  {
+   "label": "Spot books on exchanges with trust score 9 or more only",
+   "up": {
+    "cls": "high",
+    "k": 1.7389
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 1.0367
+   }
+  },
+  {
+   "label": "Oracle-venue spot only (Hyperliquid’s reference set)",
+   "up": {
+    "cls": "high",
+    "k": 1.793
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 1.0894
    }
   },
   {
    "label": "Without Solana spot (Jupiter)",
    "up": {
-    "cls": "extreme",
-    "k": 1905.3934
+    "cls": "veryhigh",
+    "k": 9.4029
    },
    "down": {
-    "cls": "extreme",
-    "k": 164.8507
+    "cls": "veryhigh",
+    "k": 8.2134
    }
   },
   {
    "label": "Solana spot only (no CEX depth)",
    "up": {
-    "cls": "extreme",
-    "k": 50.585
+    "cls": "high",
+    "k": 1.9614
    },
    "down": {
-    "cls": "veryhigh",
-    "k": 6.4956
+    "cls": "moderate",
+    "k": 1.1215
    }
   },
   {
-   "label": "Only the ten venues we scan (no long-tail venues)",
+   "label": "Long/short assumed even (ignore the measured skew)",
    "up": {
     "cls": "high",
-    "k": 3.5617
+    "k": 1.6329
    },
    "down": {
-    "cls": "low",
-    "k": 0.4517
+    "cls": "moderate",
+    "k": 0.9808
+   }
+  },
+  {
+   "label": "Reference price = last hourly chart point (v1.2)",
+   "up": {
+    "cls": "high",
+    "k": 1.6415
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 0.8737
    }
   },
   {
    "label": "Hyperliquid OI counted two-sided (×2)",
    "up": {
-    "cls": "extreme",
-    "k": 49.2767
+    "cls": "high",
+    "k": 1.6229
    },
    "down": {
-    "cls": "veryhigh",
-    "k": 6.2494
+    "cls": "moderate",
+    "k": 0.9868
    }
   }
  ],
+ "wind": {
+  "oiChange1hPct": -2.1370735489507084,
+  "oiChange24hPct": 39.177374590635765,
+  "venueFunding": [
+   {
+    "id": "bybit",
+    "name": "Bybit",
+    "ratePct": 0.237
+   },
+   {
+    "id": "gate_futures",
+    "name": "Gate",
+    "ratePct": 0.005
+   },
+   {
+    "id": "mxc_futures",
+    "name": "MEXC",
+    "ratePct": 0.031
+   },
+   {
+    "id": "bitget_futures",
+    "name": "Bitget",
+    "ratePct": 0.031
+   },
+   {
+    "id": "phoenix",
+    "name": "Phoenix",
+    "ratePct": 0.031
+   }
+  ],
+  "hlFundingHourlyPct": null,
+  "note": "Context only, never rated. The aggregate funding figure from Coingecko mixes venue intervals (it disagreed in sign with the venue figures for FIGHT), so only per-venue funding is shown, each in its own interval."
+ },
  "oiCap": {
   "targetK": 1.5,
-  "cap": 758258.1894246436,
-  "current": 24909661.58
+  "cap": 2041363,
+  "capCautious": 2208599,
+  "capHot": 1340695,
+  "tracedOi": 2208599,
+  "aggregateOi": 36244914,
+  "current": 2208599,
+  "basis": "Largest traced OI at which the worse side rates k at or below 1.5 (the High threshold), re-running the model on scaled OI. An aggregate across the venues we read, not a per-venue cap; it says nothing about funding, fee tiers or an insurance fund."
  },
+ "perp": {
+  "venues": [
+   {
+    "id": "gate_futures",
+    "name": "Gate",
+    "oi": 471283,
+    "up2": 4309,
+    "down2": 5118,
+    "reach": 0.0612,
+    "at": 1796296716318
+   },
+   {
+    "id": "bitget_futures",
+    "name": "Bitget",
+    "oi": 241199,
+    "up2": 25311,
+    "down2": 30323,
+    "reach": 0.0627,
+    "at": 1796296716117
+   },
+   {
+    "id": "bybit",
+    "name": "Bybit",
+    "oi": 1119180,
+    "up2": 14549,
+    "down2": 12947,
+    "reach": 0.2075,
+    "at": 1796295767108
+   }
+  ],
+  "oi": 1831662,
+  "up2": 44169,
+  "down2": 48388
+ },
+ "ls": {
+  "at": 1796296716318,
+  "topPositionsLong": {
+   "gate": 0.5030629751919818
+  },
+  "accountsLong": {
+   "gate": 0.4871244635193133,
+   "bybit": 0.4593
+  }
+ },
+ "index": [
+  {
+   "venue": "Bybit",
+   "constituents": [
+    {
+     "exchange": "Mexc",
+     "weight": 0.1
+    },
+    {
+     "exchange": "GateIO",
+     "weight": 0.5
+    },
+    {
+     "exchange": "Pyth",
+     "weight": 0.2
+    },
+    {
+     "exchange": "Bybit_Futures",
+     "weight": 0.2
+    }
+   ],
+   "depthUp": 0,
+   "depthDown": 0
+  }
+ ],
+ "sensitivity": [
+  {
+   "group": "Base",
+   "label": "Central as rated",
+   "up": {
+    "cls": "high",
+    "k": 1.6229
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 0.9868
+   },
+   "flips": false
+  },
+  {
+   "group": "Hedged share",
+   "label": "30% of OI hedged",
+   "up": {
+    "cls": "high",
+    "k": 2.272
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 1.3815
+   },
+   "flips": false
+  },
+  {
+   "group": "Hedged share",
+   "label": "50% of OI hedged",
+   "up": {
+    "cls": "high",
+    "k": 1.6229
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 0.9868
+   },
+   "flips": false
+  },
+  {
+   "group": "Hedged share",
+   "label": "70% of OI hedged",
+   "up": {
+    "cls": "moderate",
+    "k": 0.9737
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 0.5921
+   },
+   "flips": true
+  },
+  {
+   "group": "Hedged share",
+   "label": "85% of OI hedged",
+   "up": {
+    "cls": "low",
+    "k": 0.4869
+   },
+   "down": {
+    "cls": "low",
+    "k": 0.296
+   },
+   "flips": true
+  },
+  {
+   "group": "Depth beyond 2%",
+   "label": "depth exponent 0.3",
+   "up": {
+    "cls": "high",
+    "k": 1.6729
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 1.0154
+   },
+   "flips": false
+  },
+  {
+   "group": "Depth beyond 2%",
+   "label": "depth exponent 0.5",
+   "up": {
+    "cls": "high",
+    "k": 1.6229
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 0.9868
+   },
+   "flips": false
+  },
+  {
+   "group": "Depth beyond 2%",
+   "label": "depth exponent 0.8",
+   "up": {
+    "cls": "high",
+    "k": 1.5354
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 0.9315
+   },
+   "flips": false
+  },
+  {
+   "group": "Depth beyond 2%",
+   "label": "depth exponent 1",
+   "up": {
+    "cls": "moderate",
+    "k": 1.4685
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 0.8855
+   },
+   "flips": true
+  },
+  {
+   "group": "Leverage mix",
+   "label": "cautious mix",
+   "up": {
+    "cls": "high",
+    "k": 1.5403
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 0.8777
+   },
+   "flips": false
+  },
+  {
+   "group": "Leverage mix",
+   "label": "central mix",
+   "up": {
+    "cls": "high",
+    "k": 1.6229
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 0.9868
+   },
+   "flips": false
+  },
+  {
+   "group": "Leverage mix",
+   "label": "hot mix",
+   "up": {
+    "cls": "high",
+    "k": 1.7157
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 1.0198
+   },
+   "flips": false
+  },
+  {
+   "group": "Entry window",
+   "label": "3 days",
+   "up": {
+    "cls": "high",
+    "k": 1.6229
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 1.0534
+   },
+   "flips": false
+  },
+  {
+   "group": "Entry window",
+   "label": "7 days",
+   "up": {
+    "cls": "high",
+    "k": 1.6229
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 0.9868
+   },
+   "flips": false
+  },
+  {
+   "group": "Entry window",
+   "label": "14 days",
+   "up": {
+    "cls": "high",
+    "k": 1.6229
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 0.7941
+   },
+   "flips": false
+  },
+  {
+   "group": "Reference price",
+   "label": "price -5%",
+   "up": {
+    "cls": "moderate",
+    "k": 1.1561
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 1.0307
+   },
+   "flips": true
+  },
+  {
+   "group": "Reference price",
+   "label": "price +5%",
+   "up": {
+    "cls": "high",
+    "k": 1.6076
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 0.8922
+   },
+   "flips": false
+  },
+  {
+   "group": "Spot depth",
+   "label": "CEX depth ×0.5",
+   "up": {
+    "cls": "high",
+    "k": 1.7762
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 1.0498
+   },
+   "flips": false
+  },
+  {
+   "group": "Spot depth",
+   "label": "CEX depth ×2",
+   "up": {
+    "cls": "moderate",
+    "k": 1.384
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 0.8809
+   },
+   "flips": true
+  },
+  {
+   "group": "Long/short",
+   "label": "assumed even",
+   "up": {
+    "cls": "high",
+    "k": 1.6329
+   },
+   "down": {
+    "cls": "moderate",
+    "k": 0.9808
+   },
+   "flips": false
+  }
+ ],
  "fuelBands": {
   "up": [
    0,
-   482176,
-   145178,
-   2533213,
-   904330,
-   520870,
-   149154,
-   360527,
-   373675,
-   1400274,
-   362945,
    0,
+   21950,
+   43070,
+   34198,
+   41323,
+   16900,
+   4124,
+   14108,
+   35034,
+   56284,
+   27596,
+   23869,
+   4082,
+   3139,
+   10309,
+   63780,
+   4708,
+   49120,
+   29545,
+   3215,
    0,
-   0,
-   877623,
-   0,
-   453681,
-   1647160,
-   0,
-   0,
-   0,
-   466107,
-   0,
-   0,
-   0
+   30939,
+   4823,
+   38735
   ],
   "down": [
    0,
-   65028,
-   42197,
+   2897,
+   24850,
+   12135,
+   9714,
+   28667,
+   16385,
+   18486,
+   28037,
+   14844,
+   10910,
+   16938,
+   11528,
+   12013,
+   43324,
+   42394,
+   42810,
+   9016,
    0,
-   0,
-   63295,
-   108381,
-   0,
-   109430,
-   105492,
-   197677,
-   0,
-   50299,
-   135476,
-   0,
-   298399,
-   131864,
-   141205,
-   60079,
-   135969,
-   90119,
-   780049,
-   48788,
-   174524,
-   199025
+   12954,
+   26001,
+   22638,
+   20035,
+   44676,
+   5833
   ]
  },
  "calibration": {
   "coin": "stonk-3",
   "symbol": "STONK",
-  "at": 1796204403924,
-  "dominant": "other",
-  "cpmmShare": 0.0005,
-  "perSide": 224585948,
+  "at": 1796289758042,
+  "dominant": "clmm",
+  "cpmmShare": 0.1039,
+  "perSide": 1429632,
   "rows": [
    {
     "side": "up",
     "usd": 1000,
-    "model": 0,
-    "jup": 0.0032,
-    "err": -0.0032
+    "model": 0.0006,
+    "jup": -0.0003,
+    "err": 0.001
    },
    {
     "side": "up",
     "usd": 10000,
-    "model": 0,
-    "jup": 0.0098,
-    "err": -0.0098
+    "model": 0.0069,
+    "jup": 0.0068,
+    "err": 0.0001
    },
    {
     "side": "up",
     "usd": 25000,
-    "model": 0.0001,
-    "jup": 0.0228,
-    "err": -0.0227
+    "model": 0.0174,
+    "jup": 0.0153,
+    "err": 0.002
    },
    {
     "side": "up",
     "usd": 50000,
-    "model": 0.0002,
-    "jup": 0.046,
-    "err": -0.0458
+    "model": 0.0348,
+    "jup": 0.0296,
+    "err": 0.0053
    },
    {
     "side": "up",
     "usd": 100000,
-    "model": 0.0004,
-    "jup": 0.0934,
-    "err": -0.0929
+    "model": 0.0697,
+    "jup": 0.0673,
+    "err": 0.0024
    },
    {
     "side": "up",
     "usd": 250000,
-    "model": 0.0011,
-    "jup": 0.3273,
-    "err": -0.3262
+    "model": 0.1744,
+    "jup": 0.2196,
+    "err": -0.0453
    },
    {
     "side": "up",
     "usd": 1000000,
-    "model": 0.0044,
-    "jup": 1.3481,
-    "err": -1.3436
+    "model": 0.6976,
+    "jup": 1.0723,
+    "err": -0.3747
    },
    {
     "side": "down",
     "usd": 1000,
-    "model": 0,
-    "jup": 0.0032,
-    "err": -0.0032
+    "model": 0.0006,
+    "jup": 0.0004,
+    "err": 0.0002
    },
    {
     "side": "down",
     "usd": 10000,
-    "model": 0,
-    "jup": 0.0105,
-    "err": -0.0105
+    "model": 0.0069,
+    "jup": 0.0061,
+    "err": 0.0007
    },
    {
     "side": "down",
     "usd": 25000,
-    "model": 0.0001,
-    "jup": 0.0231,
-    "err": -0.023
+    "model": 0.0171,
+    "jup": 0.0142,
+    "err": 0.0029
    },
    {
     "side": "down",
     "usd": 50000,
-    "model": 0.0002,
-    "jup": 0.0543,
-    "err": -0.054
+    "model": 0.0336,
+    "jup": 0.0273,
+    "err": 0.0063
    },
    {
     "side": "down",
     "usd": 100000,
-    "model": 0.0004,
-    "jup": 0.0723,
-    "err": -0.0718
+    "model": 0.0652,
+    "jup": 0.0521,
+    "err": 0.0131
    },
    {
     "side": "down",
     "usd": 250000,
-    "model": 0.0011,
-    "jup": 0.158,
-    "err": -0.1569
+    "model": 0.1485,
+    "jup": 0.1157,
+    "err": 0.0327
    },
    {
     "side": "down",
     "usd": 1000000,
-    "model": 0.0044,
-    "jup": 0.6763,
-    "err": -0.6719
+    "model": 0.4109,
+    "jup": 0.6913,
+    "err": -0.2804
    }
   ]
  },
  "folds": [],
  "timestamps": {
-  "underlyings": 1796204876038,
-  "venues": 1796204878840,
-  "depth": 1796203792606,
-  "pools": 1796204895764,
-  "prices": 1796204895764,
-  "jupiter": 1796204403924
+  "underlyings": 1796296765351,
+  "venues": 1796296057526,
+  "depth": 1796296787391,
+  "pools": 1796296787623,
+  "prices": 1796289496502,
+  "jupiter": 1796289758042
  }
 }

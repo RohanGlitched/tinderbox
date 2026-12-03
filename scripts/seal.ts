@@ -1,9 +1,10 @@
-// Seal a consistent board into the repository so `npm run reproduce` passes on a fresh clone: copy the latest board,
-// leaves, universe, calibration summary, every market file with its raw inputs and Jupiter curves, and the record files
-// (daily roots, pre-registration, addenda) from the live bucket into data/store, and drop local market, input and curve
-// files that are not part of that board. Run it right after a rating pass, then commit data/store.
+// Seal a consistent board into the repository so `npm run reproduce` passes on a fresh clone. The live board cannot be copied
+// as is (the 5-minute jobs keep rewriting the inputs after the last rating), so this copies the RAW inputs, Jupiter curves,
+// universe and record files from the live bucket into data/store, then re-rates them locally (no network) at that instant:
+// the board, markets and Merkle leaves in data/store are then exactly what those inputs produce. Commit data/store afterwards.
 // Usage: STORE=gcs GCS_BUCKET=tinderbox-board-1948 npx tsx scripts/seal.ts
 import "../worker/env";
+import { execSync } from "node:child_process";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { getStore } from "../src/lib/store";
@@ -28,14 +29,18 @@ async function main() {
     keep.add(key);
     return true;
   };
-  await Promise.all(["board/latest.json", "board/leaves-latest.json", "universe/latest.json", "calibration/summary.json", "record/commits.json", "record/prereg.json", "record/prereg-addendum.json", "record/prereg-addendum-2.json", "record/forward.json", "record/cgkey.json"].map(copy));
-  for (const s of board.slats) await Promise.all([`markets/${s.coin}.json`, `inputs/${s.coin}.json`, `curves/${s.coin}.json`].map(copy));
+  await Promise.all(["universe/latest.json", "record/commits.json", "record/prereg.json", "record/prereg-addendum.json", "record/prereg-addendum-2.json", "record/forward.json", "record/cgkey.json"].map(copy));
+  for (const s of board.slats) await Promise.all([`inputs/${s.coin}.json`, `curves/${s.coin}.json`].map(copy));
   // stale local files of markets that are no longer on the board
+  const ids = new Set(board.slats.map((s) => s.coin));
   for (const dir of ["markets", "inputs", "curves"]) {
     for (const f of await fs.readdir(path.join(ROOT, dir)).catch(() => [])) {
-      if (f.endsWith(".json") && !keep.has(`${dir}/${f}`)) await fs.rm(path.join(ROOT, dir, f));
+      if (f.endsWith(".json") && !ids.has(f.slice(0, -5))) await fs.rm(path.join(ROOT, dir, f));
     }
   }
-  console.log(`sealed board ${new Date(board.at).toISOString()} (${board.version}), ${board.slats.length} markets, root ${board.merkle.root.slice(0, 16)}…`);
+  // re-rate the copied inputs against the local store, at this instant
+  execSync("npx tsx worker/rate.ts", { stdio: "inherit", env: { ...process.env, STORE: "local", GCS_BUCKET: "" } });
+  const sealed = JSON.parse(await fs.readFile(path.join(ROOT, "board", "latest.json"), "utf8")) as Board;
+  console.log(`sealed board ${new Date(sealed.at).toISOString()} (${sealed.version}), ${sealed.slats.length} markets, root ${sealed.merkle.root.slice(0, 16)}…`);
 }
 main().catch((e) => { console.error(e); process.exit(1); });

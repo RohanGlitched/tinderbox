@@ -2,9 +2,9 @@
  "coin": "soon-2",
  "symbol": "SOON",
  "mint": "4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe",
- "startedAt": 1796204332499,
- "at": 1796204368299,
- "source": "lite-api.jup.ag",
+ "startedAt": 1796289796093,
+ "at": 1796289811419,
+ "source": "api.jup.ag (keyless)",
  "rungs": [
   100,
   1000,
@@ -18,67 +18,67 @@
  "buy": [
   {
    "usd": 100,
-   "out": 365585776118,
-   "route": [
-    "Phoenix",
-    "Meteora DLMM"
-   ],
-   "priceImpactPct": 0.04878584801340995
-  },
-  {
-   "usd": 1000,
-   "out": 3547668849138,
+   "out": 389056402974,
    "route": [
     "BisonFi",
     "Meteora DLMM"
    ],
-   "priceImpactPct": 0.07693541808562368
+   "priceImpactPct": 0.014301269363425535
+  },
+  {
+   "usd": 1000,
+   "out": 3754420181823,
+   "route": [
+    "BisonFi",
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.048794164750815903
   }
  ],
  "sell": [
   {
    "usd": 100,
-   "inAmount": 365585776118,
-   "usdOut": 88.095,
+   "inAmount": 389056402974,
+   "usdOut": 88.041149,
    "route": [
     "Meteora DLMM",
-    "Phoenix"
+    "BisonFi"
    ],
-   "priceImpactPct": 0.07385893384116841
+   "priceImpactPct": 0.106814828267638
   },
   {
    "usd": 1000,
-   "inAmount": 3655857761180,
-   "usdOut": 860.562818,
+   "inAmount": 3890564029740,
+   "usdOut": 857.399049,
    "route": [
     "Meteora DLMM",
     "BisonFi"
    ],
-   "priceImpactPct": 0.09529193965699694
+   "priceImpactPct": 0.1301611513222881
   },
   {
    "usd": 10000,
-   "inAmount": 36558577611800,
-   "usdOut": 6439.390577,
+   "inAmount": 38905640297400,
+   "usdOut": 6306.467148,
    "route": [
     "Meteora DLMM",
-    "Phoenix",
-    "Phoenix",
+    "BisonFi",
+    "Deriverse",
     "BisonFi"
    ],
-   "priceImpactPct": 0.32302808849583814
+   "priceImpactPct": 0.36020338141987684
   },
   {
    "usd": 25000,
-   "inAmount": 91396444029500,
-   "usdOut": 12442.012075,
+   "inAmount": 97264100743500,
+   "usdOut": 12041.505852,
    "route": [
     "Meteora DLMM",
-    "Scorch",
-    "Phoenix",
-    "BisonFi"
+    "BisonFi",
+    "BisonFi",
+    "Deriverse"
    ],
-   "priceImpactPct": 0.4767894510107699
+   "priceImpactPct": 0.511351471692635
   }
  ],
  "errors": [
@@ -88,9 +88,9 @@
   "buy 100000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe&amount=100000000000&slippageBps=5000&restrictIntermediateTokens=true",
   "buy 250000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe&amount=250000000000&slippageBps=5000&restrictIntermediateTokens=true",
   "buy 1000000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe&amount=1000000000000&slippageBps=5000&restrictIntermediateTokens=true",
-  "sell 50000: jupiter 400 /swap/v1/quote?inputMint=4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=182792888059000&slippageBps=5000&restrictIntermediateTokens=true",
-  "sell 100000: jupiter 400 /swap/v1/quote?inputMint=4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=365585776118000&slippageBps=5000&restrictIntermediateTokens=true",
-  "sell 250000: jupiter 400 /swap/v1/quote?inputMint=4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=913964440295000&slippageBps=5000&restrictIntermediateTokens=true",
-  "sell 1000000: jupiter 400 /swap/v1/quote?inputMint=4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=3655857761180000&slippageBps=5000&restrictIntermediateTokens=true"
+  "sell 50000: jupiter 400 /swap/v1/quote?inputMint=4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=194528201487000&slippageBps=5000&restrictIntermediateTokens=true",
+  "sell 100000: jupiter 400 /swap/v1/quote?inputMint=4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=389056402974000&slippageBps=5000&restrictIntermediateTokens=true",
+  "sell 250000: jupiter 400 /swap/v1/quote?inputMint=4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=972641007435000&slippageBps=5000&restrictIntermediateTokens=true",
+  "sell 1000000: jupiter 400 /swap/v1/quote?inputMint=4eDf52YYzL6i6gbZ6FXqrLUPXbtP61f1gPSFM66M4XHe&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=3890564029740000&slippageBps=5000&restrictIntermediateTokens=true"
  ]
 }
