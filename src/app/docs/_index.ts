@@ -18,6 +18,7 @@ export const DOC_TABS = [
 
 export const DOC_INDEX: DocEntry[] = [
   { tab: "", anchor: "classes", title: "The five classes", text: "low moderate high very high extreme ignition k thresholds 0.5 1.5 4 10" },
+  { tab: "", anchor: "differs", title: "How Tinderbox differs from a liquidation map", text: "liquidation map heatmap where liquidations sit how little spot reaches them rating coingecko endpoints derivatives underlyings tickers depth onchain pools" },
   { tab: "", anchor: "glossary", title: "Glossary", text: "fuel load firebreak spark ignition spread wind range bar squeeze cascade" },
   { tab: "", anchor: "greyed", title: "Greyed ratings", text: "stale input older than two hours missing Jupiter ladder" },
   { tab: "", anchor: "danger-today", title: "Danger today", text: "worst class markets with at least 5M leveraged open interest" },

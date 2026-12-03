@@ -54,6 +54,7 @@ export function HeaderBar({ markets, stamp }: { markets: PalMarket[]; stamp: str
               <span className="kt">Search</span><kbd>⌘K</kbd>
             </button>
             {DEMO ? <a className="btn demo-link" href={DEMO} target="_blank" rel="noopener">Watch the 3-min demo</a> : null}
+            <Link className="btn top-cta" href="/position">Check your position</Link>
             <Link className="btn" href="/watch">Watch a market</Link>
             <ThemeToggle />
             <button type="button" className="burger" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}>
@@ -78,6 +79,7 @@ export function HeaderBar({ markets, stamp }: { markets: PalMarket[]; stamp: str
             <Link key={n.href} className="mi" href={n.href} aria-current={on(n.href) ? "page" : undefined}>{n.label}<span>{n.blurb}</span></Link>
           ))}
           {DEMO ? <a className="btn" href={DEMO} target="_blank" rel="noopener">Watch the 3-min demo</a> : null}
+          <Link className="btn" href="/position">Check your position</Link>
           <Link className="btn primary" href="/watch">Watch a market</Link>
           <HealthBadge stamp={stamp} className="mstamp" />
         </div>

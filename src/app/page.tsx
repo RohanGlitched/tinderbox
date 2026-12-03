@@ -17,6 +17,10 @@ import { VerifyRoot } from "@/components/VerifyRoot";
 import { BlinkPreview } from "@/components/BlinkPreview";
 import { HomeFaq } from "@/components/Faqs";
 import { Tour } from "@/components/Tour";
+import { PositionPeek } from "@/components/PositionPeek";
+import { Differs } from "@/components/Differs";
+import { getStore } from "@/lib/store";
+import { EXAMPLE_WALLET_KEY, EXAMPLE_HL_KEY } from "@/lib/example-wallet";
 import { MFold } from "@/components/MFold";
 import { CopyButton } from "@/components/CopyButton";
 
@@ -39,6 +43,8 @@ export default async function Home() {
   const venueEx = [...sl].filter((r) => r.oiCap != null && r.oiCap < r.oi && (r.cls === "extreme" || r.cls === "veryhigh")).sort((a, b) => b.oi - a.oi)[0];
   const cheapest = [...sl].sort((a, b) => a.spark - b.spark)[0];
   const fight = await getFight();
+  const exW = await getStore().getJSON<{ wallet: string; positions: never[] }>(EXAMPLE_WALLET_KEY).catch(() => null) as import("@/components/PositionPeek").PeekEx;
+  const exH = await getStore().getJSON<{ wallet: string; positions: never[] }>(EXAMPLE_HL_KEY).catch(() => null) as import("@/components/PositionPeek").PeekEx;
   const caseData = await Promise.all(CASES.map(async (c) => ({ c, s: await getCaseStored(c.slug) })));
   const fwd = forward?.summaries.find((s) => s.kind === "flare" && s.horizonH === PREREG.primaryHorizonH);
   const sample = {
@@ -57,6 +63,9 @@ export default async function Home() {
         <span className="muted">{fwd && fwd.scored > 0 ? "Hits and misses, as pre-registered." : "Nothing is scored yet, and nothing will be backfilled."}</span>
         <Link className="btn sm" href="/record#forward">How it is scored</Link>
       </div></section>
+      <Sec id="yours" eyebrow="Check your own position" title="How much spot reaches your liquidation price?" sub="Paste a Jupiter Perps wallet or a Hyperliquid address. We read the open positions and say how many dollars of spot would carry the price to each liquidation price.">
+        <PositionPeek example={exW} hlExample={exH} />
+      </Sec>
       <section className="start" aria-labelledby="start-h">
         <div className="start-in">
           <h2 id="start-h" className="start-t">This already happened</h2>
@@ -104,6 +113,9 @@ export default async function Home() {
       <div className="wrap-wide" style={{ paddingTop: 10 }}><CgCredit onchain jup hl /></div>
 
       {/* ---------------- how a rating is made ---------------- */}
+      <Sec id="differs" eyebrow="What this is, and is not" title="A rating, not a liquidation map">
+        <Differs short />
+      </Sec>
       <Sec id="method" eyebrow="01 · How a rating is made" title="Fuel against firebreak, in dollars" sub="Four steps, all from public data. Pick any market and the numbers below recompute from its real inputs." alt>
         <MFold label="Show the four steps and the lab">
         <div className="split">

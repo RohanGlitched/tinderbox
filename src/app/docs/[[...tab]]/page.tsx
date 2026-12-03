@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Differs } from "@/components/Differs";
 import { notFound } from "next/navigation";
 import { getBoard, getMarket } from "@/lib/data";
 import { CopyButton } from "@/components/CopyButton";
@@ -98,6 +99,8 @@ function Reading({ board }: { board: BoardT }) {
         </table>
       </div>
       <p>Class is never shown by colour alone: every rating also carries its name and a row of five rising bars, one more lit for each step up. Extreme tiles on the map are also hatched.</p>
+      <h2 id="differs">How Tinderbox differs from a liquidation map</h2>
+      <Differs />
       <h2 id="glossary">Glossary</h2>
       <dl className="kv">
         <dt>Fuel load</dt><dd>Leveraged open interest a move can force-close, per side.</dd>
