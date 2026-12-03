@@ -432,7 +432,7 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
       perp: prev?.perp ?? null, ls: prev?.ls ?? null, index: prev?.index ?? null, dexLegs, float: m.float ?? prev?.float ?? null,
     };
     await store.putJSON(`inputs/${m.id}.json`, stored);
-    log(`${m.symbol.padEnd(9)} OI $${(m.oi / 1e6).toFixed(1)}M  venues ${venues.length}  oracle ±2% $${Math.round(stored.depth.up / 1e3)}k/$${Math.round(stored.depth.down / 1e3)}k  pool $${Math.round((m.pools[0]?.reserveUsd ?? 0) / 1e3)}k ${m.pools[0].dex}  HL ${h ? h.name + " " + h.maxLev + "x" : "-"}`);
+    log(`${m.symbol.padEnd(9)} OI $${(m.oi / 1e6).toFixed(1)}M  venues ${venues.length}  oracle ±2% $${Math.round(stored.depth.up / 1e3)}k/$${Math.round(stored.depth.down / 1e3)}k  pool $${Math.round((m.pools[0]?.reserveUsd ?? 0) / 1e3)}k ${(m.pools[0]?.dex ?? "-")}  HL ${h ? h.name + " " + h.maxLev + "x" : "-"}`);
   }
 
   const uni: Universe = {

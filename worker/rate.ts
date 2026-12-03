@@ -103,7 +103,7 @@ export async function rateAll(opts: { now?: number; quiet?: boolean } = {}) {
     return {
       coin: m.coin, symbol: m.symbol, name: m.slat.name, image: m.slat.image, cls: w.cls, k: w.k, q: w.q, spark: w.spark, moveQ: w.moveQ, levOi: w.levOi, side: w.side, oi: m.slat.oi,
       cannotRate: Boolean(m.slat.cannotRate), reasons: (m.slat.flags ?? []).filter((x) => x.severity === "block").map((x) => x.message), at: now,
-      label: "Reference anchor: what Low looks like. Rated by the same function as every market here, from the exchange books alone (no Solana pool), outside the ranking, the counts, the day's hero and the sealed root.",
+      label: `Reference anchor: the deepest spot markets, for scale. Rated by the same function as every market here from the exchange books alone (no Solana pool), outside the ranking, the counts, the day's hero and the sealed root.${w.cls === "low" ? " This is what Low looks like." : ` Even these rate ${CLASSES[CLASS_INDEX[w.cls]].label}: the scale is relative to the leveraged open interest each market carries.`}`,
     };
   });
 
