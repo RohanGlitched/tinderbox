@@ -2,8 +2,8 @@
  "coin": "grass",
  "symbol": "GRASS",
  "mint": "Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs",
- "startedAt": 1796289725400,
- "at": 1796289740692,
+ "startedAt": 1796297971339,
+ "at": 1796297987106,
  "source": "api.jup.ag (keyless)",
  "rungs": [
   100,
@@ -18,130 +18,132 @@
  "buy": [
   {
    "usd": 100,
-   "out": 313293517801,
+   "out": 321630000000,
    "route": [
-    "Quantum",
-    "Whirlpool"
-   ],
-   "priceImpactPct": 0
-  },
-  {
-   "usd": 1000,
-   "out": 3133350000000,
-   "route": [
+    "Deriverse",
+    "Meteora DLMM Pro",
     "Scorch"
    ],
    "priceImpactPct": 0
   },
   {
-   "usd": 10000,
-   "out": 31160059540029,
+   "usd": 1000,
+   "out": 3213240000000,
    "route": [
-    "Scorch",
-    "Quantum",
-    "Whirlpool"
+    "Scorch"
    ],
-   "priceImpactPct": 0.003689626063125903
+   "priceImpactPct": 0.0001586403287027632
+  },
+  {
+   "usd": 10000,
+   "out": 31925967793462,
+   "route": [
+    "BisonFi",
+    "Meteora DLMM",
+    "Whirlpool",
+    "Scorch"
+   ],
+   "priceImpactPct": 0.0065820465499903105
   },
   {
    "usd": 25000,
-   "out": 77189310626192,
+   "out": 79113824510711,
    "route": [
     "Scorch",
+    "Quantum",
     "BisonFi",
     "Meteora DLMM",
     "Whirlpool"
    ],
-   "priceImpactPct": 0.01278095011189048
+   "priceImpactPct": 0.015308238817073258
   },
   {
    "usd": 50000,
-   "out": 147792030573328,
-   "route": [
-    "BisonFi",
-    "WhaleStreet",
-    "Meteora DLMM",
-    "Scorch",
-    "Whirlpool"
-   ],
-   "priceImpactPct": 0.05490082227702117
-  },
-  {
-   "usd": 100000,
-   "out": 263611509534783,
+   "out": 151049600702501,
    "route": [
     "Scorch",
     "BisonFi",
-    "Whirlpool",
     "Whirlpool",
     "Meteora DLMM"
    ],
-   "priceImpactPct": 0.15712971824950797
+   "priceImpactPct": 0.05997909808047246
+  },
+  {
+   "usd": 100000,
+   "out": 268029791386100,
+   "route": [
+    "Scorch",
+    "Whirlpool",
+    "BisonFi",
+    "Meteora DLMM",
+    "Whirlpool"
+   ],
+   "priceImpactPct": 0.16599049230094118
   },
   {
    "usd": 250000,
-   "out": 423745177126698,
+   "out": 433235406761407,
    "route": [
-    "BisonFi",
-    "Raydium CLMM",
     "Scorch",
+    "BisonFi",
+    "Whirlpool",
     "Raydium CLMM",
     "Whirlpool"
    ],
-   "priceImpactPct": 0.4580476133754467
+   "priceImpactPct": 0.4607727052394808
   }
  ],
  "sell": [
   {
    "usd": 100,
-   "inAmount": 313293517801,
-   "usdOut": 99.767225,
+   "inAmount": 321630000000,
+   "usdOut": 99.7934,
    "route": [
-    "Scorch",
-    "Deriverse"
+    "Scorch"
    ],
-   "priceImpactPct": 0.004036577858999195
+   "priceImpactPct": 0.0028572511332925206
   },
   {
    "usd": 1000,
-   "inAmount": 3132935178010,
-   "usdOut": 997.116991,
+   "inAmount": 3216300000000,
+   "usdOut": 997.4162,
    "route": [
-    "Scorch",
-    "Deriverse",
-    "Meteora DLMM",
-    "PancakeSwap"
+    "Scorch"
    ],
-   "priceImpactPct": 0.0045908858031307375
+   "priceImpactPct": 0.003374640575242771
   },
   {
    "usd": 10000,
-   "inAmount": 31329351780100,
-   "usdOut": 9891.638051,
+   "inAmount": 32163000000000,
+   "usdOut": 9914.614889,
    "route": [
+    "Scorch",
     "Whirlpool",
-    "BisonFi",
-    "Scorch"
+    "Scorch",
+    "Manifest"
    ],
-   "priceImpactPct": 0.012530449368106666
+   "priceImpactPct": 0.00932463024886958
   },
   {
    "usd": 25000,
-   "inAmount": 78323379450250,
-   "usdOut": 24367.378867,
+   "inAmount": 80407500000000,
+   "usdOut": 24569.726652,
    "route": [
+    "Scorch",
     "Whirlpool",
-    "BisonFi",
-    "Scorch"
+    "BisonFi"
    ],
-   "priceImpactPct": 0.026974317668608187
+   "priceImpactPct": 0.01799017679810947
   }
  ],
  "errors": [
   "buy 1000000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs&amount=1000000000000&slippageBps=5000&restrictIntermediateTokens=true",
-  "sell 50000: jupiter 400 /swap/v1/quote?inputMint=Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=156646758900500&slippageBps=5000&restrictIntermediateTokens=true",
-  "sell 100000: jupiter 400 /swap/v1/quote?inputMint=Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=313293517801000&slippageBps=5000&restrictIntermediateTokens=true",
-  "sell 250000: jupiter 400 /swap/v1/quote?inputMint=Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=783233794502500&slippageBps=5000&restrictIntermediateTokens=true",
-  "sell 1000000: jupiter 400 /swap/v1/quote?inputMint=Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=3132935178010000&slippageBps=5000&restrictIntermediateTokens=true"
- ]
+  "sell 50000: jupiter 400 /swap/v1/quote?inputMint=Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=160815000000000&slippageBps=5000&restrictIntermediateTokens=true",
+  "sell 100000: jupiter 400 /swap/v1/quote?inputMint=Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=321630000000000&slippageBps=5000&restrictIntermediateTokens=true",
+  "sell 250000: jupiter 400 /swap/v1/quote?inputMint=Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=804075000000000&slippageBps=5000&restrictIntermediateTokens=true",
+  "sell 1000000: jupiter 400 /swap/v1/quote?inputMint=Grass7B4RdKfBCjTKgSqnXkqjwiGvQyFbuSCUJr3XXjs&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=3216300000000000&slippageBps=5000&restrictIntermediateTokens=true"
+ ],
+ "refPrice": 0.31115120901713383,
+ "refPriceAt": 1796297874355,
+ "jupPrice": 0.3109162702484221
 }

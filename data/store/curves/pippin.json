@@ -2,8 +2,8 @@
  "coin": "pippin",
  "symbol": "PIPPIN",
  "mint": "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
- "startedAt": 1796289917186,
- "at": 1796289932442,
+ "startedAt": 1796298133254,
+ "at": 1796298148456,
  "source": "api.jup.ag (keyless)",
  "rungs": [
   100,
@@ -18,37 +18,36 @@
  "buy": [
   {
    "usd": 100,
-   "out": 7630527100,
+   "out": 7929217566,
    "route": [
     "BisonFi",
-    "Scorch"
+    "Raydium"
    ],
-   "priceImpactPct": 0.0010770658916051208
+   "priceImpactPct": 0.0057807459411518755
   },
   {
    "usd": 1000,
-   "out": 76124393893,
+   "out": 79253924871,
    "route": [
     "BisonFi",
     "Raydium"
    ],
-   "priceImpactPct": 0.0034449533005559137
+   "priceImpactPct": 0.006260360361997273
   },
   {
    "usd": 10000,
-   "out": 756931685839,
+   "out": 787715809904,
    "route": [
-    "BisonFi",
     "Scorch",
-    "Deriverse",
+    "Quantum",
     "BisonFi",
     "Raydium"
    ],
-   "priceImpactPct": 0.009090183903668135
+   "priceImpactPct": 0.012308316155596468
   },
   {
    "usd": 25000,
-   "out": 1872656877895,
+   "out": 1949421249290,
    "route": [
     "Scorch",
     "Deriverse",
@@ -56,150 +55,154 @@
     "BisonFi",
     "Raydium"
    ],
-   "priceImpactPct": 0.01939151593072014
+   "priceImpactPct": 0.022273194456790057
   },
   {
    "usd": 50000,
-   "out": 3681612291360,
+   "out": 3831597960875,
    "route": [
-    "Whirlpool",
+    "Scorch",
+    "Deriverse",
     "BisonFi",
-    "Raydium",
-    "Scorch"
+    "BisonFi",
+    "Raydium"
    ],
-   "priceImpactPct": 0.03607001085551168
+   "priceImpactPct": 0.03913634988419839
   },
   {
    "usd": 100000,
-   "out": 7141584920185,
+   "out": 7416079099855,
    "route": [
     "Scorch",
-    "Raydium CLMM",
-    "Scorch",
     "BisonFi",
-    "Raydium"
+    "Raydium",
+    "Deriverse",
+    "Scorch"
    ],
-   "priceImpactPct": 0.06508516788368823
+   "priceImpactPct": 0.07012153855947659
   },
   {
    "usd": 250000,
-   "out": 16115057122062,
+   "out": 16691731420068,
    "route": [
-    "GoonFi V2",
-    "BisonFi",
-    "Raydium CLMM",
     "Scorch",
+    "BisonFi",
+    "GoonFi V2",
     "Raydium"
    ],
-   "priceImpactPct": 0.15614216775695305
+   "priceImpactPct": 0.16283085319439225
   },
   {
    "usd": 1000000,
-   "out": 44108296939684,
+   "out": 45282965248773,
    "route": [
+    "WhaleStreet",
     "GoonFi V2",
-    "Whirlpool",
     "Scorch",
     "Raydium"
    ],
-   "priceImpactPct": 0.42257213924954834
+   "priceImpactPct": 0.4322113681902743
   }
  ],
  "sell": [
   {
    "usd": 100,
-   "inAmount": 7630527100,
-   "usdOut": 99.647195,
+   "inAmount": 7929217566,
+   "usdOut": 99.44433,
    "route": [
     "Raydium",
+    "BisonFi",
     "Deriverse"
    ],
-   "priceImpactPct": 0.0024536268261600635
+   "priceImpactPct": 0
   },
   {
    "usd": 1000,
-   "inAmount": 76305271000,
-   "usdOut": 995.441535,
+   "inAmount": 79292175660,
+   "usdOut": 993.652131,
    "route": [
-    "Raydium",
-    "Quantum"
-   ],
-   "priceImpactPct": 0.003485152847654118
-  },
-  {
-   "usd": 10000,
-   "inAmount": 763052710000,
-   "usdOut": 9886.867206,
-   "route": [
-    "Scorch",
-    "Raydium",
-    "BisonFi",
-    "Meteora DLMM"
-   ],
-   "priceImpactPct": 0.010247250472361394
-  },
-  {
-   "usd": 25000,
-   "inAmount": 1907631775000,
-   "usdOut": 24470.355861,
-   "route": [
-    "Scorch",
     "Raydium",
     "BisonFi"
    ],
-   "priceImpactPct": 0.020130381415602628
+   "priceImpactPct": 0.0005704205149245238
+  },
+  {
+   "usd": 10000,
+   "inAmount": 792921756600,
+   "usdOut": 9872.358983,
+   "route": [
+    "Raydium",
+    "BisonFi",
+    "BisonFi",
+    "Deriverse",
+    "Scorch"
+   ],
+   "priceImpactPct": 0.007023959484126805
+  },
+  {
+   "usd": 25000,
+   "inAmount": 1982304391500,
+   "usdOut": 24431.170131,
+   "route": [
+    "Raydium",
+    "BisonFi",
+    "Scorch"
+   ],
+   "priceImpactPct": 0.01707113269991402
   },
   {
    "usd": 50000,
-   "inAmount": 3815263550000,
-   "usdOut": 48137.352921,
+   "inAmount": 3964608783000,
+   "usdOut": 48037.612295,
    "route": [
     "Raydium",
     "BisonFi",
-    "BisonFi",
     "Deriverse",
+    "BisonFi",
     "Scorch"
    ],
-   "priceImpactPct": 0.036214881502029235
+   "priceImpactPct": 0.03366159730081751
   },
   {
    "usd": 100000,
-   "inAmount": 7630527100000,
-   "usdOut": 93353.255803,
+   "inAmount": 7929217566000,
+   "usdOut": 92564.863177,
    "route": [
-    "Scorch",
     "Raydium",
     "BisonFi",
-    "BisonFi",
-    "Deriverse"
+    "Deriverse",
+    "BisonFi"
    ],
-   "priceImpactPct": 0.06546088176137445
+   "priceImpactPct": 0.06896931638460244
   },
   {
    "usd": 250000,
-   "inAmount": 19076317750000,
-   "usdOut": 210949.380717,
+   "inAmount": 19823043915000,
+   "usdOut": 209442.03523,
    "route": [
     "Raydium",
     "BisonFi",
-    "BisonFi",
     "Deriverse",
-    "Scorch"
+    "Scorch",
+    "BisonFi"
    ],
-   "priceImpactPct": 0.15529267168027794
+   "priceImpactPct": 0.1573607758048787
   },
   {
    "usd": 1000000,
-   "inAmount": 76305271000000,
-   "usdOut": 578114.44578,
+   "inAmount": 79292175660000,
+   "usdOut": 568733.234662,
    "route": [
     "Raydium",
     "WhaleStreet",
-    "BisonFi",
-    "GoonFi V2"
+    "GoonFi V2",
+    "BisonFi"
    ],
-   "priceImpactPct": 0.42126221549212345
+   "priceImpactPct": 0.4279599471241617
   }
  ],
- "errors": []
+ "errors": [],
+ "refPrice": 0.012612953907231609,
+ "refPriceAt": 1796297874355,
+ "jupPrice": 0.012611584833892549
 }
