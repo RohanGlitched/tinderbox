@@ -1,0 +1,11 @@
+import { NextResponse } from "next/server";
+import { getDrift, getForward, getPrereg } from "@/lib/data";
+
+export const revalidate = 60;
+
+// The forward test as stored by the worker: pre-registration hash and memo, counts, base rates, groups,
+// every event, and the Loop B drift summary. CDN-cached; no upstream call per request.
+export async function GET() {
+  const [forward, prereg, drift] = await Promise.all([getForward(), getPrereg(), getDrift()]);
+  return NextResponse.json({ prereg, forward, drift }, { headers: { "access-control-allow-origin": "*", "cache-control": "public, s-maxage=60, stale-while-revalidate=300" } });
+}

@@ -44,7 +44,7 @@ const jobs: Job[] = [
       await getStore().putJSON("record/cgkey.json", { at: r.fetchedAt, ...r.data });
     },
   },
-  { name: "commit", every: 30 * MIN, run: () => commitBoard({ oncePerDate: true }), when: () => utcMinutes() >= 5 },
+  { name: "commit", every: 5 * MIN, run: () => commitBoard({ oncePerDate: true }), when: () => utcMinutes() >= 5 },
   { name: "score", every: 30 * MIN, run: async () => scoreJob?.(), fast: true },
   { name: "watch", every: 1 * MIN, run: async () => watchJob?.(), fast: true },
 ];

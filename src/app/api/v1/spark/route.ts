@@ -27,5 +27,5 @@ export async function GET(req: Request) {
     const c = cascade(r.F, r.f, usd, p, side);
     body.spend = { usd, move: r.x, liquidated: r.burn, ignition: r.k, solanaLeg: r.solanaLeg, cascade: { finalMove: c.finalMove, burn: c.burn, steps: c.steps } };
   }
-  return NextResponse.json({ ...body, attribution: "Data provided by Coingecko (https://www.coingecko.com/en/api)" }, { headers: { "access-control-allow-origin": "*" } });
+  return NextResponse.json({ ...body, attribution: "Data provided by Coingecko (https://www.coingecko.com/en/api)" }, { headers: { "access-control-allow-origin": "*", "cache-control": "public, s-maxage=60, stale-while-revalidate=300" } });
 }

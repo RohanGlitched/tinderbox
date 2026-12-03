@@ -52,7 +52,7 @@ export async function GET(req: Request) {
       logged = false;
     }
     await flushLedger();
-    return NextResponse.json({ coin: m.coin, side, usd: size, model, jupiter, err, ladderAt: m.ladder.at, logged });
+    return NextResponse.json({ coin: m.coin, side, usd: size, model, jupiter, err, ladderAt: m.ladder.at, logged }, { headers: { "cache-control": "public, s-maxage=60, stale-while-revalidate=120" } });
   } catch (e) {
     const msg = String((e as Error).message);
     if (/ 400 /.test(msg)) return NextResponse.json({ error: `Jupiter found no route for ${size.toLocaleString("en-US")} dollars of ${m.symbol} right now: Solana liquidity is exhausted at this size.` }, { status: 422 });
