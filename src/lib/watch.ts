@@ -19,6 +19,8 @@ export type Subscription = {
   memo: string;
   /** true once a Telegram chat is linked to the code */
   telegramLinked: boolean;
+  /** the USDC mint that was paid (a devnet test mint is labelled as such in the status) */
+  mint?: string;
 };
 
 export type WatchStatus = {
@@ -34,6 +36,9 @@ export type WatchStatus = {
   paymentsSeen: number;
   activeSubscriptions: number;
   telegram: { enabled: boolean; reason: string | null; botUsername: string | null };
+  /** finalized, verified payments on file (all mints), and the latest one: signature (look it up on the explorer), market, amount, mint, whether the mint is the configured USDC or a test mint */
+  paymentsVerified?: number;
+  lastVerified?: { signature: string; coin: string; amountUsdc: number; mint: string | null; testMint: boolean; at: number; cluster: "devnet" | "mainnet-beta" } | null;
 };
 
 export const WATCH_DAYS = 30;

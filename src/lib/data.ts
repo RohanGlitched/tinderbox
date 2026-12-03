@@ -71,4 +71,21 @@ export async function getCgKey() {
   return getStore().getJSON<Record<string, number>>("record/cgkey.json");
 }
 
+/** Pre-registration addenda (addendum 1 = model v1.2, addendum 2 = model v1.3 and the scoring additions), each with its devnet memo. */
+export async function getAddenda() {
+  const st = getStore();
+  const rows = await Promise.all([st.getJSON<Prereg>("record/prereg-addendum.json"), st.getJSON<Prereg>("record/prereg-addendum-2.json")]);
+  return rows.filter(Boolean) as Prereg[];
+}
+
+/** Network calls made on one UTC day, per source, summed over every host that uploaded a ledger. */
+export async function getCallsOn(day: string) {
+  const store = getStore();
+  const out: Record<string, number> = {};
+  for (const k of (await store.list("ledger")).filter((x) => x.startsWith(`ledger/${day}`) && x.endsWith(".jsonl")))
+    for (const r of (await store.getJSON<{ source: string }[]>(k)) ?? []) out[r.source] = (out[r.source] ?? 0) + 1;
+  return out;
+}
+export const CG_DAILY_CAP = 2600;
+
 export { getWatchStatus, subscriptionsFor } from "./watch";

@@ -293,6 +293,8 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
   log(`HL API OI ÷ Coingecko HL OI: median ${hl.convention.median?.toFixed(3)} (n=${hl.convention.n})`);
 
   const venueNames = oracle.venues.map((v) => v.id);
+  const trust = new Map<string, number>();
+  for (const pg of [1, 2]) for (const e of (await cgApi.exchanges(pg)).data) if (e.trust_score != null) trust.set(e.id, e.trust_score);
   for (const m of markets) {
     const venues = (venueRows.get(m.id) ?? []).sort((a, b) => b.oi - a.oi);
     const { hlRow, sym } = hlSymbolFor(venues, m.symbol);
@@ -300,7 +302,7 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
     if (hlRow && h) hlRow.maxLev = h.maxLev;
 
     const depth = await cgApi.depthAll(m.id);
-    const dd = depthSet(depth.data.tickers, m.id, m.symbol, venueNames);
+    const dd = depthSet(depth.data.tickers, m.id, m.symbol, venueNames, trust);
     const dv = dd.venues;
     // days=14 returns hourly points: 7 d (Central), 3 d (Hot) and 14 d (Cautious) entry windows
     let chart: { prices: [number, number][]; total_volumes: [number, number][] } | null = null;
@@ -341,11 +343,12 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
       coin: m.id, symbol: m.symbol, name: m.name, image: m.image, mint: m.mint, mintInfo,
       underlying: { oi: m.oi, oiCh1h: m.oiCh1h, oiCh24h: m.oiCh24h, funding: m.funding, volume: m.volume, price: m.price, parts: m.parts, at: und.fetchedAt },
       venues, venuesAt: Math.min(...Object.values(venueAt)),
-      depth: { venues: dv, up: dd.up, down: dd.down, at: depth.fetchedAt, oracleUp: dd.oracleUp, oracleDown: dd.oracleDown, listed: dd.listed, usable: dd.usable, binanceSpot: dd.binanceSpot },
+      depth: { venues: dv, up: dd.up, down: dd.down, at: depth.fetchedAt, oracleUp: dd.oracleUp, oracleDown: dd.oracleDown, rawUp: dd.rawUp, rawDown: dd.rawDown, liquidUp: dd.liquidUp, liquidDown: dd.liquidDown, listed: dd.listed, usable: dd.usable, duplicates: dd.duplicates, binanceSpot: dd.binanceSpot },
       pools: m.pools, poolsDropped: m.dropped, poolsAt: Date.now(),
       chart: chart ? { prices: chart.prices, vols: chart.total_volumes } : null, chartAt,
       hl: h ? { coin: h.name, maxLev: h.maxLev, oiApiUsd: h.oiApiUsd, oiCgUsd: hlRow?.oi ?? null, markPx: h.markPx, oraclePx: h.oraclePx, funding: h.funding, impactPxs: h.impactPxs, dayNtlVlm: h.dayNtlVlm, at: hl.at } : null,
       book,
+      perp: prev?.perp ?? null, ls: prev?.ls ?? null, index: prev?.index ?? null,
     };
     await store.putJSON(`inputs/${m.id}.json`, stored);
     log(`${m.symbol.padEnd(9)} OI $${(m.oi / 1e6).toFixed(1)}M  venues ${venues.length}  oracle ±2% $${Math.round(stored.depth.up / 1e3)}k/$${Math.round(stored.depth.down / 1e3)}k  pool $${Math.round(m.pools[0].reserveUsd / 1e3)}k ${m.pools[0].dex}  HL ${h ? h.name + " " + h.maxLev + "x" : "-"}`);
@@ -366,14 +369,25 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
   log(`depth job done in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }
 
+/** Venue quality weight from Coingecko's exchange trust score (0 to 10): 9 to 10 count in full, 7 to 8 at 0.6, 5 to 6 at 0.3, lower or unknown at 0.1. */
+export function trustWeight(score: number | null | undefined) {
+  if (score == null) return 0.1;
+  return score >= 9 ? 1 : score >= 7 ? 0.6 : score >= 5 ? 0.3 : 0.1;
+}
+/** White-label clones of one book (HitBTC, Bitcoin.com, Changelly show the same volume and nearly the same depth). */
+const CLONE_GROUP = new Set(["hitbtc", "fmfw", "bitcoin_com", "changelly", "fmfw-io"]);
+
 /**
- * The spot firebreak on centralised venues. Every USD-stable spot book Coingecko lists counts, except
- * anomalies, stale books, books under $5k of daily volume and books with no measured cost. (Until
- * Dec 3 only Hyperliquid's oracle venue set counted; for tokens Binance lists only as a perp that left
- * two or three small books, e.g. SOON at $1.9k against $64k across all books. That sum is now kept as
- * oracleUp/oracleDown, an ablation.) Decentralised pairs are left out: the Solana leg comes from Jupiter.
+ * The spot firebreak on centralised venues (v1.3). Every USD-stable spot book Coingecko lists counts, except
+ * anomalies, stale books, books under $5k of daily volume and books with no measured cost, and then:
+ *  - duplicates are removed: a book whose daily volume equals another listing's (to the nearest $100) with an up-depth
+ *    within 10%, and the known white-label group (HitBTC, FMFW, Bitcoin.com, Changelly), counts once (the biggest by volume);
+ *  - each remaining book is weighted by its exchange's Coingecko trust score (trustWeight).
+ * up/down is the deduplicated, weighted sum (what the rating uses). rawUp/rawDown is the plain sum of every usable book (v1.2),
+ * liquidUp/liquidDown the deduplicated books on exchanges with a trust score of 9 or more, oracleUp/oracleDown the
+ * Hyperliquid oracle venue set (v1.0). Decentralised pairs are left out: the Solana leg comes from Jupiter.
  */
-export function depthSet(tickers: SpotTicker[], coinId: string, symbol: string, oracleIds: string[]) {
+export function depthSet(tickers: SpotTicker[], coinId: string, symbol: string, oracleIds: string[], trust: Map<string, number> = new Map()) {
   const sym = symbol.toUpperCase();
   const stable = /^(USDT|USDC|USD|FDUSD|TUSD)$/;
   const mine = tickers.filter((t) => (t.coin_id === coinId || t.base.toUpperCase() === sym) && stable.test(t.target.toUpperCase()));
@@ -386,11 +400,27 @@ export function depthSet(tickers: SpotTicker[], coinId: string, symbol: string, 
     const key = t.market.identifier + "|" + t.target;
     if (seen.has(key)) continue;
     seen.add(key);
-    venues.push({ id: t.market.identifier, name: t.market.name, pair: `${t.base}/${t.target}`, up, down, volumeUsd: vol, spreadPct: t.bid_ask_spread_percentage, lastFetch: t.last_fetch_at, oracleSet: oracleIds.includes(t.market.identifier) });
+    const ts = trust.get(t.market.identifier) ?? null;
+    venues.push({ id: t.market.identifier, name: t.market.name, pair: `${t.base}/${t.target}`, up, down, volumeUsd: vol, spreadPct: t.bid_ask_spread_percentage, lastFetch: t.last_fetch_at, oracleSet: oracleIds.includes(t.market.identifier), trust: ts, weight: trustWeight(ts), dupOf: null });
   }
-  const sum = (vs: typeof venues, k: "up" | "down") => vs.reduce((a, v) => a + v[k], 0);
+  // duplicates: keep the largest by volume
+  const byVol = [...venues].sort((a, b) => b.volumeUsd - a.volumeUsd);
+  const kept: typeof venues = [];
+  for (const v of byVol) {
+    const twin = kept.find((k) => k.id !== v.id && ((Math.abs(k.volumeUsd - v.volumeUsd) <= 100 && Math.abs(k.up - v.up) <= 0.1 * Math.max(k.up, 1)) || (CLONE_GROUP.has(k.id) && CLONE_GROUP.has(v.id))));
+    if (twin) {
+      v.dupOf = twin.id;
+      v.weight = 0;
+    } else kept.push(v);
+  }
+  const sum = (vs: typeof venues, k: "up" | "down", w = false) => vs.reduce((a, v) => a + v[k] * (w ? (v.weight ?? 1) : 1), 0);
   const orc = venues.filter((v) => v.oracleSet);
-  return { venues, up: sum(venues, "up"), down: sum(venues, "down"), oracleUp: sum(orc, "up"), oracleDown: sum(orc, "down"), listed: mine.length, usable: venues.length, binanceSpot: mine.some((t) => t.market.identifier === "binance") };
+  const liquid = kept.filter((v) => (v.trust ?? 0) >= 9);
+  return {
+    venues, up: sum(venues, "up", true), down: sum(venues, "down", true), rawUp: sum(venues, "up"), rawDown: sum(venues, "down"),
+    liquidUp: sum(liquid, "up"), liquidDown: sum(liquid, "down"), oracleUp: sum(orc, "up"), oracleDown: sum(orc, "down"),
+    listed: mine.length, usable: kept.length, duplicates: venues.length - kept.length, binanceSpot: mine.some((t) => t.market.identifier === "binance"),
+  };
 }
 
 /**

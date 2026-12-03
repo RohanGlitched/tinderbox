@@ -14,6 +14,9 @@ export type Ladder = {
   saturated?: { up: boolean; down: boolean };
 };
 
+/** distances at which perp books are stored and summed (fractions of mid) */
+export const PERP_STEPS = [0.0025, 0.005, 0.01, 0.02, 0.03, 0.05, 0.1];
+
 export type VenueFuel = { id: string; name: string; oi: number; maxLev: number | null; solana: boolean; funding: number | null; symbols: string[] };
 
 export type MarketInputs = {
@@ -32,7 +35,20 @@ export type MarketInputs = {
   /** Hyperliquid perp book (cumulative notional by distance), when the market trades there */
   book?: { up: Curve; down: Curve; mid: number } | null;
   hl?: { coin: string; oi: number; maxLev: number } | null;
+  /** v1.3: aggregate OI across all venues (context only; `oi` above is the traced OI the rating uses) */
+  oiAggregate?: number;
+  /** v1.3: the perp books of the venues we can read, with the OI of those same venues (the second firebreak) */
+  perp?: { oi: number; up: Curve; down: Curve } | null;
+  /** v1.3: measured share of long positions among top traders; absent means assumed 50/50 */
+  skew?: { longShare: number; source: string } | null;
 };
+
+/** Long/short skew applied to the unhedged share of one side: 1 when nothing is measured, else 2 x the side's share, clamped to 0.5..1.5. */
+export function skewFactor(inp: Pick<MarketInputs, "skew">, side: Side) {
+  if (!inp.skew) return 1;
+  const share = side === "down" ? inp.skew.longShare : 1 - inp.skew.longShare; // longs are what a drop liquidates
+  return Math.min(1.5, Math.max(0.5, 2 * share));
+}
 
 // ---------- curves ----------
 
@@ -183,7 +199,7 @@ export type FuelMap = {
 
 export function fuelMap(inp: MarketInputs, side: Side, p: Params, opts: { oi?: number; scope?: "hl" } = {}): FuelMap {
   const oi = opts.oi ?? inp.oi;
-  const levOi = oi * (1 - p.hedged);
+  const levOi = oi * (1 - p.hedged) * skewFactor(inp, side);
   const mix = effectiveMix(inp, p, opts.scope);
   const p0 = inp.price;
   const tEnd = inp.entry.length ? inp.entry[inp.entry.length - 1].t : 0;
@@ -260,6 +276,12 @@ export type SideResult = {
   cls: ClassId;
   solanaShare: number;
   fuelRatio5: number;
+  /** v1.3: the rating is the worse of two firebreaks: spot (CEX books + Solana) and the perp books of the venues we can read */
+  path: "spot" | "perp";
+  kSpot: number;
+  kPerp: number | null;
+  sparkPerp: number | null;
+  perpOi: number | null;
   firebreak2: number;
   firebreak5: number;
   solana2: number;
@@ -294,12 +316,31 @@ export function cascade(F: (x: number) => number, f: FuelMap, S: number, p: Para
   return { finalMove: x, burn: fuelAt(f, x), steps, capped: x >= xMax - 1e-6 };
 }
 
+/** The perp-book path: fuel of the venues whose books we read, against those books alone. */
+export function perpPath(inp: MarketInputs, side: Side, p: Params) {
+  if (!inp.perp || !(inp.perp.oi > 0)) return null;
+  const curve = side === "up" ? inp.perp.up : inp.perp.down;
+  if (!curve.length) return null;
+  const f = fuelMap(inp, side, p, { oi: inp.perp.oi });
+  const Q = p.qShare * f.levOi;
+  const idx = f.cum.findIndex((c) => c >= Q);
+  const moveQ = idx >= 0 ? f.moves[idx] : xMaxFor(side);
+  const F = (x: number) => bookAt(curve, x);
+  const spark = F(moveQ);
+  return { f, Q, moveQ, spark, F, k: spark > 0 ? Q / spark : Infinity };
+}
+
 export function rateSide(inp: MarketInputs, side: Side, p: Params): SideResult {
-  const { f, Q, moveQ, spark, F } = sparkAt(inp, side, p);
+  const sp = sparkAt(inp, side, p);
+  const kSpot = sp.spark > 0 ? sp.Q / sp.spark : Infinity;
+  const pp = perpPath(inp, side, p);
+  const useP = pp != null && pp.k > kSpot;
+  const { f, Q, moveQ, spark, F } = useP ? pp : sp;
   const Fsol = firebreak(inp, side, p, "solana");
   const Fcex = firebreak(inp, side, p, "cex");
-  const sparkSolana = Fsol(moveQ);
-  const sparkCex = Fcex(moveQ);
+  // the Solana / CEX split is always read on the spot path (at its own Q and move), also when the perp path sets the rating
+  const sparkSolana = Fsol(sp.moveQ);
+  const sparkCex = Fcex(sp.moveQ);
   const k = spark > 0 ? Q / spark : Infinity;
   let cls = classOf(k);
   const d2 = side === "up" ? inp.cex.up : inp.cex.down;
@@ -316,7 +357,12 @@ export function rateSide(inp: MarketInputs, side: Side, p: Params): SideResult {
     sparkCex,
     k,
     cls,
-    solanaShare: spark > 0 ? sparkSolana / spark : 0,
+    solanaShare: sp.spark > 0 ? sparkSolana / sp.spark : 0,
+    path: useP ? "perp" : "spot",
+    kSpot,
+    kPerp: pp ? pp.k : null,
+    sparkPerp: pp ? pp.spark : null,
+    perpOi: inp.perp?.oi ?? null,
     fuelRatio5: inp.oi / Math.max(F(0.05), 1),
     firebreak2: F(0.02),
     firebreak5: F(0.05),

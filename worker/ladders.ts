@@ -7,6 +7,7 @@ import { jupQuote, jupMode, USDC_MINT } from "../src/lib/sources/jup";
 import { flushLedger } from "../src/lib/sources/http";
 import { syncLedger } from "./ledger";
 import { getStore } from "../src/lib/store";
+import type { StoredInputs } from "../src/lib/build";
 
 export const RUNGS = [100, 1_000, 10_000, 25_000, 50_000, 100_000, 250_000, 1_000_000];
 
@@ -48,7 +49,12 @@ export async function runLadders(opts: { only?: Set<string> | null; between?: ()
         }
       }
     }
-    const rec = { coin: m.id, symbol: m.symbol, mint: m.mint, startedAt, at: Date.now(), source: sourceLabel, rungs: RUNGS, buy, sell, errors };
+    // the Coingecko price at the time of the sweep (v1.3): the price gap check compares like with like, not against a live price an hour later
+    const inp = await store.getJSON<StoredInputs>(`inputs/${m.id}.json`);
+    const dec = inp?.mintInfo?.decimals;
+    const refPrice = inp?.underlying.price ?? null;
+    const jupPrice = ref && dec != null ? 100 / (ref.out / 10 ** dec) : null;
+    const rec = { coin: m.id, symbol: m.symbol, mint: m.mint, startedAt, at: Date.now(), source: sourceLabel, rungs: RUNGS, buy, sell, errors, refPrice, refPriceAt: inp?.underlying.at ?? null, jupPrice };
     // a sweep that got nothing (outage) must not overwrite the last good ladder
     if (buy.length) {
       await store.putJSON(`curves/${m.id}.json`, rec);

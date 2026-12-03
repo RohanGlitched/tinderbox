@@ -11,10 +11,13 @@
     "test": "vitest run",
     "scan": "tsx worker/scan.ts",
     "ladders": "tsx worker/ladders.ts",
+    "micro": "tsx worker/micro.ts",
     "rate": "tsx worker/rate.ts",
     "casefiles": "tsx worker/casefiles.ts",
     "commit:devnet": "tsx worker/commit.ts",
     "reproduce": "tsx scripts/reproduce-board.ts",
+    "seal": "tsx scripts/seal.ts",
+    "retrospective": "tsx scripts/retrospective.ts",
     "cg:usage": "tsx scripts/cg-usage.ts",
     "shots": "tsx scripts/shots.ts"
   },

@@ -6,6 +6,7 @@ describe("per-token hedged share", () => {
   it("only deep markets are majors", () => {
     expect(isMajor(3_968e6, 28e6)).toBe(true);
     expect(isMajor(163e6, 1.4e6)).toBe(false);
+    expect(isMajor(300e6, 152e6)).toBe(false); // inflated summed depth no longer makes a major
   });
   it("majors get the higher hedged share in every scenario, others keep the published one", () => {
     const m = paramsFor(3_968e6, 28e6), o = paramsFor(50e6, 1e6);

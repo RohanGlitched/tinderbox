@@ -1,12 +1,12 @@
 // Pure assembly of one market's rating from stored inputs (scanner) and curves (ladder sweep).
 // Used by worker/rate.ts and scripts/reproduce-board.ts, so the board is recomputable offline.
-import { bookSpark, dexCurve, fuelBands, fuelMap, ladderImpacts, rateSide, suggestedOiCap, worse, type Ladder, type MarketInputs, type SideResult, firebreak, fuelAt } from "./model/model";
+import { PERP_STEPS, bookAt, bookSpark, dexCurve, fuelBands, fuelMap, ladderImpacts, rateSide, worse, type Ladder, type MarketInputs, type SideResult, firebreak, fuelAt } from "./model/model";
 import { classOf } from "./model/model";
 import { STALE_BY_SOURCE, STALE_MS, paramsFor, type ScenarioId, type Side, CLASS_INDEX, type Params } from "./model/params";
 import { MODEL_VERSION } from "./model/params";
 import { cannotRate, gateMarket } from "./gate";
 import { cpmmImpact, reserveSummary } from "./model/poolmath";
-import type { BookSummary, CalEntry, MarketFile, SideSummary, Slat } from "./types";
+import type { BookSummary, CalEntry, MarketFile, SensitivityRow, SideSummary, Slat, StoredLs } from "./types";
 
 export type StoredInputs = {
   coin: string; symbol: string; name: string; image: string; mint: string; mintInfo: MarketFile["mintInfo"];
@@ -17,31 +17,72 @@ export type StoredInputs = {
   chart: { prices: [number, number][]; vols: [number, number][] } | null; chartAt: number;
   hl: (MarketFile["hl"] & { impactPxs: string[] | null; dayNtlVlm: number }) | null;
   book: { mid: number; up: [number, number][]; down: [number, number][]; at: number } | null;
+  /** v1.3: perp books (Gate, Bitget, Binance where reachable) and measured long/short, from worker/micro.ts */
+  perp?: { books: PerpBookStored[]; at: number } | null;
+  ls?: StoredLs | null;
+  index?: { venue: string; constituents: { exchange: string; weight: number }[]; at: number }[] | null;
 };
+export type PerpBookStored = { venue: string; symbol: string; mid: number; up: [number, number][]; down: [number, number][]; reachUp: number; reachDown: number; at: number };
 export type StoredCurves = {
   coin: string; at: number; startedAt: number; source: string;
   buy: { usd: number; out: number; route: string[] }[];
   sell: { usd: number; inAmount: number; usdOut: number; route: string[] }[];
   errors: string[];
+  /** v1.3: Coingecko's price when the sweep ran, and the price Jupiter's $100 quote implies (the gate compares these two) */
+  refPrice?: number | null; refPriceAt?: number | null; jupPrice?: number | null;
 };
+
+/** OI on the venues we can read, never above the aggregate: what the rating uses (v1.3). The aggregate is context. */
+export function tracedOi(s: Pick<StoredInputs, "venues" | "underlying">) {
+  const t = s.venues.reduce((a, v) => a + v.oi, 0);
+  const agg = s.underlying.oi;
+  return t > 0 ? (agg > 0 ? Math.min(t, agg) : t) : 0;
+}
+
+/** Perp books of the venues we hold a book for (and a live OI): their OI and the summed notional at the stored distances. */
+export function perpInputs(s: StoredInputs): MarketInputs["perp"] {
+  const have: { oi: number; up: [number, number][]; down: [number, number][] }[] = [];
+  for (const b of s.perp?.books ?? []) {
+    const v = s.venues.find((x) => x.id === b.venue);
+    if (v && v.oi > 0 && b.up.length && b.down.length) have.push({ oi: v.oi, up: b.up, down: b.down });
+  }
+  const hl = s.venues.find((x) => x.id === "hyperliquid");
+  if (hl && hl.oi > 0 && s.book?.up.length && s.book.down.length) have.push({ oi: hl.oi, up: s.book.up, down: s.book.down });
+  if (!have.length) return null;
+  const sum = (side: "up" | "down"): [number, number][] => PERP_STEPS.map((x) => [x, have.reduce((a, h) => a + bookAt(h[side], x), 0)]);
+  return { oi: have.reduce((a, h) => a + h.oi, 0), up: sum("up"), down: sum("down") };
+}
+
+/** Measured share of long positions among top traders: Binance's top-trader positions if we hold them, else Gate's. */
+export function skewInput(s: Pick<StoredInputs, "ls">): MarketInputs["skew"] {
+  const p = s.ls?.topPositionsLong ?? {};
+  for (const src of ["binance", "gate"]) if (Number.isFinite(p[src]) && p[src] > 0 && p[src] < 1) return { longShare: p[src], source: src === "binance" ? "Binance top-trader positions" : "Gate top-trader sizes" };
+  return null;
+}
 
 export function toMarketInputs(s: StoredInputs, c: StoredCurves | null): MarketInputs {
   const ladder: Ladder = { buy: c?.buy ?? [], sell: c?.sell ?? [], saturated: c ? saturation(c) : undefined };
   const prices = s.chart?.prices ?? [];
   const vols = new Map((s.chart?.vols ?? []).map(([t, v]) => [t, v]));
   const entry = prices.map(([t, p]) => ({ t, p, v: vols.get(t) ?? 0 })).filter((e) => e.p > 0);
-  const price = entry.length ? entry[entry.length - 1].p : s.underlying.price;
+  // v1.3: the reference price is the live price (Coingecko underlying, refreshed every 5 minutes), not the last hourly chart point
+  const live = s.underlying.price;
+  const price = live > 0 ? live : entry.length ? entry[entry.length - 1].p : 0;
+  if (live > 0 && (!entry.length || entry[entry.length - 1].t < s.underlying.at)) entry.push({ t: s.underlying.at, p: live, v: 0 });
   return {
     coin: s.coin,
     symbol: s.symbol,
     price,
-    oi: s.underlying.oi,
+    oi: tracedOi(s),
+    oiAggregate: s.underlying.oi,
     venues: s.venues,
     entry,
     cex: { up: s.depth.up, down: s.depth.down },
     dex: { up: dexCurve(ladder, "up"), down: dexCurve(ladder, "down") },
     book: s.book ? { up: s.book.up, down: s.book.down, mid: s.book.mid } : null,
     hl: s.hl ? { coin: s.hl.coin, oi: s.hl.oiCgUsd ?? s.hl.oiApiUsd / 2, maxLev: s.hl.maxLev } : null,
+    perp: perpInputs(s),
+    skew: skewInput(s),
   };
 }
 
@@ -59,10 +100,9 @@ export function saturation(c: StoredCurves) {
 const r4 = (x: number) => (Number.isFinite(x) ? Math.round(x * 1e4) / 1e4 : x);
 const r0 = (x: number) => (Number.isFinite(x) ? Math.round(x) : x);
 
-/** Aggregate OI (Coingecko, all venues) not accounted for by the ten venues we scan. Counted in the rating; shown beside it. */
+/** Share of the aggregate OI (Coingecko, all venues) not accounted for by the ten venues we read. Not rated (v1.3); shown beside the rating. */
 export function unscannedShare(s: StoredInputs) {
-  const scanned = s.venues.reduce((a, v) => a + v.oi, 0);
-  return s.underlying.oi > 0 ? Math.max(0, 1 - scanned / s.underlying.oi) : 0;
+  return s.underlying.oi > 0 ? Math.max(0, 1 - tracedOi(s) / s.underlying.oi) : 0;
 }
 
 export function summarise(r: SideResult): SideSummary {
@@ -72,6 +112,7 @@ export function summarise(r: SideResult): SideSummary {
     firebreak2: r0(r.firebreak2), firebreak5: r0(r.firebreak5), solana2: r0(r.solana2), fuelRatio5: r4(r.fuelRatio5),
     spread: { finalMove: r4(r.spread.finalMove), burn: r0(r.spread.burn), steps: r.spread.steps.length, capped: r.spread.capped },
     solanaOnlyOverride: r.solanaOnlyOverride,
+    path: r.path, kSpot: r4(r.kSpot), kPerp: r.kPerp == null ? null : r4(r.kPerp), sparkPerp: r.sparkPerp == null ? null : r0(r.sparkPerp), perpOi: r.perpOi == null ? null : r0(r.perpOi),
   };
 }
 
@@ -90,9 +131,96 @@ export function sentenceFor(symbol: string, venues: string[], s: SideSummary) {
   return `${symbol}${where}: ${usd(s.spark)} of spot ${act} would trigger ${usd(s.q)} of ${who} liquidations.`;
 }
 
+const SOLANA_PERP_IDS = new Set(["pacifica", "phoenix", "backpack-futures"]);
+/** OI on the Solana perp venues (Pacifica, Phoenix, Backpack) and their share of the traced OI. */
+export function solanaPerp(s: StoredInputs, traced: number) {
+  const v = s.venues.filter((x) => SOLANA_PERP_IDS.has(x.id) && x.oi > 0);
+  const oi = v.reduce((a, x) => a + x.oi, 0);
+  return { oi: r0(oi), share: traced > 0 ? r4(oi / traced) : 0, venues: v.map((x) => ({ id: x.id, name: x.name, oi: r0(x.oi) })) };
+}
+
+function perpSummary(s: StoredInputs): MarketFile["perp"] {
+  const rows: NonNullable<MarketFile["perp"]>["venues"] = [];
+  for (const b of s.perp?.books ?? []) {
+    const v = s.venues.find((x) => x.id === b.venue);
+    if (!v) continue;
+    const at2 = (c: [number, number][]) => bookAt(c, 0.02);
+    rows.push({ id: b.venue, name: v.name, oi: r0(v.oi), up2: r0(at2(b.up)), down2: r0(at2(b.down)), reach: r4(Math.min(b.reachUp, b.reachDown)), at: b.at });
+  }
+  if (s.book) {
+    const hl = s.venues.find((x) => x.id === "hyperliquid");
+    if (hl) rows.push({ id: "hyperliquid", name: "Hyperliquid", oi: r0(hl.oi), up2: r0(bookAt(s.book.up, 0.02)), down2: r0(bookAt(s.book.down, 0.02)), reach: 0.02, at: s.book.at });
+  }
+  if (!rows.length) return null;
+  return { venues: rows, oi: rows.reduce((a, r) => a + r.oi, 0), up2: rows.reduce((a, r) => a + r.up2, 0), down2: rows.reduce((a, r) => a + r.down2, 0) };
+}
+
+const ALIAS: Record<string, string[]> = { coinbase: ["gdax", "coinbase"], okx: ["okex"], bybit: ["bybit_spot"], mexc: ["mxc"], gate: ["gate"], htx: ["huobi"], huobi: ["huobi"], kucoin: ["kucoin"], bitget: ["bitget"], binance: ["binance"], kraken: ["kraken"], bitstamp: ["bitstamp"] };
+/** Each perp venue's published index constituents, with the spot depth on those venues (unweighted, de-duplicated books). */
+function indexSets(s: StoredInputs): MarketFile["index"] {
+  return (s.index ?? []).map((x) => {
+    const ids = new Set<string>();
+    for (const c of x.constituents) for (const a of ALIAS[c.exchange.toLowerCase().replace(/[^a-z]/g, "")] ?? [c.exchange.toLowerCase().replace(/[^a-z_]/g, "")]) ids.add(a);
+    const rows = s.depth.venues.filter((v) => !v.dupOf && ids.has(v.id));
+    return { venue: x.venue, constituents: x.constituents, depthUp: r0(rows.reduce((a, v) => a + v.up, 0)), depthDown: r0(rows.reduce((a, v) => a + v.down, 0)) };
+  });
+}
+
+const scaleOi = (i: MarketInputs, f: number): MarketInputs => ({ ...i, oi: i.oi * f, perp: i.perp ? { ...i.perp, oi: i.perp.oi * f } : i.perp });
+/**
+ * Suggested OI cap, derived from a target ignition (v1.3): the largest share of today's TRACED OI at which the worse side
+ * still rates k at or below the target (High starts at 1.5), found by re-running the model on scaled OI, per scenario.
+ * In this model the spot path's Spark@Q does not move with OI, so k is linear in OI and the answer equals OI x target / k;
+ * the bisection makes the cap follow the model if that ever stops being true (the perp path, for one). It is an aggregate
+ * across the venues we read, not a per-venue cap.
+ */
+export function oiCap(inp: MarketInputs, PS: Record<ScenarioId, Params>, aggregate: number): MarketFile["oiCap"] {
+  const targetK = 1.5;
+  const capFor = (p: Params) => {
+    const k = (f: number) => {
+      const i = scaleOi(inp, f);
+      return Math.max(rateSide(i, "up", p).k, rateSide(i, "down", p).k);
+    };
+    if (!(inp.oi > 0)) return null;
+    if (k(1) <= targetK) return r0(inp.oi);
+    let lo = 0, hi = 1;
+    for (let n = 0; n < 40; n++) {
+      const mid = (lo + hi) / 2;
+      if (k(mid) <= targetK) lo = mid;
+      else hi = mid;
+    }
+    return r0(inp.oi * lo);
+  };
+  return {
+    targetK, cap: capFor(PS.central), capCautious: capFor(PS.cautious), capHot: capFor(PS.hot),
+    tracedOi: r0(inp.oi), aggregateOi: r0(aggregate), current: r0(inp.oi),
+    basis: "Largest traced OI at which the worse side rates k at or below 1.5 (the High threshold), re-running the model on scaled OI. An aggregate across the venues we read, not a per-venue cap; it says nothing about funding, fee tiers or an insurance fund.",
+  };
+}
+
+/** Where the class flips when one assumption moves (Central, one change at a time). */
+export function sensitivity(inp: MarketInputs, PS: Record<ScenarioId, Params>): SensitivityRow[] {
+  const C = PS.central;
+  const base = { up: rateSide(inp, "up", C), down: rateSide(inp, "down", C) };
+  const rows: SensitivityRow[] = [];
+  const add = (group: string, label: string, i: MarketInputs, p: Params) => {
+    const u = rateSide(i, "up", p), d = rateSide(i, "down", p);
+    rows.push({ group, label, up: { cls: u.cls, k: r4(u.k) }, down: { cls: d.cls, k: r4(d.k) }, flips: u.cls !== base.up.cls || d.cls !== base.down.cls });
+  };
+  add("Base", "Central as rated", inp, C);
+  for (const h of [0.3, 0.5, 0.7, 0.85]) add("Hedged share", `${Math.round(h * 100)}% of OI hedged`, inp, { ...C, hedged: h });
+  for (const e of [0.3, 0.5, 0.8, 1.0]) add("Depth beyond 2%", `depth exponent ${e}`, inp, { ...C, depthExp: e });
+  for (const sc of ["cautious", "central", "hot"] as ScenarioId[]) add("Leverage mix", `${sc} mix`, inp, { ...C, levMix: PS[sc].levMix });
+  for (const d of [3, 7, 14]) add("Entry window", `${d} days`, inp, { ...C, entryDays: d });
+  for (const f of [0.95, 1.05]) add("Reference price", `price ${f < 1 ? "-5%" : "+5%"}`, { ...inp, price: inp.price * f }, C);
+  for (const f of [0.5, 2]) add("Spot depth", `CEX depth ×${f}`, { ...inp, cex: { up: inp.cex.up * f, down: inp.cex.down * f } }, C);
+  if (inp.skew) add("Long/short", "assumed even", { ...inp, skew: null }, C);
+  return rows;
+}
+
 export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number, folds: string[]): MarketFile {
   const inp = toMarketInputs(s, c);
-  const PS = paramsFor(inp.oi, inp.cex.up);
+  const PS = paramsFor(s.underlying.oi);
   const run = (side: Side, sc: ScenarioId) => rateSide(inp, side, PS[sc]);
   const res = {
     up: { cautious: run("up", "cautious"), central: run("up", "central"), hot: run("up", "hot") },
@@ -126,6 +254,9 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
     range, book: { up: bs("up"), down: bs("down") }, venues: venuesSorted, stale, ages,
     sentence: sentenceFor(s.symbol, venuesSorted, worstSum),
     unscannedShare: r4(unscannedShare(s)),
+    tracedOi: r0(inp.oi), aggregateOi: r0(s.underlying.oi), tracedShare: s.underlying.oi > 0 ? r4(inp.oi / s.underlying.oi) : 0,
+    solanaPerp: solanaPerp(s, inp.oi),
+    skew: { measured: Boolean(inp.skew), longShare: inp.skew ? r4(inp.skew.longShare) : null, source: inp.skew?.source ?? null },
   };
   slat.flags = gateMarket(s, c, worstSum, now, slat.unscannedShare ?? 0);
   slat.cannotRate = cannotRate(slat.flags);
@@ -140,10 +271,15 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
   };
   const ablations = [
     ab("All sources (the rating)", (i) => i),
+    ab("Aggregate OI of all venues (v1.2: the untraced share assumed to look like the traced one)", (i) => ({ ...i, oi: i.oiAggregate ?? i.oi })),
+    ab("Spot firebreak only (no perp-book path)", (i) => ({ ...i, perp: null })),
+    ab("Plain sum of every spot book (v1.2: no de-duplication, no venue weights)", (i) => ({ ...i, cex: { up: s.depth.rawUp ?? i.cex.up, down: s.depth.rawDown ?? i.cex.down } })),
+    ab("Spot books on exchanges with trust score 9 or more only", (i) => ({ ...i, cex: { up: s.depth.liquidUp ?? i.cex.up, down: s.depth.liquidDown ?? i.cex.down } })),
     ab("Oracle-venue spot only (Hyperliquid’s reference set)", (i) => ({ ...i, cex: { up: s.depth.oracleUp ?? i.cex.up, down: s.depth.oracleDown ?? i.cex.down } })),
     ab("Without Solana spot (Jupiter)", (i) => ({ ...i, dex: { up: [[0, 0]], down: [[0, 0]] } })),
-    ab("Solana spot only (no CEX depth)", (i) => ({ ...i, cex: { up: 0, down: 0 } })),
-    ab("Only the ten venues we scan (no long-tail venues)", (i) => ({ ...i, oi: Math.min(i.oi, i.venues.reduce((a, v) => a + v.oi, 0)) })),
+    ab("Solana spot only (no CEX depth)", (i) => ({ ...i, cex: { up: 0, down: 0 }, perp: null })),
+    ab("Long/short assumed even (ignore the measured skew)", (i) => ({ ...i, skew: null })),
+    ab("Reference price = last hourly chart point (v1.2)", (i) => ({ ...i, price: s.chart?.prices.length ? s.chart.prices[s.chart.prices.length - 1][1] : i.price })),
     ab("Hyperliquid OI counted two-sided (×2)", (i) => {
       const hlOi = i.venues.find((v) => v.id === "hyperliquid")?.oi ?? 0;
       return { ...i, oi: i.oi + hlOi };
@@ -170,7 +306,11 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
       hlFundingHourlyPct: s.hl ? s.hl.funding * 100 : null,
       note: "Context only, never rated. The aggregate funding figure from Coingecko mixes venue intervals (it disagreed in sign with the venue figures for FIGHT), so only per-venue funding is shown, each in its own interval.",
     },
-    oiCap: { targetK: 1.5, cap: suggestedOiCap(s.underlying.oi, worstCentral.k, 1.5), current: s.underlying.oi },
+    oiCap: oiCap(inp, PS, s.underlying.oi),
+    perp: perpSummary(s),
+    ls: s.ls ?? null,
+    index: indexSets(s),
+    sensitivity: sensitivity(inp, PS),
     fuelBands: { up: fuelBands(fC.up).map(r0), down: fuelBands(fC.down).map(r0) },
     calibration: c ? calibrate(s, c) : null,
     folds: folds.filter((f) => f.toLowerCase().includes(s.coin) || f.toUpperCase().includes(s.symbol)),

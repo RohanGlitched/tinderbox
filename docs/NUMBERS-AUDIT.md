@@ -57,7 +57,7 @@ book 1.5k): that venue is the one outlier, and it flatters the depth, not the ot
 | ARCIUM | 6.48M / 6.53M | 2.67M / 5.38M | 0.74M / 1.41M |
 | SWARMS | 4.47M / 4.37M | not listed | not listed |
 
-Binance agrees to about 1%. **Bybit and Bitget report about twice Coingecko's figure.** This is unresolved: either
+Binance agrees to about 1%. **Bybit and Bitget report about twice Coingecko's figure (settled for Bybit, open for Bitget: see Round 1 corrections below).** At the time of this first pass it was unresolved: either
 those two exchanges count both sides of each trade (as Hyperliquid does, see `HL-OI-CONVENTION.md`) and
 Coingecko normalises to one side, or Coingecko under-reads them. Tinderbox keeps Coingecko's figure everywhere.
 If Coingecko is the low reading, true OI on SOON and FIGHT is higher by about 6M and 12M, so these ratings
@@ -66,9 +66,9 @@ did not answer from this machine, so OKX was not checked.
 
 ## Jupiter (Solana leg), fresh quotes at 10:15 to 10:16 UTC
 
-- SOON: buy $1k routes (Deriverse, BisonFi, Meteora DLMM; impact 0.04%); **no route at $10k or $100k**.
+- SOON: buy $1k routes (Deriverse, BisonFi, Meteora DLMM; average cost 3.6% (priceImpactPct 0.0358 is a fraction)); **no route at $10k or $100k**.
   Jupiter price 1.7% above Coingecko's. The "Solana route exhausted" flag fires.
-- FIGHT: $1k and $10k route via Meteora DLMM (impact 0.01%, 0.07%); no route at $100k. Price gap -0.2%.
+- FIGHT: $1k and $10k route via Meteora DLMM (average cost 1.0% at $1k and 7.4% at $10k; Jupiter's priceImpactPct is a fraction, so 0.0739 is 7.4%, not 0.07%); no route at $100k. Price gap -0.2%.
 - STONK: routes at $1k and $10k. Price gap 1.8%.
 - SWARMS: routes at $1k, $10k and $100k. Gap 0.2%.
 - ARCIUM: $1k routes, no route at $10k and $100k. Gap 0.7%.
@@ -93,3 +93,20 @@ No price gap is near the 5% warning line, so the mints and pool data are the rig
 - Venues that Coingecko aggregates but Tinderbox does not scan (Hyperliquid-adjacent and smaller exchanges) are
   counted in OI but their leverage mix is assumed. The gate surfaces it above 50% and blocks at 90%.
 - Bybit/Bitget OI convention (above) is open.
+
+## Round 1 corrections (Dec 3, model v1.3)
+
+An independent reviewer re-checked the figures above against the exchanges and found these. Every one is fixed or settled here.
+
+1. **Jupiter impact units.** The first version of this page read Jupiter's `priceImpactPct` as a percent. It is a fraction: FIGHT at $10k is 0.0739, which is 7.4% (the review measured 7.2% a moment later), not 0.07%. The figures in the Jupiter section above are corrected in place. The model was never affected: it computes cost from output amounts, and the site's ladder (7.5% for FIGHT at $10k) was right.
+2. **Bybit open interest is settled.** Bybit's ticker gives both `openInterestValue` (both sides, 13.8M for FIGHT) and `singleOpenInterestValue` (one side, 6.9M). Coingecko's 7.3M matches the one-sided figure, and so do SOON (2.13M against 2.16M) and PIPPIN (1.10M against 1.11M). Coingecko's Bybit figure is right. `scripts/numbers-audit.ts` now reads `singleOpenInterestValue`.
+3. **Bitget open interest is NOT settled.** Bitget's API times the mark price gives 8.4M for FIGHT, 8.06M for SOON and 1.30M for PIPPIN, against Coingecko's 4.41M, 4.06M and 0.65M: a stable 1.9x to 2.0x. Bitget's endpoint does not say whether it counts both sides. If it does (the likely reading), Coingecko is right. If it does not, Coingecko under-reads Bitget by half, which is 4.4M of FIGHT's 71M traced OI (6%) and 4.1M of SOON's 20M (20%). The rating keeps Coingecko's figure; the direction of the error would be toward more fuel.
+4. **Traced OI is what is rated (v1.3).** FIGHT's aggregate OI was 268.7M while the ten venues we read hold 71.3M (27%). Until v1.2 the rating assumed the other 73% looked like Binance's. From v1.3 the rating uses the traced OI and shows the aggregate beside it, and a market with more than half its OI untraced carries a warning. The "venue share" column on market pages was a share of the traced total (74/10/7/6/2%) beside a banner saying 73% was unscanned; the data now carries `tracedShare` and each venue's share of the aggregate so both can be shown on the same base (see PROGRESS.md, For the UI agent).
+5. **Reference price.** The model's reference price was the last hourly chart point, up to 80 minutes old. FIGHT's was 10.5% above the live price (0.02733 against 0.02473), which moved the published spark from about $250k to $167k and the hero sentence with it, and caused the "Jupiter price 9.3% from Coingecko's" warning (the ladder was an hour old, the chart point older). From v1.3 the reference price is Coingecko's live underlying price (refreshed every 5 minutes), the entry window ends at that price, and the gate compares Jupiter's price with Coingecko's price at the time of the Jupiter sweep (stored with the ladder).
+6. **Spot depth is de-duplicated and weighted.** HitBTC, Bitcoin.com and Changelly list the same book three times (each at about $3.8M for SOL); a book whose daily volume equals another listing's and whose depth is within 10% of it, and the known white-label group, now count once. Each remaining book is weighted by its exchange's Coingecko trust score (9 to 10 count fully, 7 to 8 at 0.6, 5 to 6 at 0.3, lower at 0.1). SOL's plain sum was $151.9M up; the weighted figure is $75.3M, and the trust 9+ venues alone $26.6M, against $14.5M for Hyperliquid's oracle set. The plain sum, the trust 9+ sum and the oracle set stay on every market as ablations.
+7. **The "major" rule no longer reads summed depth.** v1.1 counted a market as major (higher hedged share) when its summed spot depth reached $10M, which the inflated SOL sum did. v1.3 uses aggregate open interest of $1B or more only (today SOL, at $3.8B).
+8. **Perp books are a second firebreak.** The rating is now the worse of the spot firebreak (CEX books plus Jupiter) and the perp-book firebreak: the order books of the venues we can read (Gate and Bitget everywhere; Binance, Bybit and Hyperliquid where reachable) against the open interest of those same venues. Binance and Bybit refuse US cloud addresses, so the worker on the VM cannot read them; the last book read from a machine that can is kept (marked with its age) and nothing is guessed. For FIGHT today the perp path is the weaker of the two only where its own k is higher; the spot path set the rating for FIGHT, SOON and SOL.
+9. **Measured long/short where public.** Binance's top-trader long/short position ratio (else Gate's top-trader sizes) now scales each side's unhedged share (twice the side's measured share, clamped to 0.5 to 1.5). Where no public source exists the split is assumed even and the market carries the flag "skew assumed". FIGHT today: 60% long among Binance top traders; SOL 64%; SOON 56%.
+10. **Index constituents.** Binance's and Bybit's published index constituents are stored per market, with the spot depth on those venues; the "venues behind Hyperliquid's oracle" wording only applies to markets that are on Hyperliquid.
+11. **The OI cap is derived, not scaled.** See docs/MODEL-V1.3.md: it is the largest traced OI at which the worse side still rates at k = 1.5 or below, found by re-running the model on scaled OI. It is linear in OI by construction for the spot path, and says so.
+12. **Rating history.** Rating history before Dec 3 was computed by model v1.0 to v1.2; each stored board and leaf carries its model version in `v`.

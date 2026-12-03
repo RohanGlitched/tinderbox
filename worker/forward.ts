@@ -3,7 +3,7 @@
 // Usage: npx tsx worker/forward.ts
 import { log } from "./env";
 import { getStore } from "../src/lib/store";
-import { PREREG, type ForwardResult, scoreWindow, seriesByCoin, summarise, type DaySamples, type RatedLeaf, type WindowResult } from "../src/lib/forward";
+import { ADDENDUM2, KINDS2, PREREG, type ForwardResult, scoreWindow, seriesByCoin, summarise, summarise2, type DaySamples, type RatedLeaf, type WindowResult } from "../src/lib/forward";
 
 export async function scoreForward(now = Date.now()) {
   const store = getStore();
@@ -47,6 +47,7 @@ export async function scoreForward(now = Date.now()) {
     dryRun: { windows: dry, note: "Boards committed before the scoring start are collected but never scored." },
     events,
     samples: { days: days.length, first: samples[0]?.t ?? null, last: samples[samples.length - 1]?.t ?? null, lines: samples.length },
+    v2: { version: ADDENDUM2.version, primary: ADDENDUM2.primary, draws: ADDENDUM2.draws, summaries: PREREG.horizonsH.flatMap((h) => KINDS2.map((k) => summarise2(windows, k, h))) },
   };
   await store.putJSON("record/forward.json", out);
   const s = summaries[0];

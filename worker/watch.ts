@@ -30,15 +30,16 @@ type Tx = {
 };
 type TB = { accountIndex: number; mint: string; owner?: string; uiTokenAmount: { amount: string } };
 
-export async function checkPayments(): Promise<{ added: number; seen: number }> {
+export async function checkPayments(mintOverride?: PublicKey): Promise<{ added: number; seen: number }> {
   const store = getStore();
   const treasury = process.env.TREASURY_WALLET;
   if (!treasury) throw new Error("TREASURY_WALLET is not set");
-  const mint = usdcMint();
+  const mint = mintOverride ?? usdcMint();
+  const cursorKey = mintOverride ? `watch/cursor-${mint.toBase58().slice(0, 8)}.json` : "watch/cursor.json";
   const ata = getAssociatedTokenAddressSync(mint, new PublicKey(treasury));
   const price = Number(process.env.WATCH_PRICE_USDC || 1);
   const need = BigInt(Math.round(price * 1e6));
-  const cursor = (await store.getJSON<Cursor>("watch/cursor.json")) ?? { lastSig: null, seen: 0, at: 0 };
+  const cursor = (await store.getJSON<Cursor>(cursorKey)) ?? { lastSig: null, seen: 0, at: 0 };
   const subs = (await store.getJSON<Subscription[]>("watch/subscriptions.json")) ?? [];
   const links = (await store.getJSON<Links>("watch/telegram-links.json")) ?? { byCode: {}, lines: {}, offset: 0 };
 
@@ -63,7 +64,7 @@ export async function checkPayments(): Promise<{ added: number; seen: number }> 
     const startsAt = (tx.blockTime ?? s.blockTime ?? Math.floor(Date.now() / 1000)) * 1000;
     subs.push({
       id: s.signature, payer, coin: m[1], code: m[2], amountUsdc: Number(delta) / 1e6, cluster: cluster(),
-      startsAt, endsAt: startsAt + WATCH_DAYS * 86_400_000, slot: tx.slot, memo: memoIxn!.parsed as string, telegramLinked: m[2] !== "none" && Boolean(links.byCode[m[2]]),
+      startsAt, endsAt: startsAt + WATCH_DAYS * 86_400_000, slot: tx.slot, mint: mint.toBase58(), memo: memoIxn!.parsed as string, telegramLinked: m[2] !== "none" && Boolean(links.byCode[m[2]]),
     });
     added++;
     log(`watch: new finalized payment ${s.signature.slice(0, 12)}… ${m[1]} from ${payer.slice(0, 6)}…`);
@@ -71,7 +72,7 @@ export async function checkPayments(): Promise<{ added: number; seen: number }> 
   for (const s of subs) s.telegramLinked = s.code !== "none" && Boolean(links.byCode[s.code]);
   await store.putJSON("watch/subscriptions.json", subs);
   const newest = sigs[0]?.signature ?? cursor.lastSig;
-  await store.putJSON("watch/cursor.json", { lastSig: newest, seen: cursor.seen + sigs.length, at: Date.now() } satisfies Cursor);
+  await store.putJSON(cursorKey, { lastSig: newest, seen: cursor.seen + sigs.length, at: Date.now() } satisfies Cursor);
   return { added, seen: cursor.seen + sigs.length };
 }
 
@@ -153,6 +154,7 @@ async function alerts(links: Links, subs: Subscription[], board: Board) {
 }
 
 let lastPay = 0;
+
 export async function watchTick() {
   const store = getStore();
   const enabled = Boolean(tgToken());
@@ -186,6 +188,8 @@ export async function watchTick() {
     at: Date.now(), cluster: cluster(), treasury,
     treasuryUsdcAccount: treasury ? getAssociatedTokenAddressSync(usdcMint(), new PublicKey(treasury)).toBase58() : null,
     usdcMint: usdcMint().toBase58(), priceUsdc: Number(process.env.WATCH_PRICE_USDC || 1), commitment: "finalized",
+    paymentsVerified: subs.length,
+    lastVerified: subs.length ? (() => { const l = [...subs].sort((a, b) => b.startsAt - a.startsAt)[0]; return { signature: l.id, coin: l.coin, amountUsdc: l.amountUsdc, mint: l.mint ?? null, testMint: Boolean(l.mint) && l.mint !== usdcMint().toBase58(), at: l.startsAt, cluster: l.cluster }; })() : null,
     lastCheckedAt: cur?.at ?? null, paymentsSeen: cur?.seen ?? seen, activeSubscriptions: subs.filter((s) => s.endsAt > Date.now()).length,
     telegram: enabled ? { enabled: true, reason: null, botUsername: process.env.TELEGRAM_BOT_USERNAME ?? null } : { enabled: false, reason: "TELEGRAM_BOT_TOKEN is not set, so no bot is running and no alerts are sent", botUsername: null },
   };

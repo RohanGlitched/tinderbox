@@ -21,6 +21,12 @@ export type SideSummary = {
   fuelRatio5: number;
   spread: { finalMove: number; burn: number; steps: number; capped: boolean };
   solanaOnlyOverride: boolean;
+  /** v1.3: which firebreak set the rating (the worse of the two), and both ks */
+  path?: "spot" | "perp";
+  kSpot?: number;
+  kPerp?: number | null;
+  sparkPerp?: number | null;
+  perpOi?: number | null;
 };
 
 export type Slat = {
@@ -41,6 +47,14 @@ export type Slat = {
   sentence: string;
   /** share of the aggregate OI that sits on venues Tinderbox does not scan (counted in the rating, flagged here) */
   unscannedShare?: number;
+  /** v1.3: the rating uses traced OI (the ten venues we read); the aggregate is context. tracedShare = traced / aggregate */
+  tracedOi?: number;
+  aggregateOi?: number;
+  tracedShare?: number;
+  /** v1.3: OI on Solana perp venues (Pacifica, Phoenix, Backpack) and their share of traced OI */
+  solanaPerp?: { oi: number; share: number; venues: { id: string; name: string; oi: number }[] };
+  /** v1.3: long/short skew was measured (source) or assumed 50/50 */
+  skew?: { measured: boolean; longShare: number | null; source: string | null };
   /** sanity-gate findings, each with a reason; empty means nothing was flagged */
   flags?: Flag[];
   /** true when a blocking flag applies: the market is shown as Cannot rate, not counted, not committed, not scored */
@@ -105,11 +119,13 @@ export type MarketFile = {
   underlying: { oi: number; oiCh1h: number | null; oiCh24h: number | null; funding: number | null; volume: number | null; price: number; parts: { id: string; oi: number; multiplier: number }[]; at: number };
   venues: { id: string; name: string; oi: number; maxLev: number | null; solana: boolean; funding: number | null; symbols: string[] }[];
   depth: {
-    venues: { id: string; name: string; pair: string; up: number; down: number; volumeUsd: number; spreadPct: number | null; lastFetch: string; oracleSet?: boolean }[];
-    /** sum over every usable CEX spot book (what the rating uses) */
+    venues: { id: string; name: string; pair: string; up: number; down: number; volumeUsd: number; spreadPct: number | null; lastFetch: string; oracleSet?: boolean; trust?: number | null; weight?: number; dupOf?: string | null }[];
+    /** v1.3: deduplicated, trust-weighted sum over the usable CEX spot books (what the rating uses) */
     up: number; down: number; at: number;
     /** the same sum over Hyperliquid's oracle venue set only (the old rule, kept as an ablation) */
     oracleUp?: number; oracleDown?: number;
+    /** v1.3: the plain sum of every usable book (v1.2) and the deduplicated books on exchanges with trust score 9 or more */
+    rawUp?: number; rawDown?: number; liquidUp?: number; liquidDown?: number; duplicates?: number;
     /** how many spot tickers Coingecko lists, how many were usable, and whether Binance lists spot */
     listed?: number; usable?: number; binanceSpot?: boolean;
   };
@@ -117,7 +133,15 @@ export type MarketFile = {
   ladder: { at: number; source: string; buy: { usd: number; impact: number; route: string[] }[]; sell: { usd: number; impact: number; route: string[] }[]; errors: string[] } | null;
   hl: { coin: string; maxLev: number; oiApiUsd: number; oiCgUsd: number | null; markPx: number; oraclePx: number; funding: number; at: number } | null;
   ablations: { label: string; up: { cls: ClassId; k: number }; down: { cls: ClassId; k: number } }[];
-  oiCap: { targetK: number; cap: number | null; current: number };
+  oiCap: { targetK: number; cap: number | null; capCautious: number | null; capHot: number | null; tracedOi: number; aggregateOi: number; current: number; basis: string };
+  /** v1.3: perp books of the venues we can read (the second firebreak) */
+  perp?: { venues: { id: string; name: string; oi: number; up2: number; down2: number; reach: number; at: number }[]; oi: number; up2: number; down2: number } | null;
+  /** v1.3: measured positioning where public */
+  ls?: StoredLs | null;
+  /** v1.3: each perp venue's index constituents where public, with the spot depth on those venues */
+  index?: { venue: string; constituents: { exchange: string; weight: number }[]; depthUp: number; depthDown: number }[];
+  /** v1.3: where the class flips when an assumption moves */
+  sensitivity?: SensitivityRow[];
   fuelBands: { up: number[]; down: number[] };
   /** Wind: context only, never part of the rating. Funding is per venue, in each venue's own interval, because the aggregate figure from Coingecko mixes intervals. */
   wind?: Wind;
@@ -125,3 +149,12 @@ export type MarketFile = {
   folds: string[];
   timestamps: Record<string, number>;
 };
+
+export type StoredLs = {
+  at: number;
+  /** share of long positions among top traders, by source (Binance top-trader positions, Gate top-trader sizes) */
+  topPositionsLong: Record<string, number>;
+  /** share of accounts that are long, by source */
+  accountsLong: Record<string, number>;
+};
+export type SensitivityRow = { group: string; label: string; up: { cls: ClassId; k: number }; down: { cls: ClassId; k: number }; flips: boolean };

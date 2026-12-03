@@ -12,7 +12,7 @@ import { STALE_BY_SOURCE, STALE_MS } from "./model/params";
 export type FlagCode =
   | "no_firebreak_evidence" | "no_spot_listing" | "few_spot_venues" | "perp_only_on_binance" | "depth_thin_vs_oi" | "depth_implausible"
   | "price_mismatch" | "price_gap" | "solana_route_exhausted" | "solana_only_firebreak" | "phantom_pool_dropped"
-  | "oi_mostly_unscanned" | "oi_unattributed" | "stale_input" | "no_oi" | "ladder_errors";
+  | "oi_mostly_unscanned" | "oi_unattributed" | "stale_input" | "no_oi" | "ladder_errors" | "perp_books_missing" | "skew_assumed" | "depth_deduplicated" | "price_stale";
 export type Flag = { code: FlagCode; severity: "block" | "warn" | "info"; message: string };
 
 export const GATE = {
@@ -26,16 +26,18 @@ export const GATE = {
   priceBlockPct: 15,
   /** an input this many times past its age limit blocks the rating */
   staleBlockFactor: 4,
+  /** v1.3: the rating uses traced OI, so an untraced share is context, not a block; above this it is flagged as a warning */
   unscannedWarn: 0.5,
-  /** this share of aggregate OI or more cannot be traced to any venue we read: block */
-  unscannedBlock: 0.9,
+  /** kept for the docs page: nothing is blocked for an untraced share any more; only a market with no traced OI at all cannot be rated (no_oi) */
+  unscannedBlock: 1,
 };
 
 const usd = (x: number) => (x >= 1e6 ? `$${(x / 1e6).toFixed(1)}M` : x >= 1e3 ? `$${(x / 1e3).toFixed(1)}k` : `$${Math.round(x)}`);
 
 export function gateMarket(s: StoredInputs, c: StoredCurves | null, worst: SideSummary, now: number, unscannedShare: number): Flag[] {
   const f: Flag[] = [];
-  const oi = s.underlying.oi;
+  const tv = s.venues.reduce((a, v) => a + v.oi, 0);
+  const oi = tv > 0 ? (s.underlying.oi > 0 ? Math.min(tv, s.underlying.oi) : tv) : 0; // traced OI, what the rating uses
   if (!(oi > 0)) f.push({ code: "no_oi", severity: "block", message: "No open interest reported, so there is nothing to rate." });
 
   // --- spot listing and venue count
@@ -69,19 +71,27 @@ export function gateMarket(s: StoredInputs, c: StoredCurves | null, worst: SideS
   const dropped = (s as unknown as { poolsDropped?: unknown[] }).poolsDropped;
   if (dropped?.length) f.push({ code: "phantom_pool_dropped", severity: "info", message: `${dropped.length} pool${dropped.length === 1 ? "" : "s"} with an implausible reserve (over $20M on under 0.1% daily turnover) ${dropped.length === 1 ? "was" : "were"} dropped from the pool data.` });
 
-  // --- price agreement (wrong mint, dead pool, wrong oracle)
-  if (c?.buy.length && s.mintInfo?.decimals != null && s.underlying.price > 0) {
-    const ref = c.buy.find((b) => b.usd === 100) ?? c.buy[0];
-    const jp = ref.usd / (ref.out / 10 ** s.mintInfo.decimals);
-    const gap = (jp / s.underlying.price - 1) * 100;
-    if (Number.isFinite(gap)) {
-      if (Math.abs(gap) > GATE.priceBlockPct) f.push({ code: "price_mismatch", severity: "block", message: `Jupiter prices the token ${gap.toFixed(1)}% away from Coingecko: the mint, the pool data or the price feed is wrong.` });
-      else if (Math.abs(gap) > GATE.priceWarnPct) f.push({ code: "price_gap", severity: "warn", message: `Jupiter's price is ${gap.toFixed(1)}% from Coingecko's.` });
+  // --- price agreement (wrong mint, dead pool, wrong oracle). v1.3: the Jupiter ladder price is compared with Coingecko's price AT THE
+  // TIME OF THE SWEEP (stored with the ladder), not with the live price an hour later; a ladder without that stamp is compared only if it is under 15 minutes old.
+  if (c && s.underlying.price > 0) {
+    let gap: number | null = null;
+    if (c.jupPrice && c.refPrice) gap = (c.jupPrice / c.refPrice - 1) * 100;
+    else if (c.buy.length && s.mintInfo?.decimals != null && now - c.at < 15 * 60_000) {
+      const ref = c.buy.find((x) => x.usd === 100) ?? c.buy[0];
+      gap = (ref.usd / (ref.out / 10 ** s.mintInfo.decimals) / s.underlying.price - 1) * 100;
+    }
+    if (gap != null && Number.isFinite(gap)) {
+      if (Math.abs(gap) > GATE.priceBlockPct) f.push({ code: "price_mismatch", severity: "block", message: `Jupiter prices the token ${gap.toFixed(1)}% away from Coingecko's price at the same time: the mint, the pool data or the price feed is wrong.` });
+      else if (Math.abs(gap) > GATE.priceWarnPct) f.push({ code: "price_gap", severity: "warn", message: `Jupiter's price is ${gap.toFixed(1)}% from Coingecko's at the time of the Jupiter sweep.` });
     }
   }
 
-  if (unscannedShare >= GATE.unscannedBlock) f.push({ code: "oi_unattributed", severity: "block", message: `${Math.round(unscannedShare * 100)}% of the aggregate open interest (${usd(oi)}) cannot be traced to any of the ten venues we read (${usd(s.venues.reduce((a, v) => a + v.oi, 0))} can). The rating would rest on OI we cannot verify.` });
-  else if (unscannedShare > GATE.unscannedWarn) f.push({ code: "oi_mostly_unscanned", severity: "warn", message: `${Math.round(unscannedShare * 100)}% of the open interest sits on venues Tinderbox does not scan; it is counted, but its leverage and entry mix are assumed.` });
+  // --- perp books, measured positioning, duplicate books (v1.3 inputs)
+  if (!s.perp?.books?.length && !(s.book && s.book.up.length)) f.push({ code: "perp_books_missing", severity: "info", message: "No perp order book was read for this market, so the rating rests on the spot firebreak alone." });
+  if (!(Object.keys(s.ls?.topPositionsLong ?? {}).length)) f.push({ code: "skew_assumed", severity: "info", message: "Long and short positioning is not available from a public API for this market: the long/short split is assumed even." });
+  if ((s.depth.duplicates ?? 0) > 0) f.push({ code: "depth_deduplicated", severity: "info", message: `${s.depth.duplicates} spot book${s.depth.duplicates === 1 ? "" : "s"} counted once because they repeat another listing's book (white-label copies).` });
+
+  if (oi > 0 && unscannedShare > GATE.unscannedWarn) f.push({ code: "oi_mostly_unscanned", severity: "warn", message: `${Math.round(unscannedShare * 100)}% of the aggregate open interest (${usd(s.underlying.oi)}) cannot be traced to a venue Tinderbox reads. The rating uses the ${usd(oi)} it can trace; the rest is shown as context, and the true fuel may be larger.` });
 
   // --- stale inputs: past the limit the rating is greyed; far past it, it is not made
   const ages: Record<string, number> = { underlyings: s.underlying.at, venues: s.venuesAt, depth: s.depth.at, pools: s.poolsAt, prices: s.chartAt, ...(c ? { jupiter: c.at } : {}), ...(s.hl ? { hyperliquid: s.hl.at } : {}) };

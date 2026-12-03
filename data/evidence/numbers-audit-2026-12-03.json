@@ -1,40 +1,211 @@
 [
  {
+  "coin": "fight-2",
+  "symbol": "FIGHT",
+  "checkedAt": "2026-12-03T11:11:04.655Z",
+  "spotVenuesListed": 9,
+  "spotVenuesUsable": 8,
+  "binanceSpotListed": false,
+  "oracleSetVenuesUsable": [
+   "bybit_spot",
+   "kucoin",
+   "kraken",
+   "mxc"
+  ],
+  "depthOracleSet": {
+   "up": 52263,
+   "down": 30588
+  },
+  "depthAllUsableCex": {
+   "up": 136163,
+   "down": 82646
+  },
+  "storedDepth": {
+   "up": 132979,
+   "down": 87494,
+   "at": "2026-12-03T10:19:33.737Z",
+   "venues": [
+    "bybit_spot",
+    "gdax",
+    "kucoin",
+    "kraken",
+    "toobit",
+    "ourbit",
+    "mxc",
+    "xt"
+   ]
+  },
+  "venues": [
+   {
+    "venue": "bybit_spot",
+    "pair": "FIGHT/USDT",
+    "up": 20596,
+    "down": 7218,
+    "volumeUsd": 9176563,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": true
+   },
+   {
+    "venue": "gdax",
+    "pair": "FIGHT/USD",
+    "up": 28378,
+    "down": 19056,
+    "volumeUsd": 8284330,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "kucoin",
+    "pair": "FIGHT/USDT",
+    "up": 15189,
+    "down": 12088,
+    "volumeUsd": 4136264,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": true
+   },
+   {
+    "venue": "kraken",
+    "pair": "FIGHT/USD",
+    "up": 14743,
+    "down": 10553,
+    "volumeUsd": 2684405,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": true
+   },
+   {
+    "venue": "toobit",
+    "pair": "FIGHT/USDT",
+    "up": 24197,
+    "down": 20750,
+    "volumeUsd": 1093205,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "ourbit",
+    "pair": "FIGHT/USDT",
+    "up": 30154,
+    "down": 11317,
+    "volumeUsd": 916494,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "mxc",
+    "pair": "FIGHT/USDT",
+    "up": 1735,
+    "down": 729,
+    "volumeUsd": 541196,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": true
+   },
+   {
+    "venue": "xt",
+    "pair": "FIGHT/USDT",
+    "up": 1171,
+    "down": 935,
+    "volumeUsd": 460886,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   }
+  ],
+  "anomalous": [
+   "grovex FIGHT/USDT anomaly"
+  ],
+  "oiStoredCoingecko": {
+   "binance_futures": 53712925,
+   "bybit": 7296135,
+   "mxc_futures": 5312536,
+   "bitget_futures": 4406172,
+   "gate_futures": 1446234
+  },
+  "oiDirectFromExchange": {
+   "binance": 51067719,
+   "bybit": 6909134,
+   "bybitBothSides": 13818267,
+   "okx": "n/a (fetch failed)",
+   "bitget": 8399121
+  },
+  "coingeckoPrice": 0.02492776128545069,
+  "jupiterPrice100": 0.023687303364756773,
+  "priceGapPct": -4.976210685304983,
+  "jupiterFresh": {
+   "buy$1000": {
+    "out": "42017402534750",
+    "route": "Meteora DLMM",
+    "impactPct": "0.0202592117800903132581827923"
+   },
+   "buy$10000": {
+    "out": "395891246842712",
+    "route": "Meteora DLMM",
+    "impactPct": "0.0785504913420610058251818371"
+   },
+   "buy$100000": "no route (jupiter 400 /swap/v1/quote?inputMint=EPj)"
+  },
+  "pools": [
+   "FIGHT / USDC meteora $117133 vol $939255",
+   "GALA / FIGHT raydium-clmm $14302 vol $0",
+   "FIGHT / USDT byreal $9557 vol $1"
+  ]
+ },
+ {
   "coin": "soon-2",
   "symbol": "SOON",
-  "checkedAt": "2026-12-03T10:15:40.374Z",
+  "checkedAt": "2026-12-03T11:11:20.407Z",
   "spotVenuesListed": 18,
-  "spotVenuesUsable": 14,
+  "spotVenuesUsable": 16,
   "binanceSpotListed": false,
   "oracleSetVenuesUsable": [
    "gate",
-   "kucoin"
+   "kucoin",
+   "mxc",
+   "kraken"
   ],
   "depthOracleSet": {
-   "up": 7270,
-   "down": 2336
+   "up": 8161,
+   "down": 15017
   },
   "depthAllUsableCex": {
-   "up": 64035,
-   "down": 53084
+   "up": 53753,
+   "down": 55033
   },
   "storedDepth": {
-   "up": 1854,
-   "down": 2807,
-   "at": "2026-12-03T09:18:24.447Z",
+   "up": 31022,
+   "down": 24162,
+   "at": "2026-12-03T10:20:06.348Z",
    "venues": [
+    "huobi",
+    "lbank",
+    "bitget",
     "gate",
+    "biconomy",
+    "hotcoin_global",
     "kucoin",
-    "mxc"
+    "blofin_spot",
+    "toobit",
+    "orangex",
+    "bitunix",
+    "mxc",
+    "weex",
+    "kcex",
+    "bitrue"
    ]
   },
   "venues": [
    {
     "venue": "huobi",
     "pair": "SOON/USDT",
-    "up": 691,
-    "down": 626,
-    "volumeUsd": 2231351,
+    "up": 694,
+    "down": 659,
+    "volumeUsd": 2515889,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -42,9 +213,9 @@
    {
     "venue": "lbank",
     "pair": "SOON/USDT",
-    "up": 1075,
-    "down": 46,
-    "volumeUsd": 2131995,
+    "up": 787,
+    "down": 756,
+    "volumeUsd": 2093990,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -52,9 +223,9 @@
    {
     "venue": "bitget",
     "pair": "SOON/USDT",
-    "up": 2653,
-    "down": 3602,
-    "volumeUsd": 520874,
+    "up": 2628,
+    "down": 3206,
+    "volumeUsd": 543379,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -62,9 +233,9 @@
    {
     "venue": "gate",
     "pair": "SOON/USDT",
-    "up": 7114,
-    "down": 1706,
-    "volumeUsd": 438814,
+    "up": 1692,
+    "down": 1773,
+    "volumeUsd": 451577,
     "anomaly": false,
     "stale": false,
     "oracleSet": true
@@ -72,9 +243,9 @@
    {
     "venue": "biconomy",
     "pair": "SOON/USDT",
-    "up": 536,
-    "down": 592,
-    "volumeUsd": 365895,
+    "up": 605,
+    "down": 606,
+    "volumeUsd": 370960,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -82,9 +253,9 @@
    {
     "venue": "hotcoin_global",
     "pair": "SOON/USDT",
-    "up": 22654,
-    "down": 19476,
-    "volumeUsd": 275617,
+    "up": 9090,
+    "down": 7202,
+    "volumeUsd": 277543,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -92,9 +263,9 @@
    {
     "venue": "kucoin",
     "pair": "SOON/USDT",
-    "up": 156,
-    "down": 630,
-    "volumeUsd": 255478,
+    "up": 76,
+    "down": 270,
+    "volumeUsd": 251300,
     "anomaly": false,
     "stale": false,
     "oracleSet": true
@@ -102,9 +273,9 @@
    {
     "venue": "blofin_spot",
     "pair": "SOON/USDT",
-    "up": 552,
-    "down": 759,
-    "volumeUsd": 198316,
+    "up": 922,
+    "down": 770,
+    "volumeUsd": 198366,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -112,9 +283,9 @@
    {
     "venue": "toobit",
     "pair": "SOON/USDT",
-    "up": 1142,
-    "down": 1793,
-    "volumeUsd": 165899,
+    "up": 1795,
+    "down": 1923,
+    "volumeUsd": 167193,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -122,9 +293,9 @@
    {
     "venue": "orangex",
     "pair": "SOON/USDT",
-    "up": 4018,
-    "down": 2964,
-    "volumeUsd": 156438,
+    "up": 4650,
+    "down": 3723,
+    "volumeUsd": 163159,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -132,19 +303,29 @@
    {
     "venue": "bitunix",
     "pair": "SOON/USDT",
-    "up": 8149,
-    "down": 8914,
-    "volumeUsd": 60361,
+    "up": 8154,
+    "down": 9119,
+    "volumeUsd": 59395,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
    },
    {
+    "venue": "mxc",
+    "pair": "SOON/USDT",
+    "up": 539,
+    "down": 677,
+    "volumeUsd": 52750,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": true
+   },
+   {
     "venue": "weex",
     "pair": "SOON/USDT",
-    "up": 3610,
-    "down": 1966,
-    "volumeUsd": 48796,
+    "up": 4667,
+    "down": 2098,
+    "volumeUsd": 47839,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -154,49 +335,57 @@
     "pair": "SOON/USDT",
     "up": 11326,
     "down": 9750,
-    "volumeUsd": 37002,
+    "volumeUsd": 37281,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
    },
    {
+    "venue": "kraken",
+    "pair": "SOON/USD",
+    "up": 5854,
+    "down": 12297,
+    "volumeUsd": 29936,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": true
+   },
+   {
     "venue": "bitrue",
     "pair": "SOON/USDT",
-    "up": 359,
-    "down": 260,
-    "volumeUsd": 7979,
+    "up": 274,
+    "down": 204,
+    "volumeUsd": 8036,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
    }
   ],
   "anomalous": [
-   "coinw SOON/USDT anomaly",
-   "mxc SOON/USDT anomaly",
-   "kraken SOON/USD anomaly",
    "btse SOON/USDT"
   ],
   "oiStoredCoingecko": {
-   "binance_futures": 11426553,
-   "bitget_futures": 4132092,
-   "okex_swap": 2882715,
-   "bybit": 2181270,
-   "mxc_futures": 48421
+   "binance_futures": 11247750,
+   "bitget_futures": 4064310,
+   "okex_swap": 2859648,
+   "bybit": 2156408,
+   "mxc_futures": 45484
   },
   "oiDirectFromExchange": {
-   "binance": 11368916,
-   "bybit": 4331663,
+   "binance": 11123633,
+   "bybit": 2128208,
+   "bybitBothSides": 4256415,
    "okx": "n/a (fetch failed)",
-   "bitget": 8232711
+   "bitget": 8056003
   },
-  "coingeckoPrice": 0.24894974309533444,
-  "jupiterPrice100": 0.2532739059607626,
-  "priceGapPct": 1.7369621722293838,
+  "coingeckoPrice": 0.2430300043167311,
+  "jupiterPrice100": 0.24850051089811964,
+  "priceGapPct": 2.2509593400899863,
   "jupiterFresh": {
    "buy$1000": {
-    "out": "3805899261065",
-    "route": "Deriverse+BisonFi+Meteora DLMM",
-    "impactPct": "0.0357548721958689466359999843"
+    "out": "3876542136301",
+    "route": "BisonFi+Meteora DLMM",
+    "impactPct": "0.0177987130407191016908956675"
    },
    "buy$10000": "no route (jupiter 400 /swap/v1/quote?inputMint=EPj)",
    "buy$100000": "no route (jupiter 400 /swap/v1/quote?inputMint=EPj)"
@@ -208,281 +397,1208 @@
   ]
  },
  {
-  "coin": "fight-2",
-  "symbol": "FIGHT",
-  "checkedAt": "2026-12-03T10:15:57.127Z",
-  "spotVenuesListed": 9,
-  "spotVenuesUsable": 8,
-  "binanceSpotListed": false,
+  "coin": "solana",
+  "symbol": "SOL",
+  "checkedAt": "2026-12-03T11:11:36.258Z",
+  "spotVenuesListed": 85,
+  "spotVenuesUsable": 83,
+  "binanceSpotListed": true,
   "oracleSetVenuesUsable": [
+   "binance",
+   "binance",
+   "gate",
+   "mxc",
+   "okex",
    "bybit_spot",
-   "kucoin",
    "kraken",
-   "mxc"
+   "kucoin",
+   "okex",
+   "kraken",
+   "binance"
   ],
   "depthOracleSet": {
-   "up": 51536,
-   "down": 33494
+   "up": 16487276,
+   "down": 19122922
   },
   "depthAllUsableCex": {
-   "up": 132958,
-   "down": 90300
+   "up": 151774824,
+   "down": 192591037
   },
   "storedDepth": {
-   "up": 55570,
-   "down": 40238,
-   "at": "2026-12-03T09:17:51.881Z",
+   "up": 75311534,
+   "down": 98779738,
+   "at": "2026-12-03T10:19:30.865Z",
    "venues": [
+    "fameex",
+    "binance",
+    "binance",
+    "deepcoin",
+    "bitvenus_spot",
+    "orangex",
+    "btcc",
+    "btcc",
+    "toobit",
+    "coinup",
+    "toobit",
+    "gate",
+    "mxc",
+    "gdax",
+    "deribit_spot",
+    "biconomy",
+    "okex",
+    "weex",
+    "xt",
     "bybit_spot",
+    "tapbit",
+    "bitget",
+    "azbit",
+    "xt",
+    "bydfi",
+    "lbank",
+    "biconomy",
+    "coinw",
+    "lbank",
+    "bullish_com",
+    "pionex",
+    "hotcoin_global",
+    "ourbit",
+    "poloniex",
     "kucoin",
+    "phemex",
     "kraken",
-    "mxc"
+    "websea",
+    "whitebit",
+    "bitbaby-exchange",
+    "coinw",
+    "zoomex",
+    "hibt",
+    "kcex",
+    "crypto_com",
+    "niza-global",
+    "kcex",
+    "bitcastle",
+    "huobi",
+    "bitstamp",
+    "hitbtc",
+    "bitcoin_com",
+    "changelly",
+    "aivora-exchange",
+    "cryptology",
+    "imbx",
+    "digifinex",
+    "bitbaby-exchange",
+    "azbit",
+    "bitdelta",
+    "okex",
+    "bitunix",
+    "crypto_com",
+    "kraken",
+    "bit2me",
+    "bitrue",
+    "btse",
+    "p2pb2b",
+    "bullish_com",
+    "bitrue",
+    "bitfinex",
+    "bingx",
+    "coinstore",
+    "bullish_com",
+    "alphax-spot",
+    "binance",
+    "bitget",
+    "phemex",
+    "whitebit",
+    "p2pb2b",
+    "byte-exchange",
+    "pointpay",
+    "whitebit"
    ]
   },
   "venues": [
    {
-    "venue": "bybit_spot",
-    "pair": "FIGHT/USDT",
-    "up": 19242,
-    "down": 11377,
-    "volumeUsd": 9566004,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": true
-   },
-   {
-    "venue": "gdax",
-    "pair": "FIGHT/USD",
-    "up": 30381,
-    "down": 20611,
-    "volumeUsd": 8772891,
+    "venue": "fameex",
+    "pair": "SOL/USDT",
+    "up": 1456097,
+    "down": 1951300,
+    "volumeUsd": 387041935,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
    },
    {
-    "venue": "kucoin",
-    "pair": "FIGHT/USDT",
-    "up": 15468,
-    "down": 12666,
-    "volumeUsd": 4155779,
+    "venue": "binance",
+    "pair": "SOL/USDC",
+    "up": 1026988,
+    "down": 1130231,
+    "volumeUsd": 337061215,
     "anomaly": false,
     "stale": false,
     "oracleSet": true
    },
    {
-    "venue": "kraken",
-    "pair": "FIGHT/USD",
-    "up": 15404,
-    "down": 8533,
-    "volumeUsd": 2829983,
+    "venue": "binance",
+    "pair": "SOL/USDT",
+    "up": 1828932,
+    "down": 2935456,
+    "volumeUsd": 298801666,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": true
+   },
+   {
+    "venue": "deepcoin",
+    "pair": "SOL/USDT",
+    "up": 1202357,
+    "down": 1479873,
+    "volumeUsd": 239500692,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "bitvenus_spot",
+    "pair": "SOL/USDT",
+    "up": 1207984,
+    "down": 1561494,
+    "volumeUsd": 239319151,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "orangex",
+    "pair": "SOL/USDT",
+    "up": 2208177,
+    "down": 2286758,
+    "volumeUsd": 189970268,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "btcc",
+    "pair": "SOL/USDC",
+    "up": 1244238,
+    "down": 1428585,
+    "volumeUsd": 169356419,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "btcc",
+    "pair": "SOL/USDT",
+    "up": 1890549,
+    "down": 2228431,
+    "volumeUsd": 149240683,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "toobit",
+    "pair": "SOL/USDC",
+    "up": 561502,
+    "down": 1593534,
+    "volumeUsd": 129692046,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "coinup",
+    "pair": "SOL/USDT",
+    "up": 11633729,
+    "down": 8848892,
+    "volumeUsd": 125018208,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "gate",
+    "pair": "SOL/USDT",
+    "up": 3356046,
+    "down": 2489606,
+    "volumeUsd": 123684757,
     "anomaly": false,
     "stale": false,
     "oracleSet": true
    },
    {
     "venue": "toobit",
-    "pair": "FIGHT/USDT",
-    "up": 24366,
-    "down": 21316,
-    "volumeUsd": 1143966,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": false
-   },
-   {
-    "venue": "ourbit",
-    "pair": "FIGHT/USDT",
-    "up": 25367,
-    "down": 13556,
-    "volumeUsd": 953823,
+    "pair": "SOL/USDT",
+    "up": 2630007,
+    "down": 3995061,
+    "volumeUsd": 122542045,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
    },
    {
     "venue": "mxc",
-    "pair": "FIGHT/USDT",
-    "up": 1422,
-    "down": 918,
-    "volumeUsd": 549596,
+    "pair": "SOL/USDT",
+    "up": 2104562,
+    "down": 3182772,
+    "volumeUsd": 118399403,
     "anomaly": false,
     "stale": false,
     "oracleSet": true
+   },
+   {
+    "venue": "okex",
+    "pair": "SOL/USDT",
+    "up": 928933,
+    "down": 1988594,
+    "volumeUsd": 116602155,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": true
+   },
+   {
+    "venue": "weex",
+    "pair": "SOL/USDT",
+    "up": 5665112,
+    "down": 7171328,
+    "volumeUsd": 115920671,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "deribit_spot",
+    "pair": "SOL/USDC",
+    "up": 1887976,
+    "down": 2547050,
+    "volumeUsd": 111305155,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "gdax",
+    "pair": "SOL/USD",
+    "up": 2914498,
+    "down": 3933928,
+    "volumeUsd": 110928305,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "biconomy",
+    "pair": "SOL/USDC",
+    "up": 281882,
+    "down": 274340,
+    "volumeUsd": 106148480,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
    },
    {
     "venue": "xt",
-    "pair": "FIGHT/USDT",
-    "up": 1308,
-    "down": 1323,
-    "volumeUsd": 479037,
+    "pair": "SOL/USDT",
+    "up": 4256952,
+    "down": 4752112,
+    "volumeUsd": 103768363,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
-   }
-  ],
-  "anomalous": [
-   "grovex FIGHT/USDT anomaly stale"
-  ],
-  "oiStoredCoingecko": {
-   "binance_futures": 54840186,
-   "bybit": 7521420,
-   "mxc_futures": 5402131,
-   "bitget_futures": 4530680,
-   "gate_futures": 1476917
-  },
-  "oiDirectFromExchange": {
-   "binance": 55856735,
-   "bybit": 15308155,
-   "okx": "n/a (fetch failed)",
-   "bitget": 9134683
-  },
-  "coingeckoPrice": 0.025651563617064624,
-  "jupiterPrice100": 0.025591765940128824,
-  "priceGapPct": -0.23311513414340235,
-  "jupiterFresh": {
-   "buy$1000": {
-    "out": "38854411701939",
-    "route": "Meteora DLMM",
-    "impactPct": "0.0099891508811606719883690027"
    },
-   "buy$10000": {
-    "out": "363462115808053",
-    "route": "Meteora DLMM",
-    "impactPct": "0.0738981183037617587162655122"
-   },
-   "buy$100000": "no route (jupiter 400 /swap/v1/quote?inputMint=EPj)"
-  },
-  "pools": [
-   "FIGHT / USDC meteora $117133 vol $939255",
-   "GALA / FIGHT raydium-clmm $14302 vol $0",
-   "FIGHT / USDT byreal $9557 vol $1"
-  ]
- },
- {
-  "coin": "stonk-3",
-  "symbol": "STONK",
-  "checkedAt": "2026-12-03T10:16:13.942Z",
-  "spotVenuesListed": 7,
-  "spotVenuesUsable": 5,
-  "binanceSpotListed": false,
-  "oracleSetVenuesUsable": [
-   "gate"
-  ],
-  "depthOracleSet": {
-   "up": 2282,
-   "down": 2839
-  },
-  "depthAllUsableCex": {
-   "up": 7416,
-   "down": 11665
-  },
-  "storedDepth": {
-   "up": 1863,
-   "down": 2878,
-   "at": "2026-12-03T09:18:16.046Z",
-   "venues": [
-    "gate"
-   ]
-  },
-  "venues": [
    {
-    "venue": "gate",
-    "pair": "STONK/USDT",
-    "up": 2282,
-    "down": 2839,
-    "volumeUsd": 2859339,
+    "venue": "bybit_spot",
+    "pair": "SOL/USDT",
+    "up": 1059817,
+    "down": 1922907,
+    "volumeUsd": 89200682,
     "anomaly": false,
     "stale": false,
     "oracleSet": true
    },
    {
-    "venue": "lbank",
-    "pair": "STONK/USDT",
-    "up": 923,
-    "down": 2736,
-    "volumeUsd": 655307,
+    "venue": "tapbit",
+    "pair": "SOL/USDT",
+    "up": 611541,
+    "down": 4551799,
+    "volumeUsd": 81471280,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
    },
    {
-    "venue": "blofin_spot",
-    "pair": "STONK/USDT",
-    "up": 2394,
-    "down": 2932,
-    "volumeUsd": 362745,
+    "venue": "bitget",
+    "pair": "SOL/USDT",
+    "up": 2977089,
+    "down": 4125612,
+    "volumeUsd": 78356279,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "azbit",
+    "pair": "SOL/USDT",
+    "up": 1425789,
+    "down": 2925370,
+    "volumeUsd": 71320856,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "bydfi",
+    "pair": "SOL/USDT",
+    "up": 1352083,
+    "down": 1116311,
+    "volumeUsd": 70571160,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "xt",
+    "pair": "SOL/USDC",
+    "up": 181323,
+    "down": 261497,
+    "volumeUsd": 66609711,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "lbank",
+    "pair": "SOL/USDT",
+    "up": 1848582,
+    "down": 3521454,
+    "volumeUsd": 66189126,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "biconomy",
+    "pair": "SOL/USDT",
+    "up": 481789,
+    "down": 391687,
+    "volumeUsd": 63805957,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "coinw",
+    "pair": "SOL/USDC",
+    "up": 552624,
+    "down": 729217,
+    "volumeUsd": 58328869,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "lbank",
+    "pair": "SOL/USDC",
+    "up": 871821,
+    "down": 1416444,
+    "volumeUsd": 54173521,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "bullish_com",
+    "pair": "SOL/USDC",
+    "up": 188272,
+    "down": 186119,
+    "volumeUsd": 51664734,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "hotcoin_global",
+    "pair": "SOL/USDT",
+    "up": 7722062,
+    "down": 12463985,
+    "volumeUsd": 47881836,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "pionex",
+    "pair": "SOL/USDT",
+    "up": 4829655,
+    "down": 5431920,
+    "volumeUsd": 47738605,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "ourbit",
+    "pair": "SOL/USDT",
+    "up": 2146393,
+    "down": 2289334,
+    "volumeUsd": 45007218,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "kraken",
+    "pair": "SOL/USD",
+    "up": 4143354,
+    "down": 2364221,
+    "volumeUsd": 39382815,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": true
+   },
+   {
+    "venue": "poloniex",
+    "pair": "SOL/USDT",
+    "up": 196240,
+    "down": 381193,
+    "volumeUsd": 37783736,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "kucoin",
+    "pair": "SOL/USDT",
+    "up": 1209395,
+    "down": 1828511,
+    "volumeUsd": 37222250,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": true
+   },
+   {
+    "venue": "phemex",
+    "pair": "SOL/USDT",
+    "up": 2204752,
+    "down": 2845351,
+    "volumeUsd": 36114399,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "websea",
+    "pair": "SOL/USDT",
+    "up": 1740776,
+    "down": 1591801,
+    "volumeUsd": 32268683,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "bitbaby-exchange",
+    "pair": "SOL/USDT",
+    "up": 6264667,
+    "down": 8267909,
+    "volumeUsd": 29719902,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "whitebit",
+    "pair": "SOL/USDT",
+    "up": 1056306,
+    "down": 3760119,
+    "volumeUsd": 29111835,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "coinw",
+    "pair": "SOL/USDT",
+    "up": 2168261,
+    "down": 2233583,
+    "volumeUsd": 27495162,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "zoomex",
+    "pair": "SOL/USDT",
+    "up": 951923,
+    "down": 1428536,
+    "volumeUsd": 26752740,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "hibt",
+    "pair": "SOL/USDT",
+    "up": 1074431,
+    "down": 1516404,
+    "volumeUsd": 22400429,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
    },
    {
     "venue": "kcex",
-    "pair": "STONK/USDT",
-    "up": 1787,
-    "down": 3128,
-    "volumeUsd": 179039,
+    "pair": "SOL/USDC",
+    "up": 51285,
+    "down": 51731,
+    "volumeUsd": 20179635,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "niza-global",
+    "pair": "SOL/USD",
+    "up": 950265,
+    "down": 1093526,
+    "volumeUsd": 19689185,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "crypto_com",
+    "pair": "SOL/USD",
+    "up": 694965,
+    "down": 1380253,
+    "volumeUsd": 18521138,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "kcex",
+    "pair": "SOL/USDT",
+    "up": 6251903,
+    "down": 12993947,
+    "volumeUsd": 17409198,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "bitcastle",
+    "pair": "SOL/USDT",
+    "up": 151230,
+    "down": 111900,
+    "volumeUsd": 16933813,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "huobi",
+    "pair": "SOL/USDT",
+    "up": 272694,
+    "down": 1302963,
+    "volumeUsd": 16847057,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "bitstamp",
+    "pair": "SOL/USD",
+    "up": 741316,
+    "down": 648868,
+    "volumeUsd": 16597722,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "aivora-exchange",
+    "pair": "SOL/USDT",
+    "up": 1694060,
+    "down": 1578646,
+    "volumeUsd": 16562411,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "hitbtc",
+    "pair": "SOL/USDT",
+    "up": 3791528,
+    "down": 3823679,
+    "volumeUsd": 15815058,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "bitcoin_com",
+    "pair": "SOL/USDT",
+    "up": 3791663,
+    "down": 3823791,
+    "volumeUsd": 15815058,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "changelly",
+    "pair": "SOL/USDT",
+    "up": 4130109,
+    "down": 3826048,
+    "volumeUsd": 15815058,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "cryptology",
+    "pair": "SOL/USDT",
+    "up": 248389,
+    "down": 226634,
+    "volumeUsd": 14933980,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "digifinex",
+    "pair": "SOL/USDT",
+    "up": 2432956,
+    "down": 3941153,
+    "volumeUsd": 14548718,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "imbx",
+    "pair": "SOL/USDT",
+    "up": 1250740,
+    "down": 785842,
+    "volumeUsd": 14356013,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "azbit",
+    "pair": "SOL/USDC",
+    "up": 910208,
+    "down": 876712,
+    "volumeUsd": 13108531,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "bitbaby-exchange",
+    "pair": "SOL/USDC",
+    "up": 765217,
+    "down": 854705,
+    "volumeUsd": 12870401,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "okex",
+    "pair": "SOL/USDC",
+    "up": 70808,
+    "down": 256011,
+    "volumeUsd": 11723598,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": true
+   },
+   {
+    "venue": "bitunix",
+    "pair": "SOL/USDT",
+    "up": 6170696,
+    "down": 6553012,
+    "volumeUsd": 11617468,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "bitdelta",
+    "pair": "SOL/USDT",
+    "up": 348470,
+    "down": 373976,
+    "volumeUsd": 11420250,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "crypto_com",
+    "pair": "SOL/USDT",
+    "up": 831571,
+    "down": 1165614,
+    "volumeUsd": 10788689,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "kraken",
+    "pair": "SOL/USDC",
+    "up": 705944,
+    "down": 909548,
+    "volumeUsd": 10683050,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": true
+   },
+   {
+    "venue": "bit2me",
+    "pair": "SOL/USDC",
+    "up": 729971,
+    "down": 901712,
+    "volumeUsd": 10469389,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "bitrue",
+    "pair": "SOL/USDC",
+    "up": 1387482,
+    "down": 1582700,
+    "volumeUsd": 7494502,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "btse",
+    "pair": "SOL/USDT",
+    "up": 576787,
+    "down": 2031731,
+    "volumeUsd": 7275318,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "p2pb2b",
+    "pair": "SOL/USDC",
+    "up": 1470022,
+    "down": 1436872,
+    "volumeUsd": 6644732,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "bullish_com",
+    "pair": "SOL/USD",
+    "up": 187533,
+    "down": 185634,
+    "volumeUsd": 6636813,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "bitrue",
+    "pair": "SOL/USDT",
+    "up": 1490077,
+    "down": 1374692,
+    "volumeUsd": 6233075,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "bitfinex",
+    "pair": "SOL/USDT",
+    "up": 520598,
+    "down": 521254,
+    "volumeUsd": 5903832,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
    },
    {
     "venue": "bingx",
-    "pair": "STONK/USDT",
-    "up": 30,
-    "down": 30,
-    "volumeUsd": 82598,
+    "pair": "SOL/USDT",
+    "up": 1843291,
+    "down": 2491522,
+    "volumeUsd": 5876473,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "bullish_com",
+    "pair": "SOL/USDT",
+    "up": 187097,
+    "down": 185126,
+    "volumeUsd": 5764876,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "coinstore",
+    "pair": "SOL/USDT",
+    "up": 892527,
+    "down": 1524979,
+    "volumeUsd": 5654062,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "bitget",
+    "pair": "SOL/USDC",
+    "up": 470356,
+    "down": 726403,
+    "volumeUsd": 5134460,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "binance",
+    "pair": "SOL/FDUSD",
+    "up": 52497,
+    "down": 115065,
+    "volumeUsd": 5086603,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": true
+   },
+   {
+    "venue": "alphax-spot",
+    "pair": "SOL/USDT",
+    "up": 1698630,
+    "down": 975034,
+    "volumeUsd": 4926175,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "phemex",
+    "pair": "SOL/USDC",
+    "up": 162864,
+    "down": 211311,
+    "volumeUsd": 4731375,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "whitebit",
+    "pair": "SOL/USDC",
+    "up": 388114,
+    "down": 353484,
+    "volumeUsd": 4648536,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "p2pb2b",
+    "pair": "SOL/USDT",
+    "up": 4846699,
+    "down": 4775596,
+    "volumeUsd": 4599716,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "byte-exchange",
+    "pair": "SOL/USDT",
+    "up": 2381465,
+    "down": 2829569,
+    "volumeUsd": 4495456,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "pointpay",
+    "pair": "SOL/USDT",
+    "up": 408422,
+    "down": 250343,
+    "volumeUsd": 4421148,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "whitebit",
+    "pair": "SOL/USD",
+    "up": 278909,
+    "down": 208822,
+    "volumeUsd": 4167105,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
    }
   ],
   "anomalous": [
-   "poloniex STONK/USDT anomaly"
+   "secondbtc SOL/USDT stale",
+   "tokpie SOL/USDT anomaly"
   ],
   "oiStoredCoingecko": {
-   "bybit": 1140237,
-   "gate_futures": 472183,
-   "mxc_futures": 377728,
-   "bitget_futures": 240353,
-   "phoenix": 24272
+   "binance_futures": 739859959,
+   "gate_futures": 249599527,
+   "okex_swap": 242507095,
+   "bybit": 192497572,
+   "hyperliquid": 147413219,
+   "bitget_futures": 144929122,
+   "mxc_futures": 109832146,
+   "pacifica": 5648915,
+   "backpack-futures": 4231075,
+   "phoenix": 1759182
   },
   "oiDirectFromExchange": {
    "binance": "n/a (400)",
-   "bybit": 2355042,
+   "bybit": "n/a (params error: symbol invalid)",
+   "bybitBothSides": "n/a",
    "okx": "n/a (fetch failed)",
-   "bitget": 509735
+   "bitget": "n/a (400)"
   },
-  "coingeckoPrice": 0.054032511785324595,
-  "jupiterPrice100": 0.055016715669201945,
-  "priceGapPct": 1.8215031123995695,
+  "coingeckoPrice": 64.18892881054981,
+  "jupiterPrice100": 64.14177372214132,
+  "priceGapPct": -0.07346296204391312,
   "jupiterFresh": {
    "buy$1000": {
-    "out": "18132153564605",
-    "route": "Whirlpool+Meteora DLMM",
-    "impactPct": "0.0062051247077950937290371893"
+    "out": "15587693409",
+    "route": "BisonFi",
+    "impactPct": "0.0000043105896465869889894623"
    },
    "buy$10000": {
-    "out": "180252789291624",
-    "route": "BisonFi+Whirlpool+Meteora DLMM+Meteora DLMM",
-    "impactPct": "0.0077045899237321514335146299"
+    "out": "155893880597",
+    "route": "Quantum+BisonFi",
+    "impactPct": "0"
    },
    "buy$100000": {
-    "out": "1669750750169159",
-    "route": "BisonFi+Whirlpool+Scorch+Meteora DLMM+Whirlpool",
-    "impactPct": "0.0810803937529867770001029265"
+    "out": "1558321095076",
+    "route": "Manifest+BisonFi+Scorch+BisonFi",
+    "impactPct": "0.0004395887007444107498118154"
    }
   },
   "pools": [
-   "STONK / SPYx raydium-clmm $961689 vol $1236550",
-   "STONK / SOL orca $681058 vol $3491652",
-   "STONK / SOL meteora $567896 vol $9944807"
+   "XRP / SOL raydium-clmm $740310087 vol $887873",
+   "BUFFETT / SOL raydium-clmm $162193290 vol $2294680",
+   "MOONBOY / SOL raydium-clmm $161976456 vol $1055814"
+  ]
+ },
+ {
+  "coin": "pippin",
+  "symbol": "PIPPIN",
+  "checkedAt": "2026-12-03T11:11:51.821Z",
+  "spotVenuesListed": 16,
+  "spotVenuesUsable": 11,
+  "binanceSpotListed": false,
+  "oracleSetVenuesUsable": [
+   "gate",
+   "mxc",
+   "mxc"
+  ],
+  "depthOracleSet": {
+   "up": 4772,
+   "down": 4279
+  },
+  "depthAllUsableCex": {
+   "up": 37992,
+   "down": 35359
+  },
+  "storedDepth": {
+   "up": 23353,
+   "down": 24821,
+   "at": "2026-12-03T10:20:24.997Z",
+   "venues": [
+    "lbank",
+    "blofin_spot",
+    "gate",
+    "toobit",
+    "bitunix",
+    "mxc",
+    "xt",
+    "bingx",
+    "mxc",
+    "ourbit",
+    "kcex",
+    "hibt"
+   ]
+  },
+  "venues": [
+   {
+    "venue": "lbank",
+    "pair": "PIPPIN/USDT",
+    "up": 3916,
+    "down": 2825,
+    "volumeUsd": 349081,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "blofin_spot",
+    "pair": "PIPPIN/USDT",
+    "up": 1917,
+    "down": 2643,
+    "volumeUsd": 303607,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "gate",
+    "pair": "PIPPIN/USDT",
+    "up": 4006,
+    "down": 2847,
+    "volumeUsd": 267968,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": true
+   },
+   {
+    "venue": "toobit",
+    "pair": "PIPPIN/USDT",
+    "up": 8797,
+    "down": 8427,
+    "volumeUsd": 95237,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "bitunix",
+    "pair": "PIPPIN/USDT",
+    "up": 5779,
+    "down": 5610,
+    "volumeUsd": 75813,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "mxc",
+    "pair": "PIPPIN/USDT",
+    "up": 612,
+    "down": 1408,
+    "volumeUsd": 69167,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": true
+   },
+   {
+    "venue": "xt",
+    "pair": "PIPPIN/USDT",
+    "up": 1501,
+    "down": 1447,
+    "volumeUsd": 61107,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "mxc",
+    "pair": "PIPPIN/USDC",
+    "up": 154,
+    "down": 24,
+    "volumeUsd": 48574,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": true
+   },
+   {
+    "venue": "ourbit",
+    "pair": "PIPPIN/USDT",
+    "up": 3798,
+    "down": 2555,
+    "volumeUsd": 32360,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "kcex",
+    "pair": "PIPPIN/USDT",
+    "up": 150,
+    "down": 91,
+    "volumeUsd": 23972,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "hibt",
+    "pair": "PIPPIN/USDT",
+    "up": 7362,
+    "down": 7482,
+    "volumeUsd": 12549,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   }
+  ],
+  "anomalous": [
+   "bingx PIPPIN/USDT anomaly",
+   "huobi PIPPIN/USDT anomaly",
+   "cex PIPPIN/USDT",
+   "cex PIPPIN/USD anomaly",
+   "cex PIPPIN/USDC"
+  ],
+  "oiStoredCoingecko": {
+   "binance_futures": 4654472,
+   "okex_swap": 1247513,
+   "bybit": 1111716,
+   "bitget_futures": 652309,
+   "gate_futures": 617389,
+   "mxc_futures": 193749,
+   "pacifica": 3560
+  },
+  "oiDirectFromExchange": {
+   "binance": 4644600,
+   "bybit": 1100950,
+   "bybitBothSides": 2201900,
+   "okx": "n/a (fetch failed)",
+   "bitget": 1298735
+  },
+  "coingeckoPrice": 0.012639405896003503,
+  "jupiterPrice100": 0.012669402057042912,
+  "priceGapPct": 0.23732255523887247,
+  "jupiterFresh": {
+   "buy$1000": {
+    "out": "78884951600",
+    "route": "BisonFi+Raydium",
+    "impactPct": "0"
+   },
+   "buy$10000": {
+    "out": "783844165851",
+    "route": "Scorch+BisonFi+Quantum+Raydium",
+    "impactPct": "0.0053923723836082189035105519"
+   },
+   "buy$100000": {
+    "out": "7384262731226",
+    "route": "Manifest+BisonFi+BisonFi+Raydium+Scorch",
+    "impactPct": "0.063022427573068637139929976"
+   }
+  },
+  "pools": [
+   "pippin / SOL raydium $2784590 vol $473621",
+   "pippin / SOL meteora $21569 vol $53",
+   "pippin / SOL raydium-clmm $13387 vol $0"
   ]
  },
  {
   "coin": "swarms",
   "symbol": "SWARMS",
-  "checkedAt": "2026-12-03T10:16:29.425Z",
+  "checkedAt": "2026-12-03T11:12:09.402Z",
   "spotVenuesListed": 16,
   "spotVenuesUsable": 13,
   "binanceSpotListed": false,
@@ -492,30 +1608,40 @@
    "mxc"
   ],
   "depthOracleSet": {
-   "up": 2232,
-   "down": 2988
+   "up": 2018,
+   "down": 1501
   },
   "depthAllUsableCex": {
-   "up": 22865,
-   "down": 24641
+   "up": 20343,
+   "down": 19497
   },
   "storedDepth": {
-   "up": 4358,
-   "down": 5653,
-   "at": "2026-12-03T09:18:32.379Z",
+   "up": 14727,
+   "down": 15226,
+   "at": "2026-12-03T10:20:22.541Z",
    "venues": [
+    "lbank",
     "gate",
+    "blofin_spot",
+    "xt",
+    "toobit",
+    "kucoin",
     "mxc",
-    "kucoin"
+    "bitunix",
+    "bingx",
+    "kcex",
+    "biconomy",
+    "ourbit",
+    "bitkan"
    ]
   },
   "venues": [
    {
     "venue": "lbank",
     "pair": "SWARMS/USDT",
-    "up": 784,
-    "down": 427,
-    "volumeUsd": 967896,
+    "up": 117,
+    "down": 351,
+    "volumeUsd": 1129260,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -523,9 +1649,9 @@
    {
     "venue": "gate",
     "pair": "SWARMS/USDT",
-    "up": 1090,
-    "down": 1212,
-    "volumeUsd": 340132,
+    "up": 1014,
+    "down": 164,
+    "volumeUsd": 469261,
     "anomaly": false,
     "stale": false,
     "oracleSet": true
@@ -533,9 +1659,9 @@
    {
     "venue": "blofin_spot",
     "pair": "SWARMS/USDT",
-    "up": 2973,
-    "down": 1954,
-    "volumeUsd": 318831,
+    "up": 603,
+    "down": 1138,
+    "volumeUsd": 358699,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -543,9 +1669,9 @@
    {
     "venue": "xt",
     "pair": "SWARMS/USDT",
-    "up": 1309,
-    "down": 1367,
-    "volumeUsd": 171049,
+    "up": 1617,
+    "down": 1406,
+    "volumeUsd": 234244,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -553,9 +1679,9 @@
    {
     "venue": "toobit",
     "pair": "SWARMS/USDT",
-    "up": 501,
-    "down": 858,
-    "volumeUsd": 125363,
+    "up": 652,
+    "down": 272,
+    "volumeUsd": 154813,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -563,9 +1689,9 @@
    {
     "venue": "kucoin",
     "pair": "SWARMS/USDT",
-    "up": 522,
-    "down": 1089,
-    "volumeUsd": 96981,
+    "up": 644,
+    "down": 557,
+    "volumeUsd": 134910,
     "anomaly": false,
     "stale": false,
     "oracleSet": true
@@ -573,9 +1699,9 @@
    {
     "venue": "mxc",
     "pair": "SWARMS/USDT",
-    "up": 620,
-    "down": 687,
-    "volumeUsd": 85467,
+    "up": 360,
+    "down": 780,
+    "volumeUsd": 109302,
     "anomaly": false,
     "stale": false,
     "oracleSet": true
@@ -583,9 +1709,9 @@
    {
     "venue": "bitunix",
     "pair": "SWARMS/USDT",
-    "up": 3416,
-    "down": 3701,
-    "volumeUsd": 75180,
+    "up": 3897,
+    "down": 3991,
+    "volumeUsd": 88615,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -593,9 +1719,9 @@
    {
     "venue": "bingx",
     "pair": "SWARMS/USDT",
-    "up": 160,
-    "down": 541,
-    "volumeUsd": 51587,
+    "up": 354,
+    "down": 89,
+    "volumeUsd": 59449,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -603,9 +1729,19 @@
    {
     "venue": "kcex",
     "pair": "SWARMS/USDT",
-    "up": 1740,
-    "down": 1662,
-    "volumeUsd": 40661,
+    "up": 1473,
+    "down": 1528,
+    "volumeUsd": 51028,
+    "anomaly": false,
+    "stale": false,
+    "oracleSet": false
+   },
+   {
+    "venue": "ourbit",
+    "pair": "SWARMS/USDT",
+    "up": 66,
+    "down": 511,
+    "volumeUsd": 48444,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -613,19 +1749,9 @@
    {
     "venue": "biconomy",
     "pair": "SWARMS/USDT",
-    "up": 8561,
-    "down": 8561,
-    "volumeUsd": 40561,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": false
-   },
-   {
-    "venue": "ourbit",
-    "pair": "SWARMS/USDT",
-    "up": 764,
-    "down": 1354,
-    "volumeUsd": 36111,
+    "up": 8552,
+    "down": 8552,
+    "volumeUsd": 46500,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
@@ -633,275 +1759,54 @@
    {
     "venue": "bitkan",
     "pair": "SWARMS/USDT",
-    "up": 425,
-    "down": 1228,
-    "volumeUsd": 19743,
+    "up": 994,
+    "down": 158,
+    "volumeUsd": 23494,
     "anomaly": false,
     "stale": false,
     "oracleSet": false
    }
   ],
   "anomalous": [
+   "kraken SWARMS/USD anomaly",
    "webot SWARMS/USDT"
   ],
   "oiStoredCoingecko": {
-   "binance_futures": 4470196,
-   "gate_futures": 385233,
-   "mxc_futures": 67463
+   "binance_futures": 5318355,
+   "gate_futures": 444050,
+   "mxc_futures": 76161
   },
   "oiDirectFromExchange": {
-   "binance": 4366636,
+   "binance": 5569010,
    "bybit": "n/a (OK)",
+   "bybitBothSides": "n/a",
    "okx": "n/a (fetch failed)",
    "bitget": "n/a (400)"
   },
-  "coingeckoPrice": 0.006965660985503013,
-  "jupiterPrice100": 0.006981646436931057,
-  "priceGapPct": 0.22948936879518822,
+  "coingeckoPrice": 0.008019530354348763,
+  "jupiterPrice100": 0.008108707830111611,
+  "priceGapPct": 1.112003718702681,
   "jupiterFresh": {
    "buy$1000": {
-    "out": "142888833656",
+    "out": "123139454881",
     "route": "BisonFi+Raydium",
-    "impactPct": "0"
+    "impactPct": "0.0020715482556528897385570176"
    },
    "buy$10000": {
-    "out": "1406454976641",
-    "route": "BisonFi+Raydium+Raydium CLMM",
-    "impactPct": "0.0146743386078732588435287463"
+    "out": "1213345815199",
+    "route": "Deriverse+Manifest+BisonFi+BisonFi+Raydium",
+    "impactPct": "0.0166580666939240861872558714"
    },
    "buy$100000": {
-    "out": "12156655459453",
-    "route": "BisonFi+Manifest+Raydium CLMM+Scorch+Raydium",
-    "impactPct": "0.1483364359441412956747024005"
+    "out": "10571554252493",
+    "route": "Manifest+BisonFi+Scorch+BisonFi+Raydium",
+    "impactPct": "0.1432407425420110840469336266"
    }
   },
   "pools": [
    "swarms / SOL raydium $1152109 vol $521735",
    "swarms / USDC meteora $118745 vol $0",
    "GRIFFAIN / swarms meteora $106558 vol $0"
-  ]
- },
- {
-  "coin": "arcium",
-  "symbol": "ARX",
-  "checkedAt": "2026-12-03T10:16:45.144Z",
-  "spotVenuesListed": 18,
-  "spotVenuesUsable": 15,
-  "binanceSpotListed": false,
-  "oracleSetVenuesUsable": [
-   "bybit_spot",
-   "kraken",
-   "mxc",
-   "kucoin",
-   "mxc"
-  ],
-  "depthOracleSet": {
-   "up": 10079,
-   "down": 19744
-  },
-  "depthAllUsableCex": {
-   "up": 49893,
-   "down": 69105
-  },
-  "storedDepth": {
-   "up": 11032,
-   "down": 20002,
-   "at": "2026-12-03T09:18:37.546Z",
-   "venues": [
-    "bybit_spot",
-    "kraken",
-    "mxc",
-    "kucoin",
-    "mxc"
-   ]
-  },
-  "venues": [
-   {
-    "venue": "bitget",
-    "pair": "ARX/USDT",
-    "up": 2546,
-    "down": 4406,
-    "volumeUsd": 1651199,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": false
-   },
-   {
-    "venue": "lbank",
-    "pair": "ARX/USDT",
-    "up": 181,
-    "down": 1720,
-    "volumeUsd": 294750,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": false
-   },
-   {
-    "venue": "bybit_spot",
-    "pair": "ARX/USDT",
-    "up": 3471,
-    "down": 2415,
-    "volumeUsd": 236284,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": true
-   },
-   {
-    "venue": "kraken",
-    "pair": "ARX/USD",
-    "up": 5338,
-    "down": 15370,
-    "volumeUsd": 100525,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": true
-   },
-   {
-    "venue": "kcex",
-    "pair": "ARX/USDT",
-    "up": 1798,
-    "down": 1895,
-    "volumeUsd": 92923,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": false
-   },
-   {
-    "venue": "toobit",
-    "pair": "ARX/USDT",
-    "up": 3962,
-    "down": 3289,
-    "volumeUsd": 83500,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": false
-   },
-   {
-    "venue": "orangex",
-    "pair": "ARX/USDT",
-    "up": 14844,
-    "down": 15432,
-    "volumeUsd": 73602,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": false
-   },
-   {
-    "venue": "gdax",
-    "pair": "ARX/USD",
-    "up": 7587,
-    "down": 13839,
-    "volumeUsd": 66032,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": false
-   },
-   {
-    "venue": "bingx",
-    "pair": "ARX/USDT",
-    "up": 585,
-    "down": 1358,
-    "volumeUsd": 60228,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": false
-   },
-   {
-    "venue": "mxc",
-    "pair": "ARX/USDT",
-    "up": 479,
-    "down": 287,
-    "volumeUsd": 55281,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": true
-   },
-   {
-    "venue": "kucoin",
-    "pair": "ARX/USDT",
-    "up": 705,
-    "down": 1642,
-    "volumeUsd": 54646,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": true
-   },
-   {
-    "venue": "mxc",
-    "pair": "ARX/USDC",
-    "up": 86,
-    "down": 30,
-    "volumeUsd": 47739,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": true
-   },
-   {
-    "venue": "bigone",
-    "pair": "ARX/USDT",
-    "up": 1939,
-    "down": 1840,
-    "volumeUsd": 44738,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": false
-   },
-   {
-    "venue": "blofin_spot",
-    "pair": "ARX/USDT",
-    "up": 3041,
-    "down": 1874,
-    "volumeUsd": 28368,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": false
-   },
-   {
-    "venue": "ourbit",
-    "pair": "ARX/USDT",
-    "up": 3331,
-    "down": 3708,
-    "volumeUsd": 23560,
-    "anomaly": false,
-    "stale": false,
-    "oracleSet": false
-   }
-  ],
-  "anomalous": [
-   "bybit-eu ARX/USDC",
-   "hibt ARX/USDT",
-   "btcturk ARX/USDT"
-  ],
-  "oiStoredCoingecko": {
-   "binance_futures": 6481867,
-   "bybit": 2669377,
-   "bitget_futures": 738443,
-   "okex_swap": 658782,
-   "gate_futures": 149428,
-   "mxc_futures": 17056
-  },
-  "oiDirectFromExchange": {
-   "binance": 6533898,
-   "bybit": 5378543,
-   "okx": "n/a (fetch failed)",
-   "bitget": 1414463
-  },
-  "coingeckoPrice": 0.15699589379581214,
-  "jupiterPrice100": 0.1580616063508586,
-  "priceGapPct": 0.6788155596174628,
-  "jupiterFresh": {
-   "buy$1000": {
-    "out": "5981188321265",
-    "route": "Meteora DLMM",
-    "impactPct": "0.0610319048135252846433118337"
-   },
-   "buy$10000": "no route (jupiter 400 /swap/v1/quote?inputMint=EPj)",
-   "buy$100000": "no route (jupiter 400 /swap/v1/quote?inputMint=EPj)"
-  },
-  "pools": [
-   "ARX / USDC meteora $348468 vol $15130",
-   "ARX / USDC byreal $17069 vol $2037",
-   "ARX / USDT orca $9424 vol $0"
   ]
  }
 ]

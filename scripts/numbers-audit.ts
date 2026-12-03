@@ -27,7 +27,9 @@ async function directOi(sym: string) {
   const bm = await get(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${sym}USDT`);
   out.binance = bn.openInterest && bm.markPrice ? Math.round(Number(bn.openInterest) * Number(bm.markPrice)) : `n/a (${bn.error ?? bn.msg ?? "?"})`;
   const by = await get(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${sym}USDT`);
-  out.bybit = by.result?.list?.[0]?.openInterestValue ? Math.round(Number(by.result.list[0].openInterestValue)) : `n/a (${by.error ?? by.retMsg ?? "?"})`;
+  const b0 = by.result?.list?.[0];
+  out.bybit = b0?.singleOpenInterestValue ? Math.round(Number(b0.singleOpenInterestValue)) : `n/a (${by.error ?? by.retMsg ?? "?"})`;
+  out.bybitBothSides = b0?.openInterestValue ? Math.round(Number(b0.openInterestValue)) : "n/a";
   const ok = await get(`https://www.okx.com/api/v5/public/open-interest?instType=SWAP&instId=${sym}-USDT-SWAP`);
   out.okx = ok.data?.[0]?.oiUsd ? Math.round(Number(ok.data[0].oiUsd)) : `n/a (${ok.error ?? ok.msg ?? "?"})`;
   const bg = await get(`https://api.bitget.com/api/v2/mix/market/open-interest?symbol=${sym}USDT&productType=USDT-FUTURES`);

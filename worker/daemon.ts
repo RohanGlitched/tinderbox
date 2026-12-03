@@ -12,6 +12,7 @@
 // (CG_DAILY_CAP). Usage: npx tsx worker/daemon.ts
 import { log } from "./env";
 import { refreshDepth, refreshUnderlyings, refreshVenues } from "./pipeline";
+import { refreshMicro } from "./micro";
 import { runLadders } from "./ladders";
 import { rateAll } from "./rate";
 import { syncLedger } from "./ledger";
@@ -33,6 +34,7 @@ const utcMinutes = () => {
 
 const jobs: Job[] = [
   { name: "depth", every: 120 * MIN, run: () => refreshDepth(), rate: true },
+  { name: "micro", every: 120 * MIN, run: refreshMicro, rate: true },
   { name: "ladders", every: 120 * MIN, run: () => runLadders({ between: runFastJobs }), rate: true },
   { name: "venues", every: 15 * MIN, run: refreshVenues, rate: true, fast: true },
   { name: "underlyings", every: 5 * MIN, run: refreshUnderlyings, rate: true, fast: true },

@@ -55,3 +55,33 @@ describe("statistics", () => {
     expect(s.scored).toBe(10);
   });
 });
+
+import { clusterCI, realisedVol, summarise2, type WindowResult } from "./forward";
+
+describe("addendum 2", () => {
+  it("a hard move against the rated side is a move but not a directional move", () => {
+    const s = flat(288);
+    for (let i = 100; i < 288; i++) s[i] = { ...s[i], price: 0.9 }; // down 10% in an hour
+    const w = scoreWindow(leaf({ side: "up" }), s, 24, T0 + 25 * 3600_000);
+    expect(w.move).not.toBeNull();
+    expect(w.dirMove).toBeNull();
+    const d = scoreWindow(leaf({ side: "down" }), s, 24, T0 + 25 * 3600_000);
+    expect(d.dirMove).not.toBeNull();
+  });
+  it("realised volatility needs a day of samples before the rating", () => {
+    expect(realisedVol(flat(20), T0 + 20 * 300_000)).toBeNull();
+    const pre: Sample[] = Array.from({ length: 288 }, (_, i) => ({ t: T0 - (288 - i) * 300_000, price: 1 + 0.01 * Math.sin(i / 3), ch1h: 0 }));
+    expect(realisedVol(pre, T0)).toBeGreaterThan(0);
+  });
+  const win = (day: number, i: number, k: number, ev: boolean): WindowResult => ({ coin: "c" + i, ratedAt: T0 + day * 86_400_000, cls: k > 4 ? "veryhigh" : "low", k, side: "up", horizonH: 24, status: "scored", coverage: 1, move: null, flare: null, dirMove: ev ? { t: 1, move: 0.1, oiCh1h: 0 } : null, dirFlare: null, oiDepth: k, vol24: 0.01 });
+  it("day-clustered intervals are deterministic and need at least two days", () => {
+    const ws = [0, 1, 2, 3].flatMap((d) => [win(d, 0, 8, d % 2 === 0), win(d, 1, 1, false), win(d, 2, 2, false)]);
+    const a = clusterCI(ws, (x) => x.length), b = clusterCI(ws, (x) => x.length);
+    expect(a).toEqual(b);
+    expect(Number.isNaN(clusterCI(ws.slice(0, 3), (x) => x.length).lo)).toBe(true);
+    const s = summarise2(ws, "dirMove", 24);
+    expect(s.days).toBe(4);
+    expect(s.k.auc).toBeCloseTo(0.9, 5);
+    expect(s.events).toBe(2);
+  });
+});

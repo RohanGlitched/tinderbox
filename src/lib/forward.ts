@@ -21,7 +21,8 @@ export const PREREG = {
 
 export type Sample = { t: number; price: number; ch1h: number | null };
 export type DaySamples = { t: number; rows: [string, number, number, number | null, number | null, number | null][] };
-export type RatedLeaf = { coin: string; at: number; side: "up" | "down"; cls: ClassId; k: number };
+/** oi and fb2 (traced OI and the 2% firebreak of the rated side) are in leaves from model v1.3; they feed the OI/depth baseline of addendum 2 */
+export type RatedLeaf = { coin: string; at: number; side: "up" | "down"; cls: ClassId; k: number; oi?: number | null; fb2?: number | null };
 
 export type WindowResult = {
   coin: string; ratedAt: number; cls: ClassId; k: number; side: "up" | "down"; horizonH: number;
@@ -29,6 +30,12 @@ export type WindowResult = {
   coverage: number;
   move: { t: number; move: number; oiCh1h: number | null; inRatedDirection: boolean } | null;
   flare: { t: number; move: number; oiCh1h: number; inRatedDirection: boolean } | null;
+  /** addendum 2: the first hard move in the RATED direction (a squeeze for an up rating, a cascade for a down rating), and that move with the OI drop */
+  dirMove?: { t: number; move: number; oiCh1h: number | null } | null;
+  dirFlare?: { t: number; move: number; oiCh1h: number } | null;
+  /** addendum 2 baselines, known at rating time: OI over 2% depth, and realised hourly volatility over the 24 h before the rating */
+  oiDepth?: number | null;
+  vol24?: number | null;
 };
 
 export const GROUPS: { id: "hot" | "high" | "calm"; label: string; classes: ClassId[] }[] = [
@@ -64,7 +71,7 @@ function hourAgo(series: Sample[], idx: number): Sample | null {
 export function scoreWindow(leaf: RatedLeaf, series: Sample[], horizonH: number, now: number): WindowResult {
   const from = leaf.at;
   const to = from + horizonH * 3600_000;
-  const base: WindowResult = { coin: leaf.coin, ratedAt: leaf.at, cls: leaf.cls, k: leaf.k, side: leaf.side, horizonH, status: "scored", coverage: 0, move: null, flare: null };
+  const base: WindowResult = { coin: leaf.coin, ratedAt: leaf.at, cls: leaf.cls, k: leaf.k, side: leaf.side, horizonH, status: "scored", coverage: 0, move: null, flare: null, dirMove: null, dirFlare: null, oiDepth: leaf.oi && leaf.fb2 ? leaf.oi / leaf.fb2 : null, vol24: realisedVol(series, leaf.at) };
   const inWin = series.map((s, i) => ({ s, i })).filter(({ s }) => s.t > from && s.t <= to);
   const expected = Math.min(horizonH * 3600_000, Math.max(0, now - from)) / PREREG.sampleEveryMs;
   base.coverage = expected > 0 ? Math.min(1, inWin.length / expected) : 0;
@@ -76,10 +83,27 @@ export function scoreWindow(leaf: RatedLeaf, series: Sample[], horizonH: number,
     const dir = (mv > 0 && leaf.side === "up") || (mv < 0 && leaf.side === "down");
     if (!base.move) base.move = { t: s.t, move: mv, oiCh1h: s.ch1h, inRatedDirection: dir };
     if (!base.flare && s.ch1h != null && s.ch1h <= PREREG.oiDropThresholdPct) base.flare = { t: s.t, move: mv, oiCh1h: s.ch1h, inRatedDirection: dir };
+    if (dir && !base.dirMove) base.dirMove = { t: s.t, move: mv, oiCh1h: s.ch1h };
+    if (dir && !base.dirFlare && s.ch1h != null && s.ch1h <= PREREG.oiDropThresholdPct) base.dirFlare = { t: s.t, move: mv, oiCh1h: s.ch1h };
   }
   if (now < to) base.status = "open";
   else if (base.coverage < PREREG.minCoverage) base.status = "excluded";
   return base;
+}
+
+/** Root-mean-square hourly log return over the 24 h before `at` (needs 30 hourly pairs), or null. */
+export function realisedVol(series: Sample[], at: number): number | null {
+  let sum = 0, n = 0;
+  for (let i = 0; i < series.length; i++) {
+    const s = series[i];
+    if (s.t > at || s.t <= at - 24 * 3600_000) continue;
+    const b = hourAgo(series, i);
+    if (!b) continue;
+    const r = Math.log(s.price / b.price);
+    sum += r * r;
+    n++;
+  }
+  return n >= 30 ? Math.sqrt(sum / n) : null;
 }
 
 /** Wilson 95% interval for a proportion. */
@@ -189,4 +213,93 @@ export type ForwardResult = {
   dryRun: { windows: number; note: string };
   events: { coin: string; symbol?: string; kind: "flare" | "move"; t: number; move: number; oiCh1h: number | null; ratedAt: number; cls: string; k: number; horizonH: number }[];
   samples: { days: number; first: number | null; last: number | null; lines: number };
+  /** addendum 2 scoring (baselines, day-clustered intervals, directional primary event); primary is dirMove at 24 h */
+  v2?: { version: string; primary: { kind: EventKind2; horizonH: number }; summaries: Summary2[]; draws: number };
 };
+
+// ---------------------------------------------------------------------------------------------
+// Addendum 2 (frozen with model v1.3, before the first scored board): the same windows, scored
+//  - against two simple baselines (OI over 2% depth, 24 h realised volatility),
+//  - with intervals that resample whole UTC days (units are strongly correlated: a market-wide move hits every coin),
+//  - on a directional primary event (a hard move in the rated direction), beside the original events.
+// Nothing here changes an event definition of the original pre-registration.
+// ---------------------------------------------------------------------------------------------
+export const ADDENDUM2 = { version: "addendum-2", draws: 2000, seed: 20261205, primary: { kind: "dirMove" as const, horizonH: 24 } };
+export type EventKind2 = "move" | "flare" | "dirMove" | "dirFlare";
+export const KINDS2: EventKind2[] = ["dirMove", "dirFlare", "move", "flare"];
+
+function mulberry32(a: number) {
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const dayOf = (t: number) => Math.floor(t / 86_400_000);
+/** 95% interval of a statistic over windows, resampling whole UTC days with replacement. */
+export function clusterCI(wins: WindowResult[], stat: (w: WindowResult[]) => number, draws = ADDENDUM2.draws, seed = ADDENDUM2.seed) {
+  const byDay = new Map<number, WindowResult[]>();
+  for (const w of wins) byDay.set(dayOf(w.ratedAt), [...(byDay.get(dayOf(w.ratedAt)) ?? []), w]);
+  const days = [...byDay.values()];
+  if (days.length < 2) return { lo: NaN, hi: NaN, days: days.length };
+  const rnd = mulberry32(seed);
+  const out: number[] = [];
+  for (let b = 0; b < draws; b++) {
+    const pick: WindowResult[] = [];
+    for (let i = 0; i < days.length; i++) pick.push(...days[Math.floor(rnd() * days.length)]);
+    const v = stat(pick);
+    if (Number.isFinite(v)) out.push(v);
+  }
+  out.sort((x, y) => x - y);
+  if (out.length < 20) return { lo: NaN, hi: NaN, days: days.length };
+  return { lo: out[Math.floor(0.025 * out.length)], hi: out[Math.floor(0.975 * out.length) - 1], days: days.length };
+}
+
+export type Score2 = { auc: number | null; lo: number | null; hi: number | null; n: number };
+export type Summary2 = {
+  kind: EventKind2; horizonH: number; scored: number; events: number; days: number;
+  baseRate: number; baseLo: number | null; baseHi: number | null;
+  groups: { id: string; label: string; n: number; events: number; rate: number; lo: number | null; hi: number | null }[];
+  /** AUC of each score for this event, and the paired difference k minus volatility, all with day-clustered intervals */
+  k: Score2; oiDepth: Score2; vol: Score2;
+  kMinusVol: { est: number | null; lo: number | null; hi: number | null };
+  note: string;
+};
+const fin = (x: number) => (Number.isFinite(x) ? x : null);
+
+export function summarise2(wins: WindowResult[], kind: EventKind2, horizonH: number): Summary2 {
+  const scored = wins.filter((x) => x.horizonH === horizonH && x.status === "scored");
+  const y = (x: WindowResult) => (x[kind] ? 1 : 0);
+  const events = scored.reduce((s, x) => s + y(x), 0);
+  const rate = (ws: WindowResult[]) => (ws.length ? ws.reduce((s, x) => s + y(x), 0) / ws.length : NaN);
+  const bci = clusterCI(scored, rate);
+  const aucOf = (get: (w: WindowResult) => number | null) => (ws: WindowResult[]) => {
+    const r = ws.filter((w) => get(w) != null);
+    const ys: number[] = r.map(y);
+    const pos = ys.reduce((a, b) => a + b, 0);
+    return pos >= 1 && r.length - pos >= 1 ? auc(r.map((w) => get(w) as number), ys) : NaN;
+  };
+  const score = (get: (w: WindowResult) => number | null): Score2 => {
+    const f = aucOf(get), a = f(scored), ci = clusterCI(scored, f);
+    return { auc: fin(a), lo: fin(ci.lo), hi: fin(ci.hi), n: scored.filter((w) => get(w) != null).length };
+  };
+  const gk = (w: WindowResult) => w.k, goi = (w: WindowResult) => w.oiDepth ?? null, gv = (w: WindowResult) => w.vol24 ?? null;
+  // paired difference on the windows that have a volatility reading, so both scores see the same rows
+  const both = scored.filter((w) => w.vol24 != null);
+  const diff = (ws: WindowResult[]) => aucOf(gk)(ws) - aucOf(gv)(ws);
+  const dci = clusterCI(both, diff);
+  const d = diff(both);
+  return {
+    kind, horizonH, scored: scored.length, events, days: new Set(scored.map((w) => dayOf(w.ratedAt))).size,
+    baseRate: scored.length ? events / scored.length : NaN, baseLo: fin(bci.lo), baseHi: fin(bci.hi),
+    groups: GROUPS.map((g) => {
+      const rs = scored.filter((x) => g.classes.includes(x.cls));
+      const ci = clusterCI(rs, rate);
+      return { id: g.id, label: g.label, n: rs.length, events: rs.reduce((s, x) => s + y(x), 0), rate: rs.length ? rate(rs) : NaN, lo: fin(ci.lo), hi: fin(ci.hi) };
+    }),
+    k: score(gk), oiDepth: score(goi), vol: score(gv),
+    kMinusVol: { est: fin(d), lo: fin(dci.lo), hi: fin(dci.hi) },
+    note: events < 5 ? "Fewer than 5 events: intervals are wide and the AUCs are not a result." : "Intervals resample whole UTC days (" + new Set(scored.map((w) => dayOf(w.ratedAt))).size + " days).",
+  };
+}

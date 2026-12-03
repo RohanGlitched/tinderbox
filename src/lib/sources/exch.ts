@@ -1,0 +1,89 @@
+// Public exchange APIs (no keys), used for what Coingecko does not give: the perp order book where
+// liquidations execute, the venue's own index constituents, and measured long/short positioning.
+// Binance and Bybit refuse US cloud addresses (HTTP 451 / 403), so every call can fail: a failure keeps the
+// previously stored value (see worker/micro.ts) and is never turned into a number.
+import { Gate, fetchJSON } from "./http";
+import { PERP_STEPS } from "../model/model";
+
+export type Curve = [number, number][];
+const gates: Record<string, Gate> = {};
+const g = (n: string) => (gates[n] ??= new Gate({ name: n, maxInFlight: 1, minSpacingMs: 250, perMinute: 120 }));
+const get = <T>(source: string, url: string, ttlMs = 10 * 60_000) => fetchJSON<T>({ source, gate: g(source), url, logPath: url.replace(/^https:\/\/[^/]+/, ""), ttlMs, retries: 1, timeoutMs: 15_000 });
+
+/** cumulative USD notional by distance from mid, at fixed distances (a book that ends earlier is flagged by `reach`) */
+const STEPS = PERP_STEPS;
+export type PerpBook = { venue: string; symbol: string; mid: number; up: Curve; down: Curve; reachUp: number; reachDown: number; at: number };
+function curve(levels: [number, number][], mid: number, side: "up" | "down") {
+  const lv = levels.filter(([p, q]) => p > 0 && q > 0).sort((x, y) => (side === "up" ? x[0] - y[0] : y[0] - x[0]));
+  const mv = (p: number) => (side === "up" ? p / mid - 1 : 1 - p / mid);
+  const reach = lv.length ? mv(lv[lv.length - 1][0]) : 0;
+  const pts: Curve = [];
+  for (const step of STEPS) {
+    if (step > reach + 1e-9 && pts.length) break;
+    let c = 0;
+    for (const [p, q] of lv) if (mv(p) <= step) c += p * q;
+    pts.push([step, c]);
+  }
+  return { pts, reach };
+}
+function book(venue: string, symbol: string, asks: [number, number][], bids: [number, number][]): PerpBook | null {
+  if (!asks.length || !bids.length) return null;
+  const mid = (Math.min(...asks.map((a) => a[0])) + Math.max(...bids.map((b) => b[0]))) / 2;
+  const u = curve(asks, mid, "up"), d = curve(bids, mid, "down");
+  return { venue, symbol, mid, up: u.pts.filter(([, s]) => s > 0), down: d.pts.filter(([, s]) => s > 0), reachUp: u.reach, reachDown: d.reach, at: Date.now() };
+}
+
+export const exch = {
+  async gateBook(symbol: string): Promise<PerpBook | null> {
+    const [b, c] = await Promise.all([
+      get<{ asks: { p: string; s: number }[]; bids: { p: string; s: number }[] }>("gate", `https://api.gateio.ws/api/v4/futures/usdt/order_book?contract=${symbol}&limit=100`, 4 * 60_000),
+      get<{ quanto_multiplier: string }>("gate", `https://api.gateio.ws/api/v4/futures/usdt/contracts/${symbol}`, 6 * 3600_000),
+    ]);
+    const m = Number(c.data.quanto_multiplier) || 1;
+    return book("gate_futures", symbol, b.data.asks.map((x) => [Number(x.p), x.s * m]), b.data.bids.map((x) => [Number(x.p), x.s * m]));
+  },
+  async bitgetBook(symbol: string): Promise<PerpBook | null> {
+    const b = await get<{ data: { asks: [string | number, string | number][]; bids: [string | number, string | number][] } }>("bitget", `https://api.bitget.com/api/v2/mix/market/merge-depth?symbol=${symbol}&productType=USDT-FUTURES&limit=100`, 4 * 60_000);
+    const f = (r: [string | number, string | number][]) => r.map((x) => [Number(x[0]), Number(x[1])] as [number, number]);
+    return book("bitget_futures", symbol, f(b.data.data.asks), f(b.data.data.bids));
+  },
+  async binanceBook(symbol: string): Promise<PerpBook | null> {
+    const b = await get<{ asks: [string, string][]; bids: [string, string][] }>("binance", `https://fapi.binance.com/fapi/v1/depth?symbol=${symbol}&limit=1000`, 4 * 60_000);
+    const f = (r: [string, string][]) => r.map((x) => [Number(x[0]), Number(x[1])] as [number, number]);
+    return book("binance_futures", symbol, f(b.data.asks), f(b.data.bids));
+  },
+  async bybitBook(symbol: string): Promise<PerpBook | null> {
+    const b = await get<{ result: { a: [string, string][]; b: [string, string][] } }>("bybit", `https://api.bybit.com/v5/market/orderbook?category=linear&symbol=${symbol}&limit=500`, 4 * 60_000);
+    const f = (r: [string, string][]) => r.map((x) => [Number(x[0]), Number(x[1])] as [number, number]);
+    return book("bybit", symbol, f(b.data.result.a), f(b.data.result.b));
+  },
+
+  /** Binance's index constituents (exchange name and weight) */
+  async binanceIndex(symbol: string) {
+    const r = await get<{ constituents: { exchange: string; weight: string }[] }>("binance", `https://fapi.binance.com/fapi/v1/constituents?symbol=${symbol}`, 6 * 3600_000);
+    return r.data.constituents.map((c) => ({ exchange: c.exchange, weight: Number(c.weight) }));
+  },
+  async bybitIndex(symbol: string) {
+    const r = await get<{ result: { components: { exchange: string; weight: string }[] } }>("bybit", `https://api.bybit.com/v5/market/index-price-components?indexName=${symbol}`, 6 * 3600_000);
+    return r.data.result.components.map((c) => ({ exchange: c.exchange, weight: Number(c.weight) }));
+  },
+
+  /** measured positioning: share of long positions among top traders (Binance), Gate's top-trader sizes, account-count shares */
+  async binanceLs(symbol: string) {
+    const [pos, acc] = await Promise.all([
+      get<{ longAccount: string }[]>("binance", `https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=${symbol}&period=1h&limit=1`, 30 * 60_000),
+      get<{ longAccount: string }[]>("binance", `https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=${symbol}&period=1h&limit=1`, 30 * 60_000),
+    ]);
+    return { topPositionsLong: Number(pos.data[0]?.longAccount), accountsLong: Number(acc.data[0]?.longAccount) };
+  },
+  async gateLs(symbol: string) {
+    const r = await get<{ top_long_size: number; top_short_size: number; long_users: number; short_users: number }[]>("gate", `https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract=${symbol}&interval=1h&limit=1`, 30 * 60_000);
+    const x = r.data[r.data.length - 1];
+    if (!x) return null;
+    return { topPositionsLong: x.top_long_size / (x.top_long_size + x.top_short_size), accountsLong: x.long_users / (x.long_users + x.short_users) };
+  },
+  async bybitLs(symbol: string) {
+    const r = await get<{ result: { list: { buyRatio: string }[] } }>("bybit", `https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=${symbol}&period=1h&limit=1`, 30 * 60_000);
+    return { accountsLong: Number(r.data.result.list[0]?.buyRatio) };
+  },
+};

@@ -41,7 +41,7 @@ export type DxTicker = {
 export type SpotTicker = {
   base: string; target: string; market: { name: string; identifier: string }; last: number;
   cost_to_move_up_usd: number | null; cost_to_move_down_usd: number | null; converted_volume: { usd: number };
-  bid_ask_spread_percentage: number | null; is_anomaly: boolean; is_stale: boolean; last_fetch_at: string; coin_id: string; target_coin_id?: string;
+  bid_ask_spread_percentage: number | null; is_anomaly: boolean; is_stale: boolean; last_fetch_at: string; coin_id: string; target_coin_id?: string; trust_score?: string | null;
 };
 export type GtPool = {
   id: string;
@@ -64,6 +64,8 @@ export const cgApi = {
     cg<{ tickers: SpotTicker[] }>(`/coins/${id}/tickers?depth=true&order=volume_desc&exchange_ids=${exchanges.join(",")}`, 110 * MIN),
   /** every spot ticker Coingecko lists for the coin (page 1, by volume), with the +-2% cost to move */
   depthAll: (id: string) => cg<{ tickers: SpotTicker[] }>(`/coins/${id}/tickers?depth=true&order=volume_desc`, 110 * MIN),
+  /** Coingecko's exchange trust scores (0 to 10), two pages of 250, refreshed daily */
+  exchanges: (page: number) => cg<{ id: string; name: string; trust_score: number | null }[]>(`/exchanges?per_page=250&page=${page}`, 23 * HOUR),
   solanaPools: (mint: string) => cg<{ data: GtPool[] }>(`/onchain/networks/solana/tokens/${mint}/pools?page=1&include=dex`, 110 * MIN),
   chart14: (id: string) => cg<{ prices: [number, number][]; total_volumes: [number, number][] }>(`/coins/${id}/market_chart?vs_currency=usd&days=14`, 4 * HOUR),
   chartRange: (id: string, from: number, to: number) =>

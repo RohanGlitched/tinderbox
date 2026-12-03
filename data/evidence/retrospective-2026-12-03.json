@@ -1,0 +1,460 @@
+{
+ "at": "2026-12-03T11:14:52.969Z",
+ "model": "v1.3",
+ "boardAt": "2026-12-03T11:13:32.902Z",
+ "markets": 29,
+ "window": "14 days of Coingecko hourly prices",
+ "note": "Descriptive, cross-sectional, in-sample for the inputs; not a forecast test (see the script header).",
+ "events": {
+  "hasHard": {
+   "events": 8,
+   "nonEvents": 21,
+   "auc_k": {
+    "auc": 0.7916666666666666,
+    "lo": 0.6086956521739131,
+    "hi": 0.9368421052631579
+   },
+   "auc_oiDepth": {
+    "auc": 0.7678571428571429,
+    "lo": 0.5555555555555556,
+    "hi": 0.9415584415584416
+   },
+   "auc_vol14": {
+    "auc": 0.9821428571428571,
+    "lo": 0.927536231884058,
+    "hi": 1
+   },
+   "aucKMinusVol": {
+    "est": -0.19047619047619047,
+    "lo": -0.3701298701298701,
+    "hi": -0.04347826086956519
+   }
+  },
+  "hasDir": {
+   "events": 5,
+   "nonEvents": 24,
+   "auc_k": {
+    "auc": 0.85,
+    "lo": 0.7,
+    "hi": 0.9710144927536232
+   },
+   "auc_oiDepth": {
+    "auc": 0.8583333333333333,
+    "lo": 0.7142857142857143,
+    "hi": 0.9743589743589743
+   },
+   "auc_vol14": {
+    "auc": 0.9666666666666667,
+    "lo": 0.8809523809523809,
+    "hi": 1
+   },
+   "aucKMinusVol": {
+    "est": -0.1166666666666667,
+    "lo": -0.2799999999999999,
+    "hi": 0.020000000000000018
+   }
+  }
+ },
+ "spearman": {
+  "k_vs_hardHours": {
+   "rho": 0.46350809566933604,
+   "lo": 0.16673309190058916,
+   "hi": 0.6943515906486281
+  },
+  "oiDepth_vs_hardHours": {
+   "rho": 0.43786189874296255,
+   "lo": 0.10181266458143627,
+   "hi": 0.7013871586057071
+  },
+  "vol14_vs_hardHours": {
+   "rho": 0.75969039431904,
+   "lo": 0.5300382948989685,
+   "hi": 0.885566162586986
+  },
+  "k_vs_vol14": {
+   "rho": 0.3566502463054187
+  }
+ },
+ "byClass": [
+  {
+   "cls": "extreme",
+   "n": 2,
+   "withHardHour": 1,
+   "medianVol14": 0.05750373711692015
+  },
+  {
+   "cls": "veryhigh",
+   "n": 5,
+   "withHardHour": 3,
+   "medianVol14": 0.014286648326171998
+  },
+  {
+   "cls": "high",
+   "n": 3,
+   "withHardHour": 1,
+   "medianVol14": 0.015134344679851834
+  },
+  {
+   "cls": "moderate",
+   "n": 7,
+   "withHardHour": 2,
+   "medianVol14": 0.010836781327206247
+  },
+  {
+   "cls": "low",
+   "n": 12,
+   "withHardHour": 1,
+   "medianVol14": 0.010722885059370498
+  }
+ ],
+ "rows": [
+  {
+   "coin": "soon-2",
+   "symbol": "SOON",
+   "k": 33.1092,
+   "oiDepth": 819.8301879200033,
+   "vol14": 0.008876829488046868,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "extreme"
+  },
+  {
+   "coin": "fight-2",
+   "symbol": "FIGHT",
+   "k": 21.3998,
+   "oiDepth": 799.9512651984527,
+   "vol14": 0.05750373711692015,
+   "hardHours": 24,
+   "dirHard": 7,
+   "hasHard": 1,
+   "hasDir": 1,
+   "cls": "extreme"
+  },
+  {
+   "coin": "comedian",
+   "symbol": "BAN",
+   "k": 9.976,
+   "oiDepth": 269.5701652447493,
+   "vol14": 0.011056572742387853,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "veryhigh"
+  },
+  {
+   "coin": "pippin",
+   "symbol": "PIPPIN",
+   "k": 9.3467,
+   "oiDepth": 185.55725975844564,
+   "vol14": 0.016744159103399173,
+   "hardHours": 2,
+   "dirHard": 1,
+   "hasHard": 1,
+   "hasDir": 1,
+   "cls": "veryhigh"
+  },
+  {
+   "coin": "jelly-my-jelly",
+   "symbol": "JELLYJELLY",
+   "k": 7.787,
+   "oiDepth": 204.56984179301253,
+   "vol14": 0.009582026982505003,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "veryhigh"
+  },
+  {
+   "coin": "arcium",
+   "symbol": "ARX",
+   "k": 7.5174,
+   "oiDepth": 193.59805188893947,
+   "vol14": 0.014286648326171998,
+   "hardHours": 1,
+   "dirHard": 0,
+   "hasHard": 1,
+   "hasDir": 0,
+   "cls": "veryhigh"
+  },
+  {
+   "coin": "swarms",
+   "symbol": "SWARMS",
+   "k": 7.1201,
+   "oiDepth": 228.479533536824,
+   "vol14": 0.02329523990301684,
+   "hardHours": 4,
+   "dirHard": 3,
+   "hasHard": 1,
+   "hasDir": 1,
+   "cls": "veryhigh"
+  },
+  {
+   "coin": "useless-3",
+   "symbol": "USELESS",
+   "k": 3.479,
+   "oiDepth": 120.34715184155962,
+   "vol14": 0.016510233917349054,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "high"
+  },
+  {
+   "coin": "melania-meme",
+   "symbol": "MELANIA",
+   "k": 2.1066,
+   "oiDepth": 57.57750555171284,
+   "vol14": 0.015134344679851834,
+   "hardHours": 3,
+   "dirHard": 1,
+   "hasHard": 1,
+   "hasDir": 1,
+   "cls": "high"
+  },
+  {
+   "coin": "fartcoin",
+   "symbol": "FARTCOIN",
+   "k": 1.7804,
+   "oiDepth": 42.68812880684981,
+   "vol14": 0.010117335355365936,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "high"
+  },
+  {
+   "coin": "stonk-3",
+   "symbol": "STONK",
+   "k": 1.4442,
+   "oiDepth": 74.97196103058488,
+   "vol14": 0.026979040417055438,
+   "hardHours": 10,
+   "dirHard": 7,
+   "hasHard": 1,
+   "hasDir": 1,
+   "cls": "moderate"
+  },
+  {
+   "coin": "grass",
+   "symbol": "GRASS",
+   "k": 1.1207,
+   "oiDepth": 44.200544054747645,
+   "vol14": 0.011930620573543825,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "moderate"
+  },
+  {
+   "coin": "huma-finance",
+   "symbol": "HUMA",
+   "k": 0.8401,
+   "oiDepth": 23.828385301526392,
+   "vol14": 0.015738931527577778,
+   "hardHours": 1,
+   "dirHard": 0,
+   "hasHard": 1,
+   "hasDir": 0,
+   "cls": "moderate"
+  },
+  {
+   "coin": "book-of-meme",
+   "symbol": "BOME",
+   "k": 0.6143,
+   "oiDepth": 16.296059495399316,
+   "vol14": 0.010060477172866077,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "moderate"
+  },
+  {
+   "coin": "bonk",
+   "symbol": "BONK",
+   "k": 0.5715,
+   "oiDepth": 11.025582499188097,
+   "vol14": 0.008732668991744796,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "moderate"
+  },
+  {
+   "coin": "pudgy-penguins",
+   "symbol": "PENGU",
+   "k": 0.5707,
+   "oiDepth": 11.584928488892153,
+   "vol14": 0.01013241824713895,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "moderate"
+  },
+  {
+   "coin": "jito-governance-token",
+   "symbol": "JTO",
+   "k": 0.5208,
+   "oiDepth": 12.738955347475967,
+   "vol14": 0.010836781327206247,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "moderate"
+  },
+  {
+   "coin": "popcat",
+   "symbol": "POPCAT",
+   "k": 0.4984,
+   "oiDepth": 15.599409910556087,
+   "vol14": 0.010722885059370498,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "low"
+  },
+  {
+   "coin": "official-trump",
+   "symbol": "TRUMP",
+   "k": 0.4959,
+   "oiDepth": 12.171612868139855,
+   "vol14": 0.016798989296481232,
+   "hardHours": 2,
+   "dirHard": 0,
+   "hasHard": 1,
+   "hasDir": 0,
+   "cls": "low"
+  },
+  {
+   "coin": "doublezero",
+   "symbol": "2Z",
+   "k": 0.4808,
+   "oiDepth": 9.771245958790841,
+   "vol14": 0.011902498862874072,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "low"
+  },
+  {
+   "coin": "kamino",
+   "symbol": "KMNO",
+   "k": 0.4565,
+   "oiDepth": 12.931054829339143,
+   "vol14": 0.007746073856053301,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "low"
+  },
+  {
+   "coin": "dogwifcoin",
+   "symbol": "WIF",
+   "k": 0.4431,
+   "oiDepth": 10.096453859966939,
+   "vol14": 0.009659216088339615,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "low"
+  },
+  {
+   "coin": "pyth-network",
+   "symbol": "PYTH",
+   "k": 0.4301,
+   "oiDepth": 12.36350202719997,
+   "vol14": 0.010839675657673945,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "low"
+  },
+  {
+   "coin": "jupiter-exchange-solana",
+   "symbol": "JUP",
+   "k": 0.4194,
+   "oiDepth": 13.477268295240092,
+   "vol14": 0.011179706878170855,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "low"
+  },
+  {
+   "coin": "pump-fun",
+   "symbol": "PUMP",
+   "k": 0.4128,
+   "oiDepth": 17.234557421267706,
+   "vol14": 0.012289243643730012,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "low"
+  },
+  {
+   "coin": "solana",
+   "symbol": "SOL",
+   "k": 0.3528,
+   "oiDepth": 17.924674009887973,
+   "vol14": 0.00834043555717389,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "low"
+  },
+  {
+   "coin": "raydium",
+   "symbol": "RAY",
+   "k": 0.3247,
+   "oiDepth": 12.32320629632685,
+   "vol14": 0.01063040205199736,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "low"
+  },
+  {
+   "coin": "peanut-the-squirrel",
+   "symbol": "PNUT",
+   "k": 0.3205,
+   "oiDepth": 13.078457090126115,
+   "vol14": 0.010263709086481972,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "low"
+  },
+  {
+   "coin": "wormhole",
+   "symbol": "W",
+   "k": 0.2981,
+   "oiDepth": 11.536354739000354,
+   "vol14": 0.010002334021479549,
+   "hardHours": 0,
+   "dirHard": 0,
+   "hasHard": 0,
+   "hasDir": 0,
+   "cls": "low"
+  }
+ ]
+}
