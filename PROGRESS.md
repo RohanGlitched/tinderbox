@@ -288,3 +288,22 @@ Docs: `docs/MODEL-V1.6.md`, `docs/PREREGISTRATION-ADDENDUM-5.md`, `docs/LIQ-CHEC
 - Twin-book rule: Coinbase (gdax) is no longer folded into Bybit on FIGHT. Two own-engine exchanges (OWN_ENGINE in `src/lib/depth.ts`) are never one book on a depth match alone.
 
 UI round 8 part 3 (b17a7b9): model v1.6 wired: inside-the-liquidation-range wording everywhere, classStability cues (tiles, inspector, hero, market), setBy and data ages, cap band vs liquid depth, Solana floor, footnotes and convention note, own-book marks, baseline and liq-check cards on /record, v1.6 and liq-check docs tabs.
+
+## R5 backend: model v1.7 (Dec 3, backend agent)
+
+Model v1.7 is frozen as addendum 6 (`docs/PREREGISTRATION-ADDENDUM-6.md`, `docs/MODEL-V1.7.md`). Class thresholds, scenarios, fuel map and scoring are unchanged.
+
+**New fields for the UI (all optional; older sealed boards lack them):**
+- `slat.worst.smoothing {n, windowMin, rawK, rawCls, rawSpark, rawQ, rawSide, from, held, pub}`: the headline is the lower-median of the last 3 h of reads with 10% class hysteresis; `rawK` and `rawSpark` are the unsmoothed read, `held` is true when hysteresis kept the previous class.
+- `slat.worst.range24h {n, spanH, k:{lo,hi}, spark:{lo,hi}, q:{lo,hi}}`: range over the last 24 h; show it next to every headline number. `spanH` is short for the first hours after a deploy: say "since the board started" when `spanH < 24`.
+- `slat.scenarioSpread {side, cautious:{k,cls}, central, hot, text, wide}`: show it beside stability text; `wide` is true when Hot is two or more classes above Cautious.
+- `board.danger.rule`: the hero eligibility sentence (leveraged OI of $5M or more and Q of $1M or more).
+- `board.liqCheck`: `buckets[]` (range, events, zeroLiqShare, medianRealisedShare, meanRealisedShare, meanImpliedShare, ratioOfMeans, medianRatio, spearman, binance{events, medianTokenOiChange, medianRealisedDrop, meanImpliedShare, ratioOfMeans}), `binance{events, hardMoveEvents, medianTokenOiChangeHard, medianImpliedShareHard, fellByHalfOfImplied, fightFlush}`, `hardMoveEvents`, `hardMoveRatioOfMeans`, `spearmanPooled`, `headline` (one sentence), `whatKIsFor` ("k is a rank and a review trigger, not a liquidation estimate"), `wording`, `doc`.
+- `board.anchors[] {coin, symbol, name, image, cls, k, q, spark, moveQ, levOi, side, oi, cannotRate, reasons, at, label}`: BTC and ETH, outside the ranking, the counts, the hero and the sealed root. `label` says what they are; show it. They do not rate Low (BTC Moderate, ETH High), so do not caption them "what Low looks like".
+- `GET /api/v1/scoreboard`: `{asOf, state: waiting|open|scoring, scoredFrom, headline, boards{total, scored, dryRun, firstScoredBoardAt}, windows[{horizonH, total, open, scored, excluded, nextCloseAt}], primary{...auc, groups, baseRate}|null, secondary[], recentEvents[], recentWindows[], honesty}`. Shows "waiting" until the first scored board (Dec 5 00:05 UTC), then whatever the windows say.
+- `GET /api/v1/badge`: shields endpoint (`https://img.shields.io/endpoint?url=https://tinderbox-six.vercel.app/api/v1/badge`): version, rated count, board age.
+- Venue rows may carry `oiOwn {usd, at}` and `oiCg`: the exchange's own open interest (Binance) replaced the aggregator's figure on the six hero markets.
+- `x-ratelimit-hard: 120;w=60` beside `RateLimit-Policy` (advisory 60 a minute).
+
+**Freshness:** `worker/fast.ts` (VM) and the Cloud Run job `tinderbox-india-fast` (scheduler `tinderbox-india-fast-15m`, `MODE=fast`) re-read books and exchange OI for the top 6 markets every 15 minutes (hero first, then by class and Q). No Coingecko calls.
+Anchors need the depth job (2 h): BTC and ETH have `anchor: true` in `universe/latest.json`, no Jupiter ladder.
