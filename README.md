@@ -1,4 +1,4 @@
-![Tinderbox: fire-danger ratings for perps on Solana tokens](docs/cover.png)
+![Tinderbox: fire-danger ratings for perps on Solana tokens](docs/cover.png) [![live board](https://img.shields.io/endpoint?url=https%3A%2F%2Ftinderbox-six.vercel.app%2Fapi%2Fv1%2Fbadge)](https://tinderbox-six.vercel.app/api/v1/board)
 
 **Tinderbox** rates every perpetual futures market on a Solana-native token the way a fire service rates a forest: how much leveraged open interest is waiting to be force-closed (the fuel), how much spot has to trade to move the price there (the firebreak), and how many dollars of liquidations one dollar of spot sets off (the ignition, k).
 
@@ -16,7 +16,7 @@ Live: **https://tinderbox-six.vercel.app** · numbers refresh every few minutes,
 8. **Prices and positions:** `/api/v1/tick?coin=SOL` (a fresh price per market, edge-cached 10 s, no Coingecko calls); `/api/v1/position` without a wallet returns a live example wallet with an open Jupiter Perps position.
 9. **A verified Fire Watch payment (devnet):** [5obP6KDW…RUNW8 in Solana Explorer](https://explorer.solana.com/tx/5obP6KDWMqVtvTHBYYfgagfHb32HreHa8Ni5KetYRGPyMQSh4NedeafgqAp59HiQeEHPXNpDW8reiBkoWrhRUNW8?cluster=devnet): 1 test-USDC to the treasury with the memo for FIGHT, finalized and picked up by the payment checker (it shows as the last verified payment on `/api/v1/watch`). It uses a Tinderbox test mint on devnet, not real USDC.
 
-**The sealed board in this repository (3 Dec 2026, 15:20 UTC, model v1.6): 27 markets rated (6 Extreme, 4 Very High, 2 High, 15 Moderate, 0 Low) and 3 Cannot rate (traced OI under 25% of the total).** Root `d98fa555…`, committed on devnet after the fact. The Danger-today market is SOON: about $44k (range $23k to $62k) of spot selling puts $1.5M of leveraged longs inside the liquidation range. These figures are a snapshot; the live site moves with the market, and `npm run reproduce` recomputes this snapshot, not the live board.
+**The sealed board in this repository (3 Dec 2026, 18:17 UTC, model v1.7): 27 markets rated (6 Extreme, 3 Very High, 4 High, 13 Moderate, 1 Low) and 2 Cannot rate (traced OI under 25% of the total).** Root `c20ef1e2…`, committed on devnet after the fact. The Danger-today market is FIGHT: about $78k (range $66k to $147k) of spot selling puts $2.6M of leveraged longs inside the liquidation range. BTC and ETH are rated beside the board as reference anchors, outside the ranking (BTC Moderate, k 1.26; ETH High, k 1.54): even the deepest markets do not rate Low. These figures are a snapshot; the live site moves with the market (the badge above shows the live board's age), and `npm run reproduce` recomputes this snapshot, not the live board.
 
 ## Screenshots
 

@@ -1,44 +1,109 @@
 {
- "at": 1796308708160,
- "venue": "Gate (public hourly liquidations, the only reachable public history)",
+ "at": 1796320749879,
+ "venue": "Gate (public hourly liquidations) and Binance (token open interest)",
  "windowHours": 4,
  "minMovePct": 5,
- "marketsWithData": 29,
- "hours": 14500,
- "events": 341,
- "medianRatio": 0.0007976931779896194,
- "pooledRatio": 0.06914578962266787,
+ "marketsWithData": 28,
+ "hours": 14000,
+ "events": 314,
+ "medianRatio": 0.0012811226827677666,
+ "pooledRatio": 0.07260564424663994,
+ "hardMoveEvents": 28,
+ "hardMoveRatioOfMeans": 0.192960991293118,
+ "spearmanPooled": 0.32069847451877265,
  "buckets": [
   {
    "range": "5% to 8%",
-   "events": 269,
-   "medianRatio": 0.00013679379370405177,
-   "meanRealisedShare": 0.0019144589449869652,
-   "meanImpliedShare": 0.06139819734752316
+   "events": 252,
+   "zeroLiqShare": 0.4126984126984127,
+   "medianRealisedShare": 0.00001710620649648162,
+   "meanRealisedShare": 0.0020218851137846485,
+   "meanImpliedShare": 0.06458050077546278,
+   "ratioOfMeans": 0.03130798134895943,
+   "medianRatio": 0.0002887121100186886,
+   "spearman": 0.2601100477617784,
+   "binance": {
+    "events": 238,
+    "medianTokenOiChange": 0.0003973531824623677,
+    "medianRealisedDrop": 0,
+    "meanImpliedShare": 0.06547748476224033,
+    "ratioOfMeans": 0.13875619105187909
+   }
   },
   {
    "range": "8% to 12%",
-   "events": 43,
-   "medianRatio": 0.0034186399204318685,
-   "meanRealisedShare": 0.005321236477631668,
-   "meanImpliedShare": 0.08842263517353419
+   "events": 34,
+   "zeroLiqShare": 0.2647058823529412,
+   "medianRealisedShare": 0.0008014725183444327,
+   "meanRealisedShare": 0.006609789726364119,
+   "meanImpliedShare": 0.07561330780229121,
+   "ratioOfMeans": 0.08741569332804444,
+   "medianRatio": 0.006320751543426525,
+   "spearman": 0.06801119067634838,
+   "binance": {
+    "events": 34,
+    "medianTokenOiChange": 0.036827160681143,
+    "medianRealisedDrop": 0,
+    "meanImpliedShare": 0.07561330780229121,
+    "ratioOfMeans": 0.09292802140737015
+   }
   },
   {
    "range": "12% to 20%",
-   "events": 21,
-   "medianRatio": 0.016518238328301436,
-   "meanRealisedShare": 0.03434593634291335,
-   "meanImpliedShare": 0.16274450893040596
+   "events": 20,
+   "zeroLiqShare": 0.2,
+   "medianRealisedShare": 0.005011216445609149,
+   "meanRealisedShare": 0.035772773790846486,
+   "meanImpliedShare": 0.1662625443119176,
+   "ratioOfMeans": 0.21515834452608168,
+   "medianRatio": 0.01555033412570197,
+   "spearman": 0.331447741581333,
+   "binance": {
+    "events": 20,
+    "medianTokenOiChange": 0.03614251579908445,
+    "medianRealisedDrop": 0,
+    "meanImpliedShare": 0.1662625443119176,
+    "ratioOfMeans": 0.0646746776319559
+   }
   },
   {
-   "range": "20% to above",
+   "range": "20% and above",
    "events": 8,
-   "medianRatio": 0.08059820688217975,
+   "zeroLiqShare": 0.125,
+   "medianRealisedShare": 0.009865211055461698,
    "meanRealisedShare": 0.03762958474433319,
-   "meanImpliedShare": 0.22572744909529482
+   "meanImpliedShare": 0.2428265707700146,
+   "ratioOfMeans": 0.15496485670825885,
+   "medianRatio": 0.08156218192093767,
+   "spearman": 0.047619047619047616,
+   "binance": {
+    "events": 8,
+    "medianTokenOiChange": 0.29615837814819934,
+    "medianRealisedDrop": 0.0006282014831239247,
+    "meanImpliedShare": 0.2428265707700146,
+    "ratioOfMeans": 0.046641127217813834
+   }
   }
  ],
+ "binance": {
+  "source": "Binance futures openInterestHist, 1 h, open interest in tokens (public, no key; read from the Mumbai region)",
+  "events": 300,
+  "hardMoveEvents": 28,
+  "medianTokenOiChangeHard": 0.03614251579908445,
+  "medianTokenOiChangeAll": 0.002778569193227387,
+  "medianImpliedShareHard": 0.1734084241760163,
+  "fellByHalfOfImplied": 0.03571428571428571,
+  "fightFlush": {
+   "from": 1796288400000,
+   "move": 0.21281779244764043,
+   "binanceTokenOiChange": -0.014877786429532414,
+   "impliedShare": 0.2855906764433122,
+   "gateRealisedShare": 0.00442371555797884
+  }
+ },
  "verdict": "far-from-1",
+ "headline": "On hard moves (12% and above, 28 windows) Gate liquidated 0.19 of what the fuel map implies (ratio of means); across all 314 windows the median ratio is 0.0013, dominated by small moves. Within a move size the fuel map has no rank skill against realised liquidations (Spearman 0.26, 0.07, 0.33, 0.05). Binance token open interest 3.6% (median) across the hard moves: no deleveraging of the size Q implies.",
+ "whatKIsFor": "k is a rank and a review trigger, not a liquidation estimate. It ranks markets by how little spot moves the price through a modelled share of their leveraged open interest; the forward test from 5 Dec scores that ranking against hard moves. The liquidation check shows Q overstates what liquidates, and that the fuel map does not rank realised liquidations within a move size.",
  "wording": {
   "verb": "puts",
   "text": "puts $Q of leveraged longs inside the liquidation range"

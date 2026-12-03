@@ -2,8 +2,8 @@
  "coin": "arcium",
  "symbol": "ARX",
  "mint": "ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs",
- "startedAt": 1796305824363,
- "at": 1796305840106,
+ "startedAt": 1796321727954,
+ "at": 1796321743716,
  "source": "api.jup.ag (keyless)",
  "rungs": [
   100,
@@ -18,92 +18,90 @@
  "buy": [
   {
    "usd": 100,
-   "out": 613527773426,
+   "out": 613649839890,
    "route": [
     "Meteora DLMM"
    ],
-   "priceImpactPct": 0.01146643310500671
+   "priceImpactPct": 0.007517423657907277
   },
   {
    "usd": 1000,
-   "out": 5760729645333,
+   "out": 5768645391020,
    "route": [
     "Meteora DLMM"
    ],
-   "priceImpactPct": 0.07181469676276729
+   "priceImpactPct": 0.06701189057431264
   }
  ],
  "sell": [
   {
    "usd": 100,
-   "inAmount": 613527773426,
-   "usdOut": 98.148876,
+   "inAmount": 613649839890,
+   "usdOut": 98.161396,
    "route": [
     "Meteora DLMM"
    ],
-   "priceImpactPct": 0.007126522690697485
+   "priceImpactPct": 0.01095093919144681
   },
   {
    "usd": 1000,
-   "inAmount": 6135277734260,
-   "usdOut": 935.848111,
+   "inAmount": 6136498398900,
+   "usdOut": 935.636425,
    "route": [
     "Meteora DLMM"
    ],
-   "priceImpactPct": 0.053296577536036054
+   "priceImpactPct": 0.05727672474775897
   },
   {
    "usd": 10000,
-   "inAmount": 61352777342600,
-   "usdOut": 8413.364044,
+   "inAmount": 61364983989000,
+   "usdOut": 8387.709112,
    "route": [
     "Meteora DLMM",
     "Meteora DLMM",
     "BisonFi"
    ],
-   "priceImpactPct": 0.14890456674864666
+   "priceImpactPct": 0.15487593314596465
   },
   {
    "usd": 25000,
-   "inAmount": 153381943356500,
-   "usdOut": 20680.540423,
-   "route": [
-    "Meteora DLMM",
-    "BisonFi",
-    "Meteora DLMM"
-   ],
-   "priceImpactPct": 0.16318307782069338
-  },
-  {
-   "usd": 50000,
-   "inAmount": 306763886713000,
-   "usdOut": 40788.537505,
+   "inAmount": 153412459972500,
+   "usdOut": 20653.906234,
    "route": [
     "Meteora DLMM",
     "Meteora DLMM",
     "BisonFi"
    ],
-   "priceImpactPct": 0.1747667682521346
+   "priceImpactPct": 0.16758614301835634
   },
   {
-   "usd": 100000,
-   "inAmount": 613527773426000,
-   "usdOut": 79814.80073,
+   "usd": 50000,
+   "inAmount": 306824919945000,
+   "usdOut": 40763.252516,
    "route": [
     "Meteora DLMM",
     "BisonFi",
     "Meteora DLMM"
    ],
-   "priceImpactPct": 0.19259392495188477
+   "priceImpactPct": 0.17855983595726996
   },
   {
-   "usd": 250000,
-   "inAmount": 1533819433565000,
-   "usdOut": 188498.985524,
+   "usd": 100000,
+   "inAmount": 613649839890000,
+   "usdOut": 79767.945411,
    "route": [
     "Meteora DLMM"
    ],
-   "priceImpactPct": 0.23725812926685066
+   "priceImpactPct": 0.1962786318627998
+  },
+  {
+   "usd": 250000,
+   "inAmount": 1534124599725000,
+   "usdOut": 188532.672695,
+   "route": [
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.24015724934997415
   }
  ],
  "errors": [
@@ -113,9 +111,9 @@
   "buy 100000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&amount=100000000000&slippageBps=5000&restrictIntermediateTokens=true",
   "buy 250000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&amount=250000000000&slippageBps=5000&restrictIntermediateTokens=true",
   "buy 1000000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&amount=1000000000000&slippageBps=5000&restrictIntermediateTokens=true",
-  "sell 1000000: jupiter 400 /swap/v1/quote?inputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=6135277734260000&slippageBps=5000&restrictIntermediateTokens=true"
+  "sell 1000000: jupiter 400 /swap/v1/quote?inputMint=ARXwZkNAtzPfdcoqQiduJn8EPv9fKiDfGn2KyggyDrFs&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=6136498398900000&slippageBps=5000&restrictIntermediateTokens=true"
  ],
- "refPrice": 0.16037923907281837,
- "refPriceAt": 1796305629886,
- "jupPrice": 0.16299180629034946
+ "refPrice": 0.1625617125665822,
+ "refPriceAt": 1796321426004,
+ "jupPrice": 0.16295938416267744
 }

@@ -2,8 +2,8 @@
  "coin": "solana",
  "symbol": "SOL",
  "mint": "So11111111111111111111111111111111111111112",
- "startedAt": 1796305532964,
- "at": 1796305548094,
+ "startedAt": 1796321388750,
+ "at": 1796321403898,
  "source": "api.jup.ag (keyless)",
  "rungs": [
   100,
@@ -18,15 +18,15 @@
  "buy": [
   {
    "usd": 100,
-   "out": 1548599267,
+   "out": 1479735397,
    "route": [
-    "BisonFi"
+    "Quantum"
    ],
    "priceImpactPct": 0
   },
   {
    "usd": 1000,
-   "out": 15492537421,
+   "out": 14796811572,
    "route": [
     "BisonFi"
    ],
@@ -34,158 +34,154 @@
   },
   {
    "usd": 10000,
-   "out": 155017739276,
+   "out": 147948416935,
    "route": [
-    "BisonFi",
-    "Byreal",
     "Deriverse",
+    "BisonFi",
+    "Quantum",
     "BisonFi"
    ],
-   "priceImpactPct": 0
+   "priceImpactPct": 0.0000976533488795291
   },
   {
    "usd": 25000,
-   "out": 387612653669,
+   "out": 369734679597,
    "route": [
-    "BisonFi",
-    "Hadron",
-    "Deriverse",
-    "BisonFi"
-   ],
-   "priceImpactPct": 0.000115072958910115
-  },
-  {
-   "usd": 50000,
-   "out": 774828392580,
-   "route": [
-    "Hadron",
-    "Deriverse",
-    "BisonFi",
-    "BisonFi"
-   ],
-   "priceImpactPct": 0.0006570122408559081
-  },
-  {
-   "usd": 100000,
-   "out": 1549278611006,
-   "route": [
-    "BisonFi",
-    "Whirlpool",
-    "Deriverse",
-    "BisonFi"
-   ],
-   "priceImpactPct": 0.0004940477966041205
-  },
-  {
-   "usd": 250000,
-   "out": 3870733103074,
-   "route": [
-    "Whirlpool",
-    "JupLend AMM",
     "Scorch",
     "BisonFi"
    ],
-   "priceImpactPct": 0.001392841055666954
+   "priceImpactPct": 0.00035158892823911275
+  },
+  {
+   "usd": 50000,
+   "out": 739642039630,
+   "route": [
+    "Scorch",
+    "BisonFi",
+    "Deriverse",
+    "BisonFi"
+   ],
+   "priceImpactPct": 0.0001600491888209659
+  },
+  {
+   "usd": 100000,
+   "out": 1479004817789,
+   "route": [
+    "Raydium CLMM",
+    "Scorch",
+    "BisonFi",
+    "Deriverse",
+    "BisonFi"
+   ],
+   "priceImpactPct": 0.00012896276941633651
+  },
+  {
+   "usd": 250000,
+   "out": 3695402410353,
+   "route": [
+    "Whirlpool",
+    "BisonFi",
+    "Scorch"
+   ],
+   "priceImpactPct": 0.0007948926245259256
   },
   {
    "usd": 1000000,
-   "out": 15423919429604,
+   "out": 14746339417666,
    "route": [
-    "WhaleStreet",
-    "Whirlpool",
-    "Scorch"
+    "GoonFi V2",
+    "Scorch",
+    "WhaleStreet"
    ],
-   "priceImpactPct": 0.005093999082198187
+   "priceImpactPct": 0.0034789000745496946
   }
  ],
  "sell": [
   {
    "usd": 100,
-   "inAmount": 1548599267,
-   "usdOut": 99.8504,
+   "inAmount": 1479735397,
+   "usdOut": 99.954828,
    "route": [
-    "PancakeSwap"
+    "Raydium CLMM"
    ],
-   "priceImpactPct": 0
+   "priceImpactPct": 0.00009525955857519213
   },
   {
    "usd": 1000,
-   "inAmount": 15485992670,
-   "usdOut": 998.058431,
+   "inAmount": 14797353970,
+   "usdOut": 999.408459,
    "route": [
-    "Deriverse"
+    "Whirlpool"
    ],
-   "priceImpactPct": 0.00003901718641554103
+   "priceImpactPct": 0.00015441614217393603
   },
   {
    "usd": 10000,
-   "inAmount": 154859926700,
-   "usdOut": 9979.570387,
+   "inAmount": 147973539700,
+   "usdOut": 9993.345802,
    "route": [
-    "BisonFi"
+    "BisonFi",
+    "Whirlpool"
    ],
-   "priceImpactPct": 0
+   "priceImpactPct": 0.00014946980542002402
   },
   {
    "usd": 25000,
-   "inAmount": 387149816750,
-   "usdOut": 24929.070669,
+   "inAmount": 369933849250,
+   "usdOut": 24982.380583,
    "route": [
     "BisonFi",
-    "BisonFi",
-    "Deriverse",
-    "Deriverse"
+    "Raydium CLMM",
+    "Whirlpool"
    ],
-   "priceImpactPct": 0.0001555979828973576
+   "priceImpactPct": 0.0001688582593518547
   },
   {
    "usd": 50000,
-   "inAmount": 774299633500,
-   "usdOut": 49882.947049,
+   "inAmount": 739867698500,
+   "usdOut": 49948.692252,
    "route": [
     "BisonFi",
-    "Deriverse",
-    "BisonFi"
+    "Meteora DLMM"
    ],
-   "priceImpactPct": 0
+   "priceImpactPct": 0.000054644942608009056
   },
   {
    "usd": 100000,
-   "inAmount": 1548599267000,
-   "usdOut": 99719.500526,
+   "inAmount": 1479735397000,
+   "usdOut": 99881.079161,
    "route": [
+    "Whirlpool",
     "BisonFi",
-    "Deriverse",
-    "BisonFi"
+    "Meteora DLMM"
    ],
-   "priceImpactPct": 0.00014008019270551886
+   "priceImpactPct": 0.000035908632088953894
   },
   {
    "usd": 250000,
-   "inAmount": 3871498167500,
-   "usdOut": 249124.836648,
+   "inAmount": 3699338492500,
+   "usdOut": 249615.310937,
    "route": [
     "Whirlpool",
     "Scorch",
-    "Manifest",
     "BisonFi"
    ],
-   "priceImpactPct": 0.0008012190183579635
+   "priceImpactPct": 0.0005570566273364389
   },
   {
    "usd": 1000000,
-   "inAmount": 15485992670000,
-   "usdOut": 993221.864209,
+   "inAmount": 14797353970000,
+   "usdOut": 995558.033397,
    "route": [
     "Scorch",
     "BisonFi",
     "WhaleStreet"
    ],
-   "priceImpactPct": 0.004124428461965683
+   "priceImpactPct": 0.0032745230638245963
   }
  ],
  "errors": [],
- "refPrice": 63.7445581072239,
- "refPriceAt": 1796305385135,
- "jupPrice": 64.57448491095018
+ "refPrice": 67.72375445568647,
+ "refPriceAt": 1796321353425,
+ "jupPrice": 67.57964985006032
 }

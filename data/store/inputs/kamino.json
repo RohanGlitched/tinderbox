@@ -9,135 +9,135 @@
   "freezeAuthority": null,
   "isInitialized": true,
   "mintAuthority": null,
-  "supply": "9999954273521759",
+  "supply": "9999954273282705",
   "program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
  },
  "underlying": {
-  "oi": 12764191.63,
-  "oiCh1h": -0.6133170569626043,
-  "oiCh24h": 4.896292447913153,
-  "funding": 0.01056353348941745,
-  "volume": 51482396.2,
-  "price": 0.021964878731110044,
+  "oi": 12929884.36,
+  "oiCh1h": -0.29044929719871393,
+  "oiCh24h": 6.541743994082058,
+  "funding": 0.01029546884407803,
+  "volume": 334766174.44,
+  "price": 0.021620955858972023,
   "parts": [
    {
     "id": "kamino",
-    "oi": 12764191.63,
+    "oi": 12929884.36,
     "multiplier": 1
    }
   ],
-  "at": 1796311143642
+  "at": 1796321744585
  },
  "venues": [
   {
    "id": "binance_futures",
    "name": "Binance",
-   "oi": 1795434.5436433002,
+   "oi": 1752040.2896465,
    "maxLev": 20,
    "solana": false,
    "funding": 0.005,
    "symbols": [
     "KMNOUSDT"
    ],
-   "idx": 0.02187618
-  },
-  {
-   "id": "bybit",
-   "name": "Bybit",
-   "oi": 358422.6186,
-   "maxLev": 25,
-   "solana": false,
-   "funding": 0.005,
-   "symbols": [
-    "KMNOUSDT"
-   ],
-   "idx": 0.02188
+   "idx": 0.02185922
   },
   {
    "id": "okex_swap",
    "name": "OKX",
-   "oi": 356791.703,
+   "oi": 358032.15,
    "maxLev": null,
    "solana": false,
-   "funding": 0.005,
+   "funding": 0,
    "symbols": [
     "KMNO-USDT-SWAP"
    ],
-   "idx": 0.02185
+   "idx": 0.02186
+  },
+  {
+   "id": "bybit",
+   "name": "Bybit",
+   "oi": 351247.968,
+   "maxLev": 25,
+   "solana": false,
+   "funding": 0.001,
+   "symbols": [
+    "KMNOUSDT"
+   ],
+   "idx": 0.02183
   },
   {
    "id": "bitget_futures",
    "name": "Bitget",
-   "oi": 202552.96152,
+   "oi": 198907.6254,
    "maxLev": 50,
    "solana": false,
    "funding": 0.005,
    "symbols": [
     "KMNOUSDT_UMCBL"
    ],
-   "idx": 0.0218738904109589
+   "idx": 0.0218589333333333
   },
   {
    "id": "mxc_futures",
    "name": "MEXC",
-   "oi": 115780.208,
+   "oi": 116640.70399999998,
    "maxLev": 125,
    "solana": false,
    "funding": 0.005,
    "symbols": [
     "KMNO_USDT"
    ],
-   "idx": 0.02188
+   "idx": 0.02185
   },
   {
    "id": "bitunix_futures",
    "name": "Bitunix",
-   "oi": 23384.58682,
+   "oi": 21926.87988,
    "maxLev": null,
    "solana": false,
    "funding": 0.005,
    "symbols": [
     "KMNO_USDT"
    ],
-   "idx": 0.02193
+   "idx": 0.0219
   },
   {
    "id": "gate_futures",
    "name": "Gate",
-   "oi": 20767.189039999997,
+   "oi": 19583.79948,
    "maxLev": 50,
    "solana": false,
    "funding": 0.005,
    "symbols": [
     "KMNO_USDT"
    ],
-   "idx": 0.021902
+   "idx": 0.0219
   },
   {
    "id": "backpack-futures",
    "name": "Backpack",
-   "oi": 16371.177288699999,
+   "oi": 16001.8193294,
    "maxLev": null,
    "solana": true,
-   "funding": -0.011,
+   "funding": -0.014,
    "symbols": [
     "KMNO_USDC_PERP"
    ],
-   "idx": 0.02187112
+   "idx": 0.02180411
   }
  ],
- "venuesAt": 1796311082701,
+ "venuesAt": 1796321460036,
  "depth": {
   "venues": [
    {
     "id": "whitebit",
     "name": "WhiteBIT",
     "pair": "KMNO/USDT",
-    "up": 31712.42903310503,
-    "down": 33058.281683560184,
-    "volumeUsd": 473196,
-    "spreadPct": 0.280374,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 97561.13721522856,
+    "down": 63735.92755714478,
+    "volumeUsd": 754087,
+    "spreadPct": 0.273973,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 8,
     "weight": 0.6,
@@ -147,81 +147,74 @@
     "id": "binance",
     "name": "Binance",
     "pair": "KMNO/USDT",
-    "up": 140443.52601501846,
-    "down": 150273.60030228822,
-    "volumeUsd": 456139,
-    "spreadPct": 0.093721,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 179054.43924041805,
+    "down": 176409.84615737537,
+    "volumeUsd": 545329,
+    "spreadPct": 0.091366,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": true,
     "trust": 10,
     "weight": 1,
     "dupOf": null,
     "own": {
-     "up": 153973.72206,
-     "down": 134990.40628999998,
+     "up": 152903.23258999997,
+     "down": 146626.09915,
      "reachedUp": true,
      "reachedDown": true,
-     "at": 1796310823572
+     "at": 1796314039546
     }
    },
    {
     "id": "btcc",
     "name": "BTCC",
     "pair": "KMNO/USDT",
-    "up": 2638176.088019801,
-    "down": 1522030.4498770894,
-    "volumeUsd": 228161,
-    "spreadPct": 0.093633,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 2624242.5032787686,
+    "down": 2020585.356665425,
+    "volumeUsd": 271816,
+    "spreadPct": 0.045788,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 3,
     "weight": 0.1,
     "dupOf": null
    },
    {
+    "id": "poloniex",
+    "name": "Poloniex",
+    "pair": "KMNO/USDT",
+    "up": 8.199901931150398,
+    "down": 10.327789277620692,
+    "volumeUsd": 228888,
+    "spreadPct": 0.369004,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
     "id": "toobit",
     "name": "Toobit",
     "pair": "KMNO/USDT",
-    "up": 73569.51081540178,
-    "down": 75162.65014253034,
-    "volumeUsd": 116713,
-    "spreadPct": 0.093677,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 98796.9322375755,
+    "down": 84579.90137997668,
+    "volumeUsd": 132297,
+    "spreadPct": 0.091366,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 9,
     "weight": 1,
     "dupOf": null
    },
    {
-    "id": "kucoin",
-    "name": "KuCoin",
-    "pair": "KMNO/USDT",
-    "up": 65074.79292210257,
-    "down": 62955.886053985574,
-    "volumeUsd": 112753,
-    "spreadPct": 0.397438,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
-    "oracleSet": true,
-    "trust": 9,
-    "weight": 1,
-    "dupOf": null,
-    "own": {
-     "up": 66737.097006,
-     "down": 78094.26005,
-     "reachedUp": true,
-     "reachedDown": true,
-     "at": 1796310929240
-    }
-   },
-   {
     "id": "blofin_spot",
     "name": "BloFin",
     "pair": "KMNO/USDT",
-    "up": 125613.33637906358,
-    "down": 117713.32239858688,
-    "volumeUsd": 105306,
-    "spreadPct": 0.186916,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 217637.97575474746,
+    "down": 93426.89729795716,
+    "volumeUsd": 132147,
+    "spreadPct": 0.319489,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 7,
     "weight": 0.6,
@@ -231,32 +224,53 @@
     "id": "bybit_spot",
     "name": "Bybit",
     "pair": "KMNO/USDT",
-    "up": 111710.54474347457,
-    "down": 106456.73116147002,
-    "volumeUsd": 105177,
-    "spreadPct": 0.093589,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 135072.36257152236,
+    "down": 131146.17053153436,
+    "volumeUsd": 129244,
+    "spreadPct": 0.091366,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": true,
     "trust": 8,
     "weight": 0.6,
     "dupOf": null,
     "own": {
-     "up": 110124.66320390001,
-     "down": 90667.0113894,
+     "up": 99450.1301856,
+     "down": 99724.206641,
      "reachedUp": true,
      "reachedDown": true,
-     "at": 1796310823720
+     "at": 1796314039701
+    }
+   },
+   {
+    "id": "kucoin",
+    "name": "KuCoin",
+    "pair": "KMNO/USDT",
+    "up": 83065.25006592346,
+    "down": 84162.91049097863,
+    "volumeUsd": 117248,
+    "spreadPct": 0.228175,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
+    "oracleSet": true,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null,
+    "own": {
+     "up": 83368.307168,
+     "down": 83742.70853399999,
+     "reachedUp": true,
+     "reachedDown": true,
+     "at": 1796320180581
     }
    },
    {
     "id": "biconomy",
     "name": "Biconomy.com",
     "pair": "KMNO/USDT",
-    "up": 512.4982697686274,
-    "down": 656.097228569931,
-    "volumeUsd": 100869,
-    "spreadPct": 0.093414,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 476.05275522879833,
+    "down": 589.8966102233771,
+    "volumeUsd": 114345,
+    "spreadPct": 0.091116,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 8,
     "weight": 0.6,
@@ -266,32 +280,32 @@
     "id": "binance",
     "name": "Binance",
     "pair": "KMNO/USDC",
-    "up": 109980.64817643647,
-    "down": 106402.56794635952,
-    "volumeUsd": 98953,
-    "spreadPct": 0.046882,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 131417.05442690136,
+    "down": 128706.06993708243,
+    "volumeUsd": 113492,
+    "spreadPct": 0.091491,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": true,
     "trust": 10,
     "weight": 1,
     "dupOf": null,
     "own": {
-     "up": 96606.17494999999,
-     "down": 93824.26556999999,
+     "up": 96077.34892,
+     "down": 106613.0778,
      "reachedUp": true,
      "reachedDown": true,
-     "at": 1796310823873
+     "at": 1796314039842
     }
    },
    {
     "id": "okex",
     "name": "OKX",
     "pair": "KMNO/USDT",
-    "up": 117091.2120400369,
-    "down": 114135.30887521552,
-    "volumeUsd": 72731,
-    "spreadPct": 0.09298,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 135451.41059241808,
+    "down": 134616.0793460308,
+    "volumeUsd": 96781,
+    "spreadPct": 0.136116,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": true,
     "trust": 10,
     "weight": 1,
@@ -301,11 +315,11 @@
     "id": "bitunix",
     "name": "Bitunix",
     "pair": "KMNO/USDT",
-    "up": 94720.92709558496,
-    "down": 107180.74051585102,
-    "volumeUsd": 70981,
-    "spreadPct": 0.046773,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 95785.26882653557,
+    "down": 105662.04938144355,
+    "volumeUsd": 73601,
+    "spreadPct": 0.045683,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 8,
     "weight": 0.6,
@@ -315,46 +329,25 @@
     "id": "biconomy",
     "name": "Biconomy.com",
     "pair": "KMNO/USDC",
-    "up": 971.9185066535475,
-    "down": 976.8286963082904,
-    "volumeUsd": 61585,
-    "spreadPct": 0.093633,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 1063.5187500700883,
+    "down": 1212.104882912313,
+    "volumeUsd": 65631,
+    "spreadPct": 0.136861,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 8,
     "weight": 0.6,
     "dupOf": null
    },
    {
-    "id": "mxc",
-    "name": "MEXC",
-    "pair": "KMNO/USDT",
-    "up": 1673.747077004639,
-    "down": 739.707447094201,
-    "volumeUsd": 56623,
-    "spreadPct": 1.029481,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
-    "oracleSet": true,
-    "trust": 9,
-    "weight": 1,
-    "dupOf": null,
-    "own": {
-     "up": 1120.9272141000001,
-     "down": 435.86904060000006,
-     "reachedUp": true,
-     "reachedDown": true,
-     "at": 1796310929242
-    }
-   },
-   {
     "id": "pointpay",
     "name": "PointPay",
     "pair": "KMNO/USDT",
-    "up": 202988.08457406482,
-    "down": 4019.430255606595,
-    "volumeUsd": 52469,
-    "spreadPct": 0.373832,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 3858.6973121113097,
+    "down": 298517.81738876895,
+    "volumeUsd": 64504,
+    "spreadPct": 0.410397,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 4,
     "weight": 0.1,
@@ -364,46 +357,102 @@
     "id": "gdax",
     "name": "Coinbase Exchange",
     "pair": "KMNO/USD",
-    "up": 115416.96124799999,
-    "down": 132118.250048,
-    "volumeUsd": 47997,
-    "spreadPct": 0.093721,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 157966.824395,
+    "down": 159837.930355,
+    "volumeUsd": 61064,
+    "spreadPct": 0.137112,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 10,
     "weight": 1,
     "dupOf": null,
     "own": {
-     "up": 117015.98221199999,
-     "down": 120772.71550699999,
+     "up": 134681.12047099997,
+     "down": 158299.383717,
      "reachedUp": true,
      "reachedDown": true,
-     "at": 1796310929244
+     "at": 1796320180583
+    }
+   },
+   {
+    "id": "mxc",
+    "name": "MEXC",
+    "pair": "KMNO/USDT",
+    "up": 1763.3813881570632,
+    "down": 427.8540296759152,
+    "volumeUsd": 57644,
+    "spreadPct": 0.954112,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
+    "oracleSet": true,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null,
+    "own": {
+     "up": 1383.2118818,
+     "down": 395.20468149999994,
+     "reachedUp": true,
+     "reachedDown": true,
+     "at": 1796320180586
     }
    },
    {
     "id": "ourbit",
     "name": "Ourbit",
     "pair": "KMNO/USDT",
-    "up": 118325.87866542045,
-    "down": 90461.22483169583,
-    "volumeUsd": 47496,
-    "spreadPct": 0.093677,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 157459.11075788274,
+    "down": 127624.6084196411,
+    "volumeUsd": 54694,
+    "spreadPct": 0.091366,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 8,
     "weight": 0.6,
     "dupOf": null
    },
    {
+    "id": "mxc",
+    "name": "MEXC",
+    "pair": "KMNO/USDC",
+    "up": 1310.9004092758612,
+    "down": 244.98370316137797,
+    "volumeUsd": 53930,
+    "spreadPct": 1.226715,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
+    "oracleSet": true,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null,
+    "own": {
+     "up": 596.0706169,
+     "down": 211.014442,
+     "reachedUp": true,
+     "reachedDown": true,
+     "at": 1796320180587
+    }
+   },
+   {
+    "id": "kraken",
+    "name": "Kraken",
+    "pair": "KMNO/USD",
+    "up": 78882.9488067,
+    "down": 94271.85525815,
+    "volumeUsd": 48616,
+    "spreadPct": 0.137112,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
     "id": "bitkan",
     "name": "BitKan",
     "pair": "KMNO/USDT",
-    "up": 22401.63861910477,
-    "down": 20272.31302233936,
-    "volumeUsd": 46112,
-    "spreadPct": 0.093633,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 40963.072285092305,
+    "down": 27566.874323153814,
+    "volumeUsd": 46857,
+    "spreadPct": 0.091366,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 9,
     "weight": 1,
@@ -413,11 +462,11 @@
     "id": "bingx",
     "name": "BingX",
     "pair": "KMNO/USDT",
-    "up": 144466.48420966032,
-    "down": 125240.29778684885,
-    "volumeUsd": 31491,
-    "spreadPct": 0.420954,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 146660.48757906505,
+    "down": 152466.15676581487,
+    "volumeUsd": 34073,
+    "spreadPct": 0.273848,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 9,
     "weight": 1,
@@ -427,11 +476,11 @@
     "id": "kcex",
     "name": "KCEX",
     "pair": "KMNO/USDT",
-    "up": 74646.97495242415,
-    "down": 75151.96557993055,
-    "volumeUsd": 30511,
-    "spreadPct": 0.279851,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 72160.68843444707,
+    "down": 77500.80354181484,
+    "volumeUsd": 32236,
+    "spreadPct": 0.228206,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 6,
     "weight": 0.3,
@@ -441,53 +490,67 @@
     "id": "gate",
     "name": "Gate",
     "pair": "KMNO/USDT",
-    "up": 154097.16653522078,
-    "down": 121543.23526649123,
-    "volumeUsd": 22984,
-    "spreadPct": 0.093589,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 160740.39326311887,
+    "down": 158527.4922288701,
+    "volumeUsd": 29389,
+    "spreadPct": 0.136986,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": true,
     "trust": 10,
     "weight": 1,
     "dupOf": null,
     "own": {
-     "up": 108506.43164880002,
-     "down": 88972.83398279999,
+     "up": 116217.4814801,
+     "down": 124842.69749929999,
      "reachedUp": true,
      "reachedDown": true,
-     "at": 1796310929246
-    }
-   },
-   {
-    "id": "bitget",
-    "name": "Bitget",
-    "pair": "KMNO/USDT",
-    "up": 22077.06599509045,
-    "down": 19085.289756419734,
-    "volumeUsd": 13696.17,
-    "spreadPct": 0.093545,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
-    "oracleSet": false,
-    "trust": 10,
-    "weight": 1,
-    "dupOf": null,
-    "own": {
-     "up": 21532.390121800003,
-     "down": 21983.6223752,
-     "reachedUp": true,
-     "reachedDown": true,
-     "at": 1796310929247
+     "at": 1796320180589
     }
    },
    {
     "id": "weex",
     "name": "WEEX",
     "pair": "KMNO/USDT",
-    "up": 4277.143870827459,
-    "down": 3516.1839800822017,
-    "volumeUsd": 13248.37,
-    "spreadPct": 0.280112,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 4460.967409737634,
+    "down": 4783.968665294907,
+    "volumeUsd": 16125.57,
+    "spreadPct": 0.273848,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bitget",
+    "name": "Bitget",
+    "pair": "KMNO/USDT",
+    "up": 25329.126706886265,
+    "down": 26250.350658875166,
+    "volumeUsd": 15704.34,
+    "spreadPct": 0.091324,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
+    "oracleSet": false,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null,
+    "own": {
+     "up": 24177.9800186,
+     "down": 25107.246846000002,
+     "reachedUp": true,
+     "reachedDown": true,
+     "at": 1796320180592
+    }
+   },
+   {
+    "id": "bitrue",
+    "name": "Bitrue",
+    "pair": "KMNO/USDT",
+    "up": 5787.260643655702,
+    "down": 4096.460643471832,
+    "volumeUsd": 11260.02,
+    "spreadPct": 0.319343,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 8,
     "weight": 0.6,
@@ -497,25 +560,11 @@
     "id": "levex",
     "name": "LeveX",
     "pair": "KMNO/USDT",
-    "up": 14455.910570801052,
-    "down": 16209.512043459417,
-    "volumeUsd": 10518.89,
-    "spreadPct": 0.102996,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
-    "oracleSet": false,
-    "trust": 8,
-    "weight": 0.6,
-    "dupOf": null
-   },
-   {
-    "id": "bitrue",
-    "name": "Bitrue",
-    "pair": "KMNO/USDT",
-    "up": 3513.697539228135,
-    "down": 6136.245244261432,
-    "volumeUsd": 10203.3,
-    "spreadPct": 0.327562,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 16373.357641986491,
+    "down": 15024.890557202167,
+    "volumeUsd": 11247.03,
+    "spreadPct": 0.091366,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 8,
     "weight": 0.6,
@@ -525,11 +574,11 @@
     "id": "xbo_com",
     "name": "XBO.com",
     "pair": "KMNO/USDT",
-    "up": 46295.62703013906,
-    "down": 113777.82766421449,
-    "volumeUsd": 7981.63,
-    "spreadPct": 0.187091,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 158084.90486643944,
+    "down": 154865.55791674272,
+    "volumeUsd": 10861.09,
+    "spreadPct": 0.228206,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 7,
     "weight": 0.6,
@@ -539,42 +588,56 @@
     "id": "hibt",
     "name": "Hibt",
     "pair": "KMNO/USDT",
-    "up": 2983.606602488813,
-    "down": 3672.3258617257184,
-    "volumeUsd": 6898.52,
-    "spreadPct": 0.233427,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 3190.4510691313526,
+    "down": 2855.3050389258487,
+    "volumeUsd": 8816.77,
+    "spreadPct": 0.228415,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 6,
     "weight": 0.3,
     "dupOf": null
    },
    {
+    "id": "okex",
+    "name": "OKX",
+    "pair": "KMNO/USDC",
+    "up": 1807.2638826337077,
+    "down": 1654.6768469134827,
+    "volumeUsd": 6527.19,
+    "spreadPct": 0.410771,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
     "id": "coinup",
     "name": "CoinUp.io",
     "pair": "KMNO/USDT",
-    "up": 113.12821414905383,
-    "down": 179.8839419416115,
-    "volumeUsd": 6485.63,
-    "spreadPct": 1.069767,
-    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "up": 175.30422681312507,
+    "down": 150.7354615511125,
+    "volumeUsd": 6271.02,
+    "spreadPct": 0.998185,
+    "lastFetch": "2026-12-03T17:45:50+00:00",
     "oracleSet": false,
     "trust": 2,
     "weight": 0.1,
     "dupOf": null
    }
   ],
-  "up": 1604975.6052227926,
-  "down": 1461885.1677563689,
-  "at": 1796305425871,
-  "oracleUp": 700071.6375092944,
-  "oracleDown": 662507.0370529041,
-  "rawUp": 4437310.547720071,
-  "rawDown": 3129126.157611926,
-  "liquidUp": 966292.7536530772,
-  "liquidDown": 927929.1066475725,
+  "up": 2062502.0878984085,
+  "down": 1907059.42282178,
+  "at": 1796320076889,
+  "oracleUp": 908565.4046470688,
+  "oracleDown": 910167.9385297725,
+  "rawUp": 4836607.246695403,
+  "rawDown": 4331511.859830389,
+  "liquidUp": 1243209.4852791657,
+  "liquidDown": 1229722.9814810588,
   "listed": 34,
-  "usable": 27,
+  "usable": 31,
   "duplicates": 0,
   "binanceSpot": true
  },
@@ -584,102 +647,86 @@
    "name": "KMNO / USDC",
    "dex": "orca",
    "type": "clmm",
-   "reserveUsd": 1334494.2521,
-   "vol24": 3137784.41413487
+   "reserveUsd": 1364286.102,
+   "vol24": 3833312.50773955
   },
   {
    "address": "2nJjE2ba3iGtefN4UNM1KN5FdYCwssU4Bzhc8URceqh6",
    "name": "KMNO / JitoSOL",
    "dex": "orca",
    "type": "clmm",
-   "reserveUsd": 119497.0859,
-   "vol24": 73559.6568433316
+   "reserveUsd": 124325.1758,
+   "vol24": 95514.562888839
   },
   {
    "address": "7E2VdM6xYRYsUxMsTcofCcwT3JMMfCnBoHaRnZ8z3mZW",
    "name": "KMNO / JupSOL",
    "dex": "meteora",
    "type": "dlmm",
-   "reserveUsd": 75124.7835,
-   "vol24": 14675.80179862
+   "reserveUsd": 78924.6889,
+   "vol24": 27702.808045295
   },
   {
    "address": "5E2cHo3DQnRjB3zWHKUs86RPqCeLboMgKV9WjxFwUjhV",
    "name": "KMNO / SOL",
    "dex": "orca",
    "type": "clmm",
-   "reserveUsd": 52642.5307,
-   "vol24": 24124.5528771901
+   "reserveUsd": 54304.64,
+   "vol24": 35493.7240192893
   },
   {
    "address": "5LziHU8Z1iKadAmPFWQi2Rn2MvTvXYKVFt1ZDevbvKFx",
    "name": "KMNO / SOL",
    "dex": "meteora",
    "type": "dlmm",
-   "reserveUsd": 27383.5962,
-   "vol24": 2275.2682574275
+   "reserveUsd": 28479.0511,
+   "vol24": 3806.5106051891
   },
   {
    "address": "4UopaeYzxPyHtSYcvb1Cj9U3Z8uUf3yngsrTExqi2JAh",
    "name": "KMNO / SOL",
    "dex": "meteora",
    "type": "dlmm",
-   "reserveUsd": 23054.2103,
-   "vol24": 65356.888421382
+   "reserveUsd": 24571.7767,
+   "vol24": 72198.8807931991
   },
   {
    "address": "6tpEjdVoV7spGbE4RdXNxmRXbw4wb5ouLupDWpLYZyNH",
    "name": "KMNO / SOL",
    "dex": "raydium-clmm",
    "type": "clmm",
-   "reserveUsd": 15775.9599,
-   "vol24": 422.1822690464
+   "reserveUsd": 16186.0924,
+   "vol24": 733.8368174621
   },
   {
    "address": "JDELdNKDVFQqAodu79QcgnYbZJA8H3HXKxLQ7MzxByZb",
    "name": "KMNO / PYUSD",
    "dex": "orca",
    "type": "clmm",
-   "reserveUsd": 5216.9806,
-   "vol24": 6.2162633502
+   "reserveUsd": 5365.7315,
+   "vol24": 7.2726974904
   },
   {
    "address": "8Cn9qjjhyzA5GxtbD2HUkuDio6CmpXRV7vFUAYDtyP1X",
    "name": "KMNO / USDC",
    "dex": "meteora",
    "type": "dlmm",
-   "reserveUsd": 3099.7861,
-   "vol24": 56.5202468034
+   "reserveUsd": 3186.0474,
+   "vol24": 66.0631746696
   },
   {
    "address": "HRMCMdMfo1VPP4PCL6jRndEEYCUmRGVsZVkgCHD8eo6U",
    "name": "KMNO / SOL",
    "dex": "orca",
    "type": "clmm",
-   "reserveUsd": 2525.5023,
-   "vol24": 590.9920414438
+   "reserveUsd": 2615.1935,
+   "vol24": 863.9409372641
   }
  ],
  "poolsDropped": [],
- "poolsAt": 1796305444950,
+ "poolsAt": 1796321367118,
  "chart": {
   "prices": [
-   [
-    1795096800000,
-    0.025958902144930393
-   ],
-   [
-    1795100400000,
-    0.025875002455780186
-   ],
-   [
-    1795104000000,
-    0.02564648824731383
-   ],
-   [
-    1795107600000,
-    0.02551762097735066
-   ],
    [
     1795111200000,
     0.025455891970881602
@@ -2009,27 +2056,27 @@
     0.021083151550533506
    ],
    [
-    1796305360000,
-    0.021307859587196956
+    1796306400000,
+    0.021375653055578484
+   ],
+   [
+    1796310000000,
+    0.021897589048943785
+   ],
+   [
+    1796313600000,
+    0.022342501691694338
+   ],
+   [
+    1796317200000,
+    0.02183946586418195
+   ],
+   [
+    1796320000000,
+    0.0218869507881047
    ]
   ],
   "vols": [
-   [
-    1795096800000,
-    12225240.384746667
-   ],
-   [
-    1795100400000,
-    11892602.338091468
-   ],
-   [
-    1795104000000,
-    11341616.302303163
-   ],
-   [
-    1795107600000,
-    11011812.935111973
-   ],
    [
     1795111200000,
     10299613.497835878
@@ -3359,12 +3406,28 @@
     5573797.756748309
    ],
    [
-    1796305360000,
-    5891515.004804919
+    1796306400000,
+    6056369.607800629
+   ],
+   [
+    1796310000000,
+    6911652.049329293
+   ],
+   [
+    1796313600000,
+    7248449.559107033
+   ],
+   [
+    1796317200000,
+    7539702.812215653
+   ],
+   [
+    1796320000000,
+    7640176.362480011
    ]
   ]
  },
- "chartAt": 1796305444899,
+ "chartAt": 1796320077316,
  "hl": null,
  "book": null,
  "perp": {
@@ -3372,288 +3435,288 @@
    {
     "venue": "gate_futures",
     "symbol": "KMNO_USDT",
-    "mid": 0.021859999999999997,
+    "mid": 0.02182,
     "up": [
      [
       0.0025,
-      1511.7256
+      1440.789
      ],
      [
       0.005,
-      2883.7483
+      3638.2636
      ],
      [
       0.01,
-      8546.762300000002
+      9777.708999999999
      ],
      [
       0.02,
-      13427.354800000003
+      16596.5406
      ],
      [
       0.03,
-      13427.354800000003
+      16596.5406
      ],
      [
       0.05,
-      16007.338000000003
+      26925.1726
      ],
      [
       0.1,
-      29039.8998
+      31841.5017
      ]
     ],
     "down": [
      [
       0.0025,
-      1554.6749999999997
+      1436.8326
      ],
      [
       0.005,
-      2885.4329999999995
+      5131.590200000001
      ],
      [
       0.01,
-      7741.929000000001
+      8230.6139
      ],
      [
       0.02,
-      15281.879299999999
+      14753.0778
      ],
      [
       0.03,
-      16032.4695
+      17639.5491
      ],
      [
       0.05,
-      19853.8194
+      26284.289699999998
      ],
      [
       0.1,
-      31635.815899999998
+      30527.488999999994
      ]
     ],
-    "reachUp": 3.870539798719122,
-    "reachDown": 0.9995425434583715,
-    "at": 1796310928383
+    "reachUp": 3.879468377635197,
+    "reachDown": 0.9995417048579285,
+    "at": 1796320180422
    },
    {
     "venue": "bitget_futures",
     "symbol": "KMNOUSDT",
-    "mid": 0.021845,
+    "mid": 0.0218,
     "up": [
      [
       0.0025,
-      7280.8499
+      2971.8277
      ],
      [
       0.005,
-      18438.8024
+      14602.769600000001
      ],
      [
       0.01,
-      28287.622500000005
+      32499.183900000004
      ],
      [
       0.02,
-      48597.448200000006
+      55371.432400000005
      ],
      [
       0.03,
-      59987.599900000016
+      65396.61380000001
      ],
      [
       0.05,
-      77825.65020000002
+      80515.28070000002
      ],
      [
       0.1,
-      127644.85560000002
+      136598.2328
      ]
     ],
     "down": [
      [
       0.0025,
-      4751.1608
+      3045.0325
      ],
      [
       0.005,
-      27541.981900000002
+      15212.0044
      ],
      [
       0.01,
-      41551.12580000001
+      34832.379799999995
      ],
      [
       0.02,
-      77508.08600000001
+      68841.48929999999
      ],
      [
       0.03,
-      91514.98840000002
+      90099.0003
      ],
      [
       0.05,
-      129738.2624
+      118590.9329
      ],
      [
       0.1,
-      157802.5602
+      153013.9655
      ]
     ],
-    "reachUp": 5.1400778210116735,
-    "reachDown": 0.5674067292286564,
-    "at": 1796310928383
+    "reachUp": 5.220183486238532,
+    "reachDown": 0.5665137614678899,
+    "at": 1796320180421
    },
    {
     "venue": "binance_futures",
     "symbol": "KMNOUSDT",
-    "mid": 0.0219,
+    "mid": 0.022365000000000003,
     "up": [
      [
       0.0025,
-      3604.0945599999995
+      5382.25678
      ],
      [
       0.005,
-      8608.79114
+      11461.860040000001
      ],
      [
       0.01,
-      19458.07234
+      20034.55482
      ],
      [
       0.02,
-      38951.91595999999
+      43041.62540999999
      ],
      [
       0.03,
-      46854.20825999999
+      53342.36177999999
      ],
      [
       0.05,
-      83175.55668
+      85394.59983999997
      ],
      [
       0.1,
-      155641.48875
+      155475.5276399999
      ]
     ],
     "down": [
      [
       0.0025,
-      7125.911120000001
+      9678.46056
      ],
      [
       0.005,
-      18093.38179
+      20593.33359
      ],
      [
       0.01,
-      35921.39144
+      37314.710309999995
      ],
      [
       0.02,
-      72887.36322999999
+      79836.10782
      ],
      [
       0.03,
-      94110.48217999998
+      106225.14996
      ],
      [
       0.05,
-      137093.18292000002
+      155017.49945000003
      ],
      [
       0.1,
-      219948.05720000004
+      240109.5140900001
      ]
     ],
-    "reachUp": 227.31050228310502,
-    "reachDown": 0.9995433789954338,
-    "at": 1796310822622
+    "reachUp": 222.56360384529395,
+    "reachDown": 0.9995528727923094,
+    "at": 1796314037300
    },
    {
     "venue": "bybit",
     "symbol": "KMNOUSDT",
-    "mid": 0.021894999999999998,
+    "mid": 0.022359999999999998,
     "up": [
      [
       0.0025,
-      968.2775000000001
+      1129.685
      ],
      [
       0.005,
-      3819.9773999999998
+      4571.6023000000005
      ],
      [
       0.01,
-      26816.126300000004
+      19659.227700000003
      ],
      [
       0.02,
-      50082.6149
+      51858.171299999995
      ],
      [
       0.03,
-      51895.40440000001
+      54133.927299999996
      ],
      [
       0.05,
-      66665.7046
+      63099.964300000014
      ],
      [
       0.1,
-      82723.07609999999
+      82462.3379
      ]
     ],
     "down": [
      [
       0.0025,
-      943.2140999999999
+      1709.0324
      ],
      [
       0.005,
-      3787.6709
+      4995.9454000000005
      ],
      [
       0.01,
-      26233.3197
+      39309.2897
      ],
      [
       0.02,
-      49760.7314
+      50093.753800000006
      ],
      [
       0.03,
-      52398.80619999999
+      52334.752300000015
      ],
      [
       0.05,
-      61828.06209999999
+      64794.35430000002
      ],
      [
       0.1,
-      83663.4124
+      83950.01770000001
      ]
     ],
-    "reachUp": 0.8807947019867552,
-    "reachDown": 0.8072619319479333,
-    "at": 1796310823175
+    "reachUp": 0.8711985688729877,
+    "reachDown": 0.8112701252236136,
+    "at": 1796314038854
    }
   ],
-  "at": 1796310929247
+  "at": 1796320180592
  },
  "ls": {
-  "at": 1796310928383,
+  "at": 1796320180422,
   "topPositionsLong": {
-   "binance": 0.5095,
-   "gate": 0.5011856739982967
+   "binance": 0.5196,
+   "gate": 0.4998901434565692
   },
   "accountsLong": {
-   "binance": 0.5273,
-   "gate": 0.41714285714285715,
-   "bybit": 0.5
+   "binance": 0.525,
+   "gate": 0.4152046783625731,
+   "bybit": 0.4984
   }
  },
  "index": [
@@ -3689,46 +3752,46 @@
      "weight": 0.075
     }
    ],
-   "at": 1796310822933
+   "at": 1796314038218
   },
   {
    "venue": "Bybit",
    "constituents": [
     {
-     "exchange": "Binance",
-     "weight": 0.5822
-    },
-    {
      "exchange": "KuCoin",
-     "weight": 0.0713
+     "weight": 0.0676
     },
     {
      "exchange": "Kraken",
-     "weight": 0.0565
+     "weight": 0.0546
     },
     {
      "exchange": "CoinBase",
-     "weight": 0.0632
+     "weight": 0.0667
     },
     {
      "exchange": "Bybit",
-     "weight": 0.1346
+     "weight": 0.1418
     },
     {
      "exchange": "OkEx",
-     "weight": 0.0922
+     "weight": 0.0914
+    },
+    {
+     "exchange": "Binance",
+     "weight": 0.5779
     }
    ],
-   "at": 1796310823413
+   "at": 1796314039095
   }
  ],
  "dexLegs": null,
  "float": {
-  "marketCap": 129715749,
-  "fdv": 211696976,
-  "circulating": 6127397652.25,
-  "volume24h": 5443410,
-  "at": 1796301502641
+  "marketCap": 134202835,
+  "fdv": 218750955,
+  "circulating": 6134931899.5,
+  "volume24h": 7607386,
+  "at": 1796320016386
  },
  "jupiterPerps": null
 }

@@ -30,9 +30,10 @@ async function main() {
     return true;
   };
   await Promise.all(["universe/latest.json", "record/commits.json", "record/prereg.json", "record/prereg-addendum.json", "record/prereg-addendum-2.json", "record/prereg-addendum-3.json", "record/prereg-addendum-4.json", "record/prereg-addendum-5.json", "record/prereg-addendum-6.json", "record/liq-check.json", "record/forward.json", "record/cgkey.json", "cases/fight-20261203.json"].map(copy));
-  for (const s of board.slats) await Promise.all([`inputs/${s.coin}.json`, `curves/${s.coin}.json`, `rating/hist/${s.coin}.json`].map(copy));
+  const coins = [...board.slats.map((s) => s.coin), ...(board.anchors ?? []).map((a) => a.coin)];
+  for (const coin of coins) await Promise.all([`inputs/${coin}.json`, `curves/${coin}.json`, `rating/hist/${coin}.json`].map(copy));
   // stale local files of markets that are no longer on the board
-  const ids = new Set(board.slats.map((s) => s.coin));
+  const ids = new Set(coins);
   for (const dir of ["markets", "inputs", "curves"]) {
     for (const f of await fs.readdir(path.join(ROOT, dir)).catch(() => [])) {
       if (f.endsWith(".json") && !ids.has(f.slice(0, -5))) await fs.rm(path.join(ROOT, dir, f));
