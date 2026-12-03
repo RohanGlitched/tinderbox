@@ -121,23 +121,23 @@ export function footnotes(symbol: string, aggregateOi: number, tracedOi: number,
 }
 
 export type SolanaFuel = {
-  /** Solana-native perp venues counted in traced OI */
+  /** Solana-native perp venues counted in traced OI (Pacifica, Phoenix, Backpack, Jupiter Perps) */
   counted: { id: string; name: string; oi: number }[]; countedOi: number; countedShare: number;
-  /** Jupiter Perps (read from the pool's custody accounts on mainnet): shown, not counted in traced OI; the k that adding it would give (k is linear in OI) */
-  jupiter: { longOi: number; shortOi: number; oi: number; shareOfTracedPlusJupiter: number; kIfCounted: number } | null;
+  /** Jupiter Perps, read from the pool's custody accounts on mainnet: counted in traced OI as (long + short) / 2; the rated side's own figure is shown beside it */
+  jupiter: { longOi: number; shortOi: number; countedOi: number; ratedSideOi: number; ratedSide: "long" | "short"; kIfRatedSideCounted: number } | null;
   drift: { status: "unavailable"; reason: string };
-  /** all Solana-native perp OI over (traced + Jupiter) */
+  /** Solana-native perp OI over traced OI: a floor, because Drift is not read */
   solanaShare: number;
 };
-export function solanaFuel(counted: { id: string; name: string; oi: number }[], traced: number, jup: { longOi: number; shortOi: number } | null, k: number): SolanaFuel {
+export function solanaFuel(counted: { id: string; name: string; oi: number }[], traced: number, jup: { longOi: number; shortOi: number } | null, side: Side, k: number): SolanaFuel {
   const cOi = counted.reduce((a, v) => a + v.oi, 0);
-  const jOi = jup ? jup.longOi + jup.shortOi : 0;
-  const tot = traced + jOi;
+  const jCounted = counted.find((v) => v.id === "jupiter_perps")?.oi ?? (jup ? (jup.longOi + jup.shortOi) / 2 : 0);
+  const rated = jup ? (side === "down" ? jup.longOi : jup.shortOi) : 0;
   return {
     counted, countedOi: r0(cOi), countedShare: traced > 0 ? r4(cOi / traced) : 0,
-    jupiter: jup ? { longOi: r0(jup.longOi), shortOi: r0(jup.shortOi), oi: r0(jOi), shareOfTracedPlusJupiter: tot > 0 ? r4(jOi / tot) : 0, kIfCounted: r4(traced > 0 ? (k * tot) / traced : k) } : null,
-    drift: { status: "unavailable", reason: "Drift's public data API does not resolve from the worker network (data.api.drift.trade), and Coingecko lists the exchange but returns no tickers for it, so Drift open interest is not read. Solana share is a floor." },
-    solanaShare: tot > 0 ? r4((cOi + jOi) / tot) : 0,
+    jupiter: jup ? { longOi: r0(jup.longOi), shortOi: r0(jup.shortOi), countedOi: r0(jCounted), ratedSideOi: r0(rated), ratedSide: side === "down" ? "long" : "short", kIfRatedSideCounted: r4(traced > 0 ? (k * (traced - jCounted + rated)) / traced : k) } : null,
+    drift: { status: "unavailable", reason: "Drift's public data API does not resolve from the worker network (data.api.drift.trade), and Coingecko lists the exchange but returns no tickers for it, so Drift open interest is not read. The Solana share is a floor." },
+    solanaShare: traced > 0 ? r4(cOi / traced) : 0,
   };
 }
 

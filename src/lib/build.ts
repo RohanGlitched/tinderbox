@@ -444,7 +444,7 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
       hero: heroFor(s.symbol, w, usd, PS.central.hedged, slat.skew, isetOi, am),
       classStability: classStability(w.side, w.cls, w.k, sens, w.kBand ?? null),
       capView: capView(w, inp.oi, isets, cap?.band ?? null, cap?.cap ?? null, { up: cd.liquidUp, down: cd.liquidDown }),
-      solanaFuel: solanaFuel(slat.solanaPerp?.venues ?? [], inp.oi, s.jupiterPerps ?? null, w.k),
+      solanaFuel: solanaFuel(slat.solanaPerp?.venues ?? [], inp.oi, s.jupiterPerps ?? null, w.side, w.k),
       footnotes: footnotes(s.symbol, s.underlying.oi, inp.oi, convExtra, slat.mergeNote ?? null),
       conventionNote: CONVENTION_NOTE,
     };
