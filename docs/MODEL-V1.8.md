@@ -61,4 +61,11 @@ oracle price; `globalShortSizes`), checked against Jupiter's own API (`worker/ju
 
 ## Effect on the headline markets
 
-{{EFFECT}}
+| Market | v1.7 (sealed Dec 3 18:17 UTC) | v1.8 (live board, Dec 3 19:24 UTC) | Cause |
+|---|---|---|---|
+| FIGHT | Extreme, k 34.2 | Extreme, k 35.9 | true median; Binance and Bybit own open interest in use |
+| SOL | Moderate, k 1.18 | Moderate, k 1.28 | Drift ($25.8M one-sided, verified by the accounting identity) added to traced open interest |
+| BTC (anchor) | Moderate, k 1.36 published (raw 1.52, High) | Moderate, k 1.56 smoothed, class held by hysteresis until k passes 1.65 | true median; the held class now comes with a reason (`held`, `heldReason`, `rawCls` on the anchor) |
+| Drift-listed tokens | not counted | counted: SOL, WIF, FARTCOIN, PYTH, BONK, JUP, RAY, PUMP, JTO, KMNO | no class changed because of Drift; SOL k rose by 0.1. Drift open interest on the small tokens is $26k to $300k |
+
+Board v1.8 counts: 1 Low, 13 Moderate, 4 High, 3 Very High, 6 Extreme.
