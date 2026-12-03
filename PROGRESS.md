@@ -321,3 +321,17 @@ Full map and 60-second tour: `docs/SOLANA.md`. Proof with a fresh external signe
 - Proof file: `docs/actions-e2e-proof.json` (link the three Explorer URLs with `?cluster=devnet`); write-up: `docs/SOLANA.md`.
 
 Copy rule applied to every card: measured part first, then "Modelled: ...", never "would trigger". Mainnet is read-only; the only things signed are devnet.
+
+## R6 backend (model v1.8, frozen as addendum 7)
+
+Frozen Dec 3 19:26 UTC: addendum 7 sha `7bc27ab138b4025ad2581af391453442eedb2329749af68b4a2f8263c4e736ac` (devnet memo `tinderbox:prereg:v1.8:<sha>`, tx 64MnSQCF...GA5Abji6AST4y1Y3MHWWA8RDBEn). Re-sealed Dec 3 19:27 UTC under v1.8: root `38b41e8d...358974`, memo tx 3t5ja489...BQ4Y. verify-roots 7/7 OK; reproduce MATCH.
+
+For the UI agent, new fields (all display only):
+* `slat.worst.smoothing`: `rawCls`, `medianCls`, `held`, `heldReason` (show it where badge and k disagree), `method: "median"`. Anchors carry `held`, `heldReason`, `rawCls`.
+* `slat.worst.range24h`: `enough`, `minSpanH` (12). Hide the 24 h range when `enough` is false.
+* `slat.v16.solanaFuel`: `jupiter.convention`, `jupiter.ratedSideOi`, `jupiter.kIfRatedSideCounted`, `drift` (status counted / not-listed / unverified, `oiUsd`, `ratedSideUsd`, `maxLev`, `check`), `split` (Solana-native vs other traced open interest, with a sentence).
+* `slat.freshness`: `oiOwn` (own exchange OI in use), each book's `at`, Mumbai leg age. `/api/v1/health` has a `freshness` block.
+* `rating/hist/<coin>.json` points: `oi`, `oiAgg`, `funding`, `price`, `spark`, `venueOi` for the 24 h charts.
+* `board.liqCheck`: `bySide`, `concentration`, `windows5pct`, `spearmanCI` per bucket.
+* Alerts: `review` (ok / suspect / withdrawn) on logged items; the feed hides withdrawn ones.
+Drift is in the rating (`DRIFT_IN_RATING`, `src/lib/model/params.ts`); verified by Drift's accounting identity only, no external figure exists.
