@@ -4,6 +4,7 @@ import { PREREG } from "@/lib/forward";
 import { SCORING_STARTS } from "@/app/_lib/prereg";
 import { getStore } from "@/lib/store";
 import { VerifyRoot } from "@/components/VerifyRoot";
+import { Countdown } from "@/components/Countdown";
 import { CgCredit, Chip, PageHead, Sec } from "@/components/bits";
 import { label, pct, short, usd, utc } from "@/lib/format";
 
@@ -14,6 +15,8 @@ const TYPE: Record<string, string> = { cpmm: "Constant product", clmm: "Concentr
 
 export default async function RecordPage() {
   const [board, cal, commits, history, ledger, forward, prereg, drift, addenda] = await Promise.all([getBoard(), getCalibration(), getCommits(), getHistory(), getLedgerTotals(), getForward(), getPrereg(), getDrift(), getAddenda()]);
+  const add3 = await getStore().getJSON<import("@/lib/data").Prereg>("record/prereg-addendum-3.json").catch(() => null);
+  const allAdd = add3 ? [...addenda, add3] : addenda;
   const live = (await getStore().getJSON<{ at: number; coin: string; side: string; usd: number; model: number; jupiter: number; err: number }[]>("calibration/live.jsonl")) ?? [];
   const s = cal.summary;
   const frozen = !!prereg;
@@ -31,14 +34,14 @@ export default async function RecordPage() {
         {commits.length ? (
           <div className="tbl-wrap">
             <table className="tbl stack">
-              <thead><tr><th>Board</th><th>Root</th><th>Transaction</th><th>Check</th></tr></thead>
+              <thead><tr><th>Board</th><th>Root</th><th>Transaction</th><th>Last verified</th></tr></thead>
               <tbody>
-                {[...commits].reverse().map((c) => (
+                {[...commits].reverse().map((c, i) => (
                   <tr key={c.signature}>
                     <td data-label="Board">{utc(c.boardAt)}<span className="note" style={{ display: "block" }}>{c.leaves} markets</span></td>
                     <td className="num" data-label="Root">{c.root.slice(0, 16)}…</td>
                     <td data-label="Transaction"><a href={`https://explorer.solana.com/tx/${c.signature}?cluster=${c.cluster}`} rel="noopener">{short(c.signature, 6)}</a> <span className="note">({c.cluster})</span></td>
-                    <td data-label="Check">{(c as typeof c & { archive?: string }).archive ? <VerifyRoot archive={(c as typeof c & { archive: string }).archive} root={c.root} /> : "—"}</td>
+                    <td data-label="Check">{(c as typeof c & { archive?: string }).archive ? <VerifyRoot archive={(c as typeof c & { archive: string }).archive} root={c.root} auto={i < 7} /> : "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -86,9 +89,16 @@ export default async function RecordPage() {
                 </div>
               ) : (
                 <>
-                  <div className="bignum">0<small>scored windows</small></div>
+                  <Countdown to={SCORING_STARTS} label="First board scored in" />
                   {forward && <p className="note" style={{ marginTop: 8 }}>{forward.units.length} board{forward.units.length === 1 ? "" : "s"} rated so far, none yet inside the scored period. Four measures will report here: flare-ups and hard moves, each over {PREREG.horizonsH[0]} h and {PREREG.horizonsH[1]} h.</p>}
                   <p className="note" style={{ marginTop: 8 }}>Scoring starts {utc(SCORING_STARTS)}, when the first board after the freeze is sealed. Every board rated from then on is a unit; each is scored over its {PREREG.horizonsH[0]} h and {PREREG.horizonsH[1]} h windows once they close. This panel fills in on its own.</p>
+                  <div className="lab" style={{ marginTop: 16 }}>You can verify right now</div>
+                  <ul className="vnow">
+                    <li><span>Any sealed board: <a href="#roots">recompute its Merkle root in your browser</a>, then match it to the devnet memo.</span></li>
+                    <li><span>The frozen pre-registration: its SHA-256 and memo are on the left, so nothing here can be edited after the fact.</span></li>
+                    <li><span>A spark claim: <Link href="/spark">run it through the calculator</Link> and check it against a live Jupiter quote.</span></li>
+                    <li><span>The model against the past: the <a href="#retrospective">retrospective</a> is published with the part that does not flatter it.</span></li>
+                  </ul>
                 </>
               )}
             </div>
@@ -97,9 +107,9 @@ export default async function RecordPage() {
       </Sec>
 
       <Sec id="addenda" eyebrow="02b · Addenda" title="Changes we froze after the pre-registration" sub="The first pre-registration stays as written. Anything added later is a numbered addendum, hashed and written to a devnet memo before the first board it applies to is scored.">
-        <div className="cols2">
-          {[{ n: 1, what: "Model v1.2: the sanity gate and the Cannot rate class. Nothing about events, horizons or scoring changes.", doc: "docs/PREREGISTRATION-ADDENDUM-1.md" }, { n: 2, what: "Model v1.3 and scoring additions: k is scored against two simple baselines (open interest over 2% depth, 24 h realised volatility), with intervals that resample whole days, and a directional primary event (a hard move in the rated direction). The original events are unchanged.", doc: "docs/PREREGISTRATION-ADDENDUM-2.md" }].map((a) => {
-            const f = addenda.find((x) => x.version === `addendum-${a.n}` || x.file?.includes(`ADDENDUM-${a.n}`)) ?? addenda[a.n - 1];
+        <div className={allAdd.length > 2 ? "grid3" : "cols2"}>
+          {[{ n: 1, what: "Model v1.2: the sanity gate and the Cannot rate class. Nothing about events, horizons or scoring changes.", doc: "docs/PREREGISTRATION-ADDENDUM-1.md" }, { n: 2, what: "Model v1.3 and scoring additions: k is scored against two simple baselines (open interest over 2% depth, 24 h realised volatility), with intervals that resample whole days, and a directional primary event (a hard move in the rated direction). The original events are unchanged.", doc: "docs/PREREGISTRATION-ADDENDUM-2.md" }, ...(add3 ? [{ n: 3, what: "Model v1.4 and the scoring additions frozen with it. The earlier events, horizons and baselines are unchanged; the file lists exactly what is added.", doc: "docs/PREREGISTRATION-ADDENDUM-3.md" }] : [])].map((a) => {
+            const f = allAdd.find((x) => x.version === `addendum-${a.n}` || x.file?.includes(`ADDENDUM-${a.n}`)) ?? allAdd[a.n - 1];
             return (
               <div className="panel" key={a.n}>
                 <div className="bar"><div className="bar-t"><span className="dot" /><b>ADDENDUM {a.n}</b><span className="muted">{f ? utc(f.frozenAt) : "not frozen"}</span></div></div>
@@ -205,7 +215,19 @@ export default async function RecordPage() {
       <Sec id="boards" eyebrow="06 · Runs" title="Boards so far" sub="Every rating run, with its worst market. The first run is kept, not replaced.">
         <div className="tbl-wrap"><table className="tbl">
           <thead><tr><th>Run</th><th>Danger today</th><th>Root</th></tr></thead>
-          <tbody>{[...history].reverse().slice(0, 20).map((h) => <tr key={h.at}><td>{utc(h.at)}</td><td>{h.danger ? <><Chip c={h.danger.cls} /> <span style={{ marginLeft: 8 }}>{h.danger.symbol}</span></> : "—"}</td><td className="num">{h.root.slice(0, 12)}…</td></tr>)}</tbody>
+          <tbody>{(() => {
+            const vers = [{ from: 0, v: "v1.0 to v1.1" }, ...[...allAdd].sort((a, b) => a.frozenAt - b.frozenAt).map((a, i) => ({ from: a.frozenAt, v: ["v1.2", "v1.3", "v1.4"][i] ?? `addendum ${i + 1}` }))];
+            const verOf = (t: number) => [...vers].reverse().find((x) => t >= x.from)!.v;
+            const rows: React.ReactNode[] = [];
+            let prev = "";
+            for (const h of [...history].reverse().slice(0, 20)) {
+              const v = verOf(h.at);
+              if (v !== prev) rows.push(<tr className="vmark" key={`v-${h.at}`}><td colSpan={3}>Model {v}, rated from here down</td></tr>);
+              prev = v;
+              rows.push(<tr key={h.at}><td>{utc(h.at)}</td><td>{h.danger ? <><Chip c={h.danger.cls} /> <span style={{ marginLeft: 8 }}>{h.danger.symbol}</span></> : "—"}</td><td className="num">{h.root.slice(0, 12)}…</td></tr>);
+            }
+            return rows;
+          })()}</tbody>
         </table></div>
         {history.length > 0 && <p className="note" style={{ marginTop: 8 }}>{history.length} run{history.length === 1 ? "" : "s"} stored. Latest worst class: {history[history.length - 1].danger ? label(history[history.length - 1].danger!.cls) : "none"}.</p>}
       </Sec>

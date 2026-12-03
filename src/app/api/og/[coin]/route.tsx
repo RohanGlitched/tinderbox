@@ -27,18 +27,18 @@ export async function GET(_req: Request, { params }: { params: Promise<{ coin: s
     : `${usd(s.spark)} of spot ${s.side === "up" ? "buying" : "selling"} sets off ${usd(s.q)} of ${s.side === "up" ? "short" : "long"} liquidations`;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#101114", padding: 40, fontFamily: "sans-serif" }}>
-        <div style={{ display: "flex", flexDirection: "column", flex: 1, borderRadius: 18, border: `2px solid ${edge}`, backgroundImage: `linear-gradient(160deg, ${bg} 0%, ${edge} 100%)`, color: ink, padding: "40px 48px", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", fontSize: 40, fontWeight: 600, opacity: 0.92 }}>{m.symbol} fire danger</div>
-          <div style={{ display: "flex", fontSize: 150, fontWeight: 800, letterSpacing: -4, lineHeight: 1 }}>{cannot ? "CANNOT RATE" : label(s.cls).toUpperCase()}</div>
-          <div style={{ display: "flex", fontSize: 32, lineHeight: 1.25 }}>{sub}</div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#101114", padding: 28, fontFamily: "sans-serif" }}>
+        <div style={{ display: "flex", flexDirection: "column", flex: 1, borderRadius: 18, border: `2px solid ${edge}`, backgroundImage: `linear-gradient(160deg, ${bg} 0%, ${edge} 100%)`, color: ink, padding: "26px 36px", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", fontSize: 32, fontWeight: 600, opacity: 0.92 }}>{m.symbol} fire danger</div>
+          <div style={{ display: "flex", fontSize: 112, fontWeight: 800, letterSpacing: -3, lineHeight: 1 }}>{cannot ? "CANNOT RATE" : label(s.cls).toUpperCase()}</div>
+          <div style={{ display: "flex", fontSize: 28, lineHeight: 1.25 }}>{sub}</div>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", color: "#9aa2b0", fontSize: 24, marginTop: 16 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", color: "#9aa2b0", fontSize: 22, marginTop: 12 }}>
           <span>Tinderbox</span>
           <span>Data provided by Coingecko</span>
         </div>
       </div>
     ),
-    { width: 1000, height: 1000, headers: { "cache-control": "public, max-age=300" } },
+    { width: 1200, height: 630, headers: { "cache-control": "public, max-age=300" } },
   );
 }

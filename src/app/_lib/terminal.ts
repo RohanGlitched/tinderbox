@@ -32,9 +32,28 @@ export type TermRow = {
   /** the sanity gate: block flags make the market Cannot rate, warn flags show a marker */
   cannot: boolean;
   flags: Flag[];
+  /** the three firebreak paths: spot, perp books, and (model v1.4) the index constituents; the rating is the worst */
+  kSpot: number | null;
+  kPerp: number | null;
+  kIndex: number | null;
+  path: string | null;
+  cascadeCapped: boolean;
+  /** open interest on Solana perp venues (Pacifica, Phoenix, Backpack, Jupiter perps) */
+  solPerpOi: number;
+  /** aggregate open interest divided by circulating market cap, when known */
+  oiMcap: number | null;
   /** [spot spent in USD, liquidations triggered in USD], log-spaced */
   curve: [number, number][];
 };
+/** Circulating market cap, wherever the stored market file carries it (model v1.4 adds it); null until then. */
+export function mcapOf(m: object): number | null {
+  const o = m as Record<string, unknown>;
+  const u = (o.underlying ?? {}) as Record<string, unknown>;
+  const i = (o.inputs ?? {}) as Record<string, unknown>;
+  for (const v of [o.mcap, o.marketCap, u.mcap, u.marketCap, i.mcap, i.marketCap]) if (typeof v === "number" && v > 0) return v;
+  return null;
+}
+
 export type SlimRow = Omit<TermRow, "curve">;
 
 export function curveFor(inputs: Parameters<typeof fuelMap>[0], side: Side, p: (typeof SCENARIOS)["central"], spark: number): [number, number][] {
@@ -66,6 +85,8 @@ export const getTerminal = cache(async () => {
       cls: w.cls, side: w.side, k: w.k, q: w.q, spark: w.spark, moveQ: w.moveQ, sparkSolana: w.sparkSolana,
       solanaShare: w.solanaShare, levOi: w.levOi, firebreak2: w.firebreak2, range: s.range,
       venues: s.venues, oiCap: m.oiCap.cap, stale: s.stale, cannot: Boolean(s.cannotRate), flags: s.flags ?? [],
+      kSpot: w.kSpot ?? null, kPerp: w.kPerp ?? null, kIndex: (w as { kIndex?: number | null }).kIndex ?? null, path: w.path ?? null,
+      cascadeCapped: Boolean(w.spread?.capped), solPerpOi: s.solanaPerp?.oi ?? 0, oiMcap: mcapOf(m) ? s.oi / (mcapOf(m) as number) : null,
       curve: curveFor(m.inputs, w.side, p, w.spark),
     });
   }

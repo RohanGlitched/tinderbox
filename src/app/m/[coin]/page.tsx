@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { getBoard, getMarket } from "@/lib/data";
 import { TableMore } from "@/components/TableMore";
 import { Fold } from "@/components/Fold";
+import { MFold } from "@/components/MFold";
 import { SectionNav } from "@/components/SectionNav";
 import { SparkCalc } from "@/components/SparkCalc";
 import { niceSpend } from "@/components/niceSpend";
@@ -16,7 +17,7 @@ import { HistoryChart } from "@/components/HistoryChart";
 import { age, kfmt, label, move, pct, short, usd, utc } from "@/lib/format";
 import { CASES } from "@/lib/cases";
 import { SCENARIOS } from "@/lib/model/params";
-import { curveFor } from "@/app/_lib/terminal";
+import { curveFor, mcapOf } from "@/app/_lib/terminal";
 import { getRatingHistory } from "@/app/_lib/history";
 import type { SideSummary } from "@/lib/types";
 
@@ -48,6 +49,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
   const totalVenueOi = m.venues.reduce((a, v) => a + v.oi, 0) || 1;
   const kv = kfmt(w.k);
   const aggOi = s.aggregateOi ?? totalVenueOi;
+  const mcap = mcapOf(m);
   const untraced = Math.max(0, aggOi - totalVenueOi);
 
   return (
@@ -89,10 +91,12 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
         </div>
       </PageHead>
       <SectionNav items={[
-        ...((s.flags ?? []).some((f) => f.severity !== "block") ? [{ id: "flags", label: "Caveats" }] : []),
-        { id: "how", label: "How it was set" }, { id: "sides", label: "Sides" }, { id: "ladder", label: "Ladder" }, { id: "hist", label: "History" }, { id: "venues", label: "Venues" }, { id: "fuel", label: "Fuel map" },
-        { id: "fb", label: "Firebreak" }, { id: "jl", label: "Quotes" }, { id: "cap", label: "OI cap" }, { id: "sens", label: "Sensitivity" }, { id: "ab", label: "Method" }, { id: "cal", label: "Calibration" },
-        ...(caseFile ? [{ id: "cf", label: "Case file" }] : []), { id: "inp", label: "Inputs" },
+        { id: (s.flags ?? []).some((f) => f.severity !== "block") ? "flags" : "how", label: "Verdict", also: ["flags", "how", "sides"] },
+        { id: "ladder", label: "Ladder", also: ["hist"] },
+        { id: "venues", label: "Venues", also: ["fuel"] },
+        { id: "fb", label: "Firebreak", also: ["jl"] },
+        { id: "cap", label: "Cap", also: ["sens"] },
+        { id: "ab", label: "Method", also: ["cal", "cf", "inp"] },
       ]} />
 
       {(s.flags ?? []).some((f) => f.severity !== "block") && (
@@ -109,12 +113,12 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
         <section className="body-sec" aria-labelledby="how">
           <div className="body-in">
             <h2 id="how">How the rating was set</h2>
-            <p className="lede">Three things decide it: how much open interest we can trace, which of two firebreaks is weaker, and who holds the positions.</p>
+            <p className="lede">Three things decide it: how much open interest we can trace, which of three firebreaks is weakest, and who holds the positions.</p>
             <TracedBar s={s} />
             <Paths w={w} />
-            <p className="note" style={{ marginTop: 10 }}>The rating is the worse of the two paths on the worse side, because forced liquidations feed on whichever route to the price is cheapest.</p>
+            <p className="note" style={{ marginTop: 10 }}><b>Why the worst path:</b> a cascade runs through the cheapest route to the price, so the rating is the highest k of the paths, on the worse side. Showing all three is how you can see which assumption is carrying it.</p>
             <h3 style={{ margin: "30px 0 8px", font: "600 22px var(--cond)" }}>Who holds the positions</h3>
-            <Positioning s={s} ls={m.ls} />
+            <MFold label="Show who holds the positions"><Positioning s={s} ls={m.ls} /></MFold>
           </div>
         </section>
       )}
@@ -123,10 +127,12 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
         <div className="body-in">
           <h2 id="sides">Both sides of the market</h2>
           <p className="lede">The rating is the worse of the two sides. Squeezes hurt shorts when spot is bought, cascades hurt longs when spot is sold.</p>
+          <MFold label="Show both sides">
           <div className="sides">
             <SideCard s={s.up.central} range={{ cautious: s.up.cautious.cls, central: s.up.central.cls, hot: s.up.hot.cls }} worst={w.side === "up"} />
             <SideCard s={s.down.central} range={{ cautious: s.down.cautious.cls, central: s.down.central.cls, hot: s.down.hot.cls }} worst={w.side === "down"} />
           </div>
+          </MFold>
         </div>
       </section>
 
@@ -143,8 +149,10 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
             </div>
             <div>
           <h3 style={{ margin: "0 0 6px", font: "600 22px var(--cond)" }}>Try your own spend</h3>
+          <MFold label="Show the calculator">
           <p className="note" style={{ marginBottom: 14 }}>Drag the spend or type one. The readout uses the same model as the rating, on the same stored inputs.</p>
           <SparkCalc inputs={m.inputs} symbol={m.symbol} coin={m.coin} ladderAt={m.ladder?.at ?? null} params={m.params} cls={w.cls} initial={{ side: w.side, spend: niceSpend(w.spark) }} compact />
+          </MFold>
             </div>
           </div>
           <CgCredit onchain jup />
@@ -155,6 +163,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
         <div className="body-in">
           <h2 id="hist">Rating history</h2>
           <p className="lede">Each dot is one stored rating run of this market. A market that is calm one hour and Extreme the next is a finding in itself.</p>
+          <MFold label="Show the history">
           {hist.length >= 2 ? (
             <div className="chartbox"><HistoryChart pts={hist} symbol={m.symbol} /></div>
           ) : (
@@ -170,6 +179,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
               />
             </div>
           )}
+          </MFold>
         </div>
       </section>
 
@@ -177,6 +187,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
         <div className="body-in">
           <h2 id="venues">Venues and fuel</h2>
           <p className="lede">Open interest per venue from Coingecko&apos;s derivatives exchange tickers. The rating uses the {usd(s.tracedOi ?? totalVenueOi)} traced to the venues listed here. The aggregate across every venue Coingecko lists is {usd(aggOi)}{s.unscannedShare ? `, of which ${pct(s.unscannedShare, 0)} sits on venues we do not read` : ""}; shares below are of that aggregate.</p>
+          <MFold label="Show the venue table">
           <TableMore noun="venues" limit={8}
             head={<tr><th>Venue</th><th className="r">Open interest</th><th className="r">Share</th><th className="r">Funding</th><th className="r">Max leverage</th><th>Tickers</th></tr>}
             rows={m.venues.map((v) => (
@@ -191,11 +202,13 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
             ))}
             foot={untraced > aggOi * 0.005 ? <tr><td><b>Not traced</b> <span className="muted">venues we do not read</span></td><td className="r num">{usd(untraced)}</td><td className="r num">{pct(untraced / aggOi, 0)}</td><td className="r num">—</td><td className="r num">—</td><td className="muted">not in the rating</td></tr> : undefined}
           />
+          </MFold>
         </div>
       </section>
 
       <Fold id="fuel" title="Open-interest detail and fuel map" hint="Show detail" alt>
           <dl className="kv">
+            {mcap != null && <><dt>OI ÷ market cap</dt><dd className="num">{(aggOi / mcap).toFixed(2)}× aggregate, {((s.tracedOi ?? aggOi) / mcap).toFixed(2)}× traced <span className="muted">(market cap {usd(mcap)})</span></dd></>}
             <dt>Aggregate OI</dt><dd className="num">{usd(m.underlying.oi)} {m.underlying.parts.length > 1 && <span className="muted">({m.underlying.parts.map((p) => `${p.id} ${usd(p.oi)}`).join(" plus ")})</span>}</dd>
             <dt>OI change</dt><dd className="num">{pct((m.underlying.oiCh1h ?? NaN) / 100, 2, true)} in 1 h, {pct((m.underlying.oiCh24h ?? NaN) / 100, 1, true)} in 24 h</dd>
             <dt>Funding (aggregate)</dt><dd className="num">{m.underlying.funding != null ? `${m.underlying.funding.toFixed(4)}%` : "—"}</dd>
@@ -212,6 +225,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
         <div className="body-in">
           <h2 id="fb">Firebreak by venue</h2>
           <p className="lede">Spot that arbitrage connects to the perp price: exchange spot books (de-duplicated and weighted by how much we trust each exchange), Solana DEX pools, and the perp order books themselves.</p>
+          <MFold label="Show books and pools">
           <div className="cols2">
             <div>
               <h3>Exchange spot books, ±2% depth</h3>
@@ -251,6 +265,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
               {(m.index ?? []).length > 0 && <IndexList index={m.index!} />}
             </div>
           )}
+          </MFold>
         </div>
       </section>
 
@@ -318,12 +333,37 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
             </div>
             <dl className="kv">
               <dt>Now</dt><dd className="num">{usd(m.oiCap.current)} traced open interest, k = {kv}</dd>
-              <dt>Cap</dt><dd className="num"><b style={{ fontSize: 22 }}>{usd(m.oiCap.cap)}</b> {m.oiCap.cap != null && m.oiCap.cap < m.oiCap.current ? `(${pct(1 - m.oiCap.cap / m.oiCap.current, m.oiCap.cap / m.oiCap.current < 0.02 ? 1 : 0)} below today)` : "(above today)"}</dd>
+              <dt>Cap</dt><dd className="num"><b style={{ fontSize: 22 }}>{m.oiCap.cap != null && m.oiCap.cap >= m.oiCap.current ? "No cap needed" : usd(m.oiCap.cap)}</b> <span className="muted">= traced OI × {m.oiCap.targetK} ÷ k</span> {m.oiCap.cap != null && m.oiCap.cap < m.oiCap.current ? `(${pct(1 - m.oiCap.cap / m.oiCap.current, m.oiCap.cap / m.oiCap.current < 0.02 ? 1 : 0)} below today)` : "(above today)"}</dd>
               <dt>Range</dt><dd className="num">{usd(m.oiCap.capCautious)} Cautious, {usd(m.oiCap.cap)} Central, {usd(m.oiCap.capHot)} Hot</dd>
               <dt>Basis</dt><dd>Traced open interest ({usd(m.oiCap.tracedOi)}), not the {usd(m.oiCap.aggregateOi)} aggregate. It says nothing about funding, fee tiers or an insurance fund.</dd>
               <dt>Why it scales</dt><dd>The spark depends on the firebreak and on where positions were opened, not on how many there are. Double the open interest and k doubles.</dd>
             </dl>
           </div>
+          <MFold label="Show the cap band by venue">
+          {m.oiCap.cap != null && m.venues.length > 0 && (
+            <div style={{ marginTop: 22 }}>
+              <h3 style={{ margin: "0 0 8px", font: "600 20px var(--cond)" }}>Cap band by venue</h3>
+              <div className="tbl-wrap">
+                <table className="tbl">
+                  <thead><tr><th>Venue</th><th className="r">Open interest</th><th className="r">Cautious</th><th className="r">Central</th><th className="r">Hot</th></tr></thead>
+                  <tbody>
+                    {[...m.venues].sort((a, b) => b.oi - a.oi).map((v) => {
+                      const sh = v.oi / (m.oiCap.tracedOi || totalVenueOi || 1);
+                      const need = m.oiCap.cap! < m.oiCap.current;
+                      return (
+                        <tr key={v.id}>
+                          <td>{v.name}</td><td className="r num">{usd(v.oi)}</td>
+                          {need ? (<><td className="r num">{usd((m.oiCap.capCautious ?? 0) * sh)}</td><td className="r num"><b>{usd(m.oiCap.cap! * sh)}</b></td><td className="r num">{usd((m.oiCap.capHot ?? 0) * sh)}</td></>) : <td className="r muted" colSpan={3}>No cap needed: today&apos;s open interest is already under the Central cap</td>}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <p className="note" style={{ marginTop: 8 }}>The traced cap is split across venues by their share of traced open interest. It is an illustration for a listing discussion, not a limit any venue has adopted.</p>
+            </div>
+          )}
+          </MFold>
         </div>
       </section>
 
@@ -425,7 +465,7 @@ function SideCard({ s, range, worst }: { s: SideSummary; range: { cautious: Side
         <dt>Q (10%)</dt><dd className="num">{usd(s.q)} at {move(s.moveQ, s.side)}</dd>
         <dt>Spark@Q</dt><dd className="num">{usd(s.spark)}: {usd(s.sparkCex)} exchange spot books, {usd(s.sparkSolana)} Solana</dd>
         <dt>Ignition k</dt><dd className="num">{kfmt(s.k)}×</dd>
-        <dt>Spread</dt><dd className="num">{s.spread.capped ? "runs off the scale" : `${move(s.spread.finalMove, s.side)}, ${usd(s.spread.burn)} burned`} in {s.spread.steps} steps</dd>
+        <dt>Spread</dt><dd className="num">{s.spread.capped ? "capped at +300%, a model limit and not an observation" : `${move(s.spread.finalMove, s.side)}, ${usd(s.spread.burn)} burned`} in {s.spread.steps} steps</dd>
         <dt>Fuel ratio</dt><dd className="num">Open interest is {s.fuelRatio5 >= 100 ? Math.round(s.fuelRatio5).toLocaleString("en-US") : s.fuelRatio5.toFixed(1)}× the spot that a 5% move takes</dd>
       </dl>
       {s.solanaOnlyOverride && <p className="note" style={{ marginTop: 8 }}>Extreme by the Solana-only rule: no oracle-venue depth and a spark under $100k.</p>}

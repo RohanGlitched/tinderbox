@@ -47,11 +47,11 @@ export function LadderChart({ curve, q, spark, side, cls, W = 300, H = 150, big 
       {inside ? (
         <g>
           <line x1={sx} x2={sx} y1={T} y2={H - B} stroke="#fff" strokeWidth="1.5" />
-          <circle cx={sx} cy={qy} r={big ? 4.5 : 3.5} fill="#fff" stroke="var(--c)" strokeWidth="2" />
-          <text x={right ? sx - 6 : sx + 6} y={T + (big ? 14 : 11)} textAnchor={right ? "end" : "start"} style={{ fill: "#fff", fontWeight: 600, fontSize: fs + 0.5 }}>spark {usd(spark)}</text>
+          <circle cx={sx} cy={qy} r={big ? 4.5 : 3.5} fill="var(--chart-strong)" stroke="var(--c)" strokeWidth="2" />
+          <text x={right ? sx - 6 : sx + 6} y={T + (big ? 14 : 11)} textAnchor={right ? "end" : "start"} style={{ fill: "var(--chart-strong)", fontWeight: 600, fontSize: fs + 0.5 }}>spark {usd(spark)}</text>
         </g>
       ) : (
-        <text x={W - R - 2} y={T + 11} textAnchor="end" style={{ fill: "#fff", fontSize: fs }}>spark {usd(spark)} (beyond the chart)</text>
+        <text x={W - R - 2} y={T + 11} textAnchor="end" style={{ fill: "var(--chart-strong)", fontSize: fs }}>spark {usd(spark)} (beyond the chart)</text>
       )}
     </svg>
   );

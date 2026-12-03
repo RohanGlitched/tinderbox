@@ -80,6 +80,7 @@ export function Inspector({ r }: { r: TermRow }) {
         <dt>Solana share of spark</dt><dd>{pct(r.solanaShare)} ({usd(r.sparkSolana)})</dd>
         <dt>Could be</dt>
         <dd><span className="rng">{CLASSES.slice(lo, hi + 1).map((c) => <Chip key={c.id} c={c.id} line>{label(c.id)}</Chip>)}</span></dd>
+        {r.oiMcap != null && <><dt>OI ÷ market cap</dt><dd>{r.oiMcap.toFixed(r.oiMcap < 10 ? 2 : 1)}×</dd></>}
         <dt>Suggested OI cap</dt><dd>{r.oiCap != null ? usd(r.oiCap) : "—"}</dd>
         <dt>Rated on</dt><dd>{usd(r.tracedOi)} traced OI</dd>
         <dt>Aggregate OI</dt><dd>{usd(r.oi)}{r.oi > 0 && r.tracedOi / r.oi < 0.5 ? <span className="muted"> ({pct(r.tracedOi / r.oi, 0)} traced)</span> : null}</dd>

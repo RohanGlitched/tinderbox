@@ -10,6 +10,7 @@ import { Palette, type PalMarket } from "@/components/Palette";
 const NAV: { href: string; label: string; opt?: boolean; blurb: string }[] = [
   { href: "/board", label: "Board", blurb: "Every rated market" },
   { href: "/spark", label: "Calculator", blurb: "Try a spend" },
+  { href: "/position", label: "Position", blurb: "Your liquidation price" },
   { href: "/cases", label: "Cases", blurb: "Four real squeezes" },
   { href: "/record", label: "Record", blurb: "Proof and forward test", opt: true },
   { href: "/watch", label: "Fire Watch", blurb: "Alerts for 1 USDC", opt: true },

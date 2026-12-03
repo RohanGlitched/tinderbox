@@ -29,20 +29,22 @@ export function TracedBar({ s }: { s: Slat }) {
 }
 
 export function Paths({ w }: { w: SideSummary }) {
-  const perp = w.kPerp != null;
+  const kIndex = (w as SideSummary & { kIndex?: number | null }).kIndex ?? null;
   const which = w.path ?? "spot";
+  const cards: { id: string; name: string; k: number | null; text: string }[] = [
+    { id: "spot", name: "Spot path", k: w.kSpot ?? null, text: `Spot you would buy or sell on exchanges and Solana to move the reference price.${which === "spot" ? ` Spark ${usd(w.spark)}.` : ""}` },
+    { id: "perp", name: "Perp-book path", k: w.kPerp ?? null, text: w.kPerp != null ? `Pushing the price through the perp order books we can read (${usd(w.perpOi ?? 0)} of open interest).${w.sparkPerp ? ` Spark ${usd(w.sparkPerp)}.` : ""}` : "No readable perp book for this market, so this path is not used." },
+    { id: "index", name: "Index path", k: kIndex, text: kIndex != null ? "Moving the price the perps are marked on: the index built from its constituent exchanges, weighted as published." : "The index built from the constituent exchanges. Not read for this market yet." },
+  ];
   return (
     <div className="paths">
-      <div className="path" data-on={which === "spot" ? "1" : undefined}>
-        <span className="lab">Spot path {which === "spot" && <em>sets the rating</em>}</span>
-        <b className="num">{w.kSpot != null ? `${kfmt(w.kSpot)}×` : "n/a"}</b>
-        <small>Spot you would buy or sell on exchanges and Solana to move the reference price.{which === "spot" ? ` Spark ${usd(w.spark)}.` : ""}</small>
-      </div>
-      <div className="path" data-on={which === "perp" ? "1" : undefined}>
-        <span className="lab">Perp-book path {which === "perp" && <em>sets the rating</em>}</span>
-        <b className="num">{perp ? `${kfmt(w.kPerp as number)}×` : "not read"}</b>
-        <small>{perp ? `Pushing the price through the perp order books we can read (${usd(w.perpOi ?? 0)} of open interest).${w.sparkPerp ? ` Spark ${usd(w.sparkPerp)}.` : ""}` : "No readable perp book for this market, so only the spot path is used."}</small>
-      </div>
+      {cards.map((c) => (
+        <div className="path" key={c.id} data-on={which === c.id ? "1" : undefined}>
+          <span className="lab">{c.name} {which === c.id && <em>sets the rating</em>}</span>
+          <b className="num">{c.k != null ? `${kfmt(c.k)}×` : "n/a"}</b>
+          <small>{c.text}</small>
+        </div>
+      ))}
     </div>
   );
 }

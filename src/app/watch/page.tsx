@@ -3,12 +3,24 @@ import { getBoard, getWatchStatus } from "@/lib/data";
 import { WatchAction } from "@/components/WatchAction";
 import { Chip, Faq, PageHead, Sec } from "@/components/bits";
 import { kfmt, usd, utc } from "@/lib/format";
+import { getStore } from "@/lib/store";
+
+type AlertRow = { id: string; coin: string; symbol: string; fromLabel: string; toLabel: string; to: string; k: number; spark: number; message: string; url: string; at: number; demo?: string };
+type DeliveryRow = { id: string; at: number; symbol: string; channel: string; ok: boolean; status: number | string; demo?: string };
 
 export const revalidate = 60;
 export const metadata = { title: "Fire Watch", description: "Watch a perp market for 30 days for 1 USDC, paid through a Solana Action." };
 
 export default async function Watch() {
-  const [board, status] = await Promise.all([getBoard(), getWatchStatus()]);
+  const [board, status, alerts, deliveries] = await Promise.all([
+    getBoard(), getWatchStatus(),
+    getStore().getJSON<{ total: number; items: AlertRow[] }>("watch/alerts.json").catch(() => null),
+    getStore().getJSON<{ counts: { total: number; ok: number; failed: number }; items: DeliveryRow[] }>("watch/deliveries.json").catch(() => null),
+  ]);
+  // the delivery channels count as live once the worker has written an alert or delivery log
+  const shipped = Boolean(alerts || deliveries);
+  const alertItems = alerts?.items ?? [];
+  const deliveryItems = deliveries?.items ?? [];
   const tg = Boolean(status?.telegram.enabled);
   const slats = board?.slats ?? [];
   const initial = board?.danger?.coin ?? slats[0]?.coin ?? "";
@@ -25,9 +37,8 @@ export default async function Watch() {
         <div className="chips" role="list" aria-label="Status">
           <span className="schip warn" role="listitem" title="The Action builds a devnet transaction paid in devnet USDC. No real money moves. Mainnet switches on after review."><i />Devnet · no real money</span>
           <span className="schip on" role="listitem" title="Reads finalized USDC payments to the treasury and records each watch."><i />Payment checker live</span>
-          <span className={tg ? "schip on" : "schip"} role="listitem" title={tg ? "Alerts are sent through the Telegram bot." : "A watch is recorded and its 30 days start now, but no message is sent until the bot token is set."}><i />{tg ? "Telegram alerts live" : "Telegram alerts off"}</span>
+          <span className={shipped ? "schip on" : "schip"} role="listitem" title="Alerts are written to a public log, a feed, and optionally posted to your Discord or Slack webhook."><i />{shipped ? "Alerts: feed, webhook, in-page" : "Alerts: feed, webhook, in-page, arriving"}</span>
         </div>
-        <p className="note" style={{ marginTop: 10, maxWidth: 680 }}>No real money moves on devnet. {tg ? "" : "Alerts need the Telegram bot, which is off until its token is set; watches are recorded meanwhile."}</p>
       </PageHead>
 
       <section className="body-sec">
@@ -35,15 +46,15 @@ export default async function Watch() {
           <div>
             <h2>What you get</h2>
             <ul className="prose" style={{ margin: "14px 0 34px" }}>
-              <li>A message when the market moves up a class (for example High to Very High), on either side.</li>
-              <li>A message when the spark falls below the dollar line you set, whatever the class.</li>
-              <li>The rating card in each message, with the spark sentence and a link to the market page.</li>
+              <li>An alert when the market moves up a class (for example High to Very High), on either side.</li>
+              <li>An alert when the spark falls below the dollar line you set, whatever the class.</li>
+              <li>The rating card in each alert, with the spark sentence and a link to the market page.</li>
             </ul>
             <h2>How it works</h2>
             <ol className="tl" style={{ margin: "18px 0 34px" }}>
-              <li><time>Step 1</time>Open the Tinderbox bot on Telegram and send /start. It replies with a link code of up to 12 letters and digits. {tg ? <span className="note">Use /line SYMBOL DOLLARS in the bot to set a spark line.</span> : <span className="note">The bot is off until its token is set. The code is optional for now; once the bot is live it links your payment to your chat, and you set a spark line there with /line SYMBOL DOLLARS.</span>}</li>
-              <li><time>Step 2</time>Choose the market on the card and sign. The transaction sends {usdc} USDC to the Tinderbox treasury with a memo that names the market and your code, so the payment and the alert are tied together without an account.</li>
-              <li><time>Step 3</time>The payment checker reads the treasury&apos;s USDC account, finalized transactions only, and records a watch once the transfer and the memo check out. A watch lasts 30 days from that block.</li>
+              <li><time>Step 1</time>Choose the market on the card and sign. The transaction sends {usdc} USDC to the Tinderbox treasury with a memo that names the market, so the payment and the watch are tied together without an account.</li>
+              <li><time>Step 2</time>The payment checker reads the treasury&apos;s USDC account, finalized transactions only, and records a watch once the transfer and the memo check out. A watch lasts 30 days from that block.</li>
+              <li><time>Step 3</time>Pick how alerts reach you: follow the public feed, or attach a Discord or Slack webhook to your watch. Every alert also appears in the record below.</li>
             </ol>
             <h2>What the transaction contains</h2>
             <div className="tbl-wrap" style={{ marginTop: 14 }}>
@@ -69,13 +80,70 @@ export default async function Watch() {
                 <dt>Active watches</dt><dd className="num">{status.activeSubscriptions}</dd>
                 <dt>Payments seen</dt><dd className="num">{status.paymentsSeen}</dd>
                 <dt>Payment checker</dt><dd>live</dd>
-                <dt>Telegram</dt><dd>{status.telegram.enabled ? "live" : "off until a token is set"}</dd>
+                <dt>Alerts fired</dt><dd className="num">{alerts?.total ?? 0}</dd>
+                <dt>Deliveries</dt><dd className="num">{deliveries ? `${deliveries.counts.ok} ok of ${deliveries.counts.total}` : "none yet"}</dd>
                 <dt>Checked</dt><dd className="num">{status.lastCheckedAt ? utc(status.lastCheckedAt) : "not yet"}</dd>
               </dl>
             )}
           </div>
         </div>
       </section>
+
+      <Sec id="delivery" eyebrow="Delivery" title="How an alert reaches you" alt sub={shipped ? "Three channels work today. None needs an account, and none holds your keys." : "Three channels are being switched on. None needs an account, and none holds your keys."}>
+        <div className="chan">
+          <div>
+            <h3>In-page <span className={shipped ? "schip on" : "schip"}><i />{shipped ? "live" : "next"}</span></h3>
+            <p>Every alert is written to a public log and listed below, newest first, with its market, class change and spark. Per market: <code>/api/v1/alerts?coin=fight-2</code>.</p>
+          </div>
+          <div>
+            <h3>Feed <span className={shipped ? "schip on" : "schip"}><i />{shipped ? "live" : "next"}</span></h3>
+            <p>Follow all markets or one in any reader. <a href="/api/v1/feed?format=rss">RSS</a> · <a href="/api/v1/feed">Atom</a> · one market: <code>/api/v1/feed/fight-2</code>.</p>
+          </div>
+          <div>
+            <h3>Webhook <span className={shipped ? "schip on" : "schip"}><i />{shipped ? "live" : "next"}</span></h3>
+            <p>Attach a Discord or Slack webhook to your watch. A test message is sent first and the URL is stored only if it accepts it. <a href="/api/v1/watch/webhook">How to attach one</a>.</p>
+          </div>
+          <div className="sec">
+            <h3>Telegram <span className="schip"><i />coming</span></h3>
+            <p>A bot for the same alerts, once its token is set. The three channels above do not wait for it.</p>
+          </div>
+        </div>
+      </Sec>
+
+      <Sec id="record" eyebrow="Alert record" title="Alerts that have fired" sub="This is the public log and the delivery log, read from the same files the worker writes. Demonstration records are labelled; a real alert never carries the label.">
+        {alertItems.length ? (
+          <div className="tbl-wrap">
+            <table className="tbl">
+              <thead><tr><th>When</th><th>Market</th><th>Class change</th><th className="r">Spark</th><th className="r">k</th><th>Record</th></tr></thead>
+              <tbody>
+                {alertItems.slice(0, 10).map((a) => (
+                  <tr className="alert-row" key={a.id}>
+                    <td>{utc(a.at)}</td>
+                    <td><Link href={`/m/${a.coin}`}><b>{a.symbol}</b></Link></td>
+                    <td>{a.fromLabel} → <b>{a.toLabel}</b></td>
+                    <td className="r num">{usd(a.spark)}</td>
+                    <td className="r num">{kfmt(a.k)}×</td>
+                    <td>{a.demo ? <span className="tag demo" title={a.demo}>demonstration</span> : <span className="tag">real</span>}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : <p className="status">No alert has fired yet. The first class rise on a watched market appears here, and in the feed, within a minute of the scan that finds it.</p>}
+        {deliveryItems.length > 0 && (
+          <div className="tbl-wrap" style={{ marginTop: 16 }}>
+            <table className="tbl">
+              <thead><tr><th>Delivered</th><th>Market</th><th>Channel</th><th>Result</th><th>Record</th></tr></thead>
+              <tbody>
+                {deliveryItems.slice(0, 8).map((d) => (
+                  <tr key={d.id}><td>{utc(d.at)}</td><td>{d.symbol}</td><td>{d.channel}</td><td>{d.ok ? `delivered (${d.status})` : `failed (${d.status})`}</td><td>{d.demo ? <span className="tag demo" title={d.demo}>demonstration</span> : <span className="tag">real</span>}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p className="note" style={{ marginTop: 8 }}>Delivery rows hold no URL, token or wallet. {deliveries ? `${deliveries.counts.ok} of ${deliveries.counts.total} attempts delivered.` : ""}</p>
+      </Sec>
 
       {hot.length > 0 && (
         <Sec id="watchlist" eyebrow="Today" title="Markets worth a watch" alt sub="The six markets with the most leveraged open interest at Very High or Extreme. A watch on these is the one most likely to ring.">

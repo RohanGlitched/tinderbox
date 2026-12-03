@@ -1,0 +1,167 @@
+"use client";
+import { useEffect, useMemo, useState } from "react";
+import { cascade, firebreak, fuelMap, invert, xMaxFor, type MarketInputs } from "@/lib/model/model";
+import { SCENARIOS, type Params, type ScenarioId } from "@/lib/model/params";
+import { kfmt, usd } from "@/lib/format";
+
+type Opt = { coin: string; symbol: string };
+type Mkt = { inputs: MarketInputs; params?: Record<ScenarioId, Params>; underlying: { price: number }; slat: { worst: { spark: number; moveQ: number; side: "up" | "down"; cls: string }; up: Record<ScenarioId, { spark: number; moveQ: number }>; down: Record<ScenarioId, { spark: number; moveQ: number }> } };
+/** GET /api/v1/position?wallet=ADDR: that wallet's open Jupiter Perps positions with liquidation price and, where Tinderbox rates the market, the spot to reach it. */
+type Pos = {
+  market: string; side: "long" | "short"; sizeUsd: number; leverage: number; markPrice: number | null; liquidationPrice: number; move: number | null; pastLiquidation: boolean; sentence: string;
+  tinderbox: { rated: true; coin: string; symbol: string; spotToReach: { usd: number | null; text: string }; sparkFirst: boolean; spark: number; classLabel: string; sentence: string } | { rated: false; reason: string };
+};
+
+const fmtPx = (v: number) => (v >= 100 ? v.toFixed(2) : v >= 1 ? v.toFixed(3) : v.toPrecision(3));
+
+/** Spot spend at which the cascade carries the price a given move, found by bisection on the model itself. */
+function spendFor(x: number, side: "up" | "down", m: Mkt, p: Params) {
+  const F = firebreak(m.inputs, side, p, "spot");
+  const f = fuelMap(m.inputs, side, p);
+  if (invert(F, 1e12, xMaxFor(side)) < x - 1e-9) return { alone: Infinity, cascade: Infinity };
+  const alone = F(x);
+  let lo = 1e2, hi = 1e10;
+  for (let i = 0; i < 50; i++) {
+    const mid = Math.sqrt(lo * hi);
+    if (cascade(F, f, mid, p, side).finalMove >= x) hi = mid; else lo = mid;
+  }
+  return { alone, cascade: hi };
+}
+
+function Rail({ marks }: { marks: { v: number; label: string; tone: string }[] }) {
+  const lo = Math.log10(1e3), hi = Math.log10(1e8);
+  const at = (v: number) => Math.min(100, Math.max(0, ((Math.log10(Math.max(v, 1)) - lo) / (hi - lo)) * 100));
+  return (
+    <div className="rail" role="img" aria-label={marks.map((m) => `${m.label} ${usd(m.v)}`).join(", ")}>
+      <div className="rail-l" />
+      {marks.map((m, i) => (
+        <div key={i} className={`rail-m ${m.tone}`} style={{ left: `${at(m.v)}%` }}><i /></div>
+      ))}
+      <div className="rail-t"><span>$1k</span><span>$10k</span><span>$100k</span><span>$1M</span><span>$10M</span><span>$100M</span></div>
+      <ul className="rail-k">
+        {marks.map((m, i) => <li key={i} className={m.tone}><i />{m.label} <b>{usd(m.v)}</b></li>)}
+      </ul>
+    </div>
+  );
+}
+
+export function PositionTool({ options, initial }: { options: Opt[]; initial: string }) {
+  const [coin, setCoin] = useState(initial);
+  const [side, setSide] = useState<"long" | "short">("long");
+  const [liqText, setLiqText] = useState("");
+  const [wallet, setWallet] = useState("");
+  const [wstate, setWstate] = useState<{ s: "idle" | "busy" | "none" | "error"; msg?: string; pos?: Pos[] }>({ s: "idle" });
+  const [m, setM] = useState<Mkt | null>(null);
+  const [err, setErr] = useState("");
+  useEffect(() => {
+    let live = true;
+    setM(null); setErr("");
+    fetch(`/api/v1/market/${coin}`).then((r) => (r.ok ? r.json() : Promise.reject(new Error("market"))))
+      .then((j) => { if (live) setM((j.market ?? j) as Mkt); })
+      .catch(() => { if (live) setErr("Could not load this market."); });
+    return () => { live = false; };
+  }, [coin]);
+  const mark = m?.underlying.price ?? 0;
+  const liq = Number(liqText.replace(/[^0-9.]/g, ""));
+  const res = useMemo(() => {
+    if (!m || !mark || !(liq > 0)) return null;
+    const mside = side === "long" ? "down" : "up";
+    const x = side === "long" ? 1 - liq / mark : liq / mark - 1;
+    if (!(x > 0)) return { already: true as const, x };
+    const p = (m.params ?? SCENARIOS).central;
+    const sp = spendFor(x, mside, m, p);
+    const spark = m.slat[mside].central.spark, moveQ = m.slat[mside].central.moveQ;
+    return { already: false as const, x, mside, ...sp, spark, moveQ };
+  }, [m, mark, liq, side]);
+
+  async function load() {
+    const w = wallet.trim();
+    if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(w)) { setWstate({ s: "error", msg: "That does not look like a Solana address." }); return; }
+    setWstate({ s: "busy" });
+    try {
+      const r = await fetch(`/api/v1/position?wallet=${w}`);
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) { setWstate({ s: "error", msg: (j.error as string) || "Could not read that wallet right now. Enter the liquidation price below instead." }); return; }
+      const pos: Pos[] = j.positions ?? [];
+      setWstate(pos.length ? { s: "idle", pos } : { s: "none", msg: (j.message as string) || "No open Jupiter Perps positions found for that wallet." });
+    } catch {
+      setWstate({ s: "error", msg: "Could not read that wallet right now. Enter the liquidation price below instead." });
+    }
+  }
+  function use(p: Pos) {
+    if (p.tinderbox.rated) setCoin(p.tinderbox.coin);
+    setSide(p.side); setLiqText(String(p.liquidationPrice));
+  }
+  const sym = options.find((o) => o.coin === coin)?.symbol ?? "";
+  return (
+    <div className="pos">
+      <div className="pos-in panel">
+        <div className="bar"><div className="bar-t"><span className="dot" /><b>YOUR POSITION</b><span className="muted">nothing is stored or sent</span></div></div>
+        <div className="pos-f">
+          <label className="pf-w"><span className="lab">Wallet (optional)</span>
+            <span className="pf-row">
+              <input className="input" inputMode="text" autoComplete="off" spellCheck={false} placeholder="Solana address" value={wallet} onChange={(e) => setWallet(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") load(); }} />
+              <button type="button" className="btn" onClick={load} disabled={wstate.s === "busy"}>{wstate.s === "busy" ? "Reading…" : "Load"}</button>
+            </span>
+          </label>
+          {wstate.msg && <p className="note" role="status">{wstate.msg}</p>}
+          {wstate.pos && (
+            <div className="pos-list">
+              {wstate.pos.map((p, i) => (
+                <button type="button" key={i} onClick={() => use(p)} disabled={!p.tinderbox.rated} title={p.tinderbox.rated ? "Run this position through the model" : p.tinderbox.reason}>
+                  <b>{p.market} {p.side} · {p.leverage.toFixed(1)}×</b>
+                  <span>{p.pastLiquidation ? "past liquidation" : `liquidates at ${fmtPx(p.liquidationPrice)}${p.move != null ? `, ${(p.move * 100).toFixed(1)}% away` : ""}`}{p.tinderbox.rated ? `. ${p.tinderbox.spotToReach.text} reaches it.` : `. Not rated here.`}</span>
+                </button>
+              ))}
+            </div>
+          )}
+          <div className="pf-grid">
+            <label><span className="lab">Market</span>
+              <select className="input" value={coin} onChange={(e) => setCoin(e.target.value)}>{options.map((o) => <option key={o.coin} value={o.coin}>{o.symbol}</option>)}</select>
+            </label>
+            <div><span className="lab" id="pos-side">Side</span>
+              <div className="seg" role="group" aria-labelledby="pos-side">
+                <button type="button" aria-pressed={side === "long"} onClick={() => setSide("long")}>Long</button>
+                <button type="button" aria-pressed={side === "short"} onClick={() => setSide("short")}>Short</button>
+              </div>
+            </div>
+            <label><span className="lab">Your liquidation price</span>
+              <input className="input" inputMode="decimal" autoComplete="off" placeholder={mark ? `e.g. ${fmtPx(side === "long" ? mark * 0.9 : mark * 1.1)}` : "price"} value={liqText} onChange={(e) => setLiqText(e.target.value)} />
+            </label>
+          </div>
+          <p className="note">{mark ? `${sym} trades at ${fmtPx(mark)} in the latest rating.` : err || "Loading the market…"} Your venue shows the liquidation price on the position.</p>
+        </div>
+      </div>
+
+      <div className="pos-out panel" aria-live="polite">
+        {!res ? (
+          <div className="pos-empty">
+            <b>How much spot reaches your liquidation?</b>
+            <p>Enter the price at which your position would be liquidated. Tinderbox answers in dollars of spot buying or selling, using the same model as the board: the depth of the exchanges and Solana, and the cascade that forced liquidations add on top.</p>
+          </div>
+        ) : res.already ? (
+          <div className="pos-empty"><b>That price is already past the current price.</b><p>A {side} liquidates {side === "long" ? "below" : "above"} the market, so check the number on your position.</p></div>
+        ) : !isFinite(res.cascade) ? (
+          <div className="pos-empty"><b>Out of reach of this model.</b><p>A move of {(res.x * 100).toFixed(0)}% is beyond what the books and the cascade can deliver; the model stops there.</p></div>
+        ) : (
+          <>
+            <p className="pos-big"><span className="lab">Spot that reaches your liquidation</span><b>{usd(res.cascade)}</b><span className="pos-sub">of {res.mside === "down" ? "selling" : "buying"} {sym}, which moves the price {res.mside === "down" ? "−" : "+"}{(res.x * 100).toFixed(1)}% with the cascade</span></p>
+            <Rail marks={[
+              { v: res.spark, label: "Spark", tone: "t-spark" },
+              { v: res.cascade, label: "Your liquidation", tone: "t-you" },
+              ...(isFinite(res.alone) && res.alone > res.cascade * 1.05 ? [{ v: res.alone, label: "No cascade", tone: "t-alone" }] : []),
+            ]} />
+            <ul className="pos-pts">
+              <li>Spot alone, with no one else liquidated, would need <b>{usd(res.alone)}</b>. Forced liquidations on the way cut that to <b>{usd(res.cascade)}</b>.</li>
+              <li>{res.cascade <= res.spark * 1.05
+                ? <>Your liquidation sits <b>inside the cascade zone</b>: the spark is {usd(res.spark)}, so spot that starts the chain also reaches you.</>
+                : <>The spark is <b>{usd(res.spark)}</b> and moves the price {(res.moveQ * 100).toFixed(1)}%. Your liquidation needs {kfmt(res.cascade / res.spark)}× that, so a chain has to run further before it reaches you.</>}
+              </li>
+              <li>Spark and depth come from the latest rating of {sym}; the model is the same as the <a href={`/spark/${coin}`}>calculator</a>. This is a model of fragility, not a forecast, and not advice.</li>
+            </ul>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}

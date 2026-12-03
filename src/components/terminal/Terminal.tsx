@@ -6,6 +6,7 @@ import { kfmt, label, usd } from "@/lib/format";
 import type { TermRow } from "@/app/_lib/terminal";
 import { CannotChip, Chip, Pips, TokenImg, warnCount } from "@/components/bits";
 import { Inspector } from "./Inspector";
+import { DangerCard } from "./DangerCard";
 import { squarify, weights } from "./squarify";
 
 type Props = {
@@ -20,7 +21,7 @@ type Filter = ClassId | "cannot";
 const rowClass = (r: TermRow) => (r.cannot ? "none" : r.cls);
 const inFilter = (r: TermRow, f: Filter | null) => !f || (f === "cannot" ? r.cannot : !r.cannot && r.cls === f);
 const th = (c: ClassId) => (c === "low" ? "k < 0.5" : `k ≥ ${CLASSES.find((x) => x.id === c)!.min}`);
-type SortKey = "symbol" | "cls" | "spark" | "q" | "k" | "levOi" | "oi" | "moveQ" | "solanaShare" | "oiCap";
+type SortKey = "symbol" | "cls" | "spark" | "q" | "k" | "levOi" | "oi" | "moveQ" | "solanaShare" | "solPerpOi" | "oiCap";
 const COLS: { key: SortKey; label: string; r?: boolean; title?: string }[] = [
   { key: "symbol", label: "Market" },
   { key: "cls", label: "Rating" },
@@ -30,7 +31,8 @@ const COLS: { key: SortKey; label: string; r?: boolean; title?: string }[] = [
   { key: "levOi", label: "Fuel", r: true, title: "Leveraged open interest on the worse side" },
   { key: "oi", label: "Open interest", r: true },
   { key: "moveQ", label: "Move", r: true, title: "Price move that reaches the liquidations" },
-  { key: "solanaShare", label: "Solana", r: true, title: "Share of the spark paid by Solana pools" },
+  { key: "solanaShare", label: "Solana share", r: true, title: "Share of the spark paid by Solana pools (Jupiter quotes). The rest is exchange spot." },
+  { key: "solPerpOi", label: "Solana perp OI", r: true, title: "Open interest on Solana perp venues: Pacifica, Phoenix, Backpack" },
   { key: "oiCap", label: "OI cap", r: true, title: "Suggested open-interest cap" },
 ];
 const pc = (v: number) => (v * 100).toFixed(3);
@@ -79,10 +81,11 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
   // On phones the smallest markets leave the map and become a row of 44px chips, so every tile shows its class
   const mobile = dim.w <= 520;
   const { main, rest } = useMemo(() => {
-    if (!mobile) return { main: rows, rest: [] as TermRow[] };
-    const byOi = [...rows].sort((a, b) => b.oi - a.oi);
-    return { main: byOi.slice(0, 12), rest: byOi.slice(12) };
-  }, [rows, mobile]);
+    const rk = (x: TermRow) => (x.cannot ? -1 : clsRank[x.cls]);
+    const ranked = [...rows].sort((a, b) => rk(b) - rk(a) || b.oi - a.oi);
+    if (!mobile) return { main: full ? rows : ranked, rest: [] as TermRow[] };
+    return { main: ranked.slice(0, 12), rest: ranked.slice(12) };
+  }, [rows, mobile, full]);
   const placed = useMemo(() => squarify(weights(main), 0, 0, dim.w, dim.h), [main, dim]);
   const order = useMemo(() => [...rows].sort((a, b) => b.k - a.k).map((r, i) => [r.coin, i] as const), [rows]);
   const delay = useMemo(() => Object.fromEntries(order), [order]);
@@ -152,7 +155,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
           <span className="sw" />
           <span>{label(c)}</span>
           <span className="fc">{counts[c]}</span>
-          {!full && <span className="th">{th(c)}</span>}
+          
         </button>
       ))}
       {nCannot > 0 && (
@@ -207,9 +210,9 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
                 <span className="meta">
                   <span className="rt"><Pips c={x.cls} />{label(x.cls)}</span>
                   {big ? (
-                    <span className="kk"><b>{usd(x.spark)}</b> sets off <b>{usd(x.q)}</b><br />{kv}× ignition</span>
+                    <span className="kk"><b>{usd(x.spark)}</b> sets off <b>{usd(x.q)}</b><br />{kv}×</span>
                   ) : (
-                    <span className="kk">{kv}× ignition</span>
+                    <span className="kk">{kv}×</span>
                   )}
                 </span>
               ) : sm ? (
@@ -260,7 +263,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
               {x.cannot ? (
                 <>
                   <td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td>
-                  <td className="num r">{usd(x.oi)}</td><td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td>
+                  <td className="num r">{usd(x.oi)}</td><td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td>
                 </>
               ) : (
                 <>
@@ -270,7 +273,8 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
                   <td className="num r">{usd(x.levOi)}</td>
                   <td className="num r">{usd(x.oi)}</td>
                   <td className="num r">{x.side === "up" ? "+" : "−"}{(x.moveQ * 100).toFixed(1)}%</td>
-                  <td className="num r">{(x.solanaShare * 100).toFixed(0)}%</td>
+                  <td className="num r"><b>{(x.solanaShare * 100).toFixed(0)}%</b></td>
+                  <td className="num r">{x.solPerpOi > 0 ? usd(x.solPerpOi) : "—"}</td>
                   <td className="num r">{x.oiCap != null ? usd(x.oiCap) : "—"}</td>
                 </>
               )}
@@ -279,6 +283,14 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
         </tbody>
       </table>
     </div>
+  );
+
+  const legend = (
+    <p className="legend">
+      <span><b>Size</b> is open interest (square-root scale).</span>
+      <span><b>!</b> means the sanity checks raised a warning; open the market to read it.</span>
+      <span><b>×</b> is dollars of liquidations set off per $1 of spot (ignition k).</span>
+    </p>
   );
 
   const keys = (
@@ -313,8 +325,9 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
               <button type="button" aria-pressed={view === "table"} onClick={() => setView("table")}>Table</button>
             </div>
           </div>
-          <div className="tools">{filters}{view === "map" && <span className="chip-k" title="Area is proportional to the square root of open interest, so one giant market does not hide the rest">area ∝ √OI</span>}</div>
+          <div className="tools">{filters}</div>
           {view === "map" ? <><div style={{ margin: 10 }}>{map}</div>{otherRow}</> : table}
+          {legend}
           {keys}
         </div>
         {inspector}
@@ -329,13 +342,8 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
       <div className="hero-l">
         <p className="eyebrow"><span className="live" aria-hidden="true" />Fire-danger ratings · Solana perps</p>
         <h1 id="h1" className="hero-h">How little spot does it take to liquidate a market?</h1>
-        <p className="lede">Every perp on a Solana token has leveraged money that gets force-closed if the price moves far enough. Tinderbox finds the smallest amount of spot buying or selling that would start that chain reaction, and rates how fragile each market is. Tap a tile to see it.</p>
-        {worst && (
-          <button type="button" className="worst" data-c={wc} onClick={() => choose(worst.coin, true)}>
-            <span className="w-k"><i />Most combustible now</span>
-            <b>{worst.symbol}</b> on {worst.venues.slice(0, 3).join(", ")}: <span className="n">{usd(worst.spark)}</span> of {worst.side === "up" ? "spot buying would trigger" : "spot selling would trigger"} <span className="n">{usd(worst.q)}</span> of {worst.side === "up" ? "short" : "long"} liquidations.
-          </button>
-        )}
+        <p className="lede">A perp is a leveraged bet. When the price moves far enough, the exchange force-closes it, and that forced trading pushes the price further. Tinderbox finds how little spot buying or selling starts that chain, and rates every Solana-token perp on it.</p>
+        {worst && !worst.cannot && <DangerCard row={worst} onOpen={() => choose(worst.coin, true)} />}
         {filters}
         <div className="cta">
           <Link className="btn primary" href="/board">Open the full board</Link>
@@ -346,10 +354,10 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
       <div className="panel board-wrap" id="board">
         <div className="bar">
           <div className="bar-t"><span className="dot" /><b>BOARD</b><span className="muted">{nRated} rated{boardNote} · {usd(totalOi)} open interest</span></div>
-          <span className="chip-k" title="Area is proportional to the square root of open interest, so one giant market does not hide the rest">area ∝ √OI</span>
         </div>
         {map}
         {otherRow}
+        {legend}
         {keys}
       </div>
       {inspector}

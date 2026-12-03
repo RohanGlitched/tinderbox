@@ -271,7 +271,7 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, params, cls
           {shown > 0 && (
             <div>
               <p style={{ fontSize: 14, margin: 0 }}>
-                {model.casc.steps.length} rings burn. Final move {model.casc.capped ? "beyond the chart" : move(model.casc.finalMove, side)}, {usd(model.casc.burn)} liquidated in total.
+                {model.casc.steps.length} rings burn. Final move {model.casc.capped ? "beyond the chart (the model stops a runaway at +300%, an assumption, not an observation)" : move(model.casc.finalMove, side)}, {usd(model.casc.burn)} liquidated in total.
               </p>
               {!compact && (
                 <ol className="sc-steps">

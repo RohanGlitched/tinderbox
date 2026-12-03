@@ -14,6 +14,8 @@ import { CaseChart } from "@/components/CaseChart";
 import { VerifyRoot } from "@/components/VerifyRoot";
 import { BlinkPreview } from "@/components/BlinkPreview";
 import { HomeFaq } from "@/components/Faqs";
+import { Tour } from "@/components/Tour";
+import { MFold } from "@/components/MFold";
 import { CopyButton } from "@/components/CopyButton";
 
 export const revalidate = 60;
@@ -47,13 +49,33 @@ export default async function Home() {
       <Terminal rows={rows} dangerCoin={danger?.coin ?? null} variant="hero" meta={{ at: board.at, calls: `${board.callsToday.coingecko ?? 0} Coingecko · ${board.callsToday.jupiter ?? 0} Jupiter · ${board.callsToday.hyperliquid ?? 0} Hyperliquid calls today` }} />
       <section className="start" aria-labelledby="start-h">
         <div className="start-in">
-          <h2 id="start-h" className="start-t">Start here: three steps, about a minute</h2>
-          <ol className="start-steps">
-            <li><span className="n">1</span><div><b>Pick a market</b><p>Tap any tile on the map. A bigger tile means more money riding on it; the colour says how easily it could tip over.</p><Link href="/board">Open the board</Link></div></li>
-            <li><span className="n">2</span><div><b>Read what starts the fire</b><p>The panel gives one sentence: how many dollars of buying would force a pile of leveraged traders out, and how many dollars that sets off.</p><Link href="/spark">Try your own trade size</Link></div></li>
-            <li><span className="n">3</span><div><b>Check the record</b><p>Every rating is sealed on Solana each day, and we publish the misses as plainly as the hits.</p><Link href="/record">See the record</Link></div></li>
-          </ol>
-          <p className="start-terms">The three parts have names. <b>Fuel</b> is the leveraged money that could be force-closed. <b>Firebreak</b> is how much spot trading it takes to move the price. <b>Spark</b> is the spot buying that starts the chain. <Link href="/docs#glossary">Glossary</Link></p>
+          <h2 id="start-h" className="start-t">This already happened</h2>
+          <p className="start-lede">These squeezes were real. For each, the model is run on the day before and asked how much spot it would have taken.</p>
+          <div className="cstrip">
+            {caseData.map(({ c, s }) => {
+              const rl = s?.realised;
+              const sp = s?.sparks ?? [];
+              const lo = sp.length ? Math.min(...sp.map((x) => x.total)) : null, hi = sp.length ? Math.max(...sp.map((x) => x.total)) : null;
+              return (
+                <Link className="ccard" key={c.slug} href={`/cases/${c.slug}`}>
+                  <span className="cc-d">{c.token} · {new Date(c.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
+                  <b>{c.headline}</b>
+                  <span className="cc-s">
+                    {rl ? <span>Spot peaked <b>+{((rl.spotMax / rl.spotBefore - 1) * 100).toFixed(rl.spotMax / rl.spotBefore > 2 ? 0 : 1)}%</b></span> : <span>No Solana spot involved</span>}
+                    {lo != null && hi != null && <span>Model needed <b>{usd(lo)}–{usd(hi)}</b></span>}
+                    <span>Loss <b>{c.loss.split(";")[0].split("(")[0].trim()}</b></span>
+                  </span>
+                  <span className="cc-go">Replay it →</span>
+                </Link>
+              );
+            })}
+          </div>
+          <h2 className="start-t" style={{ marginTop: 30 }}>See it in three minutes</h2>
+          <p className="start-lede">Five pages, one market: the board, {dangerRow.symbol}, the calculator, the record, Fire Watch.</p>
+          <Tour cfg={{ coin: dangerRow.coin, symbol: dangerRow.symbol }} />
+          <MFold label="What fuel, firebreak and spark mean">
+            <p className="start-terms">The three parts have names. <b>Fuel</b> is the leveraged money that could be force-closed. <b>Firebreak</b> is how much spot trading it takes to move the price. <b>Spark</b> is the spot buying that starts the chain. <Link href="/docs#glossary">Glossary</Link></p>
+          </MFold>
         </div>
       </section>
       <Ticker rows={sl} counts={board.counts} calls={board.callsToday} cannot={cannot.length} />
@@ -61,6 +83,7 @@ export default async function Home() {
 
       {/* ---------------- how a rating is made ---------------- */}
       <Sec id="method" eyebrow="01 · How a rating is made" title="Fuel against firebreak, in dollars" sub="Four steps, all from public data. Pick any market and the numbers below recompute from its real inputs." alt>
+        <MFold label="Show the four steps and the lab">
         <div className="split">
           <ol className="how">
             <li><span className="n">01</span><div><h3>Measure the fuel</h3><p>Open interest per coin from Coingecko&apos;s derivatives data, venue by venue. Part of it is hedged and will not liquidate; the rest is leveraged enough to be force-closed if the price moves.</p></div></li>
@@ -70,6 +93,7 @@ export default async function Home() {
           </ol>
           <MethodLab rows={sl} dangerCoin={danger?.coin ?? null} />
         </div>
+        </MFold>
       </Sec>
 
       {/* ---------------- proof ---------------- */}
@@ -88,6 +112,7 @@ export default async function Home() {
           <span className="go">Read the audit →</span>
         </Link>
 
+        <MFold label="Show the replayed squeezes and the latest seal">
         <div className="record-grid">
           <div className="panel">
             <div className="bar"><div className="bar-t"><span className="dot" /><b>REPLAYED SQUEEZES</b><span className="muted">hourly spot price from Coingecko</span></div><Link className="chip-k" href="/cases" style={{ minHeight: 44, display: "inline-flex", alignItems: "center" }}>All case files</Link></div>
@@ -156,12 +181,13 @@ export default async function Home() {
             </div>
           </div>
         </div>
+        </MFold>
         <p style={{ marginTop: 20 }}><Link className="btn" href="/record">Open the full record</Link></p>
       </Sec>
 
       {/* ---------------- who it is for ---------------- */}
       <Sec id="who" eyebrow="03 · Who it is for" title="Three people who need the same number" sub="The dollars it takes to start a cascade is the number a risk committee, a depositor and a trader are each missing." alt>
-        <div className="grid3">
+        <MFold label="Show the three"><div className="grid3">
           <div className="card">
             <span className="lab">Perp-venue risk lead</span>
             <h3>Set the open-interest cap before you list</h3>
@@ -183,7 +209,7 @@ export default async function Home() {
             {cheapest && <p className="note">Cheapest spark on the board: <Link href={`/m/${cheapest.coin}`}>{cheapest.symbol}</Link> at <b className="num" style={{ color: "var(--tx)" }}>{usd(cheapest.spark)}</b> for {usd(cheapest.q)} of {cheapest.side === "up" ? "short" : "long"} liquidations.</p>}
             <Link className="btn" href="/spark">Open the calculator</Link>
           </div>
-        </div>
+        </div></MFold>
       </Sec>
 
       {/* ---------------- fire watch ---------------- */}
@@ -204,6 +230,7 @@ export default async function Home() {
 
       {/* ---------------- api ---------------- */}
       <Sec id="api" eyebrow="05 · API and docs" title="Every number on the board, as JSON" sub="No key, open CORS. The same pure model runs in the scanner, the API and your browser, so you can recompute any rating." alt>
+        <MFold label="Show the endpoints and a sample">
         <div className="split even">
           <div style={{ display: "grid", gap: 14 }}>
             {[
@@ -223,11 +250,12 @@ export default async function Home() {
             <pre className="code">{JSON.stringify(sample, null, 2)}</pre>
           </div>
         </div>
+        </MFold>
       </Sec>
 
       {/* ---------------- faq ---------------- */}
       <Sec id="faq" eyebrow="06 · Questions" title="What people ask first" alt>
-        <HomeFaq />
+        <MFold label="Show the questions"><HomeFaq /></MFold>
         <p className="price-line"><b>What it costs.</b> The board, the calculator and the record are free, and the API needs no key (cached at the edge, please be kind). Watching a market is 1 USDC for 30 days, on devnet for now. <Link href="/pricing">Full pricing</Link></p>
         <div className="cta-band" style={{ marginTop: 48 }}>
           <div>
