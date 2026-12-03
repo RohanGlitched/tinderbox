@@ -34,7 +34,7 @@ export function Paths({ w }: { w: SideSummary }) {
   const cards: { id: string; name: string; k: number | null; text: string }[] = [
     { id: "spot", name: "Spot path", k: w.kSpot ?? null, text: `Spot you would buy or sell on exchanges and Solana to move the reference price.${which === "spot" ? ` Spark ${usd(w.spark)}.` : ""}` },
     { id: "perp", name: "Perp-book path", k: w.kPerp ?? null, text: w.kPerp != null ? `Pushing the price through the perp order books we can read (${usd(w.perpOi ?? 0)} of open interest).${w.sparkPerp ? ` Spark ${usd(w.sparkPerp)}.` : ""}` : "No readable perp book for this market, so this path is not used." },
-    { id: "index", name: "Index path", k: kIndex, text: kIndex != null ? "Moving the price the perps are marked on: the index built from its constituent exchanges, weighted as published." : "The index built from the constituent exchanges. Not read for this market yet." },
+    { id: "index", name: "Index path", k: kIndex, text: kIndex != null ? `Moving the price the perps are marked on: the ${(w as SideSummary & { indexVenue?: string | null }).indexVenue ?? "exchange"} index built from its constituent exchanges (${(w as SideSummary & { indexLeg?: string | null }).indexLeg ?? "all legs"}).${(w as SideSummary & { sparkIndex?: number | null }).sparkIndex ? ` Spark ${usd((w as SideSummary & { sparkIndex?: number | null }).sparkIndex as number)}.` : ""}` : "The index built from the constituent exchanges. Not read for this market yet." },
   ];
   return (
     <div className="paths">

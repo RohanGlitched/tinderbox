@@ -17,7 +17,7 @@ import { HistoryChart } from "@/components/HistoryChart";
 import { age, kfmt, label, move, pct, short, usd, utc } from "@/lib/format";
 import { CASES } from "@/lib/cases";
 import { SCENARIOS } from "@/lib/model/params";
-import { curveFor, mcapOf } from "@/app/_lib/terminal";
+import { curveFor } from "@/app/_lib/terminal";
 import { getRatingHistory } from "@/app/_lib/history";
 import type { SideSummary } from "@/lib/types";
 
@@ -49,7 +49,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
   const totalVenueOi = m.venues.reduce((a, v) => a + v.oi, 0) || 1;
   const kv = kfmt(w.k);
   const aggOi = s.aggregateOi ?? totalVenueOi;
-  const mcap = mcapOf(m);
+  const fl = m.float ?? s.float ?? null;
   const untraced = Math.max(0, aggOi - totalVenueOi);
 
   return (
@@ -66,7 +66,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
           </div>
           {s.cannotRate && (
             <div style={{ marginTop: 16, maxWidth: 820 }}>
-              <p className="bigsent" style={{ marginBottom: 12 }}>We cannot rate {m.symbol}: its inputs fail our sanity checks.</p>
+              <p className="bigsent" style={{ marginBottom: 12 }}>{(s.flags ?? []).some((f) => f.code === "coverage_below_floor") ? <>We cannot rate {m.symbol}: we read only {pct(s.coverage?.tracedShare ?? 0, 0)} of its open interest, and the floor is {pct(s.coverage?.floor ?? 0.25, 0)}.</> : <>We cannot rate {m.symbol}: its inputs fail our sanity checks.</>}</p>
               <FlagList flags={(s.flags ?? []).filter((f) => f.severity === "block")} />
               <p className="note" style={{ marginTop: 10 }}>The market stays on the board but is left out of the counts and the daily seal, and is never scored. The figures below are shown for transparency, not as a rating. <Link href="/docs#cannot-rate">What this means</Link> · <Link href="/docs/audit">Numbers audit</Link></p>
             </div>
@@ -208,7 +208,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
 
       <Fold id="fuel" title="Open-interest detail and fuel map" hint="Show detail" alt>
           <dl className="kv">
-            {mcap != null && <><dt>OI ÷ market cap</dt><dd className="num">{(aggOi / mcap).toFixed(2)}× aggregate, {((s.tracedOi ?? aggOi) / mcap).toFixed(2)}× traced <span className="muted">(market cap {usd(mcap)})</span></dd></>}
+            {fl?.oiToMcap != null && <><dt>OI ÷ market cap</dt><dd className="num">{fl.oiToMcap.toFixed(2)}× traced{fl.oiToMcapAggregate != null ? `, ${fl.oiToMcapAggregate.toFixed(2)}× aggregate` : ""} <span className="muted">(market cap {usd(fl.marketCap)}{fl.oiToVolume != null ? `; OI is ${fl.oiToVolume.toFixed(2)}× 24 h volume` : ""})</span></dd></>}
             <dt>Aggregate OI</dt><dd className="num">{usd(m.underlying.oi)} {m.underlying.parts.length > 1 && <span className="muted">({m.underlying.parts.map((p) => `${p.id} ${usd(p.oi)}`).join(" plus ")})</span>}</dd>
             <dt>OI change</dt><dd className="num">{pct((m.underlying.oiCh1h ?? NaN) / 100, 2, true)} in 1 h, {pct((m.underlying.oiCh24h ?? NaN) / 100, 1, true)} in 24 h</dd>
             <dt>Funding (aggregate)</dt><dd className="num">{m.underlying.funding != null ? `${m.underlying.funding.toFixed(4)}%` : "—"}</dd>
@@ -333,34 +333,30 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
             </div>
             <dl className="kv">
               <dt>Now</dt><dd className="num">{usd(m.oiCap.current)} traced open interest, k = {kv}</dd>
-              <dt>Cap</dt><dd className="num"><b style={{ fontSize: 22 }}>{m.oiCap.cap != null && m.oiCap.cap >= m.oiCap.current ? "No cap needed" : usd(m.oiCap.cap)}</b> <span className="muted">= traced OI × {m.oiCap.targetK} ÷ k</span> {m.oiCap.cap != null && m.oiCap.cap < m.oiCap.current ? `(${pct(1 - m.oiCap.cap / m.oiCap.current, m.oiCap.cap / m.oiCap.current < 0.02 ? 1 : 0)} below today)` : "(above today)"}</dd>
-              <dt>Range</dt><dd className="num">{usd(m.oiCap.capCautious)} Cautious, {usd(m.oiCap.cap)} Central, {usd(m.oiCap.capHot)} Hot</dd>
+              <dt>Cap</dt><dd className="num"><b style={{ fontSize: 22 }}>{m.oiCap.noCapNeeded || m.oiCap.cap == null ? "No cap needed" : usd(m.oiCap.cap)}</b> <span className="muted">{m.oiCap.noCapNeeded || m.oiCap.cap == null ? `already at or under k ${m.oiCap.targetK}` : `= traced OI × ${m.oiCap.targetK} ÷ k`}</span> {!m.oiCap.noCapNeeded && m.oiCap.cap != null && m.oiCap.cap < m.oiCap.current ? `(${pct(1 - m.oiCap.cap / m.oiCap.current, m.oiCap.cap / m.oiCap.current < 0.02 ? 1 : 0)} below today)` : ""}</dd>
+              <dt>Range</dt><dd className="num">{m.oiCap.band && m.oiCap.band.low != null && m.oiCap.band.high != null ? <>{usd(m.oiCap.band.low)} to {usd(m.oiCap.band.high)} across the {m.oiCap.band.rows} scenario rows</> : <>{usd(m.oiCap.capCautious)} Cautious, {usd(m.oiCap.cap)} Central, {usd(m.oiCap.capHot)} Hot</>}</dd>
               <dt>Basis</dt><dd>Traced open interest ({usd(m.oiCap.tracedOi)}), not the {usd(m.oiCap.aggregateOi)} aggregate. It says nothing about funding, fee tiers or an insurance fund.</dd>
               <dt>Why it scales</dt><dd>The spark depends on the firebreak and on where positions were opened, not on how many there are. Double the open interest and k doubles.</dd>
             </dl>
           </div>
           <MFold label="Show the cap band by venue">
-          {m.oiCap.cap != null && m.venues.length > 0 && (
+          {(m.oiCap.perVenue?.length ?? 0) > 0 && (
             <div style={{ marginTop: 22 }}>
-              <h3 style={{ margin: "0 0 8px", font: "600 20px var(--cond)" }}>Cap band by venue</h3>
+              <h3 style={{ margin: "0 0 8px", font: "600 20px var(--cond)" }}>Cap by venue</h3>
               <div className="tbl-wrap">
                 <table className="tbl">
-                  <thead><tr><th>Venue</th><th className="r">Open interest</th><th className="r">Cautious</th><th className="r">Central</th><th className="r">Hot</th></tr></thead>
+                  <thead><tr><th>Venue</th><th className="r">Open interest</th><th className="r">Share</th><th className="r">Share of cap</th></tr></thead>
                   <tbody>
-                    {[...m.venues].sort((a, b) => b.oi - a.oi).map((v) => {
-                      const sh = v.oi / (m.oiCap.tracedOi || totalVenueOi || 1);
-                      const need = m.oiCap.cap! < m.oiCap.current;
-                      return (
-                        <tr key={v.id}>
-                          <td>{v.name}</td><td className="r num">{usd(v.oi)}</td>
-                          {need ? (<><td className="r num">{usd((m.oiCap.capCautious ?? 0) * sh)}</td><td className="r num"><b>{usd(m.oiCap.cap! * sh)}</b></td><td className="r num">{usd((m.oiCap.capHot ?? 0) * sh)}</td></>) : <td className="r muted" colSpan={3}>No cap needed: today&apos;s open interest is already under the Central cap</td>}
-                        </tr>
-                      );
-                    })}
+                    {m.oiCap.perVenue!.map((v) => (
+                      <tr key={v.id}>
+                        <td>{v.name}</td><td className="r num">{usd(v.oi)}</td><td className="r num">{pct(v.share, 0)}</td>
+                        {m.oiCap.noCapNeeded || v.cap == null ? <td className="r muted">No cap needed</td> : <td className="r num"><b>{usd(v.cap)}</b></td>}
+                      </tr>
+                    ))}
                   </tbody>
                 </table>
               </div>
-              <p className="note" style={{ marginTop: 8 }}>The traced cap is split across venues by their share of traced open interest. It is an illustration for a listing discussion, not a limit any venue has adopted.</p>
+              <p className="note" style={{ marginTop: 8 }}>{m.oiCap.noCapNeeded ? "This market already rates at or under the target, so no venue needs a cap." : "The cap is split by each venue's share of traced open interest. These are shares for a listing discussion, not tier limits, and nothing here prices funding, fees, an insurance fund or auto-deleveraging."}</p>
             </div>
           )}
           </MFold>

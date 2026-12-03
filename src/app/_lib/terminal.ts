@@ -45,15 +45,6 @@ export type TermRow = {
   /** [spot spent in USD, liquidations triggered in USD], log-spaced */
   curve: [number, number][];
 };
-/** Circulating market cap, wherever the stored market file carries it (model v1.4 adds it); null until then. */
-export function mcapOf(m: object): number | null {
-  const o = m as Record<string, unknown>;
-  const u = (o.underlying ?? {}) as Record<string, unknown>;
-  const i = (o.inputs ?? {}) as Record<string, unknown>;
-  for (const v of [o.mcap, o.marketCap, u.mcap, u.marketCap, i.mcap, i.marketCap]) if (typeof v === "number" && v > 0) return v;
-  return null;
-}
-
 export type SlimRow = Omit<TermRow, "curve">;
 
 export function curveFor(inputs: Parameters<typeof fuelMap>[0], side: Side, p: (typeof SCENARIOS)["central"], spark: number): [number, number][] {
@@ -86,7 +77,7 @@ export const getTerminal = cache(async () => {
       solanaShare: w.solanaShare, levOi: w.levOi, firebreak2: w.firebreak2, range: s.range,
       venues: s.venues, oiCap: m.oiCap.cap, stale: s.stale, cannot: Boolean(s.cannotRate), flags: s.flags ?? [],
       kSpot: w.kSpot ?? null, kPerp: w.kPerp ?? null, kIndex: (w as { kIndex?: number | null }).kIndex ?? null, path: w.path ?? null,
-      cascadeCapped: Boolean(w.spread?.capped), solPerpOi: s.solanaPerp?.oi ?? 0, oiMcap: mcapOf(m) ? s.oi / (mcapOf(m) as number) : null,
+      cascadeCapped: Boolean(w.spread?.capped), solPerpOi: s.solanaPerp?.oi ?? 0, oiMcap: s.float?.oiToMcap ?? m.float?.oiToMcap ?? null,
       curve: curveFor(m.inputs, w.side, p, w.spark),
     });
   }

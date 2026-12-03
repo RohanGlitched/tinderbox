@@ -1016,3 +1016,17 @@ tr.vmark td { background: var(--panel2); font: 500 11px var(--mono); letter-spac
 .rail-k b { font: 600 13px var(--mono); color: var(--tx); }
 .rail-k i { width: 10px; height: 10px; border-radius: 50%; background: var(--tx); }
 .rail-k .t-you i { background: var(--x, #8f2a6b); } .rail-k .t-spark i { background: var(--warn, #dd8a35); } .rail-k .t-alone i { background: var(--tx3); }
+
+/* webhook setup */
+.whs{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--panel);max-width:880px}
+.whs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.whs label{display:grid;gap:6px;font:500 13px var(--sans,inherit);color:var(--tx2)}
+.whs input,.whs select{min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--tx);font:14px var(--mono,monospace);min-width:0;width:100%}
+.whs-msg{margin:8px 0;padding:12px;border:1px solid var(--line);border-radius:8px;overflow-x:auto;font:12.5px/1.5 var(--mono,monospace);white-space:pre-wrap;word-break:break-all}
+.whs-sig{margin-top:8px}
+@media (max-width:760px){.whs .btn{min-height:44px}}
+.lnk{background:none;border:0;padding:0;color:var(--tx);text-decoration:underline;cursor:pointer;font:inherit}
+.pos-sample,.pos-sel{margin:0 0 14px;display:grid;gap:8px;color:var(--tx2);font-size:14.5px}
+.pos-sel p{margin:0;color:var(--tx);max-width:70ch}
+.pos-list button[aria-pressed="true"]{border-color:var(--tx2)}
+@media (max-width:760px){.lnk{min-height:44px;display:inline-flex;align-items:center}}

@@ -2,13 +2,15 @@ import Link from "next/link";
 import { CASES } from "@/lib/cases";
 import { usd } from "@/lib/format";
 import { getCaseStored } from "@/app/_lib/cases";
+import { getFight } from "@/app/_lib/fight";
 import { CaseChart } from "@/components/CaseChart";
 import { PageHead, Sec } from "@/components/bits";
 
 export const revalidate = 300;
-export const metadata = { title: "Case files", description: "Four fires on Solana tokens: JELLYJELLY, POPCAT, FARTCOIN and Mango Markets, with every figure cited." };
+export const metadata = { title: "Case files", description: "FIGHT, our own live case, and four fires on Solana tokens: JELLYJELLY, POPCAT, FARTCOIN and Mango Markets, with every figure cited." };
 
 export default async function CasesPage() {
+  const fight = await getFight();
   const data = await Promise.all(CASES.map(async (c) => ({ c, s: await getCaseStored(c.slug) })));
   return (
     <>
@@ -19,6 +21,15 @@ export default async function CasesPage() {
       />
       <section className="body-sec">
         <div className="body-in">
+          {fight && (
+            <Link href="/cases/fight" className="card" style={{ padding: 22, gap: 10, marginBottom: 16 }}>
+              <div className="row" style={{ alignItems: "center" }}><span className="tag">Our own boards</span><span className="tag">3 Dec 2026</span><span className="tag">Perp flush</span></div>
+              <h3 style={{ fontSize: 28 }}>FIGHT</h3>
+              <p style={{ color: "var(--tx)", fontSize: 15.5 }}>The price fell {Math.abs(fight.event.move1100to1200 * 100).toFixed(0)}% in an hour. Every board said Extreme on both sides, which was right; the committed 09:35 board named the squeeze up as the worse side, which was wrong.</p>
+              <p className="note">This is the honest case: what we said before, what happened, and what newer models say about the same inputs.</p>
+              <span className="btn sm" style={{ alignSelf: "flex-start" }}>Open the case file</span>
+            </Link>
+          )}
           <div className="cols2" style={{ gap: 16 }}>
             {data.map(({ c, s }) => {
               const rl = s?.realised;

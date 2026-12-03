@@ -12,7 +12,7 @@ export function CaseChart({ spot, before, name }: { spot: [number, number][]; be
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${name} hourly spot price, log scale. It peaks at ${((mx / before - 1) * 100).toFixed(0)} percent above the price before.`}>
       <line x1={P} x2={W - P} y1={by} y2={by} stroke="rgba(255,255,255,.3)" strokeDasharray="3 4" />
-      <text x={P + 2} y={by - 5}>spot before</text>
+      <text x={P + 2} y={by < 22 ? by + 13 : by - 5}>spot before</text>
       <path d={d} fill="none" stroke="var(--chart2)" strokeWidth="1.5" strokeLinejoin="round" />
       <circle cx={X(maxI)} cy={Y(spot[maxI][1])} r="4.5" fill="var(--x)" stroke="#fff" strokeWidth="1.5" />
     </svg>

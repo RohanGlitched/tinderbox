@@ -3,7 +3,8 @@ import { getBoard, getWatchStatus } from "@/lib/data";
 import { WatchAction } from "@/components/WatchAction";
 import { Chip, Faq, PageHead, Sec } from "@/components/bits";
 import { kfmt, usd, utc } from "@/lib/format";
-import { getStore } from "@/lib/store";
+import { getAlerts, getDeliveries } from "@/lib/alerts";
+import { WebhookSetup } from "@/components/WebhookSetup";
 
 type AlertRow = { id: string; coin: string; symbol: string; fromLabel: string; toLabel: string; to: string; k: number; spark: number; message: string; url: string; at: number; demo?: string };
 type DeliveryRow = { id: string; at: number; symbol: string; channel: string; ok: boolean; status: number | string; demo?: string };
@@ -14,13 +15,13 @@ export const metadata = { title: "Fire Watch", description: "Watch a perp market
 export default async function Watch() {
   const [board, status, alerts, deliveries] = await Promise.all([
     getBoard(), getWatchStatus(),
-    getStore().getJSON<{ total: number; items: AlertRow[] }>("watch/alerts.json").catch(() => null),
-    getStore().getJSON<{ counts: { total: number; ok: number; failed: number }; items: DeliveryRow[] }>("watch/deliveries.json").catch(() => null),
+    getAlerts().catch(() => null),
+    getDeliveries().catch(() => null),
   ]);
   // the delivery channels count as live once the worker has written an alert or delivery log
   const shipped = Boolean(alerts || deliveries);
-  const alertItems = alerts?.items ?? [];
-  const deliveryItems = deliveries?.items ?? [];
+  const alertItems = (alerts?.items ?? []) as AlertRow[];
+  const deliveryItems = (deliveries?.items ?? []) as unknown as DeliveryRow[];
   const tg = Boolean(status?.telegram.enabled);
   const slats = board?.slats ?? [];
   const initial = board?.danger?.coin ?? slats[0]?.coin ?? "";
@@ -110,7 +111,12 @@ export default async function Watch() {
         </div>
       </Sec>
 
-      <Sec id="record" eyebrow="Alert record" title="Alerts that have fired" sub="This is the public log and the delivery log, read from the same files the worker writes. Demonstration records are labelled; a real alert never carries the label.">
+      <Sec id="webhook" eyebrow="Attach a webhook" title="Send alerts to Discord or Slack" sub="For a watch you have already paid for. You prove the payer wallet owns the watch by signing a short message; nothing is spent and no key leaves your wallet.">
+        <WebhookSetup />
+        <p className="note" style={{ marginTop: 10 }}>A test message is posted to the webhook first, and the URL is stored only if it accepts it. One webhook per watch. The URL is never shown again. Discord and Slack hosts only. Prefer curl? <a href="/api/v1/watch/webhook">The same call, documented</a>.</p>
+      </Sec>
+
+      <Sec id="record" eyebrow="Alert record" title="Alerts that have fired" sub="This is the public log and the delivery log, read from the same files the worker writes. The FIGHT row is an end-to-end test, run against a receiver on our own machine to prove the path works; it is labelled and is not a market alert. A real alert never carries the label.">
         {alertItems.length ? (
           <div className="tbl-wrap">
             <table className="tbl">
@@ -123,7 +129,7 @@ export default async function Watch() {
                     <td>{a.fromLabel} → <b>{a.toLabel}</b></td>
                     <td className="r num">{usd(a.spark)}</td>
                     <td className="r num">{kfmt(a.k)}×</td>
-                    <td>{a.demo ? <span className="tag demo" title={a.demo}>demonstration</span> : <span className="tag">real</span>}</td>
+                    <td>{a.demo ? <span className="tag demo" title={a.demo}>test delivery, local receiver</span> : <span className="tag">real</span>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -136,7 +142,7 @@ export default async function Watch() {
               <thead><tr><th>Delivered</th><th>Market</th><th>Channel</th><th>Result</th><th>Record</th></tr></thead>
               <tbody>
                 {deliveryItems.slice(0, 8).map((d) => (
-                  <tr key={d.id}><td>{utc(d.at)}</td><td>{d.symbol}</td><td>{d.channel}</td><td>{d.ok ? `delivered (${d.status})` : `failed (${d.status})`}</td><td>{d.demo ? <span className="tag demo" title={d.demo}>demonstration</span> : <span className="tag">real</span>}</td></tr>
+                  <tr key={d.id}><td>{utc(d.at)}</td><td>{d.symbol}</td><td>{d.channel}</td><td>{d.ok ? `delivered (${d.status})` : `failed (${d.status})`}</td><td>{d.demo ? <span className="tag demo" title={d.demo}>test delivery, local receiver</span> : <span className="tag">real</span>}</td></tr>
                 ))}
               </tbody>
             </table>

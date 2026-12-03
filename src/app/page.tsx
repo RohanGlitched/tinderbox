@@ -6,6 +6,7 @@ import { CASES } from "@/lib/cases";
 import { kfmt, label, pct, usd, utc } from "@/lib/format";
 import { getTerminal, slim } from "@/app/_lib/terminal";
 import { getCaseStored } from "@/app/_lib/cases";
+import { getFight } from "@/app/_lib/fight";
 import { Terminal } from "@/components/terminal/Terminal";
 import { Ticker } from "@/components/Ticker";
 import { MethodLab } from "@/components/MethodLab";
@@ -36,6 +37,7 @@ export default async function Home() {
   const hotShare = sl.filter((r) => r.cls === "extreme" || r.cls === "veryhigh").reduce((s, r) => s + r.oi, 0) / total;
   const venueEx = [...sl].filter((r) => r.oiCap != null && r.oiCap < r.oi && (r.cls === "extreme" || r.cls === "veryhigh")).sort((a, b) => b.oi - a.oi)[0];
   const cheapest = [...sl].sort((a, b) => a.spark - b.spark)[0];
+  const fight = await getFight();
   const caseData = await Promise.all(CASES.map(async (c) => ({ c, s: await getCaseStored(c.slug) })));
   const fwd = forward?.summaries.find((s) => s.kind === "flare" && s.horizonH === PREREG.primaryHorizonH);
   const sample = {
@@ -52,6 +54,18 @@ export default async function Home() {
           <h2 id="start-h" className="start-t">This already happened</h2>
           <p className="start-lede">These squeezes were real. For each, the model is run on the day before and asked how much spot it would have taken.</p>
           <div className="cstrip">
+            {fight && (
+              <Link className="ccard" href="/cases/fight">
+                <span className="cc-d">FIGHT · 3 Dec 2026 · our own boards</span>
+                <b>Price fell {Math.abs(fight.event.move1100to1200 * 100).toFixed(0)}% in an hour. Our committed board named the wrong side.</b>
+                <span className="cc-s">
+                  <span>Both sides rated <b>Extreme</b>, correctly</span>
+                  <span>Worst side called: <b>up, wrong</b></span>
+                  <span>Open interest <b>{(fight.event.oi24hChangePctAt1200).toFixed(0)}%</b> in 24 h</span>
+                </span>
+                <span className="cc-go">Read the case →</span>
+              </Link>
+            )}
             {caseData.map(({ c, s }) => {
               const rl = s?.realised;
               const sp = s?.sparks ?? [];

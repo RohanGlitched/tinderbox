@@ -7,6 +7,14 @@ import { niceSpend } from "@/components/niceSpend";
 import type { TermRow } from "@/app/_lib/terminal";
 
 /** Liquidations set off by a spend, read off the stored ladder curve (log-linear between its points). */
+/** Spend at which the curve reaches a liquidation total (log-linear inverse), or null when it never does. */
+function spendAt(curve: [number, number][], q: number) {
+  for (let i = 1; i < curve.length; i++) {
+    const [a, fa] = curve[i - 1], [b, fb] = curve[i];
+    if (fb >= q && fb > fa) return a * Math.pow(b / a, Math.min(1, Math.max(0, (q - fa) / (fb - fa))));
+  }
+  return null;
+}
 export function liqAt(curve: [number, number][], spend: number) {
   if (!curve.length) return 0;
   if (spend <= curve[0][0]) return curve[0][1];
@@ -33,7 +41,9 @@ export function DangerCard({ row, onOpen }: { row: TermRow; onOpen: () => void }
     return [...new Set(set)].slice(0, 3);
   }, [row.spark]);
   const [spend, setSpend] = useState(presets[Math.min(1, presets.length - 1)]);
-  const liq = liqAt(row.curve, spend);
+  // the curve is the spot path; when the rating comes from the perp or index path, line the curve up on the headline spark
+  const sq = row.path && row.path !== "spot" ? spendAt(row.curve, row.q) : null;
+  const liq = liqAt(row.curve, sq ? spend * (sq / row.spark) : spend);
   const below = spend < row.spark * 0.98;
   return (
     <div className="dcard" data-c={row.cls}>

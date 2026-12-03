@@ -8,7 +8,7 @@ type Opt = { coin: string; symbol: string };
 type Mkt = { inputs: MarketInputs; params?: Record<ScenarioId, Params>; underlying: { price: number }; slat: { worst: { spark: number; moveQ: number; side: "up" | "down"; cls: string }; up: Record<ScenarioId, { spark: number; moveQ: number }>; down: Record<ScenarioId, { spark: number; moveQ: number }> } };
 /** GET /api/v1/position?wallet=ADDR: that wallet's open Jupiter Perps positions with liquidation price and, where Tinderbox rates the market, the spot to reach it. */
 type Pos = {
-  market: string; side: "long" | "short"; sizeUsd: number; leverage: number; markPrice: number | null; liquidationPrice: number; move: number | null; pastLiquidation: boolean; sentence: string;
+  market: string; direction?: string; side: "long" | "short"; sizeUsd: number; leverage: number; markPrice: number | null; liquidationPrice: number; move: number | null; pastLiquidation: boolean; sentence: string;
   tinderbox: { rated: true; coin: string; symbol: string; spotToReach: { usd: number | null; text: string }; sparkFirst: boolean; spark: number; classLabel: string; sentence: string } | { rated: false; reason: string };
 };
 
@@ -51,6 +51,8 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
   const [liqText, setLiqText] = useState("");
   const [wallet, setWallet] = useState("");
   const [wstate, setWstate] = useState<{ s: "idle" | "busy" | "none" | "error"; msg?: string; pos?: Pos[] }>({ s: "idle" });
+  const [sel, setSel] = useState<Pos | null>(null);
+  const [sample, setSample] = useState(false);
   const [m, setM] = useState<Mkt | null>(null);
   const [err, setErr] = useState("");
   useEffect(() => {
@@ -74,8 +76,16 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
     return { already: false as const, x, mside, ...sp, spark, moveQ };
   }, [m, mark, liq, side]);
 
-  async function load() {
-    const w = wallet.trim();
+  useEffect(() => {
+    try {
+      const w = new URLSearchParams(window.location.search).get("wallet");
+      if (w) { setWallet(w); void load(w); }
+    } catch { /* ignore */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  async function load(given?: string) {
+    const w = (given ?? wallet).trim();
     if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(w)) { setWstate({ s: "error", msg: "That does not look like a Solana address." }); return; }
     setWstate({ s: "busy" });
     try {
@@ -83,34 +93,46 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
       const j = await r.json().catch(() => ({}));
       if (!r.ok) { setWstate({ s: "error", msg: (j.error as string) || "Could not read that wallet right now. Enter the liquidation price below instead." }); return; }
       const pos: Pos[] = j.positions ?? [];
-      setWstate(pos.length ? { s: "idle", pos } : { s: "none", msg: (j.message as string) || "No open Jupiter Perps positions found for that wallet." });
+      setWstate(pos.length ? { s: "idle", pos, msg: (j.message as string) || undefined } : { s: "none", msg: (j.message as string) || "No open Jupiter Perps positions found for that wallet." });
+      setSample(false);
+      const first = pos.find((x) => x.tinderbox.rated) ?? pos[0];
+      if (first) use(first);
+      else setSel(null);
     } catch {
       setWstate({ s: "error", msg: "Could not read that wallet right now. Enter the liquidation price below instead." });
     }
   }
   function use(p: Pos) {
     if (p.tinderbox.rated) setCoin(p.tinderbox.coin);
-    setSide(p.side); setLiqText(String(p.liquidationPrice));
+    setSide(p.side); setLiqText(String(p.liquidationPrice)); setSel(p); setSample(false);
+  }
+  function fillSample() {
+    setSel(null); setSample(true);
+    setSide("long");
+    if (mark) setLiqText(fmtPx(mark * 0.85));
   }
   const sym = options.find((o) => o.coin === coin)?.symbol ?? "";
   return (
     <div className="pos">
       <div className="pos-in panel">
-        <div className="bar"><div className="bar-t"><span className="dot" /><b>YOUR POSITION</b><span className="muted">nothing is stored or sent</span></div></div>
+        <div className="bar"><div className="bar-t"><span className="dot" /><b>YOUR POSITION</b><span className="muted">read-only, nothing is stored</span></div></div>
         <div className="pos-f">
           <label className="pf-w"><span className="lab">Wallet (optional)</span>
             <span className="pf-row">
               <input className="input" inputMode="text" autoComplete="off" spellCheck={false} placeholder="Solana address" value={wallet} onChange={(e) => setWallet(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") load(); }} />
-              <button type="button" className="btn" onClick={load} disabled={wstate.s === "busy"}>{wstate.s === "busy" ? "Reading…" : "Load"}</button>
+              <button type="button" className="btn" onClick={() => void load()} disabled={wstate.s === "busy"}>{wstate.s === "busy" ? "Reading…" : "Load"}</button>
             </span>
           </label>
           {wstate.msg && <p className="note" role="status">{wstate.msg}</p>}
+          {wstate.s === "none" && (
+            <p className="note">Nothing to load for this wallet. Enter a liquidation price below, or <button type="button" className="lnk" onClick={fillSample}>see a sample</button> to get a feel for the answer. The sample is not a real position.</p>
+          )}
           {wstate.pos && (
             <div className="pos-list">
               {wstate.pos.map((p, i) => (
-                <button type="button" key={i} onClick={() => use(p)} disabled={!p.tinderbox.rated} title={p.tinderbox.rated ? "Run this position through the model" : p.tinderbox.reason}>
-                  <b>{p.market} {p.side} · {p.leverage.toFixed(1)}×</b>
-                  <span>{p.pastLiquidation ? "past liquidation" : `liquidates at ${fmtPx(p.liquidationPrice)}${p.move != null ? `, ${(p.move * 100).toFixed(1)}% away` : ""}`}{p.tinderbox.rated ? `. ${p.tinderbox.spotToReach.text} reaches it.` : `. Not rated here.`}</span>
+                <button type="button" key={i} aria-pressed={sel === p} onClick={() => use(p)} disabled={!p.tinderbox.rated} title={p.tinderbox.rated ? "Run this position through the model" : p.tinderbox.reason}>
+                  <b>{p.market} {p.side} · {p.leverage.toFixed(1)}× · {usd(p.sizeUsd)}</b>
+                  <span>{p.pastLiquidation ? "Past its liquidation price." : `Liquidates at ${fmtPx(p.liquidationPrice)}${p.move != null ? `, ${(p.move * 100).toFixed(1)}% ${p.direction === "up" ? "above" : "below"} the price` : ""}.`}{p.tinderbox.rated ? "" : " Not rated here."}</span>
                 </button>
               ))}
             </div>
@@ -126,7 +148,7 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
               </div>
             </div>
             <label><span className="lab">Your liquidation price</span>
-              <input className="input" inputMode="decimal" autoComplete="off" placeholder={mark ? `e.g. ${fmtPx(side === "long" ? mark * 0.9 : mark * 1.1)}` : "price"} value={liqText} onChange={(e) => setLiqText(e.target.value)} />
+              <input className="input" inputMode="decimal" autoComplete="off" placeholder={mark ? `e.g. ${fmtPx(side === "long" ? mark * 0.9 : mark * 1.1)}` : "price"} value={liqText} onChange={(e) => { setLiqText(e.target.value); setSel(null); setSample(false); }} />
             </label>
           </div>
           <p className="note">{mark ? `${sym} trades at ${fmtPx(mark)} in the latest rating.` : err || "Loading the market…"} Your venue shows the liquidation price on the position.</p>
@@ -134,6 +156,13 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
       </div>
 
       <div className="pos-out panel" aria-live="polite">
+        {sample && <p className="pos-sample"><span className="tag demo">Sample, not a real position</span> A long that liquidates 15% under the current price.</p>}
+        {sel && (
+          <div className="pos-sel">
+            <span className="tag">Your {sel.market} {sel.side}, read from Jupiter Perps</span>
+            <p>Your {sel.leverage.toFixed(1)}× {sel.market} {sel.side} ({usd(sel.sizeUsd)}) {sel.pastLiquidation ? "is past its liquidation price." : <>liquidates at <b>{fmtPx(sel.liquidationPrice)}</b>{sel.move != null ? <>, {(sel.move * 100).toFixed(1)}% {sel.direction === "up" ? "above" : "below"} the current price{sel.markPrice != null ? ` of ${fmtPx(sel.markPrice)}` : ""}</> : null}.</>} {sel.tinderbox.rated ? sel.tinderbox.sentence : sel.tinderbox.reason}</p>
+          </div>
+        )}
         {!res ? (
           <div className="pos-empty">
             <b>How much spot reaches your liquidation?</b>
