@@ -15,11 +15,16 @@ export const metadata: Metadata = {
     "Tinderbox rates every perpetual-futures market on a Solana token by how little spot buying it takes to start a liquidation cascade.",
 };
 
-export const viewport: Viewport = { themeColor: "#101114", colorScheme: "dark" };
+export const viewport: Viewport = { colorScheme: "dark light" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${cond.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${cond.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("tinderbox-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}` }} />
+        <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)" />
+        <meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)" />
+      </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <Header />

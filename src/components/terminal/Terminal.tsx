@@ -58,6 +58,10 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
     return c;
   }, [rows]);
 
+  useEffect(() => {
+    if (full && window.matchMedia("(max-width:480px)").matches) setView("table");
+  }, [full]);
+
   // measure the map; SSR uses a plausible size and percentages, so there is no blank frame
   useEffect(() => {
     const el = tmRef.current;
@@ -72,7 +76,14 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
     return () => ro.disconnect();
   }, [view]);
 
-  const placed = useMemo(() => squarify(weights(rows), 0, 0, dim.w, dim.h), [rows, dim]);
+  // On phones the smallest markets leave the map and become a row of 44px chips, so every tile shows its class
+  const mobile = dim.w <= 520;
+  const { main, rest } = useMemo(() => {
+    if (!mobile) return { main: rows, rest: [] as TermRow[] };
+    const byOi = [...rows].sort((a, b) => b.oi - a.oi);
+    return { main: byOi.slice(0, 12), rest: byOi.slice(12) };
+  }, [rows, mobile]);
+  const placed = useMemo(() => squarify(weights(main), 0, 0, dim.w, dim.h), [main, dim]);
   const order = useMemo(() => [...rows].sort((a, b) => b.k - a.k).map((r, i) => [r.coin, i] as const), [rows]);
   const delay = useMemo(() => Object.fromEntries(order), [order]);
   const pos = useMemo(() => Object.fromEntries(placed.map((p) => [p.r.coin, { cx: p.x + p.w / 2, cy: p.y + p.h / 2 }])), [placed]);
@@ -105,6 +116,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
       rows.forEach((r) => {
         if (r.coin === pin || !inFilter(r, filter)) return;
         const p = pos[r.coin];
+        if (!p) return;
         const dx = p.cx - cur.cx, dy = p.cy - cur.cy;
         const along = dx * dir[0] + dy * dir[1];
         if (along <= 4) return;
@@ -212,6 +224,20 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
     </div>
   );
 
+  const otherRow = rest.length > 0 && (
+    <div className="other">
+      <h4>Other markets · {rest.length}</h4>
+      <div className="oc">
+        {rest.map((x) => (
+          <button key={x.coin} type="button" data-c={rowClass(x)} aria-pressed={pin === x.coin} className={!inFilter(x, filter) ? "dim" : undefined} onClick={() => choose(x.coin, true)} aria-label={x.cannot ? `${x.symbol}, cannot rate` : `${x.symbol}, ${label(x.cls)}`}>
+            {x.symbol}
+            {x.cannot ? <span className="rt">no class</span> : <span className="rt"><Pips c={x.cls} />{label(x.cls)}</span>}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+
   const table = (
     <div className="tw" style={{ margin: "0 0 4px" }}>
       <table className="tbl" aria-label="All rated markets">
@@ -288,7 +314,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
             </div>
           </div>
           <div className="tools">{filters}{view === "map" && <span className="chip-k" title="Area is proportional to the square root of open interest, so one giant market does not hide the rest">area ∝ √OI</span>}</div>
-          {view === "map" ? <div style={{ margin: 10 }}>{map}</div> : table}
+          {view === "map" ? <><div style={{ margin: 10 }}>{map}</div>{otherRow}</> : table}
           {keys}
         </div>
         {inspector}
@@ -303,7 +329,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
       <div className="hero-l">
         <p className="eyebrow"><span className="live" aria-hidden="true" />Fire-danger ratings · Solana perps</p>
         <h1 id="h1" className="hero-h">How little spot does it take to liquidate a market?</h1>
-        <p className="lede">Every perp on a Solana token has leveraged money that gets force-closed if the price moves far enough. Tinderbox measures that <b>fuel</b> against the spot you would have to trade to move the price, the <b>firebreak</b>, and publishes the <b>spark</b>: the dollars of buying that start the fire.</p>
+        <p className="lede">Every perp on a Solana token has leveraged money that gets force-closed if the price moves far enough. Tinderbox finds the smallest amount of spot buying or selling that would start that chain reaction, and rates how fragile each market is. Tap a tile to see it.</p>
         {worst && (
           <button type="button" className="worst" data-c={wc} onClick={() => choose(worst.coin, true)}>
             <span className="w-k"><i />Most combustible now</span>
@@ -323,6 +349,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
           <span className="chip-k" title="Area is proportional to the square root of open interest, so one giant market does not hide the rest">area ∝ √OI</span>
         </div>
         {map}
+        {otherRow}
         {keys}
       </div>
       {inspector}

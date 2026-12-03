@@ -33,10 +33,10 @@ export function PricePaths({ spot, perp, event, token }: { spot: [number, number
         {perp?.map((k) => (
           <line key={k.t} x1={sx(k.t + 2 * 3600_000)} x2={sx(k.t + 2 * 3600_000)} y1={sy(k.h)} y2={sy(k.l)} stroke="var(--h)" strokeWidth="5" opacity="0.8" />
         ))}
-        <path d={line} fill="none" stroke="#e8eaee" strokeWidth="2.2" />
+        <path d={line} fill="none" stroke="var(--chart)" strokeWidth="2.2" />
       </svg>
       <div className="legend">
-        <span><i style={{ background: "#e8eaee" }} />Coingecko aggregate spot, hourly</span>
+        <span><i style={{ background: "var(--chart)" }} />Coingecko aggregate spot, hourly</span>
         {perp && <span><i style={{ background: "var(--h)", height: 8 }} />Hyperliquid perp, 4 h high to low</span>}
       </div>
     </figure>

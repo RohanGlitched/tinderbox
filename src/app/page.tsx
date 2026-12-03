@@ -13,7 +13,6 @@ import { Sec, CgCredit } from "@/components/bits";
 import { CaseChart } from "@/components/CaseChart";
 import { VerifyRoot } from "@/components/VerifyRoot";
 import { BlinkPreview } from "@/components/BlinkPreview";
-import { Tiers } from "@/components/Tiers";
 import { HomeFaq } from "@/components/Faqs";
 import { CopyButton } from "@/components/CopyButton";
 
@@ -46,6 +45,17 @@ export default async function Home() {
   return (
     <>
       <Terminal rows={rows} dangerCoin={danger?.coin ?? null} variant="hero" meta={{ at: board.at, calls: `${board.callsToday.coingecko ?? 0} Coingecko · ${board.callsToday.jupiter ?? 0} Jupiter · ${board.callsToday.hyperliquid ?? 0} Hyperliquid calls today` }} />
+      <section className="start" aria-labelledby="start-h">
+        <div className="start-in">
+          <h2 id="start-h" className="start-t">Start here: three steps, about a minute</h2>
+          <ol className="start-steps">
+            <li><span className="n">1</span><div><b>Pick a market</b><p>Tap any tile on the map. A bigger tile means more money riding on it; the colour says how easily it could tip over.</p><Link href="/board">Open the board</Link></div></li>
+            <li><span className="n">2</span><div><b>Read what starts the fire</b><p>The panel gives one sentence: how many dollars of buying would force a pile of leveraged traders out, and how many dollars that sets off.</p><Link href="/spark">Try your own trade size</Link></div></li>
+            <li><span className="n">3</span><div><b>Check the record</b><p>Every rating is sealed on Solana each day, and we publish the misses as plainly as the hits.</p><Link href="/record">See the record</Link></div></li>
+          </ol>
+          <p className="start-terms">The three parts have names. <b>Fuel</b> is the leveraged money that could be force-closed. <b>Firebreak</b> is how much spot trading it takes to move the price. <b>Spark</b> is the spot buying that starts the chain. <Link href="/docs#glossary">Glossary</Link></p>
+        </div>
+      </section>
       <Ticker rows={sl} counts={board.counts} calls={board.callsToday} cannot={cannot.length} />
       <div className="wrap-wide" style={{ paddingTop: 10 }}><CgCredit onchain jup hl /></div>
 
@@ -186,7 +196,7 @@ export default async function Home() {
               <li><time>Step 3</time>When the class rises, or the spark falls below your line, a message arrives with the rating card and a link.</li>
             </ul>
             <div className="row"><Link className="btn primary" href="/watch">Watch a market</Link><Link className="btn" href="/docs/api#actions">How the Action works</Link></div>
-            <p className="note" style={{ marginTop: 12 }}>Running on Solana devnet during the build. Mainnet switches on after review.</p>
+            <p className="chips" style={{ marginTop: 12 }}><span className="schip warn"><i />Devnet · no real money</span><span className="schip on"><i />Payment checker live</span></p>
           </div>
           <BlinkPreview symbol={dangerRow.symbol} cls={dangerRow.cls} sentence={`${usd(dangerRow.spark)} of ${dangerRow.side === "up" ? "spot buying would trigger" : "spot selling would trigger"} ${usd(dangerRow.q)} of ${dangerRow.side === "up" ? "short" : "long"} liquidations.`} />
         </div>
@@ -215,15 +225,10 @@ export default async function Home() {
         </div>
       </Sec>
 
-      {/* ---------------- pricing ---------------- */}
-      <Sec id="pricing" eyebrow="06 · Pricing" title="Free to check, paid to be told" sub="The board, the calculator and the record are free, because a rating is only worth something if people can check it.">
-        <Tiers />
-        <p className="note" style={{ marginTop: 14 }}>Pay-per-call API access beyond the free quota, settled in USDC on Solana, is planned after the hackathon. <Link href="/pricing">Full pricing</Link>.</p>
-      </Sec>
-
       {/* ---------------- faq ---------------- */}
-      <Sec id="faq" eyebrow="07 · Questions" title="What people ask first" alt>
+      <Sec id="faq" eyebrow="06 · Questions" title="What people ask first" alt>
         <HomeFaq />
+        <p className="price-line"><b>What it costs.</b> The board, the calculator and the record are free, and the API needs no key (100 calls a day). Watching a market is 1 USDC for 30 days, on devnet for now. <Link href="/pricing">Full pricing</Link></p>
         <div className="cta-band" style={{ marginTop: 48 }}>
           <div>
             <h2>Check the market you are about to list, fund or trade</h2>

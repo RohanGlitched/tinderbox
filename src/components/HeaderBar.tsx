@@ -1,4 +1,5 @@
 "use client";
+import { ThemeToggle } from "./ThemeToggle";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -49,6 +50,7 @@ export function HeaderBar({ markets, stamp }: { markets: PalMarket[]; stamp: str
               <span className="kt">Search</span><kbd>⌘K</kbd>
             </button>
             <Link className="btn" href="/watch">Watch a market</Link>
+            <ThemeToggle />
             <button type="button" className="burger" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}>
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" /></svg>
             </button>

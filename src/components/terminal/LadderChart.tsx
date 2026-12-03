@@ -24,7 +24,7 @@ export function LadderChart({ curve, q, spark, side, cls, W = 300, H = 150, big 
   curve.forEach((p) => { d += ` L${lx(p[0]).toFixed(1)},${ly(p[1]).toFixed(1)}`; });
   const area = `${d} L${lx(x1).toFixed(1)},${ly(0).toFixed(1)} Z`;
   const qy = ly(q);
-  const fs = big ? 12 : 10;
+  const fs = big ? 12 : 11;
   const ticks = [1e3, 1e4, 1e5, 1e6, 1e7, 1e8].filter((v) => v >= x0 && v <= x1);
   const inside = spark >= x0 && spark <= x1;
   const sx = inside ? lx(spark) : 0;
@@ -35,15 +35,15 @@ export function LadderChart({ curve, q, spark, side, cls, W = 300, H = 150, big 
       {ticks.map((v) => (
         <g key={v}>
           <line x1={lx(v)} x2={lx(v)} y1={T} y2={H - B} stroke="rgba(255,255,255,.07)" />
-          <text x={lx(v)} y={H - (big ? 9 : 7)} textAnchor={lx(v) > W - R - 16 ? "end" : "middle"} style={{ fontSize: fs - 0.5 }}>{usd(v).replace(".0", "")}</text>
+          <text x={lx(v)} y={H - (big ? 9 : 7)} textAnchor={lx(v) > W - R - 16 ? "end" : "middle"} style={{ fontSize: fs }}>{usd(v).replace(".0", "")}</text>
         </g>
       ))}
       <line x1={L} x2={W - R} y1={H - B} y2={H - B} stroke="rgba(255,255,255,.22)" />
       <path d={area} fill="var(--c)" opacity=".24" />
       <path d={d} fill="none" stroke={c} strokeWidth={big ? 2.4 : 1.9} strokeLinejoin="round" />
-      <line x1={L} x2={W - R} y1={qy} y2={qy} stroke="#e8eaee" strokeDasharray="3 3" opacity=".75" />
-      <text x={L - 4} y={qy + 3} textAnchor="end" style={{ fill: "#e8eaee", fontSize: fs }}>Q</text>
-      <text x={L - 4} y={T + 8} textAnchor="end" style={{ fontSize: fs - 1 }}>{usd(ymax).replace(/\.\d+/, "")}</text>
+      <line x1={L} x2={W - R} y1={qy} y2={qy} stroke="var(--chart)" strokeDasharray="3 3" opacity=".75" />
+      <text x={L - 4} y={qy + 3} textAnchor="end" style={{ fill: "var(--chart)", fontSize: fs }}>Q</text>
+      <text x={L - 4} y={T + 8} textAnchor="end" style={{ fontSize: fs }}>{usd(ymax).replace(/\.\d+/, "")}</text>
       {inside ? (
         <g>
           <line x1={sx} x2={sx} y1={T} y2={H - B} stroke="#fff" strokeWidth="1.5" />

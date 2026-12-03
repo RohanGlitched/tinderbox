@@ -2,7 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getBoard, getMarket } from "@/lib/data";
+import { TableMore } from "@/components/TableMore";
+import { Fold } from "@/components/Fold";
+import { SectionNav } from "@/components/SectionNav";
 import { SparkCalc } from "@/components/SparkCalc";
+import { niceSpend } from "@/components/niceSpend";
 import { FuelMap } from "@/components/FuelMap";
 import { CopyButton } from "@/components/CopyButton";
 import { CannotChip, FlagList, CgCredit, Chip, PageHead, RangeBar, TokenImg, rangeWords } from "@/components/bits";
@@ -81,6 +85,12 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
           {s.stale.length > 0 && <p className="status" data-k="error" style={{ marginTop: 16 }}>This rating is greyed: {s.stale.join("; ")}.</p>}
         </div>
       </PageHead>
+      <SectionNav items={[
+        ...((s.flags ?? []).some((f) => f.severity !== "block") ? [{ id: "flags", label: "Caveats" }] : []),
+        { id: "sides", label: "Sides" }, { id: "ladder", label: "Ladder" }, { id: "hist", label: "History" }, { id: "venues", label: "Venues" },
+        { id: "fb", label: "Firebreak" }, { id: "cap", label: "OI cap" }, { id: "ab", label: "Method" }, { id: "cal", label: "Calibration" },
+        ...(caseFile ? [{ id: "cf", label: "Case file" }] : []), { id: "inp", label: "Inputs" },
+      ]} />
 
       {(s.flags ?? []).some((f) => f.severity !== "block") && (
         <section className="body-sec" aria-labelledby="flags">
@@ -107,13 +117,19 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
         <div className="body-in">
           <h2 id="ladder">Liquidation ladder</h2>
           <p className="lede">How many dollars of liquidations each dollar of spot sets off, for the worse side ({up ? "spot buying" : "spot selling"}). The dashed line is Q, the white line is the spark.</p>
+          <div className="cols2 ladder2">
+            <div>
           <div className="chartbox" data-c={w.cls}>
             <div className="lc-d"><LadderChart curve={curve} q={w.q} spark={w.spark} side={w.side} cls={w.cls} W={760} H={300} big /></div>
             <div className="lc-m"><LadderChart curve={curve} q={w.q} spark={w.spark} side={w.side} cls={w.cls} W={350} H={290} big /></div>
           </div>
-          <h3 style={{ margin: "34px 0 6px", font: "600 22px var(--cond)" }}>Try your own spend</h3>
+            </div>
+            <div>
+          <h3 style={{ margin: "0 0 6px", font: "600 22px var(--cond)" }}>Try your own spend</h3>
           <p className="note" style={{ marginBottom: 14 }}>Drag the spend or type one. The readout uses the same model as the rating, on the same stored inputs.</p>
-          <SparkCalc inputs={m.inputs} symbol={m.symbol} coin={m.coin} ladderAt={m.ladder?.at ?? null} params={m.params} cls={w.cls} initial={{ side: w.side, spend: 100_000 }} compact />
+          <SparkCalc inputs={m.inputs} symbol={m.symbol} coin={m.coin} ladderAt={m.ladder?.at ?? null} params={m.params} cls={w.cls} initial={{ side: w.side, spend: niceSpend(w.spark) }} compact />
+            </div>
+          </div>
           <CgCredit onchain jup />
         </div>
       </section>
@@ -128,15 +144,13 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
             <p className="status">Only {hist.length} stored run so far, so there is no line to draw yet. Runs are kept hourly and the chart fills in as they accumulate.</p>
           )}
           {hist.length > 0 && (
-            <div className="tbl-wrap" style={{ marginTop: 16 }}>
-              <table className="tbl">
-                <thead><tr><th>Run</th><th>Rating</th><th className="r">Spark</th><th className="r">Sets off</th><th className="r">k</th></tr></thead>
-                <tbody>
-                  {[...hist].reverse().slice(0, 12).map((h) => (
-                    <tr key={h.at}><td>{utc(h.at)}</td><td><Chip c={h.cls} /></td><td className="r num">{usd(h.spark)}</td><td className="r num">{usd(h.q)}</td><td className="r num">{kfmt(h.k)}×</td></tr>
-                  ))}
-                </tbody>
-              </table>
+            <div style={{ marginTop: 16 }}>
+              <TableMore noun="runs" limit={5}
+                head={<tr><th>Run</th><th>Rating</th><th className="r">Spark</th><th className="r">Sets off</th><th className="r">k</th></tr>}
+                rows={[...hist].reverse().slice(0, 12).map((h) => (
+                  <tr key={h.at}><td>{utc(h.at)}</td><td><Chip c={h.cls} /></td><td className="r num">{usd(h.spark)}</td><td className="r num">{usd(h.q)}</td><td className="r num">{kfmt(h.k)}×</td></tr>
+                ))}
+              />
             </div>
           )}
         </div>
@@ -146,23 +160,19 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
         <div className="body-in">
           <h2 id="venues">Venues and fuel</h2>
           <p className="lede">Open interest per venue from Coingecko&apos;s derivatives exchange tickers. The rating uses the aggregate across all venues ({usd(m.underlying.oi)}){s.unscannedShare ? `; ${pct(s.unscannedShare, 0)} of it sits on venues we do not scan` : ""}.</p>
-          <div className="tbl-wrap">
-            <table className="tbl">
-              <thead><tr><th>Venue</th><th className="r">Open interest</th><th className="r">Share</th><th className="r">Funding</th><th className="r">Max leverage</th><th>Tickers</th></tr></thead>
-              <tbody>
-                {m.venues.map((v) => (
-                  <tr key={v.id}>
-                    <td><b>{v.name}</b>{v.solana ? <span className="tag" style={{ marginLeft: 8 }}>Solana</span> : null}</td>
-                    <td className="r num">{usd(v.oi)}</td>
-                    <td className="r num">{pct(v.oi / totalVenueOi, 0)}</td>
-                    <td className="r num">{v.funding != null ? `${v.funding.toFixed(4)}%` : "—"}</td>
-                    <td className="r num">{v.maxLev ? `${v.maxLev}x` : "20x assumed"}</td>
-                    <td className="muted" style={{ fontSize: 13 }}>{v.symbols.join(", ")}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <TableMore noun="venues" limit={8}
+            head={<tr><th>Venue</th><th className="r">Open interest</th><th className="r">Share</th><th className="r">Funding</th><th className="r">Max leverage</th><th>Tickers</th></tr>}
+            rows={m.venues.map((v) => (
+              <tr key={v.id}>
+                <td><b>{v.name}</b>{v.solana ? <span className="tag" style={{ marginLeft: 8 }}>Solana</span> : null}</td>
+                <td className="r num">{usd(v.oi)}</td>
+                <td className="r num">{pct(v.oi / totalVenueOi, 0)}</td>
+                <td className="r num">{v.funding != null ? `${v.funding.toFixed(4)}%` : "—"}</td>
+                <td className="r num">{v.maxLev ? `${v.maxLev}x` : "20x assumed"}</td>
+                <td className="muted" style={{ fontSize: 13 }}>{v.symbols.join(", ")}</td>
+              </tr>
+            ))}
+          />
           <dl className="kv" style={{ marginTop: 16 }}>
             <dt>Aggregate OI</dt><dd className="num">{usd(m.underlying.oi)} {m.underlying.parts.length > 1 && <span className="muted">({m.underlying.parts.map((p) => `${p.id} ${usd(p.oi)}`).join(" plus ")})</span>}</dd>
             <dt>OI change</dt><dd className="num">{pct((m.underlying.oiCh1h ?? NaN) / 100, 2, true)} in 1 h, {pct((m.underlying.oiCh24h ?? NaN) / 100, 1, true)} in 24 h</dd>
@@ -184,17 +194,13 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
           <div className="cols2">
             <div>
               <h3>Oracle venues, ±2% depth</h3>
-              <div className="tbl-wrap">
-                <table className="tbl">
-                  <thead><tr><th>Venue and pair</th><th className="r">Buy +2%</th><th className="r">Sell −2%</th></tr></thead>
-                  <tbody>
-                    {m.depth.venues.length ? m.depth.venues.map((v, i) => (
-                      <tr key={i}><td>{v.name} <span className="muted">{v.pair}</span></td><td className="r num">{usd(v.up)}</td><td className="r num">{usd(v.down)}</td></tr>
-                    )) : <tr><td colSpan={3}>No oracle venue lists {m.symbol} spot: Solana is the whole firebreak.</td></tr>}
-                    <tr><td><b>Total</b></td><td className="r num"><b>{usd(m.depth.up)}</b></td><td className="r num"><b>{usd(m.depth.down)}</b></td></tr>
-                  </tbody>
-                </table>
-              </div>
+              <TableMore noun="books" limit={8}
+                head={<tr><th>Venue and pair</th><th className="r">Buy +2%</th><th className="r">Sell −2%</th></tr>}
+                rows={m.depth.venues.length ? [...m.depth.venues].sort((a, b) => b.up + b.down - a.up - a.down).map((v, i) => (
+                  <tr key={i}><td>{v.name} <span className="muted">{v.pair}</span></td><td className="r num">{usd(v.up)}</td><td className="r num">{usd(v.down)}</td></tr>
+                )) : [<tr key="none"><td colSpan={3}>No oracle venue lists {m.symbol} spot: Solana is the whole firebreak.</td></tr>]}
+                foot={<tr><td><b>Total</b></td><td className="r num"><b>{usd(m.depth.up)}</b></td><td className="r num"><b>{usd(m.depth.down)}</b></td></tr>}
+              />
               <CgCredit />
             </div>
             <div>
@@ -289,9 +295,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
         </div>
       </section>
 
-      <section className="body-sec" aria-labelledby="ab">
-        <div className="body-in">
-          <h2 id="ab">Method: without each source</h2>
+      <Fold id="ab" title="Method: without each source" hint="Show the table">
           <p className="lede">The class with each source removed (Central). If a source never changed anything, it would not belong in the rating.</p>
           <div className="tbl-wrap">
             <table className="tbl">
@@ -308,12 +312,9 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
             </table>
           </div>
           <p className="note" style={{ marginTop: 10 }}>Full derivation in <Link href="/docs/model">the model docs</Link>; the limits are on <Link href="/docs/limits">the limits page</Link>.</p>
-        </div>
-      </section>
+      </Fold>
 
-      <section className="body-sec alt" aria-labelledby="cal">
-        <div className="body-in">
-          <h2 id="cal">Calibration on this token</h2>
+      <Fold id="cal" title="Calibration on this token" hint="Show the table" alt>
           <p className="lede">Reserve math (all pools treated as constant-product) against the measured Jupiter quote. Positive error means the reserves predicted a higher cost than Jupiter found.</p>
           {m.calibration ? (
             <>
@@ -341,8 +342,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
               <p className="note" style={{ marginTop: 8 }}>Pools: {usd(m.calibration.perSide * 2)} total reserve, {pct(m.calibration.cpmmShare, 0)} of it in constant-product pools (dominant type: {m.calibration.dominant}). Jupiter is the measurement; reserves are the fallback.</p>
             </>
           ) : <p className="status">No sweep yet.</p>}
-        </div>
-      </section>
+      </Fold>
 
       {caseFile && (
         <section className="body-sec" aria-labelledby="cf">
@@ -354,9 +354,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
         </section>
       )}
 
-      <section className="body-sec alt" aria-labelledby="inp">
-        <div className="body-in">
-          <h2 id="inp">Inputs and timestamps</h2>
+      <Fold id="inp" title="Inputs and timestamps" hint="Show the table" alt>
           <div className="tbl-wrap">
             <table className="tbl">
               <thead><tr><th>Input</th><th>Fetched</th><th className="r">Age at rating</th></tr></thead>
@@ -368,8 +366,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
             </table>
           </div>
           <p className="note" style={{ marginTop: 10 }}>Rated {utc(m.at)} with model {m.version}. Any input older than its limit greys the rating. Board root {board?.merkle.root.slice(0, 16)}…</p>
-        </div>
-      </section>
+      </Fold>
     </>
   );
 }

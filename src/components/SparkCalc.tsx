@@ -1,4 +1,5 @@
 "use client";
+import { niceSpend } from "./niceSpend";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cascade, firebreak, fuelAt, fuelMap, invert, xMaxFor, type MarketInputs } from "@/lib/model/model";
 import { SCENARIOS, SCENARIO_LABEL, type ClassId, type Params, type ScenarioId, type Side } from "@/lib/model/params";
@@ -75,7 +76,8 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, params, cls
     const burn = fuelAt(f, x);
     const casc = cascade(F, f, spend, adv, side);
     const Fsol = firebreak(inputs, side, adv, "solana");
-    return { F, f, xs, Fv, Lv, x, burn, casc, solLeg: Fsol(x) };
+    const firstStep = F(adv.brink + 1e-6);
+    return { F, f, xs, Fv, Lv, x, burn, casc, solLeg: Fsol(x), firstStep };
   }, [inputs, side, adv, mode, spend]);
 
   useEffect(() => {
@@ -162,6 +164,14 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, params, cls
             <b className="num">{usd(model.burn, { exact: model.burn < 1e7 })}</b> of {who} liquidations. Each $1 ignites{" "}
             <b className="num">${kfmt(spend > 0 ? model.burn / spend : 0)}</b>.
           </p>
+          {spend > 0 && model.burn < 1 ? (
+            <p className="sc-step" role="note">
+              <b>Why $0?</b> That spend moves the price only {move(model.x, side)}. Positions within {(adv.brink * 100).toFixed(0)}% of their liquidation price are assumed topped up, so nothing is force-closed until the move passes {(adv.brink * 100).toFixed(0)}%, which takes about {usd(model.firstStep)} here. Liquidations arrive in steps, not a smooth slope.{" "}
+              <button type="button" className="linkbtn" onClick={() => { const v = niceSpend(model.firstStep); setSpend(v); setSpendText(v.toLocaleString("en-US")); }}>Try {usd(niceSpend(model.firstStep))}</button>
+            </p>
+          ) : (
+            <p className="sc-step quiet" role="note">Liquidations arrive in steps: nothing closes until the price has moved {(adv.brink * 100).toFixed(0)}%, then each further band of positions goes in turn.</p>
+          )}
           <div ref={wrapRef} className="chartbox">
           <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={chartLabel}>
             {decades.map((d) => (
@@ -179,11 +189,11 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, params, cls
             {/* fuel: dim beyond the spend, lit up to it */}
             <path d={path(model.Lv)} fill="none" stroke="var(--ct)" strokeWidth="2" opacity="0.4" />
             <path d={path(model.Lv, model.x)} fill="none" stroke="var(--ct)" strokeWidth="4" />
-            <path d={path(model.Fv)} fill="none" stroke="#e8eaee" strokeWidth="2.6" />
+            <path d={path(model.Fv)} fill="none" stroke="var(--chart)" strokeWidth="2.6" />
             {!offChart && (
               <g>
                 <line x1={sx(model.x)} x2={sx(model.x)} y1={M.t} y2={H - M.b} stroke="#fff" strokeWidth="1.5" strokeDasharray="4 3" />
-                <circle cx={sx(model.x)} cy={sy(spend)} r="6" fill="#e8eaee" stroke="var(--panel)" strokeWidth="2" />
+                <circle cx={sx(model.x)} cy={sy(spend)} r="6" fill="var(--chart)" stroke="var(--panel)" strokeWidth="2" />
                 {model.burn >= yMin && <circle cx={sx(model.x)} cy={sy(model.burn)} r="6" fill="var(--ct)" stroke="var(--panel)" strokeWidth="2" />}
               </g>
             )}
@@ -196,7 +206,7 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, params, cls
           </svg>
           </div>
           <div className="legend">
-            <span><i style={{ background: "#e8eaee" }} />Firebreak: spot needed to move the price</span>
+            <span><i style={{ background: "var(--chart)" }} />Firebreak: spot needed to move the price</span>
             <span><i style={{ background: "var(--ct)" }} />Fuel: liquidations a move of that size triggers</span>
             {shown > 0 && <span><i style={{ background: "#fff" }} />Cascade staircase</span>}
           </div>

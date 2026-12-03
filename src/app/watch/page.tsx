@@ -22,9 +22,12 @@ export default async function Watch() {
         title="Hear it when a market gets more fragile"
         sub={`Pick a market and pay ${usdc} USDC for 30 days of watching. When its class rises, or its spark falls below your line, you get a message. Pay from any Solana wallet, or straight from a post on X where the card unfurls.`}
       >
-        <div className="status" style={{ marginTop: 20, maxWidth: 760 }}>
-          During the build this runs on Solana devnet: the Action builds a devnet transaction paid in devnet USDC, and no real money moves. The payment checker is live: it reads finalized payments to the treasury and records each watch. {tg ? "The Telegram bot is live, so a recorded watch sends alerts." : "The Telegram bot is switched off until its token is set, so a watch is recorded and its 30 days start now, but no message is sent yet. Alerts start when the bot goes live."} Mainnet switches on after review.
+        <div className="chips" role="list" aria-label="Status">
+          <span className="schip warn" role="listitem" title="The Action builds a devnet transaction paid in devnet USDC. No real money moves. Mainnet switches on after review."><i />Devnet · no real money</span>
+          <span className="schip on" role="listitem" title="Reads finalized USDC payments to the treasury and records each watch."><i />Payment checker live</span>
+          <span className={tg ? "schip on" : "schip"} role="listitem" title={tg ? "Alerts are sent through the Telegram bot." : "A watch is recorded and its 30 days start now, but no message is sent until the bot token is set."}><i />{tg ? "Telegram alerts live" : "Telegram alerts off"}</span>
         </div>
+        <p className="note" style={{ marginTop: 10, maxWidth: 680 }}>No real money moves on devnet. {tg ? "" : "Alerts need the Telegram bot, which is off until its token is set; watches are recorded meanwhile."}</p>
       </PageHead>
 
       <section className="body-sec">
