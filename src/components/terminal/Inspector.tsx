@@ -81,7 +81,8 @@ export function Inspector({ r }: { r: TermRow }) {
         <dt>Could be</dt>
         <dd><span className="rng">{CLASSES.slice(lo, hi + 1).map((c) => <Chip key={c.id} c={c.id} line>{label(c.id)}</Chip>)}</span></dd>
         <dt>Suggested OI cap</dt><dd>{r.oiCap != null ? usd(r.oiCap) : "—"}</dd>
-        <dt>Open interest</dt><dd>{usd(r.oi)}</dd>
+        <dt>Rated on</dt><dd>{usd(r.tracedOi)} traced OI</dd>
+        <dt>Aggregate OI</dt><dd>{usd(r.oi)}{r.oi > 0 && r.tracedOi / r.oi < 0.5 ? <span className="muted"> ({pct(r.tracedOi / r.oi, 0)} traced)</span> : null}</dd>
         <dt>Venues</dt><dd><span className="venues">{r.venues.slice(0, 5).map((v) => <span key={v}>{v}</span>)}</span></dd>
       </dl>
       {notes.length > 0 && (<><div className="i-sec">{notes.some((f) => f.severity === "warn") ? "Read with care" : "Notes"}</div><FlagList flags={notes.slice(0, 2)} />{notes.length > 2 && <p className="note"><Link href={`/m/${r.coin}#flags`}>{notes.length - 2} more on the market page</Link></p>}</>)}

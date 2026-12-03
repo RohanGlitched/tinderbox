@@ -64,7 +64,7 @@ export default async function Home() {
         <div className="split">
           <ol className="how">
             <li><span className="n">01</span><div><h3>Measure the fuel</h3><p>Open interest per coin from Coingecko&apos;s derivatives data, venue by venue. Part of it is hedged and will not liquidate; the rest is leveraged enough to be force-closed if the price moves.</p></div></li>
-            <li><span className="n">02</span><div><h3>Measure the firebreak</h3><p>The spot you would have to trade to move the price: live Jupiter quote ladders on Solana, plus the order-book depth of the venues behind Hyperliquid&apos;s oracle.</p></div></li>
+            <li><span className="n">02</span><div><h3>Measure the firebreak</h3><p>The spot you would have to trade to move the price: live Jupiter quote ladders on Solana, plus the de-duplicated, trust-weighted order-book depth of the exchange spot markets, and the perp books themselves.</p></div></li>
             <li><span className="n">03</span><div><h3>Find the spark</h3><p>The dollars of spot that move the price far enough to liquidate Q, set at 10% of the leveraged open interest. Ignition k is Q divided by that spark.</p></div></li>
             <li><span className="n">04</span><div><h3>Publish the rating</h3><p>Five classes on k, with a cautious-to-hot range so the assumption is visible on every market. Thresholds freeze on Dec 5.</p></div></li>
           </ol>
@@ -84,7 +84,7 @@ export default async function Home() {
         <Link className="audit" href="/docs/audit">
           <span className="lab">Numbers audit · 3 Dec</span>
           <b>We re-checked the headline numbers against the exchanges&apos; own books.</b>
-          <span>No number was invented, but the first spark for SOON was understated by a method choice, and it is fixed in model v1.2. {cannot.length ? `${cannot.map((r) => r.symbol).join(" and ")} ${cannot.length === 1 ? "is" : "are"} now Cannot rate. ` : ""}{warned} rated market{warned === 1 ? "" : "s"} carry a warning.</span>
+          <span>No number was invented, but the first spark for SOON was understated by a method choice, and it is fixed in model v1.2, and model v1.3 now rates on traced open interest and takes the worse of the spot and perp-book firebreaks. {cannot.length ? `${cannot.map((r) => r.symbol).join(" and ")} ${cannot.length === 1 ? "is" : "are"} now Cannot rate. ` : ""}{warned} rated market{warned === 1 ? "" : "s"} carry a warning.</span>
           <span className="go">Read the audit →</span>
         </Link>
 
@@ -228,7 +228,7 @@ export default async function Home() {
       {/* ---------------- faq ---------------- */}
       <Sec id="faq" eyebrow="06 · Questions" title="What people ask first" alt>
         <HomeFaq />
-        <p className="price-line"><b>What it costs.</b> The board, the calculator and the record are free, and the API needs no key (100 calls a day). Watching a market is 1 USDC for 30 days, on devnet for now. <Link href="/pricing">Full pricing</Link></p>
+        <p className="price-line"><b>What it costs.</b> The board, the calculator and the record are free, and the API needs no key (cached at the edge, please be kind). Watching a market is 1 USDC for 30 days, on devnet for now. <Link href="/pricing">Full pricing</Link></p>
         <div className="cta-band" style={{ marginTop: 48 }}>
           <div>
             <h2>Check the market you are about to list, fund or trade</h2>

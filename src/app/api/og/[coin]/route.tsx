@@ -4,32 +4,36 @@ import { label, usd } from "@/lib/format";
 
 export const runtime = "nodejs";
 
-const BG: Record<string, [string, string]> = {
-  low: ["#2f7d3a", "#ffffff"],
-  moderate: ["#2766a8", "#ffffff"],
-  high: ["#d9b21c", "#1f2d26"],
-  veryhigh: ["#dd6e1a", "#1f2d26"],
-  extreme: ["#b7211b", "#ffffff"],
+// The board palette (fill, ink, deeper edge), the same ramp as the site.
+const BG: Record<string, [string, string, string]> = {
+  low: ["#5b9fb0", "#0c1a1e", "#3f7a8a"],
+  moderate: ["#d8c98a", "#221d0c", "#b3a463"],
+  high: ["#dd8a35", "#241405", "#b36a1f"],
+  veryhigh: ["#c1442f", "#ffffff", "#8f2f1f"],
+  extreme: ["#8f2a6b", "#ffffff", "#5e1a45"],
+  none: ["#2a2d34", "#eceef2", "#1e2127"],
 };
 
-// The Fire Watch card image: the market's danger class as a roadside sign.
+// The Fire Watch card image: the market's danger class on the board's graphite, as a tile.
 export async function GET(_req: Request, { params }: { params: Promise<{ coin: string }> }) {
   const { coin } = await params;
   const m = await getMarket(coin);
   if (!m) return new Response("not found", { status: 404 });
   const s = m.slat.worst;
-  const [bg, ink] = BG[s.cls];
+  const cannot = !!m.slat.cannotRate;
+  const [bg, ink, edge] = BG[cannot ? "none" : s.cls];
+  const sub = cannot
+    ? "Inputs fail the sanity checks, so no class is given"
+    : `${usd(s.spark)} of spot ${s.side === "up" ? "buying" : "selling"} sets off ${usd(s.q)} of ${s.side === "up" ? "short" : "long"} liquidations`;
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#e6eae3", padding: 36, fontFamily: "sans-serif" }}>
-        <div style={{ display: "flex", flexDirection: "column", flex: 1, border: "12px solid #4e3a2c", background: bg, color: ink, padding: "36px 44px", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", fontSize: 40 }}>{m.symbol} fire danger today</div>
-          <div style={{ display: "flex", fontSize: 150, fontWeight: 800, letterSpacing: -4, lineHeight: 1 }}>{label(s.cls).toUpperCase()}</div>
-          <div style={{ display: "flex", fontSize: 34 }}>
-            {usd(s.spark)} of spot {s.side === "up" ? "buying" : "selling"} triggers {usd(s.q)} of {s.side === "up" ? "short" : "long"} liquidations
-          </div>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#101114", padding: 40, fontFamily: "sans-serif" }}>
+        <div style={{ display: "flex", flexDirection: "column", flex: 1, borderRadius: 18, border: `2px solid ${edge}`, backgroundImage: `linear-gradient(160deg, ${bg} 0%, ${edge} 100%)`, color: ink, padding: "40px 48px", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", fontSize: 40, fontWeight: 600, opacity: 0.92 }}>{m.symbol} fire danger</div>
+          <div style={{ display: "flex", fontSize: 150, fontWeight: 800, letterSpacing: -4, lineHeight: 1 }}>{cannot ? "CANNOT RATE" : label(s.cls).toUpperCase()}</div>
+          <div style={{ display: "flex", fontSize: 32, lineHeight: 1.25 }}>{sub}</div>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", color: "#56655c", fontSize: 24, marginTop: 14 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", color: "#9aa2b0", fontSize: 24, marginTop: 16 }}>
           <span>Tinderbox</span>
           <span>Data provided by Coingecko</span>
         </div>

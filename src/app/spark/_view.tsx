@@ -57,7 +57,7 @@ export async function SparkView({ pick }: { pick?: string }) {
       <Sec id="how" eyebrow="How to read it" title="Two curves and a staircase" alt>
         <div className="split even">
           <div className="prose">
-            <p><b>The pale line is the firebreak</b>: the dollars of spot you would have to buy (or sell) to move the price by the amount on the horizontal axis. It adds the depth of the venues behind Hyperliquid&apos;s oracle to Solana&apos;s, which comes from live Jupiter quotes.</p>
+            <p><b>The pale line is the firebreak</b>: the dollars of spot you would have to buy (or sell) to move the price by the amount on the horizontal axis. It adds the depth of the exchange spot books (de-duplicated and weighted by trust) to Solana&apos;s, which comes from live Jupiter quotes.</p>
             <p><b>The coloured line is the fuel</b>: leveraged positions whose liquidation price that move crosses. Both share one dollar scale, so where fuel sits above the firebreak, a fire pays for itself.</p>
             <p><b>Run the cascade</b> to watch forced buying (or selling) from each burnt ring push the price into the next ring, until the firebreak holds. Each step is one round of the fixed-point iteration, not an animation for effect.</p>
           </div>

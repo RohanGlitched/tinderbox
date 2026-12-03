@@ -151,7 +151,7 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, params, cls
 
   const act = side === "up" ? "bought" : "sold";
   const who = side === "up" ? "short" : "long";
-  const where = solanaOnly ? "on Solana alone" : "across Solana and the oracle venues";
+  const where = solanaOnly ? "on Solana alone" : "across Solana and the exchange spot books";
   const chartLabel = `Ignition chart for ${symbol}, ${side === "up" ? "short squeeze" : "long cascade"}: firebreak and fuel curves against the price move from 0 to 25 percent.`;
 
   return (

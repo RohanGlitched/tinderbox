@@ -62,6 +62,8 @@ export default async function Docs({ params }: { params: Promise<{ tab?: string[
           {slug === "data" && <Data board={board} />}
           {slug === "api" && <Api m={ex} markets={(board?.slats ?? []).map((s) => ({ coin: s.coin, symbol: s.symbol }))} />}
           {slug === "audit" && <Audit />}
+          {slug === "v1-3" && <MdDoc file="MODEL-V1.3.md" when="3 Dec 2026" />}
+          {slug === "retrospective" && <MdDoc file="RETROSPECTIVE.md" when="3 Dec 2026" />}
           {slug === "limits" && <Limits board={board} />}
         </div>
         <nav aria-label="Next page" style={{ marginTop: 40, display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
@@ -94,7 +96,7 @@ function Reading({ board }: { board: BoardT }) {
       <h2 id="glossary">Glossary</h2>
       <dl className="kv">
         <dt>Fuel load</dt><dd>Leveraged open interest a move can force-close, per side.</dd>
-        <dt>Firebreak</dt><dd>Spot that must be bought or sold to move the reference price by x: oracle venues plus Solana pools.</dd>
+        <dt>Firebreak</dt><dd>Spot that must be bought or sold to move the reference price by x: de-duplicated, trust-weighted exchange spot books plus Solana pools.</dd>
         <dt>Spark</dt><dd>Spark@Q, the firebreak at the move that liquidates Q, which is 10% of leveraged OI.</dd>
         <dt>Ignition</dt><dd>k = Q ÷ Spark@Q: dollars of liquidations set off per $1 of spot.</dd>
         <dt>Spread</dt><dd>The cascade: forced flow from each burnt ring pushes price into the next ring.</dd>
@@ -109,11 +111,22 @@ function Reading({ board }: { board: BoardT }) {
         <dt>Warning</dt><dd>The market is rated, and a <b>!</b> marker shows on its tile with the reason beside the rating.</dd>
         <dt>Note</dt><dd>Context for a reader, for example that a token has a Binance perp but no Binance spot market.</dd>
       </dl>
-      <p>A rating is refused when there is no open interest; when there is no spot depth and no Jupiter ladder; when depth for a 2% move is under {(GATE.thinBlock * 100).toFixed(3)}% of open interest; when Jupiter&apos;s price is {GATE.priceBlockPct}% or more away from Coingecko&apos;s; when {Math.round(GATE.unscannedBlock * 100)}% or more of the open interest cannot be traced to a venue we read; or when an input is {GATE.staleBlockFactor} times older than its limit. Warnings start at {(GATE.thinWarn * 100).toFixed(2)}% depth, {GATE.priceWarnPct}% price gap, {Math.round(GATE.unscannedWarn * 100)}% unscanned open interest, or fewer than {GATE.minSpotVenues} usable spot books. See the <Link href="/docs/audit">numbers audit</Link> for how this came about.</p>
+      <p>A rating is refused when there is no open interest; when there is no spot depth and no Jupiter ladder; when depth for a 2% move is under {(GATE.thinBlock * 100).toFixed(3)}% of open interest; when Jupiter&apos;s price is {GATE.priceBlockPct}% or more away from Coingecko&apos;s; or when an input is {GATE.staleBlockFactor} times older than its limit. Warnings start at {(GATE.thinWarn * 100).toFixed(2)}% depth, {GATE.priceWarnPct}% price gap, {Math.round(GATE.unscannedWarn * 100)}% of the aggregate open interest untraced (the rating uses the traced part and says so), or fewer than {GATE.minSpotVenues} usable spot books. See the <Link href="/docs/audit">numbers audit</Link> for how this came about.</p>
       <h2 id="greyed">Greyed ratings</h2>
       <p>If any input is older than its limit, or the Jupiter ladder is missing, the rating greys out and says which input. Danger today ignores greyed markets.</p>
       <h2 id="danger-today">Danger today</h2>
       <p>The worst class among markets with at least $5M of leveraged OI on the worse side, the way a fire district posts its worst zone.</p>
+    </>
+  );
+}
+
+function MdDoc({ file, when }: { file: string; when: string }) {
+  const md = readDoc(file);
+  if (!md) return <p className="status">This text is not available in this build.</p>;
+  return (
+    <>
+      <p className="note">Written {when} from the repository file <code>docs/{file}</code>.</p>
+      <Markdown src={md} />
     </>
   );
 }
@@ -140,11 +153,11 @@ function Model({ ex }: { ex: Market }) {
       <p>Positions open in proportion to Coingecko&apos;s 24 h volume at each hourly point over the entry window, split by the leverage mix truncated at each venue&apos;s cap (Hyperliquid&apos;s maxLeverage from its meta; 20x assumed elsewhere). Maintenance margin is half the initial margin at max leverage, Hyperliquid&apos;s rule. Positions already crossed are dropped and the rest renormalised to today&apos;s leveraged OI = OI × (1 − h). Positions within 1% are assumed topped up. Longs mirror.</p>
       <h2 id="firebreak">Firebreak, F(x)</h2>
       <div className="formula">F(x) = Σ D2ᵥ · (x / 2%)ᵉ + J(x)</div>
-      <p>D2ᵥ is Coingecko&apos;s cost to move ±2% on each Hyperliquid oracle venue. J(x) is the Solana leg: between Jupiter rungs Sᵢ₋₁ → Sᵢ the marginal price is (Qᵢ − Qᵢ₋₁) ÷ (Sᵢ − Sᵢ₋₁) tokens per dollar, and the move is the $100 reference ÷ that − 1. If a larger rung finds no route, Solana adds nothing beyond the last routed size.</p>
+      <p>D2ᵥ is Coingecko&apos;s cost to move ±2% on each usable exchange spot book, de-duplicated and weighted by exchange trust (v1.3). J(x) is the Solana leg: between Jupiter rungs Sᵢ₋₁ → Sᵢ the marginal price is (Qᵢ − Qᵢ₋₁) ÷ (Sᵢ − Sᵢ₋₁) tokens per dollar, and the move is the $100 reference ÷ that − 1. If a larger rung finds no route, Solana adds nothing beyond the last routed size.</p>
       <h2 id="spark">Spark, ignition, spread</h2>
       <div className="formula">x_Q = min x with L(x) ≥ Q · Spark@Q = F(x_Q) · k = Q ÷ Spark@Q</div>
       <div className="formula">spread: xₙ₊₁ = F⁻¹(S + α · L(xₙ) ÷ R)</div>
-      <p>Because Q and the fuel map scale together, Spark@Q does not depend on how much OI there is, and k rises in proportion to OI. That gives the suggested cap: OI × 1.5 ÷ k.</p>
+      <p>Because Q and the fuel map scale together, Spark@Q does not depend on how much OI there is, and k rises in proportion to OI. That gives the suggested cap: traced OI × 1.5 ÷ k, found by re-running the model on scaled open interest (the perp-book path does not scale this way, which is why the model is re-run rather than the formula applied).</p>
       <h2 id="example">Worked example</h2>
       {ex && w ? (
         <div className="worked">
@@ -256,7 +269,7 @@ function Api({ m, markets }: { m: Market; markets: { coin: string; symbol: strin
   }
   return (
     <>
-      <p>JSON over HTTPS, no key, CORS open. Free tier: 100 calls a day per IP (enforcement ships with the hosted version). Every response carries the Coingecko attribution. Pick an endpoint and press <b>Try it</b>: the request goes to the live endpoint on this site.</p>
+      <p>JSON over HTTPS, no key, CORS open. Free: no key, responses are cached at the edge, please be kind. Every response carries the Coingecko attribution. Pick an endpoint and press <b>Try it</b>: the request goes to the live endpoint on this site.</p>
       <ApiExplorer endpoints={endpoints(ex)} markets={markets} defaultCoin={ex} />
       <h2 id="sample" style={{ marginTop: 40 }}>Sample: <code>/api/v1/spark?coin={ex}&amp;side=up&amp;usd=100000</code></h2>
       <pre className="code" style={{ marginTop: 12 }}>{sample}</pre>
@@ -274,7 +287,7 @@ function Limits({ board }: { board: BoardT }) {
         <li><b>Fuel is modelled, not read.</b> Leverage mix, hedged share and entry window are assumptions. k moves about ×2 between Cautious and Hot; every rating shows that range.</li>
         <li><b>Hedged share is a per-token assumption.</b> Majors such as SOL carry far more basis and market-making OI than the long tail, so they use a higher hedged share. It is an assumption, not a measurement.</li>
         <li><b>CEX depth beyond ±2% is extrapolated</b> with (x / 2%)ᵉ. Coingecko reports only ±2%.</li>
-        <li><b>The oracle set is Hyperliquid&apos;s.</b> Markets that don&apos;t trade on Hyperliquid use other indices with other constituents, which we don&apos;t model.</li>
+        <li><b>Index constituents are public for few venues.</b> v1.3 reads every usable spot book instead of Hyperliquid&apos;s oracle set, and shows each venue&apos;s index constituents on the market page where they are published; where they are not, depth on the venues behind a perp&apos;s index is an approximation.</li>
         <li><b>Arbitrage lag.</b> We sum depth across linked venues; in fast squeezes arbitrage lags. POPCAT&apos;s perp ran about 20% over spot. The book spark is a second line for Hyperliquid markets only.</li>
         <li><b>Hyperliquid&apos;s open interest convention.</b> Its API reports {hl ? hl.median.toFixed(3) : "about 2"}× what Coingecko reports for the same markets (median of {hl?.n ?? "—"}, 10th–90th percentile {hl ? `${hl.p10.toFixed(3)}–${hl.p90.toFixed(3)}` : "—"}). We use Coingecko&apos;s one-sided figures everywhere and show the two-sided case on each market page.</li>
         <li><b>Long-tail venues.</b> Coingecko&apos;s aggregate OI includes venues beyond the ten we scan, often about twice their sum. Each market page shows the class with only the ten.</li>

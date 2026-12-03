@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getBoard, getCalibration, getCommits, getDrift, getForward, getHistory, getLedgerTotals, getPrereg } from "@/lib/data";
+import { getBoard, getCalibration, getCommits, getDrift, getForward, getHistory, getLedgerTotals, getPrereg, getAddenda } from "@/lib/data";
 import { PREREG } from "@/lib/forward";
 import { SCORING_STARTS } from "@/app/_lib/prereg";
 import { getStore } from "@/lib/store";
@@ -13,7 +13,7 @@ export const metadata = { title: "Record and calibration", description: "Daily b
 const TYPE: Record<string, string> = { cpmm: "Constant product", clmm: "Concentrated liquidity", dlmm: "Liquidity bins (DLMM)", other: "Other" };
 
 export default async function RecordPage() {
-  const [board, cal, commits, history, ledger, forward, prereg, drift] = await Promise.all([getBoard(), getCalibration(), getCommits(), getHistory(), getLedgerTotals(), getForward(), getPrereg(), getDrift()]);
+  const [board, cal, commits, history, ledger, forward, prereg, drift, addenda] = await Promise.all([getBoard(), getCalibration(), getCommits(), getHistory(), getLedgerTotals(), getForward(), getPrereg(), getDrift(), getAddenda()]);
   const live = (await getStore().getJSON<{ at: number; coin: string; side: string; usd: number; model: number; jupiter: number; err: number }[]>("calibration/live.jsonl")) ?? [];
   const s = cal.summary;
   const frozen = !!prereg;
@@ -24,7 +24,7 @@ export default async function RecordPage() {
         title="What we committed to, and how it held up"
         sub="A rating is only worth something if it can be checked. This page holds the sealed boards, the pre-registered forward test, and the calibration against live quotes. Misses and null results are published as prominently as hits."
       >
-        <div className="row"><a className="btn" href="#roots">Daily roots</a><a className="btn" href="#forward">Forward test</a><a className="btn" href="#calibration">Calibration</a><a className="btn" href="#ledger">Call ledger</a></div>
+        <div className="row"><a className="btn" href="#roots">Daily roots</a><a className="btn" href="#forward">Forward test</a><a className="btn" href="#retrospective">Retrospective</a><a className="btn" href="#calibration">Calibration</a><a className="btn" href="#ledger">Call ledger</a></div>
       </PageHead>
 
       <Sec id="roots" eyebrow="01 · Seal" title="Daily roots on Solana" sub={<>Each board is canonicalised (sorted-key JSON), one sha256 leaf per market, and the Merkle root goes into an SPL Memo signed by the lookout key{process.env.LOOKOUT_PUBKEY ? ` ${short(process.env.LOOKOUT_PUBKEY, 4)}` : ""}. During the build this runs on devnet.</>} first>
@@ -96,7 +96,68 @@ export default async function RecordPage() {
         </div>
       </Sec>
 
-      <Sec id="calibration" eyebrow="03 · Calibration" title="Reserve maths against live Jupiter quotes" sub="For every ladder sweep we predict each rung's average cost from the pools' reserves, treating all pools as one constant-product pool, and compare it with the Jupiter quote. Jupiter is the measurement; reserves are the fallback when quotes are paused. Errors are percentage points of average cost, rungs up to $250k.">
+      <Sec id="addenda" eyebrow="02b · Addenda" title="Changes we froze after the pre-registration" sub="The first pre-registration stays as written. Anything added later is a numbered addendum, hashed and written to a devnet memo before the first board it applies to is scored.">
+        <div className="cols2">
+          {[{ n: 1, what: "Model v1.2: the sanity gate and the Cannot rate class. Nothing about events, horizons or scoring changes.", doc: "docs/PREREGISTRATION-ADDENDUM-1.md" }, { n: 2, what: "Model v1.3 and scoring additions: k is scored against two simple baselines (open interest over 2% depth, 24 h realised volatility), with intervals that resample whole days, and a directional primary event (a hard move in the rated direction). The original events are unchanged.", doc: "docs/PREREGISTRATION-ADDENDUM-2.md" }].map((a) => {
+            const f = addenda.find((x) => x.version === `addendum-${a.n}` || x.file?.includes(`ADDENDUM-${a.n}`)) ?? addenda[a.n - 1];
+            return (
+              <div className="panel" key={a.n}>
+                <div className="bar"><div className="bar-t"><span className="dot" /><b>ADDENDUM {a.n}</b><span className="muted">{f ? utc(f.frozenAt) : "not frozen"}</span></div></div>
+                <div className="commit-b">
+                  <p style={{ margin: "0 0 12px" }}>{a.what}</p>
+                  <dl className="kv freeze">
+                    <dt>File</dt><dd><code>{a.doc}</code></dd>
+                    {f ? (
+                      <>
+                        <dt>sha256</dt><dd className="num" style={{ wordBreak: "break-all" }}>{f.sha256}</dd>
+                        <dt>Memo</dt><dd>{f.memoSignature ? <a href={`https://explorer.solana.com/tx/${f.memoSignature}?cluster=${f.cluster}`} rel="noopener">{short(f.memoSignature, 8)} on {f.cluster}, view on the explorer</a> : "pending"}</dd>
+                      </>
+                    ) : <><dt>Status</dt><dd>Hash and memo are recorded when it is frozen.</dd></>}
+                  </dl>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+        {forward?.v2 && forward.v2.summaries.some((x) => x.scored > 0) ? (
+          <div style={{ marginTop: 22 }}>
+            <h3>Scored against the baselines so far</h3>
+            <div className="tbl-wrap"><table className="tbl">
+              <thead><tr><th>Event</th><th className="r">Events</th><th className="r">Days</th><th className="r">AUC of k</th><th className="r">AUC of OI/depth</th><th className="r">AUC of volatility</th></tr></thead>
+              <tbody>{forward.v2.summaries.filter((x) => x.scored > 0).map((x) => {
+                const f = (sc: { auc: number | null; lo: number | null; hi: number | null }) => (sc.auc == null ? "n/a" : `${sc.auc.toFixed(2)} (${sc.lo == null ? "?" : sc.lo.toFixed(2)} to ${sc.hi == null ? "?" : sc.hi.toFixed(2)})`);
+                return <tr key={`${x.kind}-${x.horizonH}`}><td>{x.kind} in {x.horizonH} h{x.kind === forward.v2!.primary.kind && x.horizonH === forward.v2!.primary.horizonH ? " (primary)" : ""}</td><td className="r num">{x.events}</td><td className="r num">{x.days}</td><td className="r num">{f(x.k)}</td><td className="r num">{f(x.oiDepth)}</td><td className="r num">{f(x.vol)}</td></tr>;
+              })}</tbody>
+            </table></div>
+            <p className="note" style={{ marginTop: 8 }}>Intervals resample whole UTC days, because a market-wide move hits every coin at once. With a few days of data they are wide, and they will say so.</p>
+          </div>
+        ) : <p className="note" style={{ marginTop: 14 }}>The addendum-2 comparison table appears here once the first windows close. Nothing is back-filled.</p>}
+      </Sec>
+
+      <Sec id="retrospective" eyebrow="03 · Retrospective" title="A first look back, and what it can and cannot show" alt sub="Before any forward data exists, we checked the v1.3 ranking against the last 14 days of hourly prices. It is a descriptive check on 29 markets, not a forecast test, and it is published with the part that does not flatter k.">
+        <div className="split even">
+          <div>
+            <div className="tbl-wrap"><table className="tbl">
+              <thead><tr><th>Score</th><th className="r">AUC, any hard hour</th><th className="r">AUC, hard hour in the rated direction</th></tr></thead>
+              <tbody>
+                <tr><td>k (v1.3)</td><td className="r num">0.79 <span className="muted">(0.61 to 0.94)</span></td><td className="r num">0.85 <span className="muted">(0.70 to 0.97)</span></td></tr>
+                <tr><td>OI over 2% depth</td><td className="r num">0.77 <span className="muted">(0.56 to 0.94)</span></td><td className="r num">0.86 <span className="muted">(0.71 to 0.97)</span></td></tr>
+                <tr><td>14-day realised volatility</td><td className="r num">0.98 <span className="muted">(0.93 to 1.00)</span></td><td className="r num">0.97 <span className="muted">(0.88 to 1.00)</span></td></tr>
+                <tr><td>k minus volatility</td><td className="r num">−0.19 <span className="muted">(−0.37 to −0.04)</span></td><td className="r num">−0.12 <span className="muted">(−0.28 to 0.02)</span></td></tr>
+              </tbody>
+            </table></div>
+            <p className="note" style={{ marginTop: 8 }}>Event: at least one hourly move of 8% or more in the 14 days (8 of 29 markets), or one in the rated direction (5 of 29). AUC is the chance that a market with the event outranks one without it; 0.5 is chance. Board of 3 Dec 2026, 29 rated markets; intervals resample markets. Numbers move a little with every board.</p>
+          </div>
+          <div className="prose">
+            <p><b>What it shows.</b> Markets with a high k did tend to be the ones with violent hours: AUC near 0.8 with the interval clear of 0.5. The ranking is not noise.</p>
+            <p><b>What it does not.</b> Realised volatility beats k on this small sample, 0.98 against 0.79. That is expected, because the event is defined by price moves and volatility is a summary of price moves. k is barely better than its own main ingredient, open interest over depth.</p>
+            <p><b>Why that is not the end of it.</b> k measures something different. Volatility says how far a token has moved. k says how much forced selling or buying a move of a given size would add, which is a question about liquidity and leverage, not about the past. A calm token with thin books and a lot of leverage scores high on k and low on volatility until the day it moves. This check cannot test that, because Coingecko keeps no open-interest history: today&apos;s open interest and depth are not those of the last 14 days.</p>
+            <p><b>What the forward test will settle.</b> Scoring starts {utc(SCORING_STARTS)}. For each board, it asks whether markets with a high k, at the same volatility, see more flare-ups (a hard move together with an open-interest drop) and more hard moves in the rated direction than markets with a low k. It reports k beside both baselines with day-clustered intervals. A few days of 30 markets will probably not settle it either way, and this page will say so rather than round it up. <Link href="/docs/retrospective">Read the full retrospective</Link>.</p>
+          </div>
+        </div>
+      </Sec>
+
+      <Sec id="calibration" eyebrow="04 · Calibration" title="Reserve maths against live Jupiter quotes" sub="For every ladder sweep we predict each rung's average cost from the pools' reserves, treating all pools as one constant-product pool, and compare it with the Jupiter quote. Jupiter is the measurement; reserves are the fallback when quotes are paused. Errors are percentage points of average cost, rungs up to $250k.">
         {s ? (
           <>
             <div className="kpis">
@@ -132,7 +193,7 @@ export default async function RecordPage() {
         <CgCredit onchain jup />
       </Sec>
 
-      <Sec id="live" eyebrow="04 · Live checks" title="Checks run from the calculator" alt sub="Each “Check with a live Jupiter quote” compares the stored ladder with a fresh quote. The gap is how much the Solana leg moved since the sweep.">
+      <Sec id="live" eyebrow="05 · Live checks" title="Checks run from the calculator" alt sub="Each “Check with a live Jupiter quote” compares the stored ladder with a fresh quote. The gap is how much the Solana leg moved since the sweep.">
         {live.length ? (
           <div className="tbl-wrap"><table className="tbl">
             <thead><tr><th>When</th><th>Market</th><th className="r">Size</th><th className="r">Stored</th><th className="r">Live</th><th className="r">Gap</th></tr></thead>
@@ -141,7 +202,7 @@ export default async function RecordPage() {
         ) : <p className="status">No live checks yet. Run one from the <Link href="/spark">spark calculator</Link>.</p>}
       </Sec>
 
-      <Sec id="boards" eyebrow="05 · Runs" title="Boards so far" sub="Every rating run, with its worst market. The first run is kept, not replaced.">
+      <Sec id="boards" eyebrow="06 · Runs" title="Boards so far" sub="Every rating run, with its worst market. The first run is kept, not replaced.">
         <div className="tbl-wrap"><table className="tbl">
           <thead><tr><th>Run</th><th>Danger today</th><th>Root</th></tr></thead>
           <tbody>{[...history].reverse().slice(0, 20).map((h) => <tr key={h.at}><td>{utc(h.at)}</td><td>{h.danger ? <><Chip c={h.danger.cls} /> <span style={{ marginLeft: 8 }}>{h.danger.symbol}</span></> : "—"}</td><td className="num">{h.root.slice(0, 12)}…</td></tr>)}</tbody>
@@ -149,7 +210,7 @@ export default async function RecordPage() {
         {history.length > 0 && <p className="note" style={{ marginTop: 8 }}>{history.length} run{history.length === 1 ? "" : "s"} stored. Latest worst class: {history[history.length - 1].danger ? label(history[history.length - 1].danger!.cls) : "none"}.</p>}
       </Sec>
 
-      <Sec id="ledger" eyebrow="06 · Spend" title="Call ledger" alt sub="Every upstream request the scanner and the site made, by day and source. Cache hits are not counted because they cost nothing.">
+      <Sec id="ledger" eyebrow="07 · Spend" title="Call ledger" alt sub="Every upstream request the scanner and the site made, by day and source. Cache hits are not counted because they cost nothing.">
         <div className="tbl-wrap"><table className="tbl">
           <thead><tr><th>Day (UTC)</th><th className="r">Coingecko</th><th className="r">Jupiter</th><th className="r">Hyperliquid</th><th className="r">Solana RPC</th></tr></thead>
           <tbody>{ledger.map((d) => <tr key={d.day}><td>{d.day}</td><td className="r num">{d.bySource.coingecko ?? 0}</td><td className="r num">{d.bySource.jupiter ?? 0}</td><td className="r num">{d.bySource.hyperliquid ?? 0}</td><td className="r num">{(d.bySource["solana-mainnet"] ?? 0) + (d.bySource["solana-devnet"] ?? 0)}</td></tr>)}</tbody>

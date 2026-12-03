@@ -13,6 +13,8 @@ export type TermRow = {
   name: string;
   image: string;
   oi: number;
+  /** v1.3: the part of the open interest the rating uses (traced to venues we read) */
+  tracedOi: number;
   cls: ClassId;
   side: Side;
   k: number;
@@ -60,7 +62,7 @@ export const getTerminal = cache(async () => {
     const w = s.worst;
     const p = m.params?.central ?? SCENARIOS.central;
     rows.push({
-      coin: s.coin, symbol: s.symbol, name: s.name, image: s.image, oi: s.oi,
+      coin: s.coin, symbol: s.symbol, name: s.name, image: s.image, oi: s.oi, tracedOi: s.tracedOi ?? s.oi,
       cls: w.cls, side: w.side, k: w.k, q: w.q, spark: w.spark, moveQ: w.moveQ, sparkSolana: w.sparkSolana,
       solanaShare: w.solanaShare, levOi: w.levOi, firebreak2: w.firebreak2, range: s.range,
       venues: s.venues, oiCap: m.oiCap.cap, stale: s.stale, cannot: Boolean(s.cannotRate), flags: s.flags ?? [],

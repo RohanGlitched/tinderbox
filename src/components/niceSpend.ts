@@ -1,8 +1,6 @@
-/** A round spend (1, 2 or 5 times a power of ten) a little above the spark, so the default visibly ignites. */
+/** The spend that sets the spark off, rounded up to two significant figures (at least $1,000), so the default visibly ignites. */
 export function niceSpend(spark: number) {
-  const t = Math.max(spark * 1.5, 1000);
-  const e = Math.pow(10, Math.floor(Math.log10(t)));
-  const m = t / e;
-  return Math.round((m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * e);
+  const t = Math.max(spark, 1000);
+  const e = Math.pow(10, Math.floor(Math.log10(t)) - 1);
+  return Math.ceil(t / e) * e;
 }
-

@@ -1,5 +1,6 @@
 "use client";
 import { ThemeToggle } from "./ThemeToggle";
+import { HealthBadge } from "./HealthBadge";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -44,7 +45,7 @@ export function HeaderBar({ markets, stamp }: { markets: PalMarket[]; stamp: str
             ))}
           </nav>
           <div className="top-r">
-            <span className="stamp" aria-label="Snapshot time">{stamp}</span>
+            <HealthBadge stamp={stamp} />
             <button type="button" className="kbtn" onClick={() => setPal(true)} aria-label="Search markets, pages and docs">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="M11 11l3.5 3.5" /></svg>
               <span className="kt">Search</span><kbd>⌘K</kbd>
@@ -73,6 +74,7 @@ export function HeaderBar({ markets, stamp }: { markets: PalMarket[]; stamp: str
             <Link key={n.href} className="mi" href={n.href} aria-current={on(n.href) ? "page" : undefined}>{n.label}<span>{n.blurb}</span></Link>
           ))}
           <Link className="btn primary" href="/watch">Watch a market</Link>
+          <HealthBadge stamp={stamp} className="mstamp" />
         </div>
       )}
       <Palette markets={markets} open={pal} onClose={() => setPal(false)} />

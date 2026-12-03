@@ -7,6 +7,8 @@ export const DOC_TABS = [
   { slug: "data", label: "Data sources", blurb: "Every call behind every number, and how often it runs" },
   { slug: "api", label: "API", blurb: "Endpoints you can call without a key, with a try-it panel" },
   { slug: "audit", label: "Numbers audit", blurb: "How we re-checked the headline numbers against the exchanges, and what it changed" },
+  { slug: "v1-3", label: "Model v1.3", blurb: "What changed in the model on 3 Dec 2026 after the first review, and why" },
+  { slug: "retrospective", label: "Retrospective", blurb: "A first, honest check of the ranking against the last 14 days, and what it cannot show" },
   { slug: "limits", label: "Limits and changelog", blurb: "What the model cannot see, and what changed when" },
 ] as const;
 
@@ -41,6 +43,11 @@ export const DOC_INDEX: DocEntry[] = [
   { tab: "audit", anchor: "open-interest", title: "Open interest against exchange APIs", text: "Bybit Bitget twice Coingecko Binance OKX convention" },
   { tab: "audit", anchor: "jupiter", title: "Jupiter fresh quotes", text: "route price gap Solana leg exhausted" },
   { tab: "audit", anchor: "what-the-audit-changed", title: "What the audit changed", text: "model v1.2 sanity gate STONK 2Z cannot rate call counter" },
+  { tab: "v1-3", anchor: "the-rating-uses-traced-open-interest", title: "Traced open interest", text: "traced aggregate untraced share rating uses traced OI" },
+  { tab: "v1-3", anchor: "a-second-firebreak-the-perp-book", title: "The perp-book firebreak", text: "worse of two spot path perp path Pacifica Phoenix Backpack" },
+  { tab: "v1-3", anchor: "measured-positioning-and-where-the-class-flips", title: "Measured positioning and sensitivity", text: "long short skew top traders sensitivity table class flips" },
+  { tab: "v1-3", anchor: "the-suggested-oi-cap", title: "The suggested OI cap", text: "cap k 1.5 bisection listing committee" },
+  { tab: "retrospective", anchor: "honest-reading", title: "Honest reading", text: "AUC realised volatility k OI depth baseline retrospective not a forecast test" },
   { tab: "limits", anchor: "limits", title: "Limits", text: "fuel modelled hedged share CEX depth oracle set arbitrage lag Hyperliquid open interest convention reserve math" },
   { tab: "limits", anchor: "changelog", title: "Changelog", text: "model v1 first live scan extreme override narrowed Jupiter no route" },
 ];

@@ -57,7 +57,7 @@ export default async function Pricing() {
       <Sec id="pfaq" eyebrow="Questions" title="Plans, plainly" alt>
         <Faq items={[
           { q: "Is the free tier going away?", a: <p>No. The board, market pages, calculator and record stay free. Ratings that can&apos;t be checked aren&apos;t worth paying for.</p> },
-          { q: "Can I use the API in a bot?", a: <p>Yes, within 100 calls a day per address. Every response carries the Coingecko attribution; keep it when you show the numbers.</p> },
+          { q: "Can I use the API in a bot?", a: <p>Yes. There is no key and no per-address limit, responses are cached at the edge, so please be kind. Every response carries the Coingecko attribution; keep it when you show the numbers.</p> },
           { q: "Do the desks get different ratings?", a: <p>Same model, same frozen thresholds. Desks can run their own assumptions next to the published ones, and both are shown side by side.</p> },
           { q: "Is any of this financial advice?", a: <p>No. A rating measures how fragile a market is under stated assumptions. It does not say which way a price will go or what to trade.</p> },
           { q: "How do I reach you?", a: <p>{CONTACT ? <>Email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. Nothing you send is stored by the site.</> : "A contact address goes up with the hosted version. Until then the API and the docs are the way in."}</p> },

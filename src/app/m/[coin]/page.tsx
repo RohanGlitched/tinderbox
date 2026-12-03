@@ -11,6 +11,7 @@ import { FuelMap } from "@/components/FuelMap";
 import { CopyButton } from "@/components/CopyButton";
 import { CannotChip, FlagList, CgCredit, Chip, PageHead, RangeBar, TokenImg, rangeWords } from "@/components/bits";
 import { LadderChart } from "@/components/terminal/LadderChart";
+import { IndexList, Paths, PerpBooks, Positioning, SensTable, TracedBar } from "@/components/V13";
 import { HistoryChart } from "@/components/HistoryChart";
 import { age, kfmt, label, move, pct, short, usd, utc } from "@/lib/format";
 import { CASES } from "@/lib/cases";
@@ -46,6 +47,8 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
   const curve = curveFor(m.inputs, w.side, m.params?.central ?? SCENARIOS.central, w.spark);
   const totalVenueOi = m.venues.reduce((a, v) => a + v.oi, 0) || 1;
   const kv = kfmt(w.k);
+  const aggOi = s.aggregateOi ?? totalVenueOi;
+  const untraced = Math.max(0, aggOi - totalVenueOi);
 
   return (
     <>
@@ -68,8 +71,8 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
           )}
           {!s.cannotRate && <p className="bigsent"><b>{usd(w.spark)}</b> of {up ? "spot buying would trigger" : "spot selling would trigger"} <span className="n">{usd(w.q)}</span> of {up ? "short" : "long"} liquidations: <span className="n">{kv}×</span> ignition.</p>}
           <div className="metrics" style={s.cannotRate ? { opacity: 0.72 } : undefined}>
-            <div className="metric"><div className="lab">Fuel</div><div className="v">{usd(w.levOi)}</div><small>{up ? "Short" : "Long"} positions a move can force-close, of {usd(m.underlying.oi)} open interest.</small></div>
-            <div className="metric"><div className="lab">Firebreak</div><div className="v">{usd(w.firebreak2)}</div><small>Spot it takes to move the price 2%, across the oracle venues and Solana.</small></div>
+            <div className="metric"><div className="lab">Fuel</div><div className="v">{usd(w.levOi)}</div><small>{up ? "Short" : "Long"} positions a move can force-close, of {usd(s.tracedOi ?? m.underlying.oi)} traced open interest{s.aggregateOi && s.aggregateOi > (s.tracedOi ?? 0) * 1.02 ? ` (${usd(s.aggregateOi)} counting venues we do not read)` : ""}.</small></div>
+            <div className="metric"><div className="lab">Firebreak</div><div className="v">{usd(w.firebreak2)}</div><small>Spot it takes to move the price 2%, across the exchange spot books we read and Solana.</small></div>
             <div className="metric"><div className="lab">Spark</div><div className="v">{usd(w.spark)}</div><small>Spot that moves the price {(w.moveQ * 100).toFixed(1)}% and triggers Q. {pct(w.solanaShare, 0)} comes from Solana.</small></div>
             <div className="metric"><div className="lab">Ignition k</div><div className="v">{kv}×</div><small>Each $1 of spot sets off ${kv} of liquidations. Low is under 0.5, Extreme is 10 or more.</small></div>
           </div>
@@ -87,8 +90,8 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
       </PageHead>
       <SectionNav items={[
         ...((s.flags ?? []).some((f) => f.severity !== "block") ? [{ id: "flags", label: "Caveats" }] : []),
-        { id: "sides", label: "Sides" }, { id: "ladder", label: "Ladder" }, { id: "hist", label: "History" }, { id: "venues", label: "Venues" },
-        { id: "fb", label: "Firebreak" }, { id: "cap", label: "OI cap" }, { id: "ab", label: "Method" }, { id: "cal", label: "Calibration" },
+        { id: "how", label: "How it was set" }, { id: "sides", label: "Sides" }, { id: "ladder", label: "Ladder" }, { id: "hist", label: "History" }, { id: "venues", label: "Venues" }, { id: "fuel", label: "Fuel map" },
+        { id: "fb", label: "Firebreak" }, { id: "jl", label: "Quotes" }, { id: "cap", label: "OI cap" }, { id: "sens", label: "Sensitivity" }, { id: "ab", label: "Method" }, { id: "cal", label: "Calibration" },
         ...(caseFile ? [{ id: "cf", label: "Case file" }] : []), { id: "inp", label: "Inputs" },
       ]} />
 
@@ -102,7 +105,21 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
         </section>
       )}
 
-      <section className="body-sec" aria-labelledby="sides">
+      {!s.cannotRate && (
+        <section className="body-sec" aria-labelledby="how">
+          <div className="body-in">
+            <h2 id="how">How the rating was set</h2>
+            <p className="lede">Three things decide it: how much open interest we can trace, which of two firebreaks is weaker, and who holds the positions.</p>
+            <TracedBar s={s} />
+            <Paths w={w} />
+            <p className="note" style={{ marginTop: 10 }}>The rating is the worse of the two paths on the worse side, because forced liquidations feed on whichever route to the price is cheapest.</p>
+            <h3 style={{ margin: "30px 0 8px", font: "600 22px var(--cond)" }}>Who holds the positions</h3>
+            <Positioning s={s} ls={m.ls} />
+          </div>
+        </section>
+      )}
+
+      <section className="body-sec alt" aria-labelledby="sides">
         <div className="body-in">
           <h2 id="sides">Both sides of the market</h2>
           <p className="lede">The rating is the worse of the two sides. Squeezes hurt shorts when spot is bought, cascades hurt longs when spot is sold.</p>
@@ -159,21 +176,26 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
       <section className="body-sec alt" aria-labelledby="venues">
         <div className="body-in">
           <h2 id="venues">Venues and fuel</h2>
-          <p className="lede">Open interest per venue from Coingecko&apos;s derivatives exchange tickers. The rating uses the aggregate across all venues ({usd(m.underlying.oi)}){s.unscannedShare ? `; ${pct(s.unscannedShare, 0)} of it sits on venues we do not scan` : ""}.</p>
+          <p className="lede">Open interest per venue from Coingecko&apos;s derivatives exchange tickers. The rating uses the {usd(s.tracedOi ?? totalVenueOi)} traced to the venues listed here. The aggregate across every venue Coingecko lists is {usd(aggOi)}{s.unscannedShare ? `, of which ${pct(s.unscannedShare, 0)} sits on venues we do not read` : ""}; shares below are of that aggregate.</p>
           <TableMore noun="venues" limit={8}
             head={<tr><th>Venue</th><th className="r">Open interest</th><th className="r">Share</th><th className="r">Funding</th><th className="r">Max leverage</th><th>Tickers</th></tr>}
             rows={m.venues.map((v) => (
               <tr key={v.id}>
                 <td><b>{v.name}</b>{v.solana ? <span className="tag" style={{ marginLeft: 8 }}>Solana</span> : null}</td>
                 <td className="r num">{usd(v.oi)}</td>
-                <td className="r num">{pct(v.oi / totalVenueOi, 0)}</td>
+                <td className="r num">{pct(v.oi / aggOi, 0)}</td>
                 <td className="r num">{v.funding != null ? `${v.funding.toFixed(4)}%` : "—"}</td>
                 <td className="r num">{v.maxLev ? `${v.maxLev}x` : "20x assumed"}</td>
                 <td className="muted" style={{ fontSize: 13 }}>{v.symbols.join(", ")}</td>
               </tr>
             ))}
+            foot={untraced > aggOi * 0.005 ? <tr><td><b>Not traced</b> <span className="muted">venues we do not read</span></td><td className="r num">{usd(untraced)}</td><td className="r num">{pct(untraced / aggOi, 0)}</td><td className="r num">—</td><td className="r num">—</td><td className="muted">not in the rating</td></tr> : undefined}
           />
-          <dl className="kv" style={{ marginTop: 16 }}>
+        </div>
+      </section>
+
+      <Fold id="fuel" title="Open-interest detail and fuel map" hint="Show detail" alt>
+          <dl className="kv">
             <dt>Aggregate OI</dt><dd className="num">{usd(m.underlying.oi)} {m.underlying.parts.length > 1 && <span className="muted">({m.underlying.parts.map((p) => `${p.id} ${usd(p.oi)}`).join(" plus ")})</span>}</dd>
             <dt>OI change</dt><dd className="num">{pct((m.underlying.oiCh1h ?? NaN) / 100, 2, true)} in 1 h, {pct((m.underlying.oiCh24h ?? NaN) / 100, 1, true)} in 24 h</dd>
             <dt>Funding (aggregate)</dt><dd className="num">{m.underlying.funding != null ? `${m.underlying.funding.toFixed(4)}%` : "—"}</dd>
@@ -181,26 +203,26 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
             {m.folds.length > 0 && <><dt>Symbol folds</dt><dd>{m.folds.join("; ")}</dd></>}
           </dl>
           <p className="note" style={{ marginTop: 10 }}>Funding and OI change are wind: shown for context, never part of the rating.</p>
-          <h3 style={{ margin: "34px 0 6px", font: "600 22px var(--cond)" }}>Fuel map</h3>
+          <h3 style={{ margin: "30px 0 6px", font: "600 22px var(--cond)" }}>Fuel map</h3>
           <p className="note" style={{ marginBottom: 14 }}>Where the liquidation prices sit, modelled from 14 days of Coingecko hourly prices weighted by volume and the Central leverage mix.</p>
           <div className="chartbox"><FuelMap up={m.fuelBands.up} down={m.fuelBands.down} symbol={m.symbol} cls={w.cls} /></div>
-        </div>
-      </section>
+      </Fold>
 
       <section className="body-sec" aria-labelledby="fb">
         <div className="body-in">
           <h2 id="fb">Firebreak by venue</h2>
-          <p className="lede">Spot that arbitrage connects to the perp price: the venues behind Hyperliquid&apos;s oracle, and Solana DEX pools.</p>
+          <p className="lede">Spot that arbitrage connects to the perp price: exchange spot books (de-duplicated and weighted by how much we trust each exchange), Solana DEX pools, and the perp order books themselves.</p>
           <div className="cols2">
             <div>
-              <h3>Oracle venues, ±2% depth</h3>
+              <h3>Exchange spot books, ±2% depth</h3>
               <TableMore noun="books" limit={8}
                 head={<tr><th>Venue and pair</th><th className="r">Buy +2%</th><th className="r">Sell −2%</th></tr>}
                 rows={m.depth.venues.length ? [...m.depth.venues].sort((a, b) => b.up + b.down - a.up - a.down).map((v, i) => (
                   <tr key={i}><td>{v.name} <span className="muted">{v.pair}</span></td><td className="r num">{usd(v.up)}</td><td className="r num">{usd(v.down)}</td></tr>
-                )) : [<tr key="none"><td colSpan={3}>No oracle venue lists {m.symbol} spot: Solana is the whole firebreak.</td></tr>]}
+                )) : [<tr key="none"><td colSpan={3}>No usable exchange lists {m.symbol} spot: Solana is the whole spot firebreak.</td></tr>]}
                 foot={<tr><td><b>Total</b></td><td className="r num"><b>{usd(m.depth.up)}</b></td><td className="r num"><b>{usd(m.depth.down)}</b></td></tr>}
               />
+              <p className="note" style={{ marginTop: 8 }}>{m.depth.duplicates ? `${m.depth.duplicates} duplicate listings were folded into the exchange that holds the real book. ` : ""}Rated depth is the weighted total above; the plain sum of every usable book is {usd(m.depth.rawUp)} up and {usd(m.depth.rawDown)} down.</p>
               <CgCredit />
             </div>
             <div>
@@ -223,8 +245,17 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
               <CgCredit onchain />
             </div>
           </div>
+          {(m.perp && m.perp.venues.length > 0 || (m.index ?? []).length > 0) && (
+            <div style={{ marginTop: 30 }}>
+              {m.perp && m.perp.venues.length > 0 && <PerpBooks perp={m.perp} symbol={m.symbol} />}
+              {(m.index ?? []).length > 0 && <IndexList index={m.index!} />}
+            </div>
+          )}
+        </div>
+      </section>
 
-          <h3 style={{ margin: "34px 0 10px", font: "600 22px var(--cond)" }}>Jupiter ladder: what each size costs on Solana now</h3>
+      <Fold id="jl" title="Jupiter ladder and perp book" hint="Show the tables">
+          <h3 style={{ margin: "0 0 10px", font: "600 22px var(--cond)" }}>Jupiter ladder: what each size costs on Solana now</h3>
           {m.ladder ? (
             <>
               <div className="tbl-wrap">
@@ -276,24 +307,31 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
               <p className="note" style={{ marginTop: 8 }}>Book from Hyperliquid l2Book at {utc(m.hl.at)}, extended with a √ curve beyond the last level shown.</p>
             </>
           )}
-        </div>
-      </section>
+      </Fold>
 
       <section className="body-sec alt" aria-labelledby="cap">
         <div className="body-in">
           <div className="cols2">
             <div>
               <h2 id="cap">Suggested open-interest cap</h2>
-              <p className="lede" style={{ marginBottom: 0 }}>The open interest at which the worse side would rate k = 1.5, the top of Moderate, with today&apos;s firebreak and entry prices. It is what a listing committee can argue about.</p>
+              <p className="lede" style={{ marginBottom: 0 }}>The largest traced open interest at which the worse side still rates k = {m.oiCap.targetK}, where High begins, found by re-running the model on scaled open interest. It is a starting point for a listing committee, not a venue limit.</p>
             </div>
             <dl className="kv">
-              <dt>Now</dt><dd className="num">{usd(m.oiCap.current)} open interest, k = {kv}</dd>
+              <dt>Now</dt><dd className="num">{usd(m.oiCap.current)} traced open interest, k = {kv}</dd>
               <dt>Cap</dt><dd className="num"><b style={{ fontSize: 22 }}>{usd(m.oiCap.cap)}</b> {m.oiCap.cap != null && m.oiCap.cap < m.oiCap.current ? `(${pct(1 - m.oiCap.cap / m.oiCap.current, m.oiCap.cap / m.oiCap.current < 0.02 ? 1 : 0)} below today)` : "(above today)"}</dd>
+              <dt>Range</dt><dd className="num">{usd(m.oiCap.capCautious)} Cautious, {usd(m.oiCap.cap)} Central, {usd(m.oiCap.capHot)} Hot</dd>
+              <dt>Basis</dt><dd>Traced open interest ({usd(m.oiCap.tracedOi)}), not the {usd(m.oiCap.aggregateOi)} aggregate. It says nothing about funding, fee tiers or an insurance fund.</dd>
               <dt>Why it scales</dt><dd>The spark depends on the firebreak and on where positions were opened, not on how many there are. Double the open interest and k doubles.</dd>
             </dl>
           </div>
         </div>
       </section>
+
+      {(m.sensitivity ?? []).length > 0 && (
+        <Fold id="sens" title="Where the class flips" hint="Show the table">
+          <SensTable rows={m.sensitivity!} />
+        </Fold>
+      )}
 
       <Fold id="ab" title="Method: without each source" hint="Show the table">
           <p className="lede">The class with each source removed (Central). If a source never changed anything, it would not belong in the rating.</p>
@@ -385,7 +423,7 @@ function SideCard({ s, range, worst }: { s: SideSummary; range: { cautious: Side
       <dl className="kv">
         <dt>Leveraged OI</dt><dd className="num">{usd(s.levOi)}</dd>
         <dt>Q (10%)</dt><dd className="num">{usd(s.q)} at {move(s.moveQ, s.side)}</dd>
-        <dt>Spark@Q</dt><dd className="num">{usd(s.spark)}: {usd(s.sparkCex)} oracle venues, {usd(s.sparkSolana)} Solana</dd>
+        <dt>Spark@Q</dt><dd className="num">{usd(s.spark)}: {usd(s.sparkCex)} exchange spot books, {usd(s.sparkSolana)} Solana</dd>
         <dt>Ignition k</dt><dd className="num">{kfmt(s.k)}×</dd>
         <dt>Spread</dt><dd className="num">{s.spread.capped ? "runs off the scale" : `${move(s.spread.finalMove, s.side)}, ${usd(s.spread.burn)} burned`} in {s.spread.steps} steps</dd>
         <dt>Fuel ratio</dt><dd className="num">Open interest is {s.fuelRatio5 >= 100 ? Math.round(s.fuelRatio5).toLocaleString("en-US") : s.fuelRatio5.toFixed(1)}× the spot that a 5% move takes</dd>

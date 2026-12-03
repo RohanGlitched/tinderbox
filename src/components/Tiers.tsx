@@ -7,7 +7,7 @@ export const TIERS = [
   {
     name: "Free", price: "$0", per: "no account, no key",
     who: "Traders and researchers checking a market before they size up.",
-    gets: ["Today's board and every market page", "Spark calculator with live Jupiter checks", "Case files and the full record", "API: 100 calls a day, no key"],
+    gets: ["Today's board and every market page", "Spark calculator with live Jupiter checks", "Case files and the full record", "API: no key, edge-cached"],
     cta: { href: "/board", label: "Open the board" },
   },
   {

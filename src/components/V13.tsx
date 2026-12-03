@@ -1,0 +1,141 @@
+// Model v1.3 surfaces for /m/[coin]: traced vs aggregate open interest, the two firebreak paths,
+// measured vs assumed positioning, perp books and index constituents, and the sensitivity table.
+import { Chip } from "./bits";
+import { kfmt, pct, usd } from "@/lib/format";
+import type { MarketFile, SideSummary, Slat } from "@/lib/types";
+
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+const SRC: Record<string, string> = { binance: "Binance", gate: "Gate", bybit: "Bybit" };
+
+export function TracedBar({ s }: { s: Slat }) {
+  const agg = s.aggregateOi ?? s.oi, traced = s.tracedOi ?? s.oi;
+  const share = agg > 0 ? Math.min(1, traced / agg) : 1;
+  const low = share < 0.5;
+  return (
+    <div className="traced">
+      <div className="traced-top">
+        <div><span className="lab">Rated on</span><b className="num">{usd(traced)}</b><small>traced open interest, on the venues we read</small></div>
+        <div><span className="lab">Aggregate</span><b className="num">{usd(agg)}</b><small>all venues Coingecko lists, shown for context</small></div>
+        <div><span className="lab">Traced share</span><b className="num">{pct(share, 0)}</b><small>{low ? "under half" : "of the aggregate"}</small></div>
+      </div>
+      <div className="traced-bar" role="img" aria-label={`${pct(share, 0)} of the aggregate open interest is traced to venues we read`}>
+        <i style={{ width: `${Math.max(2, share * 100)}%` }} />
+      </div>
+      {s.solanaPerp && s.solanaPerp.oi > 0 && (
+        <p className="note">Solana perp venues hold <b className="num">{usd(s.solanaPerp.oi)}</b> of it ({pct(s.solanaPerp.share, 0)} of traced): {s.solanaPerp.venues.map((v) => `${v.name} ${usd(v.oi)}`).join(", ")}.</p>
+      )}
+    </div>
+  );
+}
+
+export function Paths({ w }: { w: SideSummary }) {
+  const perp = w.kPerp != null;
+  const which = w.path ?? "spot";
+  return (
+    <div className="paths">
+      <div className="path" data-on={which === "spot" ? "1" : undefined}>
+        <span className="lab">Spot path {which === "spot" && <em>sets the rating</em>}</span>
+        <b className="num">{w.kSpot != null ? `${kfmt(w.kSpot)}×` : "n/a"}</b>
+        <small>Spot you would buy or sell on exchanges and Solana to move the reference price.{which === "spot" ? ` Spark ${usd(w.spark)}.` : ""}</small>
+      </div>
+      <div className="path" data-on={which === "perp" ? "1" : undefined}>
+        <span className="lab">Perp-book path {which === "perp" && <em>sets the rating</em>}</span>
+        <b className="num">{perp ? `${kfmt(w.kPerp as number)}×` : "not read"}</b>
+        <small>{perp ? `Pushing the price through the perp order books we can read (${usd(w.perpOi ?? 0)} of open interest).${w.sparkPerp ? ` Spark ${usd(w.sparkPerp)}.` : ""}` : "No readable perp book for this market, so only the spot path is used."}</small>
+      </div>
+    </div>
+  );
+}
+
+export function Positioning({ s, ls }: { s: Slat; ls?: MarketFile["ls"] }) {
+  const sk = s.skew;
+  const rows = (rec: Record<string, number> | undefined) => Object.entries(rec ?? {});
+  return (
+    <div className="posn">
+      <p className="lede" style={{ marginBottom: 10 }}>
+        {sk?.measured && sk.longShare != null
+          ? <>Positioning is <b>measured</b>: about {pct(sk.longShare, 0)} of positions are long ({sk.source}), and the model splits the fuel that way.</>
+          : <>Positioning is <b>assumed</b>: no public long and short data for this market, so fuel is split 50/50 between the two sides.</>}
+      </p>
+      {ls && (rows(ls.topPositionsLong).length > 0 || rows(ls.accountsLong).length > 0) && (
+        <div className="tbl-wrap">
+          <table className="tbl">
+            <thead><tr><th>Source</th><th className="r">Top traders long (by size)</th><th className="r">Accounts long</th></tr></thead>
+            <tbody>
+              {[...new Set([...Object.keys(ls.topPositionsLong), ...Object.keys(ls.accountsLong)])].map((k) => (
+                <tr key={k}><td>{SRC[k] ?? cap(k)}</td><td className="r num">{ls.topPositionsLong[k] != null ? pct(ls.topPositionsLong[k], 0) : "—"}</td><td className="r num">{ls.accountsLong[k] != null ? pct(ls.accountsLong[k], 0) : "—"}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p className="note" style={{ marginTop: 8 }}>Most accounts are on the small side and most size is held by few traders, so the two columns can disagree. The rating uses the top-trader figure, which follows the money.</p>
+    </div>
+  );
+}
+
+export function SensTable({ rows }: { rows: NonNullable<MarketFile["sensitivity"]> }) {
+  const flips = rows.filter((r) => r.flips).length;
+  return (
+    <>
+      <p className="lede" style={{ marginBottom: 12 }}>One assumption at a time, moved from the Central setting. {flips ? <><b>{flips} of {rows.length - 1}</b> changes move the class of at least one side; they are marked.</> : <>None of the changes below moves the class of either side, so the rating does not hang on any single assumption.</>}</p>
+      <div className="tbl-wrap">
+        <table className="tbl">
+          <thead><tr><th>Assumption</th><th>Setting</th><th>▲ Squeeze</th><th>▼ Cascade</th><th>Class moves</th></tr></thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i} data-flip={r.flips ? "1" : undefined}>
+                <td>{r.group}</td><td>{r.label}</td>
+                <td><Chip c={r.up.cls} /> <span className="num muted" style={{ marginLeft: 6 }}>k {kfmt(r.up.k)}</span></td>
+                <td><Chip c={r.down.cls} /> <span className="num muted" style={{ marginLeft: 6 }}>k {kfmt(r.down.k)}</span></td>
+                <td>{r.flips ? <b>Yes</b> : <span className="muted">No</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+export function PerpBooks({ perp, symbol }: { perp: NonNullable<MarketFile["perp"]>; symbol: string }) {
+  return (
+    <>
+      <h3>Perp books, ±2% depth</h3>
+      <div className="tbl-wrap">
+        <table className="tbl">
+          <thead><tr><th>Venue</th><th className="r">Open interest</th><th className="r">Buy +2%</th><th className="r">Sell −2%</th></tr></thead>
+          <tbody>
+            {[...perp.venues].sort((a, b) => b.oi - a.oi).map((v) => (
+              <tr key={v.id}><td>{v.name}</td><td className="r num">{usd(v.oi)}</td><td className="r num">{usd(v.up2)}</td><td className="r num">{usd(v.down2)}</td></tr>
+            ))}
+            <tr><td><b>Total</b></td><td className="r num"><b>{usd(perp.oi)}</b></td><td className="r num"><b>{usd(perp.up2)}</b></td><td className="r num"><b>{usd(perp.down2)}</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="note" style={{ marginTop: 8 }}>The {symbol} perp order books of the venues we can read. Their own depth is the second firebreak: the rating is the worse of this and the spot path.</p>
+    </>
+  );
+}
+
+export function IndexList({ index }: { index: NonNullable<MarketFile["index"]> }) {
+  return (
+    <>
+      <h3 style={{ marginTop: 22 }}>What each perp prices off</h3>
+      <div className="tbl-wrap">
+        <table className="tbl">
+          <thead><tr><th>Perp venue</th><th>Index built from</th><th className="r">Spot depth on those</th></tr></thead>
+          <tbody>
+            {index.map((x) => (
+              <tr key={x.venue}>
+                <td>{x.venue}</td>
+                <td className="muted" style={{ fontSize: 13 }}>{x.constituents.length ? x.constituents.map((c) => `${cap(c.exchange.replace(/_/g, " "))} ${Math.round(c.weight * 100)}%`).join(", ") : "not published"}</td>
+                <td className="r num">{usd(x.depthUp)} up, {usd(x.depthDown)} down</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
