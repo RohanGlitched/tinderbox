@@ -25,6 +25,7 @@ export const PROVENANCE_FIELDS: FieldRow[] = [
   { field: "ls (long/short: topPositionsLong, accountsLong)", origin: EX, source: "Binance futures data topLongShortPositionRatio and globalLongShortAccountRatio; Gate contract_stats; Bybit v5 account-ratio", refreshMin: 120 },
   { field: "index[] / indexPath[] constituents and weights", origin: EX, source: "Binance fapi /constituents; Bybit v5 index-price-components", refreshMin: 360 },
   { field: "venues[].maxLev (where maxLevSource is an exchange)", origin: EX, source: "Gate futures contracts, KuCoin Futures contracts, MEXC contract detail, Bitget mix contracts; Binance and Bybit contract specs through the Mumbai job", refreshMin: 360, note: "null means assumed 20x (e.g. Aster)" },
+  { field: "depth.venues[].own, cgUp, cgDown, checked (the exchange's own spot book)", origin: EX, source: "Gate spot order_book, KuCoin level2_100, Bitget spot orderbook, MEXC depth, OKX books, Coinbase Exchange book level 3 (public, keyless; Binance and Bybit refuse the worker)", refreshMin: 120, note: "where read, replaces Coingecko's +-2% figure for that exchange (v1.6)" },
   { field: "forward test: measured liquidations (long_liq_usd, short_liq_usd)", origin: EX, source: "Gate futures contract_stats (hourly), read by worker/forward.ts", refreshMin: 30 },
   // ---- Hyperliquid ----
   { field: "hl.* (coin, maxLev, oiApiUsd, markPx, oraclePx, funding)", origin: "hyperliquid", source: "POST api.hyperliquid.xyz/info metaAndAssetCtxs", refreshMin: 15 },
@@ -41,8 +42,9 @@ export const PROVENANCE_FIELDS: FieldRow[] = [
   { field: "/api/v1/position for a base58 wallet", origin: "solana-rpc", source: "Solana mainnet getProgramAccounts on the Jupiter Perpetuals program plus the pool's custody accounts (read-only, per request)" },
   { field: "record/commits (the daily board root)", origin: "solana-rpc", source: "Solana DEVNET memo transaction written by Tinderbox's worker; verifiable against the published root" },
   // ---- Tinderbox-computed ----
-  { field: "slat.worst / up / down (k, spark, q, moveQ, class, path, kSpot, kPerp, kIndex)", origin: "tinderbox", source: "model v1.5 (src/lib/model) on the stored inputs" },
+  { field: "slat.worst / up / down (k, spark, q, moveQ, class, path, kSpot, kPerp, kIndex)", origin: "tinderbox", source: "model v1.6 (src/lib/model) on the stored inputs" },
   { field: "slat.sentence, slat.range, slat.liquid, slat.coverage, slat.flags, slat.cannotRate", origin: "tinderbox", source: "model and gate (src/lib/build.ts, src/lib/gate.ts)" },
+  { field: "slat.v16 (hero, classStability, capView, solanaFuel, footnotes), board.baselineCheck, board.liqCheck", origin: "tinderbox", source: "src/lib/v16.ts on the rated market; liqCheck from scripts/liq-check.ts over Gate's public hourly liquidations (record/liq-check.json)" },
   { field: "oiCap (cap, band, perVenue)", origin: "tinderbox", source: "model: OI x target k / k", note: "perVenue is a share of traced OI, not a tier" },
   { field: "inputs.oi, inputs.venues (OI convention adjustments)", origin: "tinderbox", source: "src/lib/oi.ts convention table applied to venue OI read from Coingecko / Hyperliquid" },
   { field: "reference (price, lo, hi, n, parts[])", origin: "tinderbox", source: "median across the venues' last, index and mark prices, Hyperliquid mark and Coingecko's price (src/lib/refprice.ts)" },

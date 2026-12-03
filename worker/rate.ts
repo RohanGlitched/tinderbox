@@ -9,6 +9,7 @@ import { callsOn, syncLedger } from "./ledger";
 import { merkleRoot } from "../src/lib/model/merkle";
 import { leafFor } from "../src/lib/leaf";
 import { CLASSES, CLASS_INDEX, DANGER_TODAY_MIN_LEV_OI, MODEL_VERSION, type ClassId } from "../src/lib/model/params";
+import { baselineCheck, type LiqCheckSummary } from "../src/lib/v16";
 import { impactRows, summariseDrift, type DriftEntry } from "../src/lib/drift";
 import type { Board, CalEntry, CalibrationSummary, MarketFile } from "../src/lib/types";
 
@@ -141,6 +142,8 @@ export async function rateAll(opts: { now?: number; quiet?: boolean } = {}) {
     excluded: uni.excluded, folds: uni.folds, hlConvention: uni.hlConvention, calibration,
     merkle: { root: mk.root, leaves: leaves.map((l, i) => ({ coin: l.coin, hash: mk.leaves[i] })) },
     callsToday,
+    liqCheck: await store.getJSON<LiqCheckSummary>("record/liq-check.json"),
+    baselineCheck: baselineCheck(rated.map((m) => ({ coin: m.coin, symbol: m.symbol, k: m.slat.worst.k, cls: m.slat.worst.cls, door: (m.slat.worst.pathUsed ?? m.slat.worst.path ?? "spot") as "spot" | "perp" | "index", oi: m.slat.tracedOi ?? m.slat.oi, liquidUp: m.hygiene?.liquidUp ?? 0, liquidDown: m.hygiene?.liquidDown ?? 0 }))),
   };
   await store.putJSON("board/latest.json", board);
   await store.putJSON("board/leaves-latest.json", leaves);

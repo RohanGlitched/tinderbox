@@ -5,7 +5,8 @@
 // the result into the stored inputs. A fresh india.json (under 3 h) replaces the direct calls. A failed read keeps the previous stored value
 // and is never replaced by a guess.
 import { log } from "./env";
-import { exch, type PerpBook } from "../src/lib/sources/exch";
+import { exch, spotOwn, type PerpBook } from "../src/lib/sources/exch";
+import { OWN_MAX_AGE_MS } from "../src/lib/depth";
 import { getStore } from "../src/lib/store";
 import type { StoredInputs, PerpBookStored } from "../src/lib/build";
 import type { StoredLs } from "../src/lib/types";
@@ -113,6 +114,16 @@ export async function refreshMicro() {
         for (const x of rows) byT.set(x.t, x);
         await st.putJSON(key, [...byT.values()].sort((a, b) => a.t - b.t).slice(-24 * 21));
       }
+    }
+    // v1.6: each exchange's own public spot book replaces Coingecko's +-2% figure where the exchange answers (Binance and Bybit refuse the VM)
+    let ownN = 0;
+    for (const v of s.depth.venues ?? []) {
+      const f = spotOwn[v.id];
+      if (!f) continue;
+      const [base, target] = v.pair.split("/");
+      const o = await tryOr(`own book ${v.id} ${v.pair}`, () => f(base, target));
+      if (o) (v.own = o, ownN++);
+      else if (v.own && Date.now() - v.own.at > OWN_MAX_AGE_MS) v.own = null;
     }
     s.perp = { books: [...books.values()], at: Date.now() };
     s.ls = any || s.ls ? ls : null;

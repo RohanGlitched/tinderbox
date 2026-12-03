@@ -96,4 +96,4 @@ export const STALE_BY_SOURCE: Record<string, number> = {
   depth: 3 * 3600_000, pools: 3 * 3600_000, jupiter: 3 * 3600_000, prices: 3 * 3600_000,
 };
 
-export const MODEL_VERSION = "v1.5";
+export const MODEL_VERSION = "v1.6";

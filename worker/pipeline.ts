@@ -373,6 +373,8 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
       log(`chart ${m.symbol} failed: ${(e as Error).message}`);
     }
     const prev = await store.getJSON<StoredInputs>(`inputs/${m.id}.json`);
+    // v1.6: keep each exchange's own-book read (worker/micro.ts) across the Coingecko depth refresh
+    for (const v of dv) { const o = prev?.depth?.venues?.find((p) => p.id === v.id && p.pair === v.pair)?.own; if (o) v.own = o; }
     const dexLegs = await dexLegsFor(m.id, prev?.index, platOf.get(m.id), prev?.dexLegs ?? null);
     if (!chart && prev?.chart) {
       chart = { prices: prev.chart.prices, total_volumes: prev.chart.vols };

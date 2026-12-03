@@ -79,6 +79,11 @@ export type Slat = {
   coverage?: { tracedShare: number; floor: number; rated: boolean };
   /** sanity-gate findings, each with a reason; empty means nothing was flagged */
   flags?: Flag[];
+  /** v1.6: the hero sentence with its basis and data ages, class stability, the venue-correct cap, Solana fuel, footnotes */
+  v16?: {
+    hero: import("./v16").Hero; classStability: import("./v16").ClassStability; capView: import("./v16").CapView; solanaFuel: import("./v16").SolanaFuel;
+    footnotes: import("./v16").Footnote[]; conventionNote: string;
+  };
   /** true when a blocking flag applies: the market is shown as Cannot rate, not counted, not committed, not scored */
   cannotRate?: boolean;
 };
@@ -110,6 +115,10 @@ export type Board = {
   calibration: CalibrationSummary;
   merkle: { root: string; leaves: { coin: string; hash: string }[] };
   callsToday: Record<string, number>;
+  /** v1.6: how the wording of Q was checked against realised liquidations (docs/LIQ-CHECK.md); null until scripts/liq-check.ts has run */
+  liqCheck?: import("./v16").LiqCheckSummary | null;
+  /** v1.6: the no-model baseline ranking beside k, the door that sets each rating, and why no market rates Low */
+  baselineCheck?: import("./v16").BaselineCheck;
   /** markets the gate refused to rate, with every reason */
   unrated?: { coin: string; symbol: string; reasons: string[] }[];
 };
@@ -154,7 +163,7 @@ export type MarketFile = {
   underlying: { oi: number; oiCh1h: number | null; oiCh24h: number | null; funding: number | null; volume: number | null; price: number; parts: { id: string; oi: number; multiplier: number }[]; at: number };
   venues: { id: string; name: string; oi: number; maxLev: number | null; solana: boolean; funding: number | null; symbols: string[]; /** v1.5: the venue's last price and index price from the 15-minute derivatives read (not set for folded underlyings quoted per 1000) */ px?: number | null; idx?: number | null; maxLevSource?: string | null }[];
   depth: {
-    venues: { id: string; name: string; pair: string; up: number; down: number; volumeUsd: number; spreadPct: number | null; lastFetch: string; oracleSet?: boolean; trust?: number | null; weight?: number; dupOf?: string | null; dedup?: string | null; capped?: boolean }[];
+    venues: { id: string; name: string; pair: string; up: number; down: number; volumeUsd: number; spreadPct: number | null; lastFetch: string; oracleSet?: boolean; trust?: number | null; weight?: number; dupOf?: string | null; dedup?: string | null; capped?: boolean; own?: { up: number; down: number; reachedUp: boolean; reachedDown: boolean; at: number } | null; cgUp?: number; cgDown?: number; checked?: "own book" | "own book (lower bound)" | null }[];
     /** v1.3: deduplicated, trust-weighted sum over the usable CEX spot books (what the rating uses) */
     up: number; down: number; at: number;
     /** the same sum over Hyperliquid's oracle venue set only (the old rule, kept as an ablation) */

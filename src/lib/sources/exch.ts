@@ -110,3 +110,28 @@ export const exch = {
     return { accountsLong: Number(r.data.result.list[0]?.buyRatio) };
   },
 };
+
+/** v1.6: notional within +-2% of mid on each side of a spot book, and whether the read book reached +-2% (else the figure is a lower bound) */
+export type OwnBook = { up: number; down: number; reachedUp: boolean; reachedDown: boolean; at: number };
+export function ownFromLevels(asks: [number, number][], bids: [number, number][]): OwnBook | null {
+  const a = asks.filter(([p, q]) => p > 0 && q > 0).sort((x, y) => x[0] - y[0]);
+  const b = bids.filter(([p, q]) => p > 0 && q > 0).sort((x, y) => y[0] - x[0]);
+  if (!a.length || !b.length) return null;
+  const mid = (a[0][0] + b[0][0]) / 2;
+  let up = 0, down = 0;
+  for (const [p, q] of a) if (p <= mid * 1.02) up += p * q;
+  for (const [p, q] of b) if (p >= mid * 0.98) down += p * q;
+  return { up, down, reachedUp: a[a.length - 1][0] > mid * 1.02, reachedDown: b[b.length - 1][0] < mid * 0.98, at: Date.now() };
+}
+const lv = (r: unknown[][]) => r.map((x) => [Number(x[0]), Number(x[1])] as [number, number]);
+/** the exchange's own public spot book for base/target, for the exchanges whose public API answers from the worker; null where it does not */
+export const spotOwn: Record<string, (base: string, target: string) => Promise<OwnBook | null>> = {
+  gate: async (b, t) => { const d = (await get<{ asks: string[][]; bids: string[][] }>("gate", `https://api.gateio.ws/api/v4/spot/order_book?currency_pair=${b}_${t}&limit=100`, 4 * 60_000)).data; return ownFromLevels(lv(d.asks), lv(d.bids)); },
+  kucoin: async (b, t) => { const d = (await get<{ data: { asks: string[][]; bids: string[][] } }>("kucoin", `https://api.kucoin.com/api/v1/market/orderbook/level2_100?symbol=${b}-${t}`, 4 * 60_000)).data.data; return ownFromLevels(lv(d.asks), lv(d.bids)); },
+  bitget: async (b, t) => { const d = (await get<{ data: { asks: string[][]; bids: string[][] } }>("bitget", `https://api.bitget.com/api/v2/spot/market/orderbook?symbol=${b}${t}&type=step0&limit=150`, 4 * 60_000)).data.data; return ownFromLevels(lv(d.asks), lv(d.bids)); },
+  mxc: async (b, t) => { const d = (await get<{ asks: string[][]; bids: string[][] }>("mexc", `https://api.mexc.com/api/v3/depth?symbol=${b}${t}&limit=1000`, 4 * 60_000)).data; return ownFromLevels(lv(d.asks), lv(d.bids)); },
+  okex: async (b, t) => { const d = (await get<{ data: { asks: string[][]; bids: string[][] }[] }>("okx", `https://www.okx.com/api/v5/market/books?instId=${b}-${t}&sz=400`, 4 * 60_000)).data.data[0]; return ownFromLevels(lv(d.asks), lv(d.bids)); },
+  gdax: async (b, t) => { const d = (await get<{ asks: string[][]; bids: string[][] }>("coinbase", `https://api.exchange.coinbase.com/products/${b}-${t}/book?level=3`, 4 * 60_000)).data; return ownFromLevels(lv(d.asks), lv(d.bids)); },
+  bybit_spot: async (b, t) => { const d = (await get<{ result: { a: string[][]; b: string[][] } }>("bybit", `https://api.bybit.com/v5/market/orderbook?category=spot&symbol=${b}${t}&limit=200`, 4 * 60_000)).data.result; return ownFromLevels(lv(d.a), lv(d.b)); },
+  binance: async (b, t) => { const d = (await get<{ asks: string[][]; bids: string[][] }>("binance", `https://api.binance.com/api/v3/depth?symbol=${b}${t}&limit=1000`, 4 * 60_000)).data; return ownFromLevels(lv(d.asks), lv(d.bids)); },
+};

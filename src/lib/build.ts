@@ -11,6 +11,7 @@ import { indexPath, INDEX_MIN_MEASURED, measuredWeight, type IndexSet } from "./
 import { cpmmImpact, reserveSummary } from "./model/poolmath";
 import { referencePrice } from "./refprice";
 import { dexFamily, perpVenueOf, perSideReserve, type DexLeg } from "./dexlegs";
+import { agesMinutes, capView, classStability, CONVENTION_NOTE, footnotes, heroFor, solanaFuel } from "./v16";
 import type { BookSummary, CalEntry, FloatInfo, MarketFile, SensitivityRow, SideSummary, Slat, StoredLs } from "./types";
 
 export type StoredInputs = {
@@ -195,6 +196,7 @@ export const usd = (x: number) => {
   return `$${Math.round(x)}`;
 };
 
+/** v1.6: the hero sentence says what Q is (leveraged positions inside the range), see v16.ts */
 export function sentenceFor(symbol: string, venues: string[], s: SideSummary) {
   // v1.5: when only one venue's index sets the number, only that venue is named (its own OI forms Q)
   const named = s.path === "index" && s.indexVenue ? [s.indexVenue] : venues;
@@ -202,7 +204,7 @@ export function sentenceFor(symbol: string, venues: string[], s: SideSummary) {
   const act = s.side === "up" ? "buying" : "selling";
   const who = s.side === "up" ? "short" : "long";
   const band = s.sparkBand && s.sparkBand.hi > s.sparkBand.lo * 1.05 ? ` (range ${usd(s.sparkBand.lo)} to ${usd(s.sparkBand.hi)})` : "";
-  return `${symbol}${where}: about ${usd(s.spark)}${band} of spot ${act} would trigger ${usd(s.q)} of ${who} liquidations.`;
+  return `${symbol}${where}: about ${usd(s.spark)}${band} of spot ${act} puts ${usd(s.q)} of leveraged ${who}s inside the liquidation range.`;
 }
 
 const SOLANA_PERP_IDS = new Set(["pacifica", "phoenix", "backpack-futures", "jupiter_perps"]);
@@ -287,6 +289,16 @@ export function sensitivity(inp: MarketInputs, PS: Record<ScenarioId, Params>): 
   for (const f of [0.5, 2]) add("Spot depth", `CEX depth ×${f}`, { ...inp, cex: { up: inp.cex.up * f, down: inp.cex.down * f } }, C);
   if (inp.skew) add("Long/short", "assumed even", { ...inp, skew: null }, C);
   if (inp.index?.length) add("Index path", "index path switched off", { ...inp, index: null }, C);
+  // v1.6: where part of a venue's index weight has no book we can read, price it like that venue's own perp book (the leg a perp-quoted constituent would have)
+  if (inp.index?.some((x) => x.unmeasured > 0.0001 && x.legs.some((l) => l.kind === "perp"))) {
+    const idx = inp.index.map((x) => {
+      const pl = x.legs.filter((l) => l.kind === "perp");
+      if (!(x.unmeasured > 0.0001) || !pl.length) return x;
+      const ref = pl.reduce((a, l) => (l.up + l.down < a.up + a.down ? l : a), pl[0]);
+      return { ...x, unmeasured: 0, legs: [...x.legs, { id: "unmeasured weight, priced like the perp book", w: x.unmeasured, kind: "perp" as const, up: ref.up, down: ref.down }] };
+    });
+    add("Index path", "unmeasured index weight priced like the perp book", { ...inp, index: idx }, C);
+  }
   return rows;
 }
 
@@ -422,6 +434,22 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
   // a market that cannot be rated carries no "$X would trigger $Y" sentence (v1.5: the board JSON used to ship one for STONK)
   slat.sentence = slat.cannotRate ? "" : sentenceFor(s.symbol, venuesSorted, worstSum);
   const cap = oiCap(inp, PS, s.underlying.oi, sens, adjustedVenues(s.venues));
+  {
+    const w = worstSum;
+    const isets = (inp.index ?? []).map((x) => ({ venue: x.venue, oi: x.oi }));
+    const convExtra = s.venues.reduce((a, v) => a + (OI_CONVENTION[v.id] ? v.oi * (OI_CONVENTION[v.id] - 1) : 0), 0);
+    const am = agesMinutes(ages, now, { perpBooks: s.perp?.at, index: (s.index ?? []).reduce((m, x) => Math.max(m, x.at ?? 0), 0) || null, liquidations: null });
+    const isetOi = w.indexVenue ? isets.find((x) => x.venue === w.indexVenue)?.oi ?? null : null;
+    slat.v16 = {
+      hero: heroFor(s.symbol, w, usd, PS.central.hedged, slat.skew, isetOi, am),
+      classStability: classStability(w.side, w.cls, w.k, sens, w.kBand ?? null),
+      capView: capView(w, inp.oi, isets, cap?.band ?? null, cap?.cap ?? null, { up: cd.liquidUp, down: cd.liquidDown }),
+      solanaFuel: solanaFuel(slat.solanaPerp?.venues ?? [], inp.oi, s.jupiterPerps ?? null, w.k),
+      footnotes: footnotes(s.symbol, s.underlying.oi, inp.oi, convExtra, slat.mergeNote ?? null),
+      conventionNote: CONVENTION_NOTE,
+    };
+    if (!slat.cannotRate) slat.sentence = slat.v16.hero.sentence;
+  }
   return {
     version: MODEL_VERSION, at: now, params: PS, coin: s.coin, symbol: s.symbol, name: s.name, image: s.image, mint: s.mint, mintInfo: s.mintInfo,
     inputs: inp, slat, underlying: s.underlying, venues: adjustedVenues(s.venues), depth: { ...s.depth, venues: cd.rows.map(({ counted, ...r }) => ({ ...r, weight: r.dedup || r.dupOf ? 0 : trustWeight(r.trust), dupOf: r.dupOf ?? null })) as MarketFile["depth"]["venues"], up: r0(cd.up), down: r0(cd.down), rawUp: r0(cd.rawUp), rawDown: r0(cd.rawDown), liquidUp: r0(cd.liquidUp), liquidDown: r0(cd.liquidDown), duplicates: cd.duplicates }, pools: s.pools, ladder,

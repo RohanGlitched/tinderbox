@@ -14,6 +14,10 @@
 export type DepthRow = {
   id: string; name?: string; pair?: string; up: number; down: number; volumeUsd: number; trust?: number | null; weight?: number; dupOf?: string | null;
   oracleSet?: boolean;
+  /** v1.6: the exchange's own public order book, read directly (worker/micro.ts): notional within +-2% of mid and whether the read book reached +-2% */
+  own?: { up: number; down: number; reachedUp: boolean; reachedDown: boolean; at: number } | null;
+  /** v1.6: Coingecko's figures before the own-book check replaced them */
+  cgUp?: number; cgDown?: number; checked?: "own book" | "own book (lower bound)" | null;
 };
 export type DepthOut = {
   rows: (DepthRow & { dedup?: string | null; capped?: boolean; counted: number })[];
@@ -29,6 +33,12 @@ export type DepthOut = {
 
 export const CAP_SHARE = 0.2;
 export const TWIN = { depth: 0.03, volume: 0.05, minDepth: 2_000 };
+/** v1.6: exchanges that each run their own matching engine and order book. Two of these never count as one book on a depth match alone (R4: Coinbase's
+ * FIGHT book was folded into Bybit's because Coingecko reported both within 0.2%, while the two real books differ by a third). Twins are for the small
+ * white-label clones (WEEX and Bitunix, Kraken and Bit2Me). */
+export const OWN_ENGINE = new Set(["binance", "bybit_spot", "gdax", "kraken", "okex", "bitget", "kucoin", "gate", "mxc", "crypto_com", "huobi", "bitstamp", "upbit", "bitfinex", "gemini", "bithumb", "coinone", "bingx", "lbank", "bitmart", "htx", "okx"]);
+/** v1.6: an own-book read older than this is dropped by the worker (worker/micro.ts), so a stored read is always recent */
+export const OWN_MAX_AGE_MS = 4 * 3600_000;
 
 export function trustWeight(score: number | null | undefined) {
   if (score == null) return 0.1;
@@ -39,6 +49,16 @@ const close = (a: number, b: number, tol: number) => Math.abs(a - b) <= tol * Ma
 
 export function cleanDepth(input: DepthRow[]): DepthOut {
   const rows: DepthOut["rows"] = input.map((r) => ({ ...r, dedup: null, capped: false, counted: 0 }));
+  // v1.6: where the exchange's own book was read (fresh), it replaces Coingecko's figure: the own value when the read book reached +-2%; when it did not,
+  // the own value is a lower bound and the larger of the two stands. Coingecko's figure is kept on the row as cgUp / cgDown.
+  for (const r of rows) {
+    const o = r.own;
+    if (!o || !(o.at > 0)) continue;
+    r.cgUp = r.up; r.cgDown = r.down;
+    r.up = o.reachedUp ? o.up : Math.max(o.up, r.up);
+    r.down = o.reachedDown ? o.down : Math.max(o.down, r.down);
+    r.checked = o.reachedUp && o.reachedDown ? "own book" : "own book (lower bound)";
+  }
   // v1.5: an exchange that lists the token against several quote currencies keeps its DEEPEST book (v1.4 kept the biggest by volume, which on Binance was the
   // smaller USDC book); order books are tried deepest first within an exchange, and by volume across exchanges
   const depthOf = (r: DepthRow) => r.up + r.down;
@@ -51,7 +71,7 @@ export function cleanDepth(input: DepthRow[]): DepthOut {
     const sameEx = kept.find((k) => k.id === v.id);
     const twin = kept.find(
       (k) => k.id !== v.id &&
-        ((k.up >= TWIN.minDepth && v.up >= TWIN.minDepth && k.down >= TWIN.minDepth && v.down >= TWIN.minDepth && close(k.up, v.up, TWIN.depth) && close(k.down, v.down, TWIN.depth)) ||
+        ((!(OWN_ENGINE.has(k.id) && OWN_ENGINE.has(v.id)) && k.up >= TWIN.minDepth && v.up >= TWIN.minDepth && k.down >= TWIN.minDepth && v.down >= TWIN.minDepth && close(k.up, v.up, TWIN.depth) && close(k.down, v.down, TWIN.depth)) ||
           (Math.abs(k.volumeUsd - v.volumeUsd) <= 100 && close(k.up, v.up, 0.1))),
     );
     // white-label clones keep the v1.3 group rule through dupOf set by the sweep
