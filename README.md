@@ -52,6 +52,18 @@ Public exchange APIs (no keys) add what Coingecko does not: the perp order books
 - **Fire Watch is a Solana Action.** `/api/actions/watch` returns a rating card; signing it pays 1 USDC with a memo naming the market. One real devnet payment with a test mint has been verified end to end from finalized transactions (see `/watch` and `scripts/watch-e2e.ts`). Telegram alerts are off until a bot token is set. Devnet during the build.
 - **Daily commitment.** Each board is hashed into a Merkle root and written in an SPL Memo, so a rating can't be changed after the fact. The pre-registration and its addenda are hashed into memos the same way. The record page recomputes the root in your browser. Devnet during the build.
 
+## Going to mainnet
+
+Everything stays on devnet until one environment variable changes: `SOLANA_CLUSTER=devnet` (default) or `SOLANA_CLUSTER=mainnet-beta`. From that one value the code derives:
+
+- **RPC:** `SOLANA_RPC_DEVNET` or `SOLANA_RPC_MAINNET` (public endpoints by default).
+- **USDC mint:** the real USDC mint on mainnet-beta; on devnet `USDC_MINT_DEVNET` or the Circle devnet mint.
+- **Treasury token account:** the associated token account of `TREASURY_WALLET` for that mint (Fire Watch payments are verified there, finalized only).
+- **Memo commits:** the daily Merkle root and the pre-registration memos are signed with `lookout-<cluster>.json` (outside the repo), after the cluster's genesis hash is checked, and the stored commit records its cluster.
+- **Explorer links** and the Blink's `X-Blockchain-Ids` header.
+
+To switch: set `SOLANA_CLUSTER=mainnet-beta` and `TREASURY_WALLET=<your mainnet wallet>` on the worker VM and on Vercel, fund `lookout-mainnet-beta.json` with a little SOL for fees, restart the worker. Nothing has been sent on mainnet in this build.
+
 ## Method in one paragraph
 
 Leveraged OI = traced OI × (1 − hedged share), skewed by measured long/short positioning where a public source exists. Positions open in proportion to volume over the last week and liquidate at 1/(2L) away from today's live price. Q is 10% of leveraged OI, and Spark@Q is the spot needed to reach the move that liquidates Q. k = Q ÷ Spark@Q, taken on the worse of two firebreaks (spot books plus Jupiter, or the perp books of the venues we read) and on the worse side: Low < 0.5 ≤ Moderate < 1.5 ≤ High < 4 ≤ Very High < 10 ≤ Extreme. Every rating shows the Cautious-to-Hot range, a sensitivity table that marks where the class flips, and the caveats the sanity gate raised. See `docs/MODEL-V1.3.md` for the model, `docs/NUMBERS-AUDIT.md` for how the numbers were checked against the exchanges, and `docs/RETROSPECTIVE.md` for the (descriptive, modest) retrospective result.

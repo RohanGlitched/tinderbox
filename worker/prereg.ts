@@ -2,6 +2,7 @@
 // Memo `tinderbox:prereg:v1:<sha256>`, and store record/prereg.json. Refuses to run twice.
 // Usage: npx tsx worker/prereg.ts
 import { log } from "./env";
+import { cluster, explorerTx } from "../src/lib/solana-actions";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -17,9 +18,9 @@ async function main() {
   const sha256 = createHash("sha256").update(text).digest("hex");
   const memo = `tinderbox:prereg:v1:${sha256}`;
   const { signature, slot } = await memoOnly(memo);
-  const rec: Prereg = { version: "v1", sha256, file: "docs/PREREGISTRATION.md", frozenAt: Date.now(), memoSignature: signature, memo, cluster: "devnet", slot };
+  const rec: Prereg = { version: "v1", sha256, file: "docs/PREREGISTRATION.md", frozenAt: Date.now(), memoSignature: signature, memo, cluster: cluster(), slot };
   await store.putJSON("record/prereg.json", rec);
-  log(`frozen ${sha256}\n  memo ${signature}\n  https://explorer.solana.com/tx/${signature}?cluster=devnet`);
+  log(`frozen ${sha256}\n  memo ${signature}\n  ${explorerTx(signature)}`);
 }
 main().catch((e) => {
   console.error(e.message);

@@ -8,6 +8,14 @@ export const MEMO_PROGRAM = new PublicKey("MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDL
 export function cluster(): "devnet" | "mainnet-beta" {
   return process.env.SOLANA_CLUSTER === "mainnet-beta" ? "mainnet-beta" : "devnet";
 }
+/** Explorer link for a transaction on the configured cluster. */
+export function explorerTx(sig: string, c = cluster()) {
+  return `https://explorer.solana.com/tx/${sig}${c === "mainnet-beta" ? "" : "?cluster=devnet"}`;
+}
+/** First 32 characters of the cluster's genesis hash: checked before anything is signed. */
+export function genesisPrefix(c = cluster()) {
+  return c === "mainnet-beta" ? "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp" : "EtWTRABZaYq6iMfeYKouRu166VU2xqa1";
+}
 export function rpcFor(c = cluster()) {
   return c === "mainnet-beta" ? process.env.SOLANA_RPC_MAINNET || "https://api.mainnet-beta.solana.com" : process.env.SOLANA_RPC_DEVNET || "https://api.devnet.solana.com";
 }
