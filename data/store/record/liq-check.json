@@ -1,0 +1,47 @@
+{
+ "at": 1796308708160,
+ "venue": "Gate (public hourly liquidations, the only reachable public history)",
+ "windowHours": 4,
+ "minMovePct": 5,
+ "marketsWithData": 29,
+ "hours": 14500,
+ "events": 341,
+ "medianRatio": 0.0007976931779896194,
+ "pooledRatio": 0.06914578962266787,
+ "buckets": [
+  {
+   "range": "5% to 8%",
+   "events": 269,
+   "medianRatio": 0.00013679379370405177,
+   "meanRealisedShare": 0.0019144589449869652,
+   "meanImpliedShare": 0.06139819734752316
+  },
+  {
+   "range": "8% to 12%",
+   "events": 43,
+   "medianRatio": 0.0034186399204318685,
+   "meanRealisedShare": 0.005321236477631668,
+   "meanImpliedShare": 0.08842263517353419
+  },
+  {
+   "range": "12% to 20%",
+   "events": 21,
+   "medianRatio": 0.016518238328301436,
+   "meanRealisedShare": 0.03434593634291335,
+   "meanImpliedShare": 0.16274450893040596
+  },
+  {
+   "range": "20% to above",
+   "events": 8,
+   "medianRatio": 0.08059820688217975,
+   "meanRealisedShare": 0.03762958474433319,
+   "meanImpliedShare": 0.22572744909529482
+  }
+ ],
+ "verdict": "far-from-1",
+ "wording": {
+  "verb": "puts",
+  "text": "puts $Q of leveraged longs inside the liquidation range"
+ },
+ "doc": "docs/LIQ-CHECK.md"
+}

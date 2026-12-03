@@ -140,7 +140,7 @@ export function tinderboxFor(m: MarketFile | null, sym: string, mint: string, si
   const sparkFirst = move != null && s.moveQ < move;
   const sign = side === "down" ? "-" : "+";
   const sentence =
-    `${m.symbol} rates ${label} on the ${side === "down" ? "sell" : "buy"} side (Central): ${money(s.spark)} of spot ${act} would trigger ${money(s.q)} of ${who} liquidations at ${sign}${pctTxt(s.moveQ)}.` +
+    `${m.symbol} rates ${label} on the ${side === "down" ? "sell" : "buy"} side (Central): ${money(s.spark)} of spot ${act} puts ${money(s.q)} of leveraged ${who}s inside the liquidation range at ${sign}${pctTxt(s.moveQ)}.` +
     (move == null ? "" : sparkFirst ? ` That move is closer than your liquidation price.` : ` Your liquidation price is closer than that move.`);
   return {
     rated: true, coin: m.coin, symbol: m.symbol, side, scenario: "central", class: s.cls, classLabel: label, k: s.k, spark: s.spark, q: s.q, moveQ: s.moveQ,

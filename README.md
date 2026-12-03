@@ -7,15 +7,15 @@ Live: **https://tinderbox-six.vercel.app** · numbers refresh every few minutes,
 ## Judge in 90 seconds
 
 1. **Demo video:** _(link goes here when the video is published; none yet)_
-2. **Open the live board** (https://tinderbox-six.vercel.app): the first screen is the most dangerous market today, as one sentence ("$X of spot selling would trigger $Y of long liquidations") with the class, the worse side and which firebreak set it (spot books, perp books, or the index that triggers liquidations).
+2. **Open the live board** (https://tinderbox-six.vercel.app): the first screen is the most dangerous market today, as one sentence ("about $X of spot selling puts $Y of leveraged longs inside the liquidation range") with the class, the worse side and which firebreak set it (spot books, perp books, or the index that triggers liquidations).
 3. **Open one market** (try FIGHT or SOON): fuel, firebreak, the Cautious-to-Hot range, the sensitivity table that marks where the class flips, the OI cap with its band, and the caveats the sanity gate raised.
 4. **Check it yourself:** `npm ci && npm run reproduce` recomputes the sealed board from raw inputs: it must end with `0 differences` and `MATCH`. The root is in a devnet memo (the record page shows the signature).
-5. **Read the record:** the forward test is pre-registered and frozen in devnet memos before scoring starts on Dec 5 (the original, and addenda 1 to 4; addendum 4 is model v1.5, the model for the whole scored period). Nothing here is a forecast: the result will be published whatever it shows.
+5. **Read the record:** the forward test is pre-registered and frozen in devnet memos before scoring starts on Dec 5 (the original, and addenda 1 to 5; addendum 5 is model v1.6, the model for the whole scored period). Nothing here is a forecast: the result will be published whatever it shows.
 6. **Solana-native:** Jupiter quote ladders measure the firebreak; Jupiter Perps open interest is read on mainnet (read-only) and `/api/v1/position?wallet=…` turns a wallet's open Jupiter Perps positions into "this much spot would reach your liquidation"; Fire Watch is a Solana Action with Discord and Slack webhooks and an Atom feed (`/api/v1/feed`).
 7. **The honest case:** `docs/CASE-FIGHT-2026-12-03.md`, also served by `/api/v1/case?slug=fight-2026-12-03` live and from a fresh clone (the case data ships in `data/store/cases`): today's FIGHT flush, including that the one board on chain before it rated the wrong side.
 8. **Prices and positions:** `/api/v1/tick?coin=SOL` (a fresh price per market, edge-cached 10 s, no Coingecko calls); `/api/v1/position` without a wallet returns a live example wallet with an open Jupiter Perps position.
 
-**The sealed board in this repository (3 Dec 2026, 13:55 UTC, model v1.5): 27 markets rated (6 Extreme, 4 Very High, 3 High, 14 Moderate, 0 Low) and 3 Cannot rate (traced OI under 25% of the total).** Root `8c0535f0…`, committed on devnet after the fact. The Danger-today market is FIGHT: about $58k (range $48k to $103k) of spot selling would trigger $2.7M of long liquidations. These figures are a snapshot; the live site moves with the market, and `npm run reproduce` recomputes this snapshot, not the live board.
+**The sealed board in this repository (3 Dec 2026, 15:20 UTC, model v1.6): 27 markets rated (6 Extreme, 4 Very High, 2 High, 15 Moderate, 0 Low) and 3 Cannot rate (traced OI under 25% of the total).** Root `d98fa555…`, committed on devnet after the fact. The Danger-today market is SOON: about $44k (range $23k to $62k) of spot selling puts $1.5M of leveraged longs inside the liquidation range. These figures are a snapshot; the live site moves with the market, and `npm run reproduce` recomputes this snapshot, not the live board.
 
 ## Screenshots
 
@@ -85,7 +85,7 @@ Leveraged OI = traced OI × (1 − hedged share), skewed by measured long/short 
 - `worker/`: the scheduler (`daemon.ts`), the data jobs (`pipeline.ts`, `micro.ts`, `ladders.ts`), the rater, the daily devnet commit, forward-test scoring (`forward.ts`), the Fire Watch payment checker (`watch.ts`) and the case back-tests.
 - `deploy/vm/`: the systemd unit and the deploy script for the worker.
 - `docs/PREREGISTRATION.md` and `PREREGISTRATION-ADDENDUM-1.md`, `-2.md`, `-3.md`, `-4.md`: the forward test, frozen before scoring, with the model changes that came after; their SHA-256 hashes are in devnet memos (see the record page).
-- `docs/MODEL-V1.5.md`, `MODEL-V1.4.md`, `MODEL-V1.3.md`, `CASE-FIGHT-2026-12-03.md`, `NUMBERS-AUDIT.md`, `RETROSPECTIVE.md`, `HL-OI-CONVENTION.md`: the model, its checks and the open questions.
+- `docs/MODEL-V1.6.md`, `LIQ-CHECK.md` (realised liquidations against the model), `MODEL-V1.5.md`, `MODEL-V1.4.md`, `MODEL-V1.3.md`, `CASE-FIGHT-2026-12-03.md`, `NUMBERS-AUDIT.md`, `RETROSPECTIVE.md`, `HL-OI-CONVENTION.md`: the model, its checks and the open questions.
 - `src/lib/model/`: the pure model, shared by the worker, the API and the browser. `src/lib/gate.ts`: the sanity gate.
 - `src/app/`: the site and the API (`/api/v1/board`, `market/[coin]`, `spark`, `record`, `forward`, `watch`, `health`).
 - `data/store/`: the sealed snapshot (raw inputs, Jupiter curves, ratings, leaves, record files) that `npm run reproduce` checks.
