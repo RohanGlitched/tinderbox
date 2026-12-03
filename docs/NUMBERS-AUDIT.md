@@ -127,3 +127,51 @@ Decision: v1.4 counts Bitget at 2x Coingecko's figure (`OI_CONVENTION` in `src/l
 the coverage share stays consistent). Every market file carries an ablation that rates it with Bitget as Coingecko reports it, so the effect of the choice is
 visible per market. The convention is one fact about one venue and it is recorded here so a reader can disagree with it; Bitget publishes no statement
 that settles it.
+
+## Round 3: OI convention per venue, reference price, freshness
+
+### OI convention table (`npx tsx scripts/oi-convention.ts`, Dec 3 about 14:00 UTC)
+
+Each venue's own public endpoint (contracts x contract size x mark) against Coingecko's `open_interest_usd` for the same contract:
+
+| Coin | Binance | Bybit | Bitget | KuCoin | MEXC | Gate | Hyperliquid |
+|---|---|---|---|---|---|---|---|
+| BTC | 0.70 (CG adds USDC and coin-margined) | 1.72 | 1.82 | not listed | 1.90 | 1.00 | 2.00 |
+| ETH | 0.62 (same) | 1.82 | 1.83 | 1.84 | 1.49 | 1.00 | 2.01 |
+| SOL | 0.79 (same) | 1.91 | 1.90 | 1.42 | 1.79 | 1.00 | 2.00 |
+| FIGHT | 1.05 | 2.14 | 2.13 | 2.14 | 2.18 | 1.05 | n/a |
+| SOON | 0.99 | 1.98 | 2.00 | 1.97 | n/a | 0.99 | n/a |
+| PIPPIN | 0.99 | 1.97 | 1.99 | 1.97 | 1.98 | 0.98 | n/a |
+
+(raw / Coingecko; on the major coins the figures drift from 2.0 because the exchange endpoint and Coingecko are read a minute or more apart, and because Coingecko's
+BTC, ETH and SOL rows include other contracts of the same venue; the single-contract coins sit at 1.0 or 2.0.) OKX's public API was not reachable from the laptop in
+this run; Coingecko's OKX figure is used as reported and has no ablation.
+
+Reading: Coingecko applies one halving rule to every venue whose raw figure is double. What decides the convention venue by venue:
+
+| Venue | Raw / Coingecko | Evidence | Counted in v1.5 |
+|---|---|---|---|
+| Binance, Gate | 1.0 | One-sided by construction (contracts outstanding); Coingecko agrees | as reported |
+| Bybit | about 2.0 | The ticker publishes `singleOpenInterestValue` (one side) and it equals Coingecko's figure (round 1) | Coingecko's (halved) |
+| Hyperliquid | 2.0 | Four isolated FOGO trades moved the API figure by exactly 2.00x the contracts (`docs/HL-OI-CONVENTION.md`) | Coingecko's (halved) |
+| Bitget | about 2.0 | No side label. Raw size = 1.01x, 1.80x, 1.49x of Bybit's one-sided figure on BTC, ETH, SOL: plausible as one-sided for a venue of Bitget's size | raw (2x Coingecko) |
+| KuCoin Futures | about 2.0 | No side label. Raw = 0.29x, 0.46x, 0.49x of Bybit's one-sided figure: plausible one-sided for a smaller venue | raw (2x Coingecko), **new in v1.5** |
+| MEXC | 1.5 to 2.2 | No side label. Raw BTC $4.70B is 2.4x Bybit's one-sided figure on a venue with far less volume: implausible as one-sided (ETH 0.98x and SOL 1.13x are fine) | as Coingecko reports (halved) |
+
+These are three judgements on public numbers, not three facts: none of the three venues publishes which sides its figure counts. Every market page carries two
+ablations: "every venue as Coingecko reports it" and "Bitget, KuCoin and MEXC all at the exchanges' own figures". For FIGHT, counting KuCoin raw adds $2.2M to traced
+OI (+3%); counting all three raw changes the class on no rated market. A test that tried to use OI over 24 h volume as a second line of evidence was dropped: Coingecko's
+per-venue `h24_volume` is not in comparable units across venues (the venue medians ranged from 7 to 500), so it decides nothing.
+
+### Reference price
+
+The FIGHT model price was 3.3% above Binance's mark five minutes after a read, and the headline spark moved $68k, $125k, $116k within 20 minutes. Cause: one 5-minute
+Coingecko tick was the reference price of the whole fuel map, and a market moving 6% an hour moves that tick by more than the 5%-sensitivity rows in minutes. v1.5 uses
+a median of up to 20 prices (Coingecko's underlying, each perp venue's last and index price from the 15-minute read, Hyperliquid's mark and oracle) within 25 minutes of
+each other, drops values 8% from the median, and prints the window it sits in (the middle half). k is shown with an interval over that window and the sensitivity rows.
+
+### Freshness
+
+`/api/v1/health` showed the price history 236 minutes old. Cause: the 14-day hourly price and volume history (the entry-price map; Coingecko `market_chart`) was
+cached for 4 hours while the job that reads it runs every 2, and the age limit for it was 8 hours. It is now refreshed with every 2-hour depth run (about 360 calls a day
+instead of 180) and its limit is 3 hours. Each source in `/api/v1/health` now says what it is and how often it refreshes.
