@@ -55,7 +55,7 @@ export async function GET(req: Request) {
       title: "Check my liquidation",
       description:
         "Reads your open Jupiter Perpetuals positions from Solana mainnet (read-only), finds where each liquidates, and says how much spot selling or buying it takes to reach that price on Tinderbox's firebreak. " +
-        "You sign a devnet memo, \"watch my liquidation: SOL long liq 60.23\" (switch your wallet to devnet; it moves nothing and costs fractions of a cent of devnet SOL), and the next card offers Fire Watch on that market.",
+        "You sign a devnet memo, \"watch my liquidation: <market> <side> liq <price>\" (switch your wallet to devnet; it moves nothing and costs fractions of a cent of devnet SOL), and the next card offers Fire Watch on that market.",
       label: "Check my liquidation",
       links: { actions },
     },

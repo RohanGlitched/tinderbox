@@ -1,0 +1,95 @@
+{
+  "label": "Solana Actions end to end, external signer, devnet",
+  "at": "2026-12-03T18:56:36.260Z",
+  "site": "https://tinderbox-six.vercel.app",
+  "cluster": "devnet",
+  "chain": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+  "signer": "CkyY8B7nP6Y6PBEC8Kthnme7qK8EMkod9jiP7njRtq72",
+  "signerNote": "A fresh keypair made for this run. It is not the treasury, the lookout key or the faucet key.",
+  "steps": [
+    {
+      "step": "1. faucet Action",
+      "endpoint": "https://tinderbox-six.vercel.app/api/actions/faucet",
+      "headers": {
+        "x-action-version": "2.4",
+        "x-blockchain-ids": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+        "cors": "*"
+      },
+      "message": "10 test-USDC and 0.005 devnet SOL for CkyY…, on Solana devnet. No value. Next: try the Fire Watch Blink.",
+      "signature": "HX9NkHZWwHJaU4oFrYxdqo4YGx5sUgfyr4xkbLHSDHZk42bBAf8uQ6ks5EGdbyAW1WPaKUUJB3axtHNrdHAJwHS",
+      "explorer": "https://explorer.solana.com/tx/HX9NkHZWwHJaU4oFrYxdqo4YGx5sUgfyr4xkbLHSDHZk42bBAf8uQ6ks5EGdbyAW1WPaKUUJB3axtHNrdHAJwHS?cluster=devnet",
+      "feePayer": "8NNazLHypkyrxnLgtA8Ea9jRFeaL58qf5EKgAonXa3Gg",
+      "signers": [
+        "8NNazLHypkyrxnLgtA8Ea9jRFeaL58qf5EKgAonXa3Gg",
+        "CkyY8B7nP6Y6PBEC8Kthnme7qK8EMkod9jiP7njRtq72"
+      ],
+      "result": {
+        "testUsdc": "10",
+        "devnetSol": 0.005
+      }
+    },
+    {
+      "step": "2. Check my liquidation Action (mainnet read-only, devnet memo)",
+      "endpoint": "https://tinderbox-six.vercel.app/api/actions/liquidation?wallet=Er3KCkuB6jhS4tLktWuFaDBPLHWS2MvM5aoPULG7FWEe",
+      "headers": {
+        "x-action-version": "2.4",
+        "x-blockchain-ids": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+        "cors": "*"
+      },
+      "readWallet": "Er3KCkuB6jhS4tLktWuFaDBPLHWS2MvM5aoPULG7FWEe",
+      "readWalletNote": "A mainnet wallet with an open Jupiter Perps position; only read.",
+      "message": "Your SOL long at 4.78× liquidates at $60.23, 10.3% below the oracle price ($67.12). More than $77M of spot selling reaches it (about $187M on the model's extrapolation). Signing records a devnet memo: \"watch my liquidation: SOL long liq 60.2261\".",
+      "signature": "52KzzDTghQfSNQ2qgT239pgsVFL8a3mbS9q4H49XSDhxS7Vpgxz7Y8FHhcw3bjF46ffcNk3f68HacJ6yhUfEdFrA",
+      "explorer": "https://explorer.solana.com/tx/52KzzDTghQfSNQ2qgT239pgsVFL8a3mbS9q4H49XSDhxS7Vpgxz7Y8FHhcw3bjF46ffcNk3f68HacJ6yhUfEdFrA?cluster=devnet",
+      "chainedNext": {
+        "href": "https://tinderbox-six.vercel.app/api/actions/liquidation/next?coin=solana&market=SOL&side=long&liq=60.226089",
+        "status": 200,
+        "title": "Watch SOL, the market your long is in",
+        "label": "Watch this liquidation",
+        "actions": [
+          "Watch SOL for 30 days: 1 test-USDC",
+          "Get devnet test-USDC",
+          "Open SOL on the board"
+        ],
+        "description": "Your memo has not shown up on devnet yet; it may still be confirming. Fire Watch tells you when SOL's fire-danger class rises or its spark falls under your line, which is when a price like yours gets easier to reach. It watches the market, not your wallet or your liquidation price. 30 days costs 1 test-USDC on devnet; get some from the faucet first if you have none."
+      }
+    },
+    {
+      "step": "3. Fire Watch Action (1 test-USDC to the treasury, memo names the market)",
+      "endpoint": "https://tinderbox-six.vercel.app/api/actions/watch?token=fight-2",
+      "headers": {
+        "x-action-version": "2.4",
+        "x-blockchain-ids": "solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1",
+        "cors": "*"
+      },
+      "message": "Watching FIGHT for 30 days once this payment is finalized on Solana devnet.",
+      "signature": "4udqVV6vXosAjCz2jVDGtCzVPecVWNUo6TLKpPYTtYi7buGc999CZBToPrHNnkAQN3Sa6ZFCDZRjK5eXhupMzxST",
+      "explorer": "https://explorer.solana.com/tx/4udqVV6vXosAjCz2jVDGtCzVPecVWNUo6TLKpPYTtYi7buGc999CZBToPrHNnkAQN3Sa6ZFCDZRjK5eXhupMzxST?cluster=devnet",
+      "finalized": true,
+      "payer": "CkyY8B7nP6Y6PBEC8Kthnme7qK8EMkod9jiP7njRtq72"
+    },
+    {
+      "step": "4. payment checker",
+      "endpoint": "https://tinderbox-six.vercel.app/api/v1/watch?wallet=CkyY8B7nP6Y6PBEC8Kthnme7qK8EMkod9jiP7njRtq72",
+      "seen": true,
+      "subscription": {
+        "id": "4udqVV6vXosAjCz2jVDGtCzVPecVWNUo6TLKpPYTtYi7buGc999CZBToPrHNnkAQN3Sa6ZFCDZRjK5eXhupMzxST",
+        "coin": "fight-2",
+        "startsAt": 1796324203000,
+        "endsAt": 1798916203000,
+        "active": true,
+        "amountUsdc": 1,
+        "cluster": "devnet",
+        "telegramLinked": false,
+        "webhook": null
+      },
+      "status": {
+        "paymentsSeen": 2,
+        "paymentsVerified": 2,
+        "activeSubscriptions": 2,
+        "lastCheckedAt": 1796324226216
+      }
+    }
+  ],
+  "ok": true
+}

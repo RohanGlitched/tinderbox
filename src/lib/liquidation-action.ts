@@ -63,7 +63,7 @@ export async function buildMemoTx(account: PublicKey, text: string) {
   return tx.serialize({ requireAllSignatures: false, verifySignatures: false }).toString("base64");
 }
 
-type ParsedTx = { meta: { err: unknown } | null; transaction: { message: { accountKeys: { pubkey: string }[]; instructions: { program?: string; parsed?: unknown }[] } } };
+type ParsedTx = { meta: { err: unknown } | null; transaction: { message: { accountKeys: { pubkey: { toString(): string } }[]; instructions: { program?: string; parsed?: unknown }[] } } };
 /** Did this signature land on devnet as a successful "watch my liquidation" memo from this account? Waits a few seconds for it. */
 export async function memoLanded(signature: string, account: string, tries = 6): Promise<{ ok: boolean; memo: string | null }> {
   const conn = new Connection(rpcFor("devnet"), "confirmed");
@@ -71,7 +71,7 @@ export async function memoLanded(signature: string, account: string, tries = 6):
     const tx = (await conn.getParsedTransaction(signature, { commitment: "confirmed", maxSupportedTransactionVersion: 0 }).catch(() => null)) as unknown as ParsedTx | null;
     if (tx) {
       const memo = tx.transaction.message.instructions.find((i) => i.program === "spl-memo" && typeof i.parsed === "string")?.parsed as string | undefined;
-      const ok = !tx.meta?.err && tx.transaction.message.accountKeys[0]?.pubkey === account && Boolean(memo?.startsWith(MEMO_PREFIX));
+      const ok = !tx.meta?.err && String(tx.transaction.message.accountKeys[0]?.pubkey) === account && Boolean(memo?.startsWith(MEMO_PREFIX));
       return { ok, memo: memo ?? null };
     }
     await new Promise((r) => setTimeout(r, 1200));
