@@ -90,7 +90,9 @@ export async function rateAll(opts: { now?: number; quiet?: boolean } = {}) {
     }
     await store.putJSON(`markets/${id}.json`, m);
     const pk = (x: SideSummary) => ({ k: x.k, spark: x.spark, q: x.q, moveQ: x.moveQ, cls: x.cls });
-    const next = appendPoint(hist, { t: now, up: pk(m.slat.up.central), down: pk(m.slat.down.central), pub: m.slat.worst.smoothing?.pub ?? { up: m.slat.up.central.cls, down: m.slat.down.central.cls } });
+    const next = appendPoint(hist, { t: now, up: pk(m.slat.up.central), down: pk(m.slat.down.central), pub: m.slat.worst.smoothing?.pub ?? { up: m.slat.up.central.cls, down: m.slat.down.central.cls },
+      // v1.8: the inputs behind the read, so the market page can chart open interest and funding over the last 24 hours (these never enter the rating)
+      oi: Math.round(m.slat.oi), oiAgg: Math.round(s.underlying.oi), funding: s.underlying.funding ?? null, price: s.underlying.price, spark: m.slat.worst.spark, venueOi: Object.fromEntries(s.venues.filter((v) => v.oi > 0).map((v) => [v.id, Math.round(v.oi)])) });
     if (next.length !== hist.length || next[next.length - 1] !== hist[hist.length - 1]) await store.putJSON(histKey, next);
     return { m, s, c };
   });

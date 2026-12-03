@@ -42,6 +42,20 @@ export async function GET() {
     v.refreshMin = WHAT[k]?.refreshMin;
   }
   const jobs = Object.fromEntries(Object.entries(state?.lastRun ?? {}).map(([k, t]) => [k, { lastRun: t, ageMin: Math.round((now - t) / 60_000) }]));
+  // v1.8: the Mumbai legs and the on-chain Drift read run outside the VM, so their ages come from the files they write
+  const rd = async <T extends { at: number }>(k: string) => { try { return await getStore().getJSON<T>(k); } catch { return null; } };
+  const [indiaSlow, indiaFast, drift, fastTargets] = await Promise.all([rd<{ at: number; books: number; errors?: string[] }>("micro/india.json"), rd<{ at: number; books: number; errors?: string[] }>("micro/india-fast.json"), rd<{ at: number; slot: number; checks: { read: number; verified: number } }>("solana/drift.json"), rd<{ at: number; coins: { id: string }[] }>("micro/targets-fast.json")]);
+  const ageOf = (x: { at: number } | null) => (x ? { at: x.at, ageMin: Math.round((now - x.at) / 60_000) } : null);
+  const own = board.slats.flatMap((sl) => sl.freshness?.oiOwn.map((o) => ({ coin: sl.coin, venue: o.venue, usd: o.usd, aggregatorUsd: o.aggregatorUsd, ageMin: o.ageMin })) ?? []);
+  const freshness = {
+    note: "The 15-minute leg: the VM job fast (Gate, Bitget, Coinbase, KuCoin, MEXC) and the Mumbai job tinderbox-india-fast (Binance and Bybit books and open interest) re-read the hero markets; every other market keeps the 2-hour read.",
+    indiaFast: indiaFast ? { ...ageOf(indiaFast), books: indiaFast.books, errors: (indiaFast.errors ?? []).length, expectedEveryMin: 15 } : null,
+    indiaSlow: indiaSlow ? { ...ageOf(indiaSlow), books: indiaSlow.books, expectedEveryMin: 120 } : null,
+    drift: drift ? { ...ageOf(drift), slot: drift.slot, marketsRead: drift.checks.read, marketsVerified: drift.checks.verified, expectedEveryMin: 30 } : null,
+    fastMarkets: fastTargets ? fastTargets.coins.map((c) => c.id) : [],
+    oiOwnInUse: own,
+    oiOwnVenues: own.length,
+  };
   const cg = calls.coingecko ?? 0;
   const sealed = isSealedSnapshot();
   // A local install reads the sealed snapshot shipped in data/store: its inputs are as old as the seal, so the freshness checks do not apply and ok means "the snapshot is complete".
@@ -52,7 +66,7 @@ export async function GET() {
       ok, status: sealed ? "sealed-snapshot" : fresh ? "live" : "stale",
       note: sealed ? "This install reads the sealed snapshot in data/store (the board the repository was sealed with), not live data: input ages below are measured against the seal, so they exceed the live limits by design. The live service is at the URL in the README." : undefined,
       now, boardAt: board.at, boardAgeMin: Math.round((now - board.at) / 60_000), version: board.version,
-      sources, jobs,
+      sources, jobs, freshness,
       callsToday: calls,
       coingecko: { callsToday: cg, dailyCap: CG_DAILY_CAP, shareOfCap: Number((cg / CG_DAILY_CAP).toFixed(3)) },
       markets: { rated: board.slats.filter((s) => !s.cannotRate).length, cannotRate: (board.unrated ?? []).length },

@@ -11,14 +11,20 @@
 import { CLASSES, CLASS_INDEX, type ClassId, type Side } from "./model/params";
 import { classOf } from "./model/model";
 
+/** v1.8: the 24 h range is shown only once the stored reads span this many hours (earlier boards were rated by earlier model versions and are never mixed in) */
+export const RANGE_MIN_SPAN_H = 12;
 export const SMOOTH = { windowMs: 3 * 3600_000, minGapMs: 15 * 60_000, keepMs: 26 * 3600_000, rangeMs: 24 * 3600_000, margin: 0.1 } as const;
 
 export type SidePoint = { k: number; spark: number; q: number; moveQ: number; cls: ClassId };
-export type HistPoint = { t: number; up: SidePoint; down: SidePoint; pub: { up: ClassId; down: ClassId } };
+export type HistPoint = {
+  t: number; up: SidePoint; down: SidePoint; pub: { up: ClassId; down: ClassId };
+  /** v1.8: the inputs behind the read, for the market page's 24 h series (never used by the rating): traced OI, the aggregator's OI, funding, price, the headline spark and OI by venue */
+  oi?: number; oiAgg?: number; funding?: number | null; price?: number; spark?: number; venueOi?: Record<string, number>;
+};
 export type Smoothed = {
   side: Side; cls: ClassId; k: number; q: number; spark: number; moveQ: number;
   smoothing: { n: number; windowMin: number; rawK: number; rawCls: ClassId; rawSpark: number; rawQ: number; from: number | null; held: boolean; /** class of the smoothed k before hysteresis */ medianCls: ClassId; method: "median"; /** plain sentence when the published class differs from the smoothed k's own class */ heldReason: string | null };
-  range24h: { n: number; spanH: number; k: { lo: number; hi: number }; spark: { lo: number; hi: number }; q: { lo: number; hi: number } };
+  range24h: { n: number; spanH: number; k: { lo: number; hi: number }; spark: { lo: number; hi: number }; q: { lo: number; hi: number }; /** true once the reads span at least minSpanH hours; the UI hides the range until then */ enough: boolean; minSpanH: number };
   pub: { up: ClassId; down: ClassId };
 };
 
@@ -67,7 +73,7 @@ function oneSide(now: number, side: Side, cur: SidePoint, hist: HistPoint[]) {
   const h = holdClass(med.k, prev);
   const r24 = [...past.filter((p) => p.t >= now - SMOOTH.rangeMs).map((p) => p[side]), cur].filter((p) => Number.isFinite(p.k) && p.k > 0);
   const t0 = past.find((p) => p.t >= now - SMOOTH.rangeMs)?.t ?? now;
-  const range = { n: r24.length, spanH: Math.round(((now - t0) / 3600_000) * 10) / 10, k: lohi(r24.map((p) => p.k)), spark: lohi(r24.map((p) => p.spark)), q: lohi(r24.map((p) => p.q)) };
+  const range = { n: r24.length, spanH: Math.round(((now - t0) / 3600_000) * 10) / 10, k: lohi(r24.map((p) => p.k)), spark: lohi(r24.map((p) => p.spark)), q: lohi(r24.map((p) => p.q)), enough: Math.round(((now - t0) / 3600_000) * 10) / 10 >= RANGE_MIN_SPAN_H, minSpanH: RANGE_MIN_SPAN_H };
   return { med, h, range, n: pts.length };
 }
 

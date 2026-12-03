@@ -12,6 +12,7 @@ import { log } from "./env";
 import { getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { PublicKey } from "@solana/web3.js";
 import { getStore, type Store } from "../src/lib/store";
+import { alertMessage, reviewAlerts, ALERT_CONFIRM_MS, ALERT_REARM_MS } from "../src/lib/alert-text";
 import { ALERTS_KEY, DELIVERIES_KEY, addAlerts, addDeliveries, deliverySummary, emptyDeliveries, type Alert, type AlertsFile, type DeliveriesFile, type Delivery, type DeliveryChannel } from "../src/lib/alerts";
 import { deliveryAllowed, getWebhooks, postWebhook, sha256, webhookBody } from "../src/lib/webhook";
 import { cluster, usdcMint } from "../src/lib/solana-actions";
@@ -23,7 +24,7 @@ import type { Board } from "../src/lib/types";
 const MEMO_RE = /^tbx:watch:([a-z0-9-]+):([A-Za-z0-9]{1,12}|none)$/;
 type Cursor = { lastSig: string | null; seen: number; at: number };
 type Links = { byCode: Record<string, { chat: number; at: number }>; lines: Record<string, Record<string, number>>; offset: number };
-type Alerts = Record<string, { cls: ClassId; pending?: { cls: ClassId; since: number }; lineArmed?: Record<string, boolean> }>;
+type Alerts = Record<string, { cls: ClassId; pending?: { cls: ClassId; since: number }; lineArmed?: Record<string, boolean>; lastAlert?: { cls: ClassId; at: number } }>;
 
 const rpcCluster = () => (cluster() === "mainnet-beta" ? "mainnet" : "devnet") as "mainnet" | "devnet";
 
@@ -165,23 +166,34 @@ export async function runAlerts(run: AlertRun) {
     log(`webhook: ${slat.symbol} ${rec.kind} sub ${tag} -> ${r.ok ? "delivered" : "failed"} (${r.status})`);
   };
 
+  // v1.8: a model-version change re-baselines every coin silently (a class that moved because the model changed is not a rise), a Cannot-rate market never alerts,
+  // a class must hold 30 minutes (on the smoothed, hysteresis-held class) and the same coin does not alert again for 6 hours unless the class is higher than the last alert
+  const stateVersion = (state as Record<string, unknown>)["__version"] as string | undefined;
+  const rebaseline = Boolean(stateVersion) && stateVersion !== board.version;
+  (state as Record<string, unknown>)["__version"] = board.version;
   for (const slat of board.slats) {
+    if (slat.cannotRate) continue;
     const st = (state[slat.coin] ??= { cls: slat.worst.cls });
     const cur = slat.worst.cls;
+    if (rebaseline) { st.cls = cur; st.pending = undefined; }
     let rose = false;
     let prev = st.cls;
     if (cur === st.cls) st.pending = undefined;
     else if (!st.pending || st.pending.cls !== cur) st.pending = { cls: cur, since: now };
-    else if (now - st.pending.since >= 10 * 60_000) {
+    else if (now - st.pending.since >= ALERT_CONFIRM_MS) {
       rose = CLASS_INDEX[cur] > CLASS_INDEX[st.cls];
       prev = st.cls;
       st.cls = cur;
       st.pending = undefined;
-      if (rose) log(`alert: ${slat.symbol} rose ${prev} → ${cur}`);
+      if (rose && st.lastAlert && now - st.lastAlert.at < ALERT_REARM_MS && CLASS_INDEX[cur] <= CLASS_INDEX[st.lastAlert.cls]) {
+        log(`alert: ${slat.symbol} rose ${prev} -> ${cur}, suppressed (already alerted ${st.lastAlert.cls} within 6 h)`);
+        rose = false;
+      }
+      if (rose) { st.lastAlert = { cls: cur, at: now }; log(`alert: ${slat.symbol} rose ${prev} -> ${cur}`); }
     }
-    const message = `${slat.symbol} fire danger rose to ${label(cur)}. ${slat.sentence} k = ${slat.worst.k.toFixed(1)}.`;
+    const message = alertMessage({ symbol: slat.symbol, label: label(cur), k: slat.worst.k, spark: slat.worst.spark, q: slat.worst.q, moveQ: slat.worst.moveQ, side: slat.worst.side });
     if (rose) {
-      newAlerts.push({ id: `${slat.coin}-${now}`, coin: slat.coin, symbol: slat.symbol, kind: "class_rise", from: prev, to: cur, fromLabel: label(prev), toLabel: label(cur), k: slat.worst.k, spark: slat.worst.spark, message, url: `${siteUrl()}/m/${slat.coin}`, at: now, ...(run.demo ? { demo: run.demo } : {}) });
+      newAlerts.push({ id: `${slat.coin}-${now}`, coin: slat.coin, symbol: slat.symbol, kind: "class_rise", from: prev, to: cur, fromLabel: label(prev), toLabel: label(cur), k: slat.worst.k, spark: slat.worst.spark, message, url: `${siteUrl()}/m/${slat.coin}`, at: now, modelVersion: board.version, review: { status: "ok", reason: "raised under model " + board.version + " with hysteresis", at: now }, ...(run.demo ? { demo: run.demo } : {}) });
     }
     const watchers = subs.filter((s) => s.coin === slat.coin && s.endsAt > now);
     for (const w of watchers) {
@@ -190,7 +202,7 @@ export async function runAlerts(run: AlertRun) {
       const fields = [{ name: "Class", value: label(cur) }, { name: "k", value: slat.worst.k.toFixed(1) }, { name: "Spark@Q", value: `$${Math.round(slat.worst.spark).toLocaleString("en-US")}` }];
       if (rose) {
         if (chat !== null && run.telegram) record(slat, "class_rise", "telegram", tag, await sendTg(chat, `${message}\n${siteUrl()}/m/${slat.coin}`));
-        await sendHook(w, slat, "class_rise", `${slat.symbol} fire danger rose to ${label(cur)}`, slat.sentence, fields);
+        await sendHook(w, slat, "class_rise", `${slat.symbol} fire danger rose to ${label(cur)}`, message, fields);
       }
       // spark lines: a Telegram chat's /line, or the line stored with the webhook
       const lines: { key: string; line: number; via: "telegram" | "hook" }[] = [];
@@ -208,6 +220,12 @@ export async function runAlerts(run: AlertRun) {
     }
   }
   await store.putJSON("watch/alert-state.json", state);
+  // mark logged alerts caused by a model change or by a market that is now Cannot rate (no purge: the record stays, with its reason)
+  {
+    const cur = (await store.getJSON<AlertsFile>(ALERTS_KEY)) ?? { total: 0, items: [] };
+    const marked = reviewAlerts(cur, { cannotRate: new Set(board.slats.filter((x) => x.cannotRate).map((x) => x.coin)), now });
+    if (marked) await store.putJSON(ALERTS_KEY, marked);
+  }
   if (newAlerts.length) await store.putJSON(ALERTS_KEY, addAlerts((await store.getJSON<AlertsFile>(ALERTS_KEY)) ?? { total: 0, items: [] }, newAlerts));
   if (newDeliveries.length) await store.putJSON(DELIVERIES_KEY, addDeliveries(log0, newDeliveries));
   return { alerts: newAlerts, deliveries: newDeliveries };

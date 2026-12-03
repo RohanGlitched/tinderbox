@@ -19,6 +19,10 @@ export type Alert = {
   message: string;
   url: string;
   at: number;
+  /** v1.8: the model version that rated the board the alert came from */
+  modelVersion?: string;
+  /** v1.8: review of a logged alert: ok, suspect (across a model change, or before smoothing existed) or withdrawn (the market is now Cannot rate) */
+  review?: { status: "ok" | "suspect" | "withdrawn"; reason: string; at: number };
   /** set only on a labelled demonstration record, never on a real alert */
   demo?: string;
 };
@@ -90,11 +94,13 @@ const entryTitle = (a: Alert) => `${a.symbol} fire danger rose to ${a.toLabel}${
 const guid = (a: Alert) => `tag:tinderbox,2026:alert:${a.coin}:${a.at}`;
 
 export type FeedMeta = { site: string; coin?: string; symbol?: string; format: "atom" | "rss" };
-export function buildFeed(alerts: Alert[], meta: FeedMeta): string {
+export function buildFeed(allAlerts: Alert[], meta: FeedMeta): string {
+  // a withdrawn alert (its market is now Cannot rate) is kept in the log with its reason but is not pushed to a feed reader
+  const alerts = allAlerts.filter((a) => a.review?.status !== "withdrawn");
   const site = meta.site.replace(/\/$/, "");
   const scope = meta.coin ? `${meta.symbol ?? meta.coin}` : "all markets";
   const title = `Tinderbox Fire Watch: ${scope}`;
-  const sub = meta.coin ? `Fire-danger class rises for ${scope}, held for 10 minutes.` : "Fire-danger class rises for every rated perp market, held for 10 minutes.";
+  const sub = meta.coin ? `Fire-danger class rises for ${scope}, held for 30 minutes and not repeated for the same market within 6 hours unless the class is higher.` : "Fire-danger class rises for every rated perp market, held for 30 minutes and not repeated for the same market within 6 hours unless the class is higher.";
   const selfPath = meta.coin ? `/api/v1/feed/${meta.coin}` : "/api/v1/feed";
   const self = `${site}${selfPath}${meta.format === "rss" ? "?format=rss" : ""}`;
   const home = meta.coin ? `${site}/m/${meta.coin}` : `${site}/watch`;

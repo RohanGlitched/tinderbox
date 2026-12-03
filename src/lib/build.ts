@@ -384,6 +384,20 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
     const spread = { side: ws, cautious: sc("cautious"), central: sc("central"), hot: sc("hot") };
     const lab = (x: { k: number; cls: ClassId }) => `${CLASSES.find((c) => c.id === x.cls)?.label} (k ${x.k < 10 ? x.k.toFixed(2) : x.k.toFixed(1)})`;
     slat.scenarioSpread = { ...spread, text: `Cautious ${lab(spread.cautious)}, Central ${lab(spread.central)}, Hot ${lab(spread.hot)}`, wide: CLASS_INDEX[spread.hot.cls] - CLASS_INDEX[spread.cautious.cls] >= 2 };
+    // v1.8: what the fast (15-minute) leg actually delivered for this market: the exchanges' own open interest in use, and the read time of every own book
+    {
+      const age = (t: number) => Math.max(0, Math.round((now - t) / 60_000));
+      const oiOwn = s.venues.filter((v) => v.oiOwn).map((v) => ({ venue: v.id, usd: Math.round(v.oiOwn!.usd), aggregatorUsd: v.oiCg != null ? Math.round(v.oiCg) : null, at: v.oiOwn!.at, ageMin: age(v.oiOwn!.at) }));
+      const perpBooks = (s.perp?.books ?? []).map((b) => ({ venue: b.venue, at: b.at, ageMin: age(b.at) }));
+      const spotBooks = (s.depth.venues ?? []).filter((v) => v.own).map((v) => ({ venue: v.id, pair: v.pair, at: v.own!.at, ageMin: age(v.own!.at) }));
+      const times = [...oiOwn.map((x) => x.at), ...perpBooks.map((x) => x.at), ...spotBooks.map((x) => x.at)];
+      const india = [...perpBooks.filter((x) => x.venue === "binance_futures" || x.venue === "bybit").map((x) => x.at), ...spotBooks.filter((x) => x.venue === "binance" || x.venue === "bybit_spot").map((x) => x.at), ...oiOwn.filter((x) => x.venue === "binance_futures" || x.venue === "bybit").map((x) => x.at)];
+      slat.freshness = {
+        oiOwn, perpBooks, spotBooks,
+        youngestMin: times.length ? age(Math.max(...times)) : null, oldestMin: times.length ? age(Math.min(...times)) : null,
+        indiaLeg: india.length ? { newestAt: Math.max(...india), ageMin: age(Math.max(...india)), oldestAt: Math.min(...india), oldestAgeMin: age(Math.min(...india)) } : null,
+      };
+    }
   }
   slat.coverage = { tracedShare: slat.tracedShare ?? 0, floor: COVERAGE_FLOOR, rated: (slat.tracedShare ?? 0) >= COVERAGE_FLOOR };
   {

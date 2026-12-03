@@ -40,7 +40,7 @@ export type SideSummary = {
   /** v1.7: the headline is a smoothed snapshot: median k of the last 3 h of rating passes, class held past edges by a 10% margin; the raw reading is kept here */
   smoothing?: { n: number; windowMin: number; rawK: number; rawCls: ClassId; rawSpark: number; rawQ: number; rawSide: Side; from: number | null; held: boolean; pub?: { up: ClassId; down: ClassId } };
   /** v1.7: range of the headline side's k, spark and Q over the last 24 h of rating passes (n points over spanH hours) */
-  range24h?: { n: number; spanH: number; k: { lo: number; hi: number }; spark: { lo: number; hi: number }; q: { lo: number; hi: number } };
+  range24h?: { n: number; spanH: number; k: { lo: number; hi: number }; spark: { lo: number; hi: number }; q: { lo: number; hi: number }; enough?: boolean; minSpanH?: number };
   kSpot?: number;
   kPerp?: number | null;
   sparkPerp?: number | null;
@@ -65,6 +65,8 @@ export type Slat = {
   sentence: string;
   /** share of the aggregate OI that sits on venues Tinderbox does not scan (counted in the rating, flagged here) */
   /** v1.7: k and class per scenario on the headline side (Cautious, Central, Hot), so a stability line cannot hide a Low-to-Extreme spread */
+  /** v1.8: the own reads behind this rating: the exchanges' own open interest in use (oiOwn), each own book's read time, and the age of the Mumbai leg (Binance and Bybit) */
+  freshness?: { oiOwn: { venue: string; usd: number; aggregatorUsd: number | null; at: number; ageMin: number }[]; perpBooks: { venue: string; at: number; ageMin: number }[]; spotBooks: { venue: string; pair: string; at: number; ageMin: number }[]; youngestMin: number | null; oldestMin: number | null; indiaLeg: { newestAt: number; ageMin: number; oldestAt: number; oldestAgeMin: number } | null };
   scenarioSpread?: { side: Side; cautious: { k: number; cls: ClassId }; central: { k: number; cls: ClassId }; hot: { k: number; cls: ClassId }; text: string; wide: boolean };
   unscannedShare?: number;
   /** v1.3: the rating uses traced OI (the ten venues we read); the aggregate is context. tracedShare = traced / aggregate */
