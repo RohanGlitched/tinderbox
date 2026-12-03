@@ -16,7 +16,7 @@ export function alertMessage(a: { symbol: string; label: string; k: number; spar
 /** The moments a model version went live on the worker (UTC ms, Dec 3 2026): a class rise soon after one may be the model, not the market. */
 export const MODEL_CHANGES: { version: string; at: number }[] = [
   { version: "v1.2", at: Date.UTC(2026, 11, 3, 10, 40) }, { version: "v1.3", at: Date.UTC(2026, 11, 3, 11, 30) }, { version: "v1.4", at: Date.UTC(2026, 11, 3, 12, 40) },
-  { version: "v1.5", at: Date.UTC(2026, 11, 3, 13, 45) }, { version: "v1.6", at: Date.UTC(2026, 11, 3, 14, 50) }, { version: "v1.7", at: Date.UTC(2026, 11, 3, 17, 49) },
+  { version: "v1.5", at: Date.UTC(2026, 11, 3, 13, 45) }, { version: "v1.6", at: Date.UTC(2026, 11, 3, 14, 50) }, { version: "v1.7", at: Date.UTC(2026, 11, 3, 17, 49) }, { version: "v1.8", at: Date.UTC(2026, 11, 3, 19, 50) },
 ];
 export const MODEL_CHANGE_WINDOW_MS = 45 * 60_000;
 /** smoothing and class hysteresis went live with v1.7: a rise logged before then may be one read crossing an edge */

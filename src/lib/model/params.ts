@@ -98,7 +98,7 @@ export const STALE_BY_SOURCE: Record<string, number> = {
   depth: 3 * 3600_000, pools: 3 * 3600_000, jupiter: 3 * 3600_000, prices: 3 * 3600_000,
 };
 
-export const MODEL_VERSION = "v1.7";
+export const MODEL_VERSION = "v1.8";
 
 /** v1.7: an exchange's own open interest (read every 15 minutes for the top markets) replaces the aggregator's figure while it is younger than this */
 export const OI_OWN_MAX_AGE_MS = 20 * 60_000;

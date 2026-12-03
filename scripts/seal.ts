@@ -29,7 +29,7 @@ async function main() {
     keep.add(key);
     return true;
   };
-  await Promise.all(["universe/latest.json", "record/commits.json", "record/prereg.json", "record/prereg-addendum.json", "record/prereg-addendum-2.json", "record/prereg-addendum-3.json", "record/prereg-addendum-4.json", "record/prereg-addendum-5.json", "record/prereg-addendum-6.json", "record/liq-check.json", "record/forward.json", "record/cgkey.json", "cases/fight-20261203.json"].map(copy));
+  await Promise.all(["universe/latest.json", "record/commits.json", "record/prereg.json", "record/prereg-addendum.json", "record/prereg-addendum-2.json", "record/prereg-addendum-3.json", "record/prereg-addendum-4.json", "record/prereg-addendum-5.json", "record/prereg-addendum-6.json", "record/prereg-addendum-7.json", "record/liq-check.json", "record/forward.json", "record/cgkey.json", "cases/fight-20261203.json"].map(copy));
   const coins = [...board.slats.map((s) => s.coin), ...(board.anchors ?? []).map((a) => a.coin)];
   for (const coin of coins) await Promise.all([`inputs/${coin}.json`, `curves/${coin}.json`, `rating/hist/${coin}.json`].map(copy));
   // stale local files of markets that are no longer on the board

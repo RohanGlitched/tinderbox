@@ -1,35 +1,51 @@
 {
- "at": 1796320749879,
+ "at": 1796325568236,
  "venue": "Gate (public hourly liquidations) and Binance (token open interest)",
  "windowHours": 4,
  "minMove": 0.05,
- "marketsWithData": 28,
- "hours": 14000,
+ "marketsWithData": 30,
+ "hours": 15000,
  "overall": {
-  "events": 314,
-  "medianRatio": 0.0012811226827677666,
-  "pooledRatio": 0.07260564424663994,
+  "events": 325,
+  "medianRatio": 0.0017900235162164985,
+  "pooledRatio": 0.07214366005888966,
   "hardMoveEvents": 28,
-  "hardMoveRatioOfMeans": 0.192960991293118,
-  "spearmanPooled": 0.32069847451877265
+  "hardMoveRatioOfMeans": 0.19421009002967665,
+  "spearmanPooled": 0.3615556388216562
  },
  "buckets": [
   {
    "range": "5% to 8%",
-   "events": 252,
-   "zeroLiqShare": 0.4126984126984127,
-   "medianRealisedShare": 0.00001710620649648162,
-   "meanRealisedShare": 0.0020218851137846485,
-   "meanImpliedShare": 0.06458050077546278,
-   "ratioOfMeans": 0.03130798134895943,
-   "medianRatio": 0.0002887121100186886,
-   "spearman": 0.2601100477617784,
+   "events": 263,
+   "zeroLiqShare": 0.4068441064638783,
+   "medianRealisedShare": 0.000025006223465236015,
+   "meanRealisedShare": 0.0021910022288420513,
+   "meanImpliedShare": 0.06628461239352382,
+   "ratioOfMeans": 0.03305446241179375,
+   "medianRatio": 0.0004434528583647086,
+   "spearman": 0.30028617377901196,
+   "spearmanCI": [
+    0.18073891609892048,
+    0.4145124733600594
+   ],
+   "spearmanBySide": [
+    {
+     "side": "up",
+     "events": 124,
+     "spearman": -0.08565957939379606
+    },
+    {
+     "side": "down",
+     "events": 139,
+     "spearman": 0.015680320815522633
+    }
+   ],
    "binance": {
-    "events": 238,
-    "medianTokenOiChange": 0.0003973531824623677,
+    "events": 248,
+    "medianTokenOiChange": 0.0002522681617458389,
     "medianRealisedDrop": 0,
-    "meanImpliedShare": 0.06547748476224033,
-    "ratioOfMeans": 0.13875619105187909
+    "meanImpliedShare": 0.06684243409383393,
+    "ratioOfMeans": 0.1358553355826211
    }
   },
   {
@@ -38,16 +54,32 @@
    "zeroLiqShare": 0.2647058823529412,
    "medianRealisedShare": 0.0008014725183444327,
    "meanRealisedShare": 0.006609789726364119,
-   "meanImpliedShare": 0.07561330780229121,
-   "ratioOfMeans": 0.08741569332804444,
-   "medianRatio": 0.006320751543426525,
-   "spearman": 0.06801119067634838,
+   "meanImpliedShare": 0.07427587298812878,
+   "ratioOfMeans": 0.08898972789482441,
+   "medianRatio": 0.007586996801370948,
+   "spearman": 0.2335075079755623,
+   "spearmanCI": [
+    -0.13007766155497427,
+    0.5582646742876074
+   ],
+   "spearmanBySide": [
+    {
+     "side": "up",
+     "events": 25,
+     "spearman": 0.07879825359655408
+    },
+    {
+     "side": "down",
+     "events": 9,
+     "spearman": 0.24267994853915967
+    }
+   ],
    "binance": {
     "events": 34,
     "medianTokenOiChange": 0.036827160681143,
     "medianRealisedDrop": 0,
-    "meanImpliedShare": 0.07561330780229121,
-    "ratioOfMeans": 0.09292802140737015
+    "meanImpliedShare": 0.07427587298812878,
+    "ratioOfMeans": 0.09460131269350976
    }
   },
   {
@@ -55,17 +87,33 @@
    "events": 20,
    "zeroLiqShare": 0.2,
    "medianRealisedShare": 0.005011216445609149,
-   "meanRealisedShare": 0.035772773790846486,
-   "meanImpliedShare": 0.1662625443119176,
-   "ratioOfMeans": 0.21515834452608168,
-   "medianRatio": 0.01555033412570197,
-   "spearman": 0.331447741581333,
+   "meanRealisedShare": 0.03577277379084648,
+   "meanImpliedShare": 0.16784385629088489,
+   "ratioOfMeans": 0.21313126724668321,
+   "medianRatio": 0.015406374144335067,
+   "spearman": 0.34566283847681767,
+   "spearmanCI": [
+    -0.13895216400911162,
+    0.6930661154947797
+   ],
+   "spearmanBySide": [
+    {
+     "side": "up",
+     "events": 14,
+     "spearman": 0.5044755858738932
+    },
+    {
+     "side": "down",
+     "events": 6,
+     "spearman": null
+    }
+   ],
    "binance": {
     "events": 20,
     "medianTokenOiChange": 0.03614251579908445,
     "medianRealisedDrop": 0,
-    "meanImpliedShare": 0.1662625443119176,
-    "ratioOfMeans": 0.0646746776319559
+    "meanImpliedShare": 0.16784385629088489,
+    "ratioOfMeans": 0.06406535629761992
    }
   },
   {
@@ -74,32 +122,48 @@
    "zeroLiqShare": 0.125,
    "medianRealisedShare": 0.009865211055461698,
    "meanRealisedShare": 0.03762958474433319,
-   "meanImpliedShare": 0.2428265707700146,
-   "ratioOfMeans": 0.15496485670825885,
-   "medianRatio": 0.08156218192093767,
-   "spearman": 0.047619047619047616,
+   "meanImpliedShare": 0.23463813394831345,
+   "ratioOfMeans": 0.16037284354052317,
+   "medianRatio": 0.0833408155927049,
+   "spearman": 0.07142857142857142,
+   "spearmanCI": [
+    -0.7215189873417721,
+    0.8356164383561644
+   ],
+   "spearmanBySide": [
+    {
+     "side": "up",
+     "events": 7,
+     "spearman": null
+    },
+    {
+     "side": "down",
+     "events": 1,
+     "spearman": null
+    }
+   ],
    "binance": {
     "events": 8,
     "medianTokenOiChange": 0.29615837814819934,
     "medianRealisedDrop": 0.0006282014831239247,
-    "meanImpliedShare": 0.2428265707700146,
-    "ratioOfMeans": 0.046641127217813834
+    "meanImpliedShare": 0.23463813394831345,
+    "ratioOfMeans": 0.04826881627708723
    }
   }
  ],
  "binance": {
   "source": "Binance futures openInterestHist, 1 h, open interest in tokens (public, no key; read from the Mumbai region)",
-  "events": 300,
+  "events": 310,
   "hardMoveEvents": 28,
   "medianTokenOiChangeHard": 0.03614251579908445,
-  "medianTokenOiChangeAll": 0.002778569193227387,
-  "medianImpliedShareHard": 0.1734084241760163,
+  "medianTokenOiChangeAll": 0.0018585129352621799,
+  "medianImpliedShareHard": 0.18461621154674837,
   "fellByHalfOfImplied": 0.03571428571428571,
   "fightFlush": {
    "from": 1796288400000,
    "move": 0.21281779244764043,
    "binanceTokenOiChange": -0.014877786429532414,
-   "impliedShare": 0.2855906764433122,
+   "impliedShare": 0.2605631825179675,
    "gateRealisedShare": 0.00442371555797884
   }
  },
@@ -117,10 +181,10 @@
      "realisedUsd": 10224.948499999999,
      "gateOi": 3200863.2236,
      "realisedShare": 0.003194434683935052,
-     "impliedShare": 0.2320777799765362,
-     "impliedUsd": 15952002.954709258,
+     "impliedShare": 0.22835303019912298,
+     "impliedUsd": 16203395.550028335,
      "binanceOiChange": -0.00870753137196345,
-     "ratio": 0.01376450035095139
+     "ratio": 0.013989018149439564
     },
     {
      "coin": "fight-2",
@@ -132,10 +196,10 @@
      "realisedUsd": 13948.8792,
      "gateOi": 2783531.5739,
      "realisedShare": 0.005011216445609149,
-     "impliedShare": 0.06896899742024046,
-     "impliedUsd": 4740624.676529757,
+     "impliedShare": 0.08355828714849237,
+     "impliedUsd": 5929100.117345721,
      "binanceOiChange": -0.00564771757067728,
-     "ratio": 0.07265897190117046
+     "ratio": 0.059972704283701515
     },
     {
      "coin": "fight-2",
@@ -147,10 +211,10 @@
      "realisedUsd": 16045.363700000002,
      "gateOi": 3069062.8685,
      "realisedShare": 0.00522809873485653,
-     "impliedShare": 0.03517672502031288,
-     "impliedUsd": 2417892.92157896,
+     "impliedShare": 0.04984151232905936,
+     "impliedUsd": 3536636.839787662,
      "binanceOiChange": -0.02736684900862163,
-     "ratio": 0.14862380542354503
+     "ratio": 0.10489446428390906
     },
     {
      "coin": "useless-3",
@@ -162,10 +226,10 @@
      "realisedUsd": 143.7999,
      "gateOi": 17319958.8201,
      "realisedShare": 0.000008302554382122356,
-     "impliedShare": 0.07555200172898989,
-     "impliedUsd": 2240435.9452050347,
+     "impliedShare": 0.04908179122960018,
+     "impliedUsd": 1378122.1465096753,
      "binanceOiChange": 0.021023364747277506,
-     "ratio": 0.00010989191804479486
+     "ratio": 0.00016915752612376673
     },
     {
      "coin": "peanut-the-squirrel",
@@ -177,8 +241,8 @@
      "realisedUsd": 0,
      "gateOi": 404680.8556,
      "realisedShare": 0,
-     "impliedShare": 0.06013375016009595,
-     "impliedUsd": 368216.4423056663,
+     "impliedShare": 0.06473775569346839,
+     "impliedUsd": 385636.7053477926,
      "binanceOiChange": -0.013649612289860391,
      "ratio": 0
     },
@@ -192,8 +256,8 @@
      "realisedUsd": 0,
      "gateOi": 772485.550085,
      "realisedShare": 0,
-     "impliedShare": 0.02014314284397755,
-     "impliedUsd": 155398.41566443502,
+     "impliedShare": 0.06318658579003542,
+     "impliedUsd": 456866.4786955521,
      "binanceOiChange": -0.033640981738106035,
      "ratio": 0
     },
@@ -207,10 +271,10 @@
      "realisedUsd": 33688.6461,
      "gateOi": 3345327.4052999998,
      "realisedShare": 0.010070358448810452,
-     "impliedShare": 0.020989832844132524,
-     "impliedUsd": 1442748.5284558814,
+     "impliedShare": 0.020722058945342525,
+     "impliedUsd": 1470388.7108903253,
      "binanceOiChange": 0.01327953016019201,
-     "ratio": 0.47977316082464705
+     "ratio": 0.48597286955762947
     },
     {
      "coin": "peanut-the-squirrel",
@@ -222,8 +286,8 @@
      "realisedUsd": 0,
      "gateOi": 392922.33435,
      "realisedShare": 0,
-     "impliedShare": 0.06065144449191791,
-     "impliedUsd": 371386.43527230795,
+     "impliedShare": 0.05446955971857521,
+     "impliedUsd": 324470.0303031279,
      "binanceOiChange": 0.17442761492060344,
      "ratio": 0
     },
@@ -237,10 +301,10 @@
      "realisedUsd": 305.7606,
      "gateOi": 3084485.0859,
      "realisedShare": 0.00009912857137734686,
-     "impliedShare": 0.0752552644794298,
-     "impliedUsd": 5172714.946922805,
+     "impliedShare": 0.06009707052874952,
+     "impliedUsd": 4264347.201025314,
      "binanceOiChange": 0.00911066813295669,
-     "ratio": 0.0013172310543728481
+     "ratio": 0.0016494742673010205
     },
     {
      "coin": "swarms",
@@ -252,10 +316,10 @@
      "realisedUsd": 19.99746,
      "gateOi": 821682.989535,
      "realisedShare": 0.000024337196041160347,
-     "impliedShare": 0.01940690168624752,
-     "impliedUsd": 149718.53192710638,
+     "impliedShare": 0.06037027901927181,
+     "impliedUsd": 436503.3566626456,
      "binanceOiChange": -0.020371690890630068,
-     "ratio": 0.0012540485047340978
+     "ratio": 0.0004031320781769331
     }
    ]
   },
@@ -272,10 +336,10 @@
      "realisedUsd": 11841.9995,
      "gateOi": 2676935.1114,
      "realisedShare": 0.00442371555797884,
-     "impliedShare": 0.2855906764433122,
-     "impliedUsd": 19630243.42494888,
+     "impliedShare": 0.2605631825179675,
+     "impliedUsd": 18488952.427875735,
      "binanceOiChange": -0.014877786429532414,
-     "ratio": 0.015489705802272286
+     "ratio": 0.016977515837924635
     },
     {
      "coin": "swarms",
@@ -287,10 +351,10 @@
      "realisedUsd": 318776.55865,
      "gateOi": 814036.308485,
      "realisedShare": 0.39159992659697684,
-     "impliedShare": 0.24053112442614055,
-     "impliedUsd": 1855626.7978302476,
+     "impliedShare": 0.1768589512330107,
+     "impliedUsd": 1278767.0874338706,
      "binanceOiChange": 0.06350656368183305,
-     "ratio": 1.6280634264328844
+     "ratio": 2.21419342287655
     },
     {
      "coin": "official-trump",
@@ -302,10 +366,10 @@
      "realisedUsd": 34476.207200000004,
      "gateOi": 28545247.132,
      "realisedShare": 0.0012077739961603357,
-     "impliedShare": 0.1910807580178342,
-     "impliedUsd": 17145523.61430707,
+     "impliedShare": 0.15918999675103257,
+     "impliedUsd": 13916145.537530826,
      "binanceOiChange": -0.0465684729543171,
-     "ratio": 0.006320751543426525
+     "ratio": 0.007586996801370948
     },
     {
      "coin": "fight-2",
@@ -317,10 +381,10 @@
      "realisedUsd": 7810.2762999999995,
      "gateOi": 3167226.0722000003,
      "realisedShare": 0.002465967418162503,
-     "impliedShare": 0.037595509004519724,
-     "impliedUsd": 2584149.463962173,
+     "impliedShare": 0.05379061983972907,
+     "impliedUsd": 3816856.2483462915,
      "binanceOiChange": 0.020521490901728612,
-     "ratio": 0.06559207425190186
+     "ratio": 0.04584381859718171
     },
     {
      "coin": "fight-2",
@@ -332,10 +396,10 @@
      "realisedUsd": 5387.9793,
      "gateOi": 3155585.2254,
      "realisedShare": 0.001707442174792482,
-     "impliedShare": 0.03657903580898216,
-     "impliedUsd": 2514281.579926755,
+     "impliedShare": 0.05172839286625577,
+     "impliedUsd": 3670525.458095827,
      "binanceOiChange": 0.020706156954566124,
-     "ratio": 0.046678162423658284
+     "ratio": 0.03300783341959007
     },
     {
      "coin": "useless-3",
@@ -347,10 +411,10 @@
      "realisedUsd": 4310.8448,
      "gateOi": 16999177.6038,
      "realisedShare": 0.00025359137368129815,
-     "impliedShare": 0.08857059573918206,
-     "impliedUsd": 2626492.241649577,
+     "impliedShare": 0.10702762406537529,
+     "impliedUsd": 3005129.5056210826,
      "binanceOiChange": 0.0682121440548824,
-     "ratio": 0.002863155334622118
+     "ratio": 0.0023694011326122486
     },
     {
      "coin": "pyth-network",
@@ -362,8 +426,8 @@
      "realisedUsd": 0,
      "gateOi": 2381211.9771,
      "realisedShare": 0,
-     "impliedShare": 0.052024522308027794,
-     "impliedUsd": 819940.4103827039,
+     "impliedShare": 0.03415393403790528,
+     "impliedUsd": 527930.0910174414,
      "binanceOiChange": -0.02522683891525601,
      "ratio": 0
     },
@@ -377,8 +441,8 @@
      "realisedUsd": 0,
      "gateOi": 325045.1075,
      "realisedShare": 0,
-     "impliedShare": 0.13665327921464232,
-     "impliedUsd": 1701465.1041768678,
+     "impliedShare": 0.1440610587365088,
+     "impliedUsd": 1774485.9111678784,
      "binanceOiChange": 0.005090510416684069,
      "ratio": 0
     },
@@ -392,8 +456,8 @@
      "realisedUsd": 0,
      "gateOi": 171309.536865,
      "realisedShare": 0,
-     "impliedShare": 0.09074180255906396,
-     "impliedUsd": 914919.6342128388,
+     "impliedShare": 0.06321758116848555,
+     "impliedUsd": 612619.148801411,
      "binanceOiChange": 0.05654003498642446,
      "ratio": 0
     },
@@ -407,8 +471,8 @@
      "realisedUsd": 0,
      "gateOi": 171544.07455,
      "realisedShare": 0,
-     "impliedShare": 0.10272976940645023,
-     "impliedUsd": 541803.8784937799,
+     "impliedShare": 0.0902927722022372,
+     "impliedUsd": 470541.4859530848,
      "binanceOiChange": -0.028704769452863932,
      "ratio": 0
     },
@@ -422,10 +486,10 @@
      "realisedUsd": 202474.98,
      "gateOi": 505959722.1,
      "realisedShare": 0.00040018003638633907,
-     "impliedShare": 0.012994181290819596,
-     "impliedUsd": 31097937.59408085,
+     "impliedShare": 0.00927953303207753,
+     "impliedUsd": 21888694.72603749,
      "binanceOiChange": 0.04300551541931097,
-     "ratio": 0.030796864183283847
+     "ratio": 0.04312501879167788
     },
     {
      "coin": "fartcoin",
@@ -437,15 +501,105 @@
      "realisedUsd": 110.33131,
      "gateOi": 23396903.317199998,
      "realisedShare": 0.000004715637300552123,
-     "impliedShare": 0.06928431462945814,
-     "impliedUsd": 3105865.8596552783,
+     "impliedShare": 0.04924652708352869,
+     "impliedUsd": 2147512.6457170495,
      "binanceOiChange": 0.0326811138488472,
-     "ratio": 0.00006806211948219431
+     "ratio": 0.00009575573303989074
     }
    ]
   }
  ],
  "topEvents": [
+  {
+   "coin": "bitcoin",
+   "symbol": "BTC",
+   "side": "down",
+   "from": 1796277600000,
+   "to": 1796288400000,
+   "move": 0.07064205962141445,
+   "realisedUsd": 58655236.740768,
+   "gateOi": 4005488951.7036366,
+   "realisedShare": 0.014643714524744958,
+   "impliedShare": 0.0909032540084518,
+   "impliedUsd": 2049343806.084165,
+   "binanceOiChange": 0.07561509012864764,
+   "ratio": 0.16109120277898356
+  },
+  {
+   "coin": "ethereum",
+   "symbol": "ETH",
+   "side": "down",
+   "from": 1794682800000,
+   "to": 1794693600000,
+   "move": 0.0501906491891273,
+   "realisedUsd": 28328842.52246,
+   "gateOi": 1337437417.2470002,
+   "realisedShare": 0.021181434104612148,
+   "impliedShare": 0.03053450414946237,
+   "impliedUsd": 380146473.0511887,
+   "binanceOiChange": -0.01845296244494954,
+   "ratio": 0.6936884909259315
+  },
+  {
+   "coin": "ethereum",
+   "symbol": "ETH",
+   "side": "down",
+   "from": 1795176000000,
+   "to": 1795186800000,
+   "move": 0.057537373045760565,
+   "realisedUsd": 15644749.88473,
+   "gateOi": 1295816333.2497501,
+   "realisedShare": 0.012073277271860638,
+   "impliedShare": 0.04585742008588476,
+   "impliedUsd": 570912709.8821014,
+   "binanceOiChange": -0.028639092326727456,
+   "ratio": 0.26327859808181575
+  },
+  {
+   "coin": "bitcoin",
+   "symbol": "BTC",
+   "side": "up",
+   "from": 1796299200000,
+   "to": 1796310000000,
+   "move": 0.06405445832487677,
+   "realisedUsd": 8537860.6242,
+   "gateOi": 3740343076.756826,
+   "realisedShare": 0.0022826410436133046,
+   "impliedShare": 0.0032973164513940053,
+   "impliedUsd": 74335458.28552468,
+   "binanceOiChange": 0.02006911957556512,
+   "ratio": 0.6922723606489978
+  },
+  {
+   "coin": "ethereum",
+   "symbol": "ETH",
+   "side": "up",
+   "from": 1795230000000,
+   "to": 1795240800000,
+   "move": 0.05252494165320187,
+   "realisedUsd": 8109573.89865,
+   "gateOi": 1238586942.5133,
+   "realisedShare": 0.006547440167740118,
+   "impliedShare": 0.004803150194159004,
+   "impliedUsd": 59797945.200195,
+   "binanceOiChange": -0.019178682314690776,
+   "ratio": 1.3631554090693028
+  },
+  {
+   "coin": "ethereum",
+   "symbol": "ETH",
+   "side": "up",
+   "from": 1796299200000,
+   "to": 1796310000000,
+   "move": 0.06880639664785937,
+   "realisedUsd": 7725545.93686,
+   "gateOi": 1317796081.7262502,
+   "realisedShare": 0.005862474508757001,
+   "impliedShare": 0.010463798982471613,
+   "impliedUsd": 130271520.32443398,
+   "binanceOiChange": -0.0055452755632360295,
+   "ratio": 0.5602625316653636
+  },
   {
    "coin": "solana",
    "symbol": "SOL",
@@ -456,10 +610,10 @@
    "realisedUsd": 487412.814,
    "gateOi": 515005421.06999993,
    "realisedShare": 0.0009464226861677064,
-   "impliedShare": 0.005446327587576843,
-   "impliedUsd": 13034261.385520713,
+   "impliedShare": 0.004322010346904611,
+   "impliedUsd": 10194819.584040038,
    "binanceOiChange": -0.012685781678220986,
-   "ratio": 0.17377263320085834
+   "ratio": 0.2189774225888947
   },
   {
    "coin": "official-trump",
@@ -471,10 +625,10 @@
    "realisedUsd": 353948.5133,
    "gateOi": 36082029.8872,
    "realisedShare": 0.00980955102599597,
-   "impliedShare": 0.016354188111612388,
-   "impliedUsd": 1467448.2212086439,
+   "impliedShare": 0.03338995301356197,
+   "impliedUsd": 2918898.5181949283,
    "binanceOiChange": 0.014585440252051107,
-   "ratio": 0.5998188940379523
+   "ratio": 0.29378750614029414
   },
   {
    "coin": "swarms",
@@ -486,10 +640,10 @@
    "realisedUsd": 318776.55865,
    "gateOi": 814036.308485,
    "realisedShare": 0.39159992659697684,
-   "impliedShare": 0.24053112442614055,
-   "impliedUsd": 1855626.7978302476,
+   "impliedShare": 0.1768589512330107,
+   "impliedUsd": 1278767.0874338706,
    "binanceOiChange": 0.06350656368183305,
-   "ratio": 1.6280634264328844
+   "ratio": 2.21419342287655
   },
   {
    "coin": "fight-2",
@@ -501,10 +655,10 @@
    "realisedUsd": 318499.37820000004,
    "gateOi": 2713497.5640999996,
    "realisedShare": 0.1173759587676794,
-   "impliedShare": 0.09588226237909639,
-   "impliedUsd": 6590523.801676285,
+   "impliedShare": 0.10733734739073375,
+   "impliedUsd": 7616406.471796145,
    "binanceOiChange": 0.011843079515915012,
-   "ratio": 1.2241675973768942
+   "ratio": 1.0935239375760115
   },
   {
    "coin": "solana",
@@ -516,10 +670,10 @@
    "realisedUsd": 290091.514,
    "gateOi": 512578849.86,
    "realisedShare": 0.0005659451498617868,
-   "impliedShare": 0.04258679043972803,
-   "impliedUsd": 101919568.5966398,
+   "impliedShare": 0.052298875029716085,
+   "impliedUsd": 123363331.54733641,
    "binanceOiChange": 0.09267562932601514,
-   "ratio": 0.01328921818287185
+   "ratio": 0.010821363739472756
   },
   {
    "coin": "fight-2",
@@ -531,10 +685,10 @@
    "realisedUsd": 237099.4967,
    "gateOi": 2118485.4688,
    "realisedShare": 0.11191934058169548,
-   "impliedShare": 0.1794013457974353,
-   "impliedUsd": 12331257.21268466,
+   "impliedShare": 0.2039542750540648,
+   "impliedUsd": 14472117.098417995,
    "binanceOiChange": -0.02152358482796568,
-   "ratio": 0.6238489465294494
+   "ratio": 0.5487472157768086
   },
   {
    "coin": "solana",
@@ -546,10 +700,10 @@
    "realisedUsd": 202474.98,
    "gateOi": 505959722.1,
    "realisedShare": 0.00040018003638633907,
-   "impliedShare": 0.012994181290819596,
-   "impliedUsd": 31097937.59408085,
+   "impliedShare": 0.00927953303207753,
+   "impliedUsd": 21888694.72603749,
    "binanceOiChange": 0.04300551541931097,
-   "ratio": 0.030796864183283847
+   "ratio": 0.04312501879167788
   },
   {
    "coin": "official-trump",
@@ -561,10 +715,10 @@
    "realisedUsd": 200327.1957,
    "gateOi": 30672617.904400002,
    "realisedShare": 0.006531141108475876,
-   "impliedShare": 0.28540495456902487,
-   "impliedUsd": 25609158.342080332,
+   "impliedShare": 0.24201439291385785,
+   "impliedUsd": 21156527.31140953,
    "binanceOiChange": 0.004257079023301857,
-   "ratio": 0.0228837691985348
+   "ratio": 0.026986581375763704
   },
   {
    "coin": "fight-2",
@@ -576,10 +730,10 @@
    "realisedUsd": 190485.5611,
    "gateOi": 1369458.858,
    "realisedShare": 0.13909549745670416,
-   "impliedShare": 0.24527194586412845,
-   "impliedUsd": 16858911.721438564,
+   "impliedShare": 0.2568081842581032,
+   "impliedUsd": 18222506.556580774,
    "binanceOiChange": -0.0006282014831239247,
-   "ratio": 0.5671072448446994
+   "ratio": 0.5416318715018336
   },
   {
    "coin": "fight-2",
@@ -591,10 +745,10 @@
    "realisedUsd": 181393.50739999997,
    "gateOi": 2948410.5824999996,
    "realisedShare": 0.06152247196392635,
-   "impliedShare": 0.06644675089382232,
-   "impliedUsd": 4567256.575344046,
+   "impliedShare": 0.06465433403290244,
+   "impliedUsd": 4587719.932795534,
    "binanceOiChange": -0.06344409363212833,
-   "ratio": 0.9258913511397321
+   "ratio": 0.9515599052125061
   },
   {
    "coin": "jupiter-exchange-solana",
@@ -606,10 +760,10 @@
    "realisedUsd": 154033.536,
    "gateOi": 853299.6241499999,
    "realisedShare": 0.1805151808820236,
-   "impliedShare": 0.0911119856015056,
-   "impliedUsd": 2814613.8947772896,
+   "impliedShare": 0.08470287609766304,
+   "impliedUsd": 2565258.3855179274,
    "binanceOiChange": 0.0016741705203293655,
-   "ratio": 1.9812451642919813
+   "ratio": 2.1311576324030397
   },
   {
    "coin": "pudgy-penguins",
@@ -621,10 +775,10 @@
    "realisedUsd": 126845.67719999999,
    "gateOi": 13151970.871199999,
    "realisedShare": 0.009644613605232723,
-   "impliedShare": 0.182385024497443,
-   "impliedUsd": 8675273.624039266,
+   "impliedShare": 0.21512072726855094,
+   "impliedUsd": 9827022.48437584,
    "binanceOiChange": 0.04804238491985435,
-   "ratio": 0.05288051270551513
+   "ratio": 0.044833492930658636
   },
   {
    "coin": "fartcoin",
@@ -636,10 +790,10 @@
    "realisedUsd": 113870.77613,
    "gateOi": 26878710.41205,
    "realisedShare": 0.004236467240591668,
-   "impliedShare": 0.08812385477636131,
-   "impliedUsd": 3950401.666450906,
+   "impliedShare": 0.11785520808722419,
+   "impliedUsd": 5139358.34097792,
    "binanceOiChange": -0.038000422760214536,
-   "ratio": 0.048074011870484754
+   "ratio": 0.035946372751353296
   },
   {
    "coin": "fight-2",
@@ -651,10 +805,10 @@
    "realisedUsd": 103741.5642,
    "gateOi": 1150538.1741,
    "realisedShare": 0.09016785929867219,
-   "impliedShare": 0.03829002458091923,
-   "impliedUsd": 2631887.401337895,
+   "impliedShare": 0.05446870261913314,
+   "impliedUsd": 3864971.412313093,
    "binanceOiChange": 0.1890125990050162,
-   "ratio": 2.3548655370570026
+   "ratio": 1.655406774219716
   },
   {
    "coin": "fight-2",
@@ -666,10 +820,10 @@
    "realisedUsd": 80609.08670000001,
    "gateOi": 2891775.97905,
    "realisedShare": 0.027875287464861485,
-   "impliedShare": 0.13080609580936645,
-   "impliedUsd": 8991034.070801433,
+   "impliedShare": 0.14000928365682255,
+   "impliedUsd": 9934730.455686882,
    "binanceOiChange": 0.0679398023198643,
-   "ratio": 0.2131038870350984
+   "ratio": 0.19909599375700499
   },
   {
    "coin": "fartcoin",
@@ -681,10 +835,10 @@
    "realisedUsd": 75928.45294999999,
    "gateOi": 29209003.51449,
    "realisedShare": 0.002599487959674263,
-   "impliedShare": 0.050662854135494484,
-   "impliedUsd": 2271106.0916697728,
+   "impliedShare": 0.07667987579040902,
+   "impliedUsd": 3343809.4558954784,
    "binanceOiChange": 0.04190431106336634,
-   "ratio": 0.05130954432062005
+   "ratio": 0.0339005238712111
   },
   {
    "coin": "pump-fun",
@@ -696,10 +850,10 @@
    "realisedUsd": 70577.682,
    "gateOi": 2411384.757,
    "realisedShare": 0.029268527884287358,
-   "impliedShare": 0.04838781846965725,
-   "impliedUsd": 2876786.019912121,
+   "impliedShare": 0.08048931007013693,
+   "impliedUsd": 4713023.762303415,
    "binanceOiChange": null,
-   "ratio": 0.6048738878906247
+   "ratio": 0.3636324855907361
   },
   {
    "coin": "official-trump",
@@ -711,10 +865,10 @@
    "realisedUsd": 62679.276,
    "gateOi": 33369322.6048,
    "realisedShare": 0.0018783502662707307,
-   "impliedShare": 0.016354188111612388,
-   "impliedUsd": 1467448.2212086439,
+   "impliedShare": 0.03338995301356197,
+   "impliedUsd": 2918898.5181949283,
    "binanceOiChange": 0.004879376198363428,
-   "ratio": 0.11485438796787453
+   "ratio": 0.05625495386315167
   },
   {
    "coin": "official-trump",
@@ -726,100 +880,10 @@
    "realisedUsd": 53391.9518,
    "gateOi": 22201512.308800004,
    "realisedShare": 0.0024048790486599896,
-   "impliedShare": 0.04937591295321937,
-   "impliedUsd": 4430461.184576101,
+   "impliedShare": 0.06464475079625986,
+   "impliedUsd": 5651145.038498336,
    "binanceOiChange": 0.033526370776936876,
-   "ratio": 0.048705510537870235
-  },
-  {
-   "coin": "official-trump",
-   "symbol": "TRUMP",
-   "side": "up",
-   "from": 1796295600000,
-   "to": 1796306400000,
-   "move": 0.1187335092348285,
-   "realisedUsd": 34476.207200000004,
-   "gateOi": 28545247.132,
-   "realisedShare": 0.0012077739961603357,
-   "impliedShare": 0.1910807580178342,
-   "impliedUsd": 17145523.61430707,
-   "binanceOiChange": -0.0465684729543171,
-   "ratio": 0.006320751543426525
-  },
-  {
-   "coin": "fight-2",
-   "symbol": "FIGHT",
-   "side": "up",
-   "from": 1796187600000,
-   "to": 1796198400000,
-   "move": 0.06094309438561751,
-   "realisedUsd": 33688.6461,
-   "gateOi": 3345327.4052999998,
-   "realisedShare": 0.010070358448810452,
-   "impliedShare": 0.020989832844132524,
-   "impliedUsd": 1442748.5284558814,
-   "binanceOiChange": 0.01327953016019201,
-   "ratio": 0.47977316082464705
-  },
-  {
-   "coin": "pyth-network",
-   "symbol": "PYTH",
-   "side": "down",
-   "from": 1795176000000,
-   "to": 1795186800000,
-   "move": 0.06137254901960776,
-   "realisedUsd": 28185.8715,
-   "gateOi": 3615951.9171,
-   "realisedShare": 0.007794868998867972,
-   "impliedShare": 0.09990206335111516,
-   "impliedUsd": 1574521.69069801,
-   "binanceOiChange": -0.0008210857639532332,
-   "ratio": 0.07802510516196422
-  },
-  {
-   "coin": "pump-fun",
-   "symbol": "PUMP",
-   "side": "down",
-   "from": 1794661200000,
-   "to": 1794672000000,
-   "move": 0.07109879963065568,
-   "realisedUsd": 25707.566,
-   "gateOi": 2666125.568,
-   "realisedShare": 0.00964229378711693,
-   "impliedShare": 0.08349423829674511,
-   "impliedUsd": 4963957.150205225,
-   "binanceOiChange": null,
-   "ratio": 0.11548454101524296
-  },
-  {
-   "coin": "useless-3",
-   "symbol": "USELESS",
-   "side": "down",
-   "from": 1795222800000,
-   "to": 1795233600000,
-   "move": 0.05728750333066879,
-   "realisedUsd": 25421.1042,
-   "gateOi": 10026893.364,
-   "realisedShare": 0.0025352921664920183,
-   "impliedShare": 0.04778853193490837,
-   "impliedUsd": 1417131.8067733594,
-   "binanceOiChange": 0.016533763030030624,
-   "ratio": 0.05305231326095725
-  },
-  {
-   "coin": "fartcoin",
-   "symbol": "FARTCOIN",
-   "side": "down",
-   "from": 1795219200000,
-   "to": 1795230000000,
-   "move": 0.052671950907696274,
-   "realisedUsd": 24135.4876,
-   "gateOi": 21510147.867840003,
-   "realisedShare": 0.0011220512173272953,
-   "impliedShare": 0.045708088699490966,
-   "impliedUsd": 2048994.68171234,
-   "binanceOiChange": 0.003602756673004359,
-   "ratio": 0.024548198125374496
+   "ratio": 0.037201459036317115
   }
  ],
  "events": [
@@ -833,10 +897,10 @@
    "realisedUsd": 487412.814,
    "gateOi": 515005421.06999993,
    "realisedShare": 0.0009464226861677064,
-   "impliedShare": 0.005446327587576843,
-   "impliedUsd": 13034261.385520713,
+   "impliedShare": 0.004322010346904611,
+   "impliedUsd": 10194819.584040038,
    "binanceOiChange": -0.012685781678220986,
-   "ratio": 0.17377263320085834
+   "ratio": 0.2189774225888947
   },
   {
    "coin": "solana",
@@ -848,10 +912,10 @@
    "realisedUsd": 290091.514,
    "gateOi": 512578849.86,
    "realisedShare": 0.0005659451498617868,
-   "impliedShare": 0.04258679043972803,
-   "impliedUsd": 101919568.5966398,
+   "impliedShare": 0.052298875029716085,
+   "impliedUsd": 123363331.54733641,
    "binanceOiChange": 0.09267562932601514,
-   "ratio": 0.01328921818287185
+   "ratio": 0.010821363739472756
   },
   {
    "coin": "solana",
@@ -863,10 +927,10 @@
    "realisedUsd": 202474.98,
    "gateOi": 505959722.1,
    "realisedShare": 0.00040018003638633907,
-   "impliedShare": 0.012994181290819596,
-   "impliedUsd": 31097937.59408085,
+   "impliedShare": 0.00927953303207753,
+   "impliedUsd": 21888694.72603749,
    "binanceOiChange": 0.04300551541931097,
-   "ratio": 0.030796864183283847
+   "ratio": 0.04312501879167788
   },
   {
    "coin": "fight-2",
@@ -878,8 +942,8 @@
    "realisedUsd": 0,
    "gateOi": 89579.2298,
    "realisedShare": 0,
-   "impliedShare": 0.021737437814044535,
-   "impliedUsd": 1494135.5965767393,
+   "impliedShare": 0.03244236973170428,
+   "impliedUsd": 2302034.480929301,
    "binanceOiChange": 0.006189185781335649,
    "ratio": 0
   },
@@ -893,8 +957,8 @@
    "realisedUsd": 0,
    "gateOi": 104529.2818,
    "realisedShare": 0,
-   "impliedShare": 0.09121343415922112,
-   "impliedUsd": 6269609.142952774,
+   "impliedShare": 0.07474101800092199,
+   "impliedUsd": 5303447.3745528525,
    "binanceOiChange": -0.005803181155049408,
    "ratio": 0
   },
@@ -908,8 +972,8 @@
    "realisedUsd": 0,
    "gateOi": 97977.3614,
    "realisedShare": 0,
-   "impliedShare": 0.03307570774333394,
-   "impliedUsd": 2273478.2610558723,
+   "impliedShare": 0.04984151232905936,
+   "impliedUsd": 3536636.839787662,
    "binanceOiChange": 0.05226889367818677,
    "ratio": 0
   },
@@ -923,8 +987,8 @@
    "realisedUsd": 0,
    "gateOi": 137702.65435000003,
    "realisedShare": 0,
-   "impliedShare": 0.0905237675180675,
-   "impliedUsd": 6222204.499998333,
+   "impliedShare": 0.10490230704944463,
+   "impliedUsd": 7443621.719188403,
    "binanceOiChange": 0.04589363596023355,
    "ratio": 0
   },
@@ -938,10 +1002,10 @@
    "realisedUsd": 9673.6608,
    "gateOi": 303668.15705000004,
    "realisedShare": 0.03185602630837318,
-   "impliedShare": 0.3905734932306351,
-   "impliedUsd": 26846299.196226902,
+   "impliedShare": 0.3822379956545763,
+   "impliedUsd": 27122711.84858093,
    "binanceOiChange": 0.630586389189556,
-   "ratio": 0.08156218192093767
+   "ratio": 0.0833408155927049
   },
   {
    "coin": "fight-2",
@@ -953,10 +1017,10 @@
    "realisedUsd": 103741.5642,
    "gateOi": 1150538.1741,
    "realisedShare": 0.09016785929867219,
-   "impliedShare": 0.03829002458091923,
-   "impliedUsd": 2631887.401337895,
+   "impliedShare": 0.05446870261913314,
+   "impliedUsd": 3864971.412313093,
    "binanceOiChange": 0.1890125990050162,
-   "ratio": 2.3548655370570026
+   "ratio": 1.655406774219716
   },
   {
    "coin": "fight-2",
@@ -968,10 +1032,10 @@
    "realisedUsd": 190485.5611,
    "gateOi": 1369458.858,
    "realisedShare": 0.13909549745670416,
-   "impliedShare": 0.24527194586412845,
-   "impliedUsd": 16858911.721438564,
+   "impliedShare": 0.2568081842581032,
+   "impliedUsd": 18222506.556580774,
    "binanceOiChange": -0.0006282014831239247,
-   "ratio": 0.5671072448446994
+   "ratio": 0.5416318715018336
   },
   {
    "coin": "fight-2",
@@ -983,10 +1047,10 @@
    "realisedUsd": 16691.5229,
    "gateOi": 1450487.6753,
    "realisedShare": 0.01150752480302719,
-   "impliedShare": 0.07651772920985137,
-   "impliedUsd": 5259491.204054949,
+   "impliedShare": 0.0999145209429159,
+   "impliedUsd": 7089700.113100905,
    "binanceOiChange": 0.03614251579908445,
-   "ratio": 0.15039030721190874
+   "ratio": 0.11517369742083612
   },
   {
    "coin": "fight-2",
@@ -998,10 +1062,10 @@
    "realisedUsd": 18021.5894,
    "gateOi": 1475448.7237999998,
    "realisedShare": 0.012214310880005116,
-   "impliedShare": 0.09521169436555679,
-   "impliedUsd": 6544431.914144447,
+   "impliedShare": 0.10661540839715533,
+   "impliedUsd": 7565179.373711482,
    "binanceOiChange": 0.07595373732004873,
-   "ratio": 0.12828582624639953
+   "ratio": 0.11456421790840332
   },
   {
    "coin": "fight-2",
@@ -1013,10 +1077,10 @@
    "realisedUsd": 237099.4967,
    "gateOi": 2118485.4688,
    "realisedShare": 0.11191934058169548,
-   "impliedShare": 0.1794013457974353,
-   "impliedUsd": 12331257.21268466,
+   "impliedShare": 0.2039542750540648,
+   "impliedUsd": 14472117.098417995,
    "binanceOiChange": -0.02152358482796568,
-   "ratio": 0.6238489465294494
+   "ratio": 0.5487472157768086
   },
   {
    "coin": "fight-2",
@@ -1028,10 +1092,10 @@
    "realisedUsd": 181393.50739999997,
    "gateOi": 2948410.5824999996,
    "realisedShare": 0.06152247196392635,
-   "impliedShare": 0.06644675089382232,
-   "impliedUsd": 4567256.575344046,
+   "impliedShare": 0.06465433403290244,
+   "impliedUsd": 4587719.932795534,
    "binanceOiChange": -0.06344409363212833,
-   "ratio": 0.9258913511397321
+   "ratio": 0.9515599052125061
   },
   {
    "coin": "fight-2",
@@ -1043,10 +1107,10 @@
    "realisedUsd": 7836.2724,
    "gateOi": 2862752.2843,
    "realisedShare": 0.002737321158724051,
-   "impliedShare": 0.13767793331703496,
-   "impliedUsd": 9463373.871008473,
+   "impliedShare": 0.14120073929435406,
+   "impliedUsd": 10019273.353840675,
    "binanceOiChange": -0.04443953325981376,
-   "ratio": 0.019882061654867684
+   "ratio": 0.019386025685160867
   },
   {
    "coin": "fight-2",
@@ -1058,10 +1122,10 @@
    "realisedUsd": 8417.8457,
    "gateOi": 2645803.74705,
    "realisedShare": 0.0031815835582611417,
-   "impliedShare": 0.1249777997591551,
-   "impliedUsd": 8590422.707562387,
+   "impliedShare": 0.13195215883532246,
+   "impliedUsd": 9363015.771783298,
    "binanceOiChange": 0.013764189332524213,
-   "ratio": 0.025457189712031866
+   "ratio": 0.024111644601675582
   },
   {
    "coin": "fight-2",
@@ -1073,10 +1137,10 @@
    "realisedUsd": 6822.933799999999,
    "gateOi": 2053528.7157499997,
    "realisedShare": 0.0033225412177925614,
-   "impliedShare": 0.21366365448707525,
-   "impliedUsd": 14686297.188970003,
+   "impliedShare": 0.21566016680272962,
+   "impliedUsd": 15302739.727353696,
    "binanceOiChange": -0.005718997911926316,
-   "ratio": 0.01555033412570197
+   "ratio": 0.015406374144335067
   },
   {
    "coin": "fight-2",
@@ -1088,10 +1152,10 @@
    "realisedUsd": 18488.5844,
    "gateOi": 1867501.3149,
    "realisedShare": 0.009900172092242953,
-   "impliedShare": 0.13080609580936645,
-   "impliedUsd": 8991034.070801433,
+   "impliedShare": 0.14000928365682255,
+   "impliedUsd": 9934730.455686882,
    "binanceOiChange": -0.00336122432260888,
-   "ratio": 0.075685861816954
+   "ratio": 0.07071082598000654
   },
   {
    "coin": "fight-2",
@@ -1103,10 +1167,10 @@
    "realisedUsd": 2519.3133,
    "gateOi": 1714595.1329,
    "realisedShare": 0.001469334218707906,
-   "impliedShare": 0.050752551200264194,
-   "impliedUsd": 3488506.511857796,
+   "impliedShare": 0.05489265234625336,
+   "impliedUsd": 3895053.890815197,
    "binanceOiChange": -0.01913385738299811,
-   "ratio": 0.028950943035554386
+   "ratio": 0.026767411591620674
   },
   {
    "coin": "fight-2",
@@ -1118,10 +1182,10 @@
    "realisedUsd": 20474.792800000003,
    "gateOi": 2075454.1068499999,
    "realisedShare": 0.009865211055461698,
-   "impliedShare": 0.2772515944059088,
-   "impliedUsd": 19057051.70744076,
+   "impliedShare": 0.28717839351890195,
+   "impliedUsd": 20377505.389575224,
    "binanceOiChange": -0.053576067092575785,
-   "ratio": 0.03558216167016369
+   "ratio": 0.03435220503388036
   },
   {
    "coin": "fight-2",
@@ -1133,10 +1197,10 @@
    "realisedUsd": 318499.37820000004,
    "gateOi": 2713497.5640999996,
    "realisedShare": 0.1173759587676794,
-   "impliedShare": 0.09588226237909639,
-   "impliedUsd": 6590523.801676285,
+   "impliedShare": 0.10733734739073375,
+   "impliedUsd": 7616406.471796145,
    "binanceOiChange": 0.011843079515915012,
-   "ratio": 1.2241675973768942
+   "ratio": 1.0935239375760115
   },
   {
    "coin": "fight-2",
@@ -1148,10 +1212,10 @@
    "realisedUsd": 80609.08670000001,
    "gateOi": 2891775.97905,
    "realisedShare": 0.027875287464861485,
-   "impliedShare": 0.13080609580936645,
-   "impliedUsd": 8991034.070801433,
+   "impliedShare": 0.14000928365682255,
+   "impliedUsd": 9934730.455686882,
    "binanceOiChange": 0.0679398023198643,
-   "ratio": 0.2131038870350984
+   "ratio": 0.19909599375700499
   },
   {
    "coin": "fight-2",
@@ -1163,10 +1227,10 @@
    "realisedUsd": 33688.6461,
    "gateOi": 3345327.4052999998,
    "realisedShare": 0.010070358448810452,
-   "impliedShare": 0.020989832844132524,
-   "impliedUsd": 1442748.5284558814,
+   "impliedShare": 0.020722058945342525,
+   "impliedUsd": 1470388.7108903253,
    "binanceOiChange": 0.01327953016019201,
-   "ratio": 0.47977316082464705
+   "ratio": 0.48597286955762947
   },
   {
    "coin": "fight-2",
@@ -1178,10 +1242,10 @@
    "realisedUsd": 10224.948499999999,
    "gateOi": 3200863.2236,
    "realisedShare": 0.003194434683935052,
-   "impliedShare": 0.2320777799765362,
-   "impliedUsd": 15952002.954709258,
+   "impliedShare": 0.22835303019912298,
+   "impliedUsd": 16203395.550028335,
    "binanceOiChange": -0.00870753137196345,
-   "ratio": 0.01376450035095139
+   "ratio": 0.013989018149439564
   },
   {
    "coin": "fight-2",
@@ -1193,10 +1257,10 @@
    "realisedUsd": 13948.8792,
    "gateOi": 2783531.5739,
    "realisedShare": 0.005011216445609149,
-   "impliedShare": 0.06896899742024046,
-   "impliedUsd": 4740624.676529757,
+   "impliedShare": 0.08355828714849237,
+   "impliedUsd": 5929100.117345721,
    "binanceOiChange": -0.00564771757067728,
-   "ratio": 0.07265897190117046
+   "ratio": 0.059972704283701515
   },
   {
    "coin": "fight-2",
@@ -1208,10 +1272,10 @@
    "realisedUsd": 16045.363700000002,
    "gateOi": 3069062.8685,
    "realisedShare": 0.00522809873485653,
-   "impliedShare": 0.03517672502031288,
-   "impliedUsd": 2417892.92157896,
+   "impliedShare": 0.04984151232905936,
+   "impliedUsd": 3536636.839787662,
    "binanceOiChange": -0.02736684900862163,
-   "ratio": 0.14862380542354503
+   "ratio": 0.10489446428390906
   },
   {
    "coin": "fight-2",
@@ -1223,10 +1287,10 @@
    "realisedUsd": 305.7606,
    "gateOi": 3084485.0859,
    "realisedShare": 0.00009912857137734686,
-   "impliedShare": 0.0752552644794298,
-   "impliedUsd": 5172714.946922805,
+   "impliedShare": 0.06009707052874952,
+   "impliedUsd": 4264347.201025314,
    "binanceOiChange": 0.00911066813295669,
-   "ratio": 0.0013172310543728481
+   "ratio": 0.0016494742673010205
   },
   {
    "coin": "fight-2",
@@ -1238,10 +1302,10 @@
    "realisedUsd": 5387.9793,
    "gateOi": 3155585.2254,
    "realisedShare": 0.001707442174792482,
-   "impliedShare": 0.03657903580898216,
-   "impliedUsd": 2514281.579926755,
+   "impliedShare": 0.05172839286625577,
+   "impliedUsd": 3670525.458095827,
    "binanceOiChange": 0.020706156954566124,
-   "ratio": 0.046678162423658284
+   "ratio": 0.03300783341959007
   },
   {
    "coin": "fight-2",
@@ -1253,10 +1317,10 @@
    "realisedUsd": 7810.2762999999995,
    "gateOi": 3167226.0722000003,
    "realisedShare": 0.002465967418162503,
-   "impliedShare": 0.037595509004519724,
-   "impliedUsd": 2584149.463962173,
+   "impliedShare": 0.05379061983972907,
+   "impliedUsd": 3816856.2483462915,
    "binanceOiChange": 0.020521490901728612,
-   "ratio": 0.06559207425190186
+   "ratio": 0.04584381859718171
   },
   {
    "coin": "fight-2",
@@ -1268,10 +1332,10 @@
    "realisedUsd": 11841.9995,
    "gateOi": 2676935.1114,
    "realisedShare": 0.00442371555797884,
-   "impliedShare": 0.2855906764433122,
-   "impliedUsd": 19630243.42494888,
+   "impliedShare": 0.2605631825179675,
+   "impliedUsd": 18488952.427875735,
    "binanceOiChange": -0.014877786429532414,
-   "ratio": 0.015489705802272286
+   "ratio": 0.016977515837924635
   },
   {
    "coin": "fight-2",
@@ -1283,10 +1347,10 @@
    "realisedUsd": 5280.5859,
    "gateOi": 2360200.408,
    "realisedShare": 0.0022373464058819876,
-   "impliedShare": 0.08640731365954786,
-   "impliedUsd": 5939257.618480126,
+   "impliedShare": 0.07346654946225427,
+   "impliedUsd": 5213014.075594252,
    "binanceOiChange": -0.033571107190212834,
-   "ratio": 0.02589302121689979
+   "ratio": 0.030453947031110998
   },
   {
    "coin": "official-trump",
@@ -1298,10 +1362,10 @@
    "realisedUsd": 353948.5133,
    "gateOi": 36082029.8872,
    "realisedShare": 0.00980955102599597,
-   "impliedShare": 0.016354188111612388,
-   "impliedUsd": 1467448.2212086439,
+   "impliedShare": 0.03338995301356197,
+   "impliedUsd": 2918898.5181949283,
    "binanceOiChange": 0.014585440252051107,
-   "ratio": 0.5998188940379523
+   "ratio": 0.29378750614029414
   },
   {
    "coin": "official-trump",
@@ -1313,10 +1377,10 @@
    "realisedUsd": 62679.276,
    "gateOi": 33369322.6048,
    "realisedShare": 0.0018783502662707307,
-   "impliedShare": 0.016354188111612388,
-   "impliedUsd": 1467448.2212086439,
+   "impliedShare": 0.03338995301356197,
+   "impliedUsd": 2918898.5181949283,
    "binanceOiChange": 0.004879376198363428,
-   "ratio": 0.11485438796787453
+   "ratio": 0.05625495386315167
   },
   {
    "coin": "official-trump",
@@ -1328,10 +1392,10 @@
    "realisedUsd": 53391.9518,
    "gateOi": 22201512.308800004,
    "realisedShare": 0.0024048790486599896,
-   "impliedShare": 0.04937591295321937,
-   "impliedUsd": 4430461.184576101,
+   "impliedShare": 0.06464475079625986,
+   "impliedUsd": 5651145.038498336,
    "binanceOiChange": 0.033526370776936876,
-   "ratio": 0.048705510537870235
+   "ratio": 0.037201459036317115
   },
   {
    "coin": "official-trump",
@@ -1343,10 +1407,10 @@
    "realisedUsd": 19878.3347,
    "gateOi": 20855820.7212,
    "realisedShare": 0.0009531312608471752,
-   "impliedShare": 0.081090463099635,
-   "impliedUsd": 7276182.407859838,
+   "impliedShare": 0.05548643719774048,
+   "impliedUsd": 4850539.299968999,
    "binanceOiChange": -0.0442701151474203,
-   "ratio": 0.011753925485369012
+   "ratio": 0.017177734037066423
   },
   {
    "coin": "official-trump",
@@ -1358,10 +1422,10 @@
    "realisedUsd": 83.6502,
    "gateOi": 19077642.1096,
    "realisedShare": 0.000004384724250483064,
-   "impliedShare": 0.09774916698850272,
-   "impliedUsd": 8770954.586247744,
+   "impliedShare": 0.07871136201451388,
+   "impliedUsd": 6880826.63236907,
    "binanceOiChange": -0.00843242576350911,
-   "ratio": 0.0000448568963354828
+   "ratio": 0.00005570636993518862
   },
   {
    "coin": "official-trump",
@@ -1373,10 +1437,10 @@
    "realisedUsd": 3233.1555,
    "gateOi": 18921185.0128,
    "realisedShare": 0.00017087489487644674,
-   "impliedShare": 0.03463982889724472,
-   "impliedUsd": 3108204.146321386,
+   "impliedShare": 0.05511259387755721,
+   "impliedUsd": 4817858.489879903,
    "binanceOiChange": 0.08156896822873927,
-   "ratio": 0.004932902393465294
+   "ratio": 0.0031004691097660333
   },
   {
    "coin": "official-trump",
@@ -1388,10 +1452,10 @@
    "realisedUsd": 5773.172,
    "gateOi": 20850185.5836,
    "realisedShare": 0.00027688827885258575,
-   "impliedShare": 0.13807456231127976,
-   "impliedUsd": 12389320.061323006,
+   "impliedShare": 0.1130411579533948,
+   "impliedUsd": 9881884.778669352,
    "binanceOiChange": 0.036827160681143,
-   "ratio": 0.0020053532976505827
+   "ratio": 0.00244944658976992
   },
   {
    "coin": "official-trump",
@@ -1403,10 +1467,10 @@
    "realisedUsd": 17451.3435,
    "gateOi": 21774100.921200003,
    "realisedShare": 0.0008014725183444327,
-   "impliedShare": 0.13109294757623613,
-   "impliedUsd": 11762865.35417498,
+   "impliedShare": 0.1086674919343385,
+   "impliedUsd": 9499545.598469917,
    "binanceOiChange": 0.029552777911864503,
-   "ratio": 0.006113772961572493
+   "ratio": 0.007375457959669451
   },
   {
    "coin": "official-trump",
@@ -1418,10 +1482,10 @@
    "realisedUsd": 11215.0245,
    "gateOi": 21825750.5168,
    "realisedShare": 0.0005138437045437418,
-   "impliedShare": 0.07898146462904293,
-   "impliedUsd": 7086943.661608377,
+   "impliedShare": 0.05021773538057684,
+   "impliedUsd": 4389957.46205256,
    "binanceOiChange": 0.03382825879863871,
-   "ratio": 0.006505877131516146
+   "ratio": 0.010232315349339422
   },
   {
    "coin": "official-trump",
@@ -1433,10 +1497,10 @@
    "realisedUsd": 200327.1957,
    "gateOi": 30672617.904400002,
    "realisedShare": 0.006531141108475876,
-   "impliedShare": 0.28540495456902487,
-   "impliedUsd": 25609158.342080332,
+   "impliedShare": 0.24201439291385785,
+   "impliedUsd": 21156527.31140953,
    "binanceOiChange": 0.004257079023301857,
-   "ratio": 0.0228837691985348
+   "ratio": 0.026986581375763704
   },
   {
    "coin": "official-trump",
@@ -1448,10 +1512,10 @@
    "realisedUsd": 17458.6113,
    "gateOi": 30187680.6384,
    "realisedShare": 0.0005783356299917892,
-   "impliedShare": 0.024833029369344232,
-   "impliedUsd": 2228247.8669418585,
+   "impliedShare": 0.0413476193918979,
+   "impliedUsd": 3614545.516876837,
    "binanceOiChange": -0.07379066704668691,
-   "ratio": 0.023288968147628836
+   "ratio": 0.013987156660949495
   },
   {
    "coin": "official-trump",
@@ -1463,10 +1527,10 @@
    "realisedUsd": 34476.207200000004,
    "gateOi": 28545247.132,
    "realisedShare": 0.0012077739961603357,
-   "impliedShare": 0.1910807580178342,
-   "impliedUsd": 17145523.61430707,
+   "impliedShare": 0.15918999675103257,
+   "impliedUsd": 13916145.537530826,
    "binanceOiChange": -0.0465684729543171,
-   "ratio": 0.006320751543426525
+   "ratio": 0.007586996801370948
   },
   {
    "coin": "pump-fun",
@@ -1478,10 +1542,10 @@
    "realisedUsd": 18473.557999999997,
    "gateOi": 3006227.8245,
    "realisedShare": 0.006145095807258901,
-   "impliedShare": 0.04611461229800064,
-   "impliedUsd": 2741637.7957965727,
+   "impliedShare": 0.0761863683789231,
+   "impliedUsd": 4461066.497160685,
    "binanceOiChange": null,
-   "ratio": 0.13325701986928187
+   "ratio": 0.08065873118791335
   },
   {
    "coin": "pump-fun",
@@ -1493,10 +1557,10 @@
    "realisedUsd": 25707.566,
    "gateOi": 2666125.568,
    "realisedShare": 0.00964229378711693,
-   "impliedShare": 0.08349423829674511,
-   "impliedUsd": 4963957.150205225,
+   "impliedShare": 0.12167221896481417,
+   "impliedUsd": 7124474.774273311,
    "binanceOiChange": null,
-   "ratio": 0.11548454101524296
+   "ratio": 0.07924811324354446
   },
   {
    "coin": "pump-fun",
@@ -1508,10 +1572,10 @@
    "realisedUsd": 70577.682,
    "gateOi": 2411384.757,
    "realisedShare": 0.029268527884287358,
-   "impliedShare": 0.04838781846965725,
-   "impliedUsd": 2876786.019912121,
+   "impliedShare": 0.08048931007013693,
+   "impliedUsd": 4713023.762303415,
    "binanceOiChange": null,
-   "ratio": 0.6048738878906247
+   "ratio": 0.3636324855907361
   },
   {
    "coin": "pump-fun",
@@ -1523,8 +1587,8 @@
    "realisedUsd": 0,
    "gateOi": 2172540.597,
    "realisedShare": 0,
-   "impliedShare": 0.04195746748541102,
-   "impliedUsd": 2494484.3497881046,
+   "impliedShare": 0.029766307642133887,
+   "impliedUsd": 1742955.8671973352,
    "binanceOiChange": null,
    "ratio": 0
   },
@@ -1538,10 +1602,10 @@
    "realisedUsd": 22941.107,
    "gateOi": 2339261.523,
    "realisedShare": 0.009806986852234904,
-   "impliedShare": 0.0641474729668827,
-   "impliedUsd": 3813739.88909085,
+   "impliedShare": 0.10102705197545135,
+   "impliedUsd": 5915604.148934336,
    "binanceOiChange": null,
-   "ratio": 0.15288188916339604
+   "ratio": 0.0970728795948427
   },
   {
    "coin": "pump-fun",
@@ -1553,10 +1617,10 @@
    "realisedUsd": 15066.168,
    "gateOi": 2052587.5235000001,
    "realisedShare": 0.00734008553959721,
-   "impliedShare": 0.0964892946005253,
-   "impliedUsd": 5736548.217234383,
+   "impliedShare": 0.13491058944320397,
+   "impliedUsd": 7899642.9871013155,
    "binanceOiChange": null,
-   "ratio": 0.07607150171411088
+   "ratio": 0.05440703780104166
   },
   {
    "coin": "pump-fun",
@@ -1568,10 +1632,10 @@
    "realisedUsd": 285.59999999999997,
    "gateOi": 2009890.2835,
    "realisedShare": 0.00014209730866635137,
-   "impliedShare": 0.03453564721182937,
-   "impliedUsd": 2053237.1623636764,
+   "impliedShare": 0.017146074577866384,
+   "impliedUsd": 1003982.4772419406,
    "binanceOiChange": null,
-   "ratio": 0.004114511240944091
+   "ratio": 0.008287454252052694
   },
   {
    "coin": "pump-fun",
@@ -1583,10 +1647,10 @@
    "realisedUsd": 161.18099999999998,
    "gateOi": 1982228.312,
    "realisedShare": 0.00008131303494367604,
-   "impliedShare": 0.040162024989436246,
-   "impliedUsd": 2387740.4618565734,
+   "impliedShare": 0.027143365357427684,
+   "impliedUsd": 1589370.3872845527,
    "binanceOiChange": null,
-   "ratio": 0.0020246248779802233
+   "ratio": 0.002995687302327271
   },
   {
    "coin": "pump-fun",
@@ -1598,10 +1662,10 @@
    "realisedUsd": 4230.129,
    "gateOi": 2016639.9455,
    "realisedShare": 0.0020976124218104754,
-   "impliedShare": 0.03685892056008972,
-   "impliedUsd": 2191362.01485937,
+   "impliedShare": 0.020507595316608507,
+   "impliedUsd": 1200815.163537327,
    "binanceOiChange": null,
-   "ratio": 0.05690922007308424
+   "ratio": 0.10228466036247945
   },
   {
    "coin": "pump-fun",
@@ -1613,10 +1677,10 @@
    "realisedUsd": 716.688,
    "gateOi": 1628450.4085,
    "realisedShare": 0.00044010428334760067,
-   "impliedShare": 0.03491673479948848,
-   "impliedUsd": 2075893.8449588474,
+   "impliedShare": 0.01794129218880739,
+   "impliedUsd": 1050546.1699025098,
    "binanceOiChange": null,
-   "ratio": 0.012604394021231563
+   "ratio": 0.024530244461553226
   },
   {
    "coin": "pump-fun",
@@ -1628,10 +1692,10 @@
    "realisedUsd": 89.792,
    "gateOi": 1991489.1994999999,
    "realisedShare": 0.000045087866920164037,
-   "impliedShare": 0.03519402749372541,
-   "impliedUsd": 2092379.641827429,
+   "impliedShare": 0.019329443288556458,
+   "impliedUsd": 1131828.8782905436,
    "binanceOiChange": null,
-   "ratio": 0.0012811226827677666
+   "ratio": 0.002332600388282121
   },
   {
    "coin": "pump-fun",
@@ -1643,10 +1707,10 @@
    "realisedUsd": 6388.204000000001,
    "gateOi": 2134913.634,
    "realisedShare": 0.002992254065112219,
-   "impliedShare": 0.044518610489212705,
-   "impliedUsd": 2646751.1934143077,
+   "impliedShare": 0.031651012264668835,
+   "impliedUsd": 1853314.0956774915,
    "binanceOiChange": null,
-   "ratio": 0.06721355478597589
+   "ratio": 0.09453896893062062
   },
   {
    "coin": "pump-fun",
@@ -1658,8 +1722,8 @@
    "realisedUsd": 0,
    "gateOi": 2016101.5795,
    "realisedShare": 0,
-   "impliedShare": 0.04920661824362991,
-   "impliedUsd": 2925465.8698695814,
+   "impliedShare": 0.08214831394611558,
+   "impliedUsd": 4810166.161491922,
    "binanceOiChange": null,
    "ratio": 0
   },
@@ -1673,10 +1737,25 @@
    "realisedUsd": 31.608,
    "gateOi": 1881894.9235,
    "realisedShare": 0.00001679583679476353,
-   "impliedShare": 0.034661334098784524,
-   "impliedUsd": 2060709.5860172785,
+   "impliedShare": 0.01778887838584664,
+   "impliedUsd": 1041621.6322908555,
    "binanceOiChange": null,
-   "ratio": 0.00048456983066189925
+   "ratio": 0.0009441762673540338
+  },
+  {
+   "coin": "pump-fun",
+   "symbol": "PUMP",
+   "side": "down",
+   "from": 1796310000000,
+   "to": 1796320800000,
+   "move": 0.054719059860448116,
+   "realisedUsd": 5075.928,
+   "gateOi": 2017435.8385,
+   "realisedShare": 0.0025160294583514704,
+   "impliedShare": 0.07822158242539413,
+   "impliedUsd": 4580237.752996191,
+   "binanceOiChange": null,
+   "ratio": 0.03216541241352665
   },
   {
    "coin": "pudgy-penguins",
@@ -1688,10 +1767,10 @@
    "realisedUsd": 11211.0298,
    "gateOi": 13387362.5109,
    "realisedShare": 0.0008374337955569644,
-   "impliedShare": 0.12229918486269747,
-   "impliedUsd": 5817247.855762063,
+   "impliedShare": 0.09630742039795269,
+   "impliedUsd": 4399460.701345799,
    "binanceOiChange": -0.007188077189692832,
-   "ratio": 0.006847419273457402
+   "ratio": 0.008695423385826318
   },
   {
    "coin": "pudgy-penguins",
@@ -1703,10 +1782,10 @@
    "realisedUsd": 126845.67719999999,
    "gateOi": 13151970.871199999,
    "realisedShare": 0.009644613605232723,
-   "impliedShare": 0.182385024497443,
-   "impliedUsd": 8675273.624039266,
+   "impliedShare": 0.21512072726855094,
+   "impliedUsd": 9827022.48437584,
    "binanceOiChange": 0.04804238491985435,
-   "ratio": 0.05288051270551513
+   "ratio": 0.044833492930658636
   },
   {
    "coin": "pudgy-penguins",
@@ -1718,10 +1797,10 @@
    "realisedUsd": 16586.3837,
    "gateOi": 10443104.5194,
    "realisedShare": 0.0015882617730376748,
-   "impliedShare": 0.16505493733190524,
-   "impliedUsd": 7850955.681797254,
+   "impliedShare": 0.17838295755562217,
+   "impliedUsd": 8148788.622028947,
    "binanceOiChange": -0.019994485816780094,
-   "ratio": 0.00962262504055771
+   "ratio": 0.008903663190708304
   },
   {
    "coin": "pudgy-penguins",
@@ -1733,10 +1812,10 @@
    "realisedUsd": 353.9389,
    "gateOi": 26651786.5872,
    "realisedShare": 0.00001328011909603034,
-   "impliedShare": 0.014156922300653796,
-   "impliedUsd": 673384.0948337126,
+   "impliedShare": 0.004156431550706035,
+   "impliedUsd": 189871.73770831997,
    "binanceOiChange": 0.08878438147483658,
-   "ratio": 0.0009380654081443279
+   "ratio": 0.003195077059256396
   },
   {
    "coin": "pudgy-penguins",
@@ -1748,10 +1827,10 @@
    "realisedUsd": 2876.4712,
    "gateOi": 21042726.101999998,
    "realisedShare": 0.0001366966991851216,
-   "impliedShare": 0.12229918486269747,
-   "impliedUsd": 5817247.855762063,
+   "impliedShare": 0.09912916214472205,
+   "impliedUsd": 4528361.899955024,
    "binanceOiChange": -0.0014663071786521487,
-   "ratio": 0.0011177237145005331
+   "ratio": 0.0013789756336843987
   },
   {
    "coin": "pudgy-penguins",
@@ -1763,10 +1842,10 @@
    "realisedUsd": 4241.3817,
    "gateOi": 18098277.533699997,
    "realisedShare": 0.00023435278258399517,
-   "impliedShare": 0.12229918486269747,
-   "impliedUsd": 5817247.855762063,
+   "impliedShare": 0.09912916214472205,
+   "impliedUsd": 4528361.899955024,
    "binanceOiChange": -0.003475734897001592,
-   "ratio": 0.0019162252213463054
+   "ratio": 0.002364115438016671
   },
   {
    "coin": "pudgy-penguins",
@@ -1778,10 +1857,10 @@
    "realisedUsd": 1981.177,
    "gateOi": 17252733.119400002,
    "realisedShare": 0.00011483264629951566,
-   "impliedShare": 0.0068403194045751035,
-   "impliedUsd": 325364.6656244319,
+   "impliedShare": 0.0024441336194900142,
+   "impliedUsd": 111651.5193050791,
    "binanceOiChange": 0.005618552509800034,
-   "ratio": 0.016787614657688438
+   "ratio": 0.04698296581816026
   },
   {
    "coin": "pudgy-penguins",
@@ -1793,10 +1872,10 @@
    "realisedUsd": 11686.8745,
    "gateOi": 15760371.956999999,
    "realisedShare": 0.0007415354492829246,
-   "impliedShare": 0.1214495539225668,
-   "impliedUsd": 5776834.554804962,
+   "impliedShare": 0.09578833969240064,
+   "impliedUsd": 4375748.352333992,
    "binanceOiChange": 0.00279758631160143,
-   "ratio": 0.006105707475514559
+   "ratio": 0.00774139578642007
   },
   {
    "coin": "pudgy-penguins",
@@ -1808,10 +1887,10 @@
    "realisedUsd": 2267.524,
    "gateOi": 14895541.1517,
    "realisedShare": 0.0001522283733707259,
-   "impliedShare": 0.12229918486269747,
-   "impliedUsd": 5817247.855762063,
+   "impliedShare": 0.09630742039795269,
+   "impliedUsd": 4399460.701345799,
    "binanceOiChange": -0.0065767496368797085,
-   "ratio": 0.0012447210792257467
+   "ratio": 0.0015806505120965941
   },
   {
    "coin": "pudgy-penguins",
@@ -1823,10 +1902,25 @@
    "realisedUsd": 368.98889999999994,
    "gateOi": 14611341.866099998,
    "realisedShare": 0.00002525359432292094,
-   "impliedShare": 0.006435920424354613,
-   "impliedUsd": 306129.1400303644,
+   "impliedShare": 0.0024441336194900142,
+   "impliedUsd": 111651.5193050791,
    "binanceOiChange": 0.008523163073108186,
-   "ratio": 0.003923851237712179
+   "ratio": 0.010332329673608549
+  },
+  {
+   "coin": "pudgy-penguins",
+   "symbol": "PENGU",
+   "side": "down",
+   "from": 1796310000000,
+   "to": 1796320800000,
+   "move": 0.05337408887843875,
+   "realisedUsd": 23750.7593,
+   "gateOi": 14738051.3454,
+   "realisedShare": 0.0016115264320484962,
+   "impliedShare": 0.09912916214472205,
+   "impliedUsd": 4528361.899955024,
+   "binanceOiChange": -0.012972498741236849,
+   "ratio": 0.01625683499368
   },
   {
    "coin": "fartcoin",
@@ -1838,10 +1932,10 @@
    "realisedUsd": 75928.45294999999,
    "gateOi": 29209003.51449,
    "realisedShare": 0.002599487959674263,
-   "impliedShare": 0.050662854135494484,
-   "impliedUsd": 2271106.0916697728,
+   "impliedShare": 0.07667987579040902,
+   "impliedUsd": 3343809.4558954784,
    "binanceOiChange": 0.04190431106336634,
-   "ratio": 0.05130954432062005
+   "ratio": 0.0339005238712111
   },
   {
    "coin": "fartcoin",
@@ -1853,10 +1947,10 @@
    "realisedUsd": 113870.77613,
    "gateOi": 26878710.41205,
    "realisedShare": 0.004236467240591668,
-   "impliedShare": 0.08812385477636131,
-   "impliedUsd": 3950401.666450906,
+   "impliedShare": 0.11785520808722419,
+   "impliedUsd": 5139358.34097792,
    "binanceOiChange": -0.038000422760214536,
-   "ratio": 0.048074011870484754
+   "ratio": 0.035946372751353296
   },
   {
    "coin": "fartcoin",
@@ -1868,10 +1962,10 @@
    "realisedUsd": 0.18436,
    "gateOi": 25168620.09279,
    "realisedShare": 7.324994350914503e-9,
-   "impliedShare": 0.03982761912014204,
-   "impliedUsd": 1785385.9586857888,
+   "impliedShare": 0.02690304153694383,
+   "impliedUsd": 1173171.4971665808,
    "binanceOiChange": -0.02394343568003543,
-   "ratio": 1.8391745509110864e-7
+   "ratio": 2.72273837173974e-7
   },
   {
    "coin": "fartcoin",
@@ -1883,10 +1977,10 @@
    "realisedUsd": 6494.64947,
    "gateOi": 25395936.30024,
    "realisedShare": 0.00025573577572482036,
-   "impliedShare": 0.04301527564504312,
-   "impliedUsd": 1928281.7010474836,
+   "impliedShare": 0.06426123073390907,
+   "impliedUsd": 2802264.724096003,
    "binanceOiChange": 0.0001508857674084041,
-   "ratio": 0.00594523159249568
+   "ratio": 0.00397962772894536
   },
   {
    "coin": "fartcoin",
@@ -1898,10 +1992,10 @@
    "realisedUsd": 24135.4876,
    "gateOi": 21510147.867840003,
    "realisedShare": 0.0011220512173272953,
-   "impliedShare": 0.045708088699490966,
-   "impliedUsd": 2048994.68171234,
+   "impliedShare": 0.06802742390201323,
+   "impliedUsd": 2966498.58856727,
    "binanceOiChange": 0.003602756673004359,
-   "ratio": 0.024548198125374496
+   "ratio": 0.01649410124574905
   },
   {
    "coin": "fartcoin",
@@ -1913,10 +2007,10 @@
    "realisedUsd": 2449.89135,
    "gateOi": 21179657.0004,
    "realisedShare": 0.00011567190865998119,
-   "impliedShare": 0.06248418432253771,
-   "impliedUsd": 2801030.7368078413,
+   "impliedShare": 0.04404087871143903,
+   "impliedUsd": 1920507.8928893525,
    "binanceOiChange": -0.007316107417885465,
-   "ratio": 0.0018512189910792987
+   "ratio": 0.0026264668654292075
   },
   {
    "coin": "fartcoin",
@@ -1928,10 +2022,10 @@
    "realisedUsd": 231.94912,
    "gateOi": 21074311.67892,
    "realisedShare": 0.000011006248912604425,
-   "impliedShare": 0.03876281995657145,
-   "impliedUsd": 1737653.3169297099,
+   "impliedShare": 0.024819433915008307,
+   "impliedUsd": 1082310.8013609762,
    "binanceOiChange": -0.0039768475801790215,
-   "ratio": 0.00028393829254258214
+   "ratio": 0.0004434528583647086
   },
   {
    "coin": "fartcoin",
@@ -1943,10 +2037,10 @@
    "realisedUsd": 110.33131,
    "gateOi": 23396903.317199998,
    "realisedShare": 0.000004715637300552123,
-   "impliedShare": 0.06928431462945814,
-   "impliedUsd": 3105865.8596552783,
+   "impliedShare": 0.04924652708352869,
+   "impliedUsd": 2147512.6457170495,
    "binanceOiChange": 0.0326811138488472,
-   "ratio": 0.00006806211948219431
+   "ratio": 0.00009575573303989074
   },
   {
    "coin": "jupiter-exchange-solana",
@@ -1958,10 +2052,10 @@
    "realisedUsd": 156.552,
    "gateOi": 866127.16605,
    "realisedShare": 0.00018074943973176626,
-   "impliedShare": 0.0066008559404948,
-   "impliedUsd": 203912.36921120144,
+   "impliedShare": 0.0046225423843199555,
+   "impliedUsd": 139995.43061697716,
    "binanceOiChange": 0.023968311089924033,
-   "ratio": 0.027382727537334693
+   "ratio": 0.0391017376811694
   },
   {
    "coin": "jupiter-exchange-solana",
@@ -1973,10 +2067,10 @@
    "realisedUsd": 1128.3123,
    "gateOi": 859352.18845,
    "realisedShare": 0.001312980074019616,
-   "impliedShare": 0.08443487812000613,
-   "impliedUsd": 2608345.9776610234,
+   "impliedShare": 0.07917114295621214,
+   "impliedUsd": 2397727.771667309,
    "binanceOiChange": 0.00739529544029871,
-   "ratio": 0.015550209857039119
+   "ratio": 0.016584073754572385
   },
   {
    "coin": "jupiter-exchange-solana",
@@ -1988,8 +2082,8 @@
    "realisedUsd": 0,
    "gateOi": 843487.3586500001,
    "realisedShare": 0,
-   "impliedShare": 0.008327773376357973,
-   "impliedUsd": 257259.9697274757,
+   "impliedShare": 0.006956040987091324,
+   "impliedUsd": 210666.311396181,
    "binanceOiChange": 0.0288819735461745,
    "ratio": 0
   },
@@ -2003,10 +2097,10 @@
    "realisedUsd": 344.0321,
    "gateOi": 757130.0857500001,
    "realisedShare": 0.000454389683457378,
-   "impliedShare": 0.07170423480162516,
-   "impliedUsd": 2215073.3984628743,
+   "impliedShare": 0.07331541949704456,
+   "impliedUsd": 2220384.9894743664,
    "binanceOiChange": 0.04908534231497397,
-   "ratio": 0.006336999268097334
+   "ratio": 0.006197736936848531
   },
   {
    "coin": "jupiter-exchange-solana",
@@ -2018,10 +2112,10 @@
    "realisedUsd": 154033.536,
    "gateOi": 853299.6241499999,
    "realisedShare": 0.1805151808820236,
-   "impliedShare": 0.0911119856015056,
-   "impliedUsd": 2814613.8947772896,
+   "impliedShare": 0.08470287609766304,
+   "impliedUsd": 2565258.3855179274,
    "binanceOiChange": 0.0016741705203293655,
-   "ratio": 1.9812451642919813
+   "ratio": 2.1311576324030397
   },
   {
    "coin": "jupiter-exchange-solana",
@@ -2033,8 +2127,8 @@
    "realisedUsd": 0,
    "gateOi": 767229.2985,
    "realisedShare": 0,
-   "impliedShare": 0.012698131179853923,
-   "impliedUsd": 392268.2204824103,
+   "impliedShare": 0.00978077391711857,
+   "impliedUsd": 296214.4081012578,
    "binanceOiChange": 0.016079809672486123,
    "ratio": 0
   },
@@ -2048,8 +2142,8 @@
    "realisedUsd": 0,
    "gateOi": 673733.8012,
    "realisedShare": 0,
-   "impliedShare": 0.0073720823226243555,
-   "impliedUsd": 227736.945932146,
+   "impliedShare": 0.00505544335022065,
+   "impliedUsd": 153105.99880589143,
    "binanceOiChange": -0.008819128181575486,
    "ratio": 0
   },
@@ -2063,10 +2157,10 @@
    "realisedUsd": 111.45,
    "gateOi": 692504.36045,
    "realisedShare": 0.00016093761478639364,
-   "impliedShare": 0.07170423480162516,
-   "impliedUsd": 2215073.3984628743,
+   "impliedShare": 0.07331541949704456,
+   "impliedUsd": 2220384.9894743664,
    "binanceOiChange": 0.002778569193227387,
-   "ratio": 0.002244464573558855
+   "ratio": 0.002195140065902252
   },
   {
    "coin": "jupiter-exchange-solana",
@@ -2078,8 +2172,8 @@
    "realisedUsd": 0,
    "gateOi": 726404.3018499999,
    "realisedShare": 0,
-   "impliedShare": 0.009804603153763691,
-   "impliedUsd": 302881.9105101854,
+   "impliedShare": 0.009143309222126441,
+   "impliedUsd": 276908.55061874783,
    "binanceOiChange": 0.01938380517705074,
    "ratio": 0
   },
@@ -2093,10 +2187,10 @@
    "realisedUsd": 1212.8439,
    "gateOi": 18425969.631,
    "realisedShare": 0.00006582252789343046,
-   "impliedShare": 0.0612695278831085,
-   "impliedUsd": 1816900.2736347974,
+   "impliedShare": 0.07728695492637268,
+   "impliedUsd": 2170068.8086561686,
    "binanceOiChange": 0.03317804270328084,
-   "ratio": 0.001074311002020585
+   "ratio": 0.0008516641386135113
   },
   {
    "coin": "useless-3",
@@ -2108,10 +2202,10 @@
    "realisedUsd": 2303.9359,
    "gateOi": 18965980.077600002,
    "realisedShare": 0.00012147729200248876,
-   "impliedShare": 0.059291175046449374,
-   "impliedUsd": 1758233.7564530466,
+   "impliedShare": 0.04060448485115928,
+   "impliedUsd": 1140095.7140955399,
    "binanceOiChange": 0.02258479609073527,
-   "ratio": 0.0020488258481523107
+   "ratio": 0.0029917210487407655
   },
   {
    "coin": "useless-3",
@@ -2123,10 +2217,10 @@
    "realisedUsd": 318.4242,
    "gateOi": 19255362.954000004,
    "realisedShare": 0.000016536909782521253,
-   "impliedShare": 0.0612695278831085,
-   "impliedUsd": 1816900.2736347974,
+   "impliedShare": 0.07728695492637268,
+   "impliedUsd": 2170068.8086561686,
    "binanceOiChange": -0.030463646857788684,
-   "ratio": 0.0002699043122067265
+   "ratio": 0.00021396767149482239
   },
   {
    "coin": "useless-3",
@@ -2138,10 +2232,10 @@
    "realisedUsd": 1974.1316,
    "gateOi": 17231868.1944,
    "realisedShare": 0.00011456283078125863,
-   "impliedShare": 0.07170281973476904,
-   "impliedUsd": 2126291.442053117,
+   "impliedShare": 0.09118036031984887,
+   "impliedUsd": 2560168.8678332972,
    "binanceOiChange": -0.012178808706958533,
-   "ratio": 0.0015977451264124632
+   "ratio": 0.0012564419616174697
   },
   {
    "coin": "useless-3",
@@ -2153,10 +2247,10 @@
    "realisedUsd": 2285.3021,
    "gateOi": 15937434.2892,
    "realisedShare": 0.00014339209552372145,
-   "impliedShare": 0.04034927616486333,
-   "impliedUsd": 1196526.4534887548,
+   "impliedShare": 0.052209052721931576,
+   "impliedUsd": 1465929.6248543058,
    "binanceOiChange": 0.03798128084765717,
-   "ratio": 0.003553771198715806
+   "ratio": 0.002746498701813956
   },
   {
    "coin": "useless-3",
@@ -2168,10 +2262,10 @@
    "realisedUsd": 6831.482099999999,
    "gateOi": 14906776.9872,
    "realisedShare": 0.0004582802912974406,
-   "impliedShare": 0.08502424747165577,
-   "impliedUsd": 2521328.037512643,
+   "impliedShare": 0.10473949920331703,
+   "impliedUsd": 2940883.367340779,
    "binanceOiChange": -0.008622849115092146,
-   "ratio": 0.005389995265176747
+   "ratio": 0.00437542946818794
   },
   {
    "coin": "useless-3",
@@ -2183,10 +2277,10 @@
    "realisedUsd": 16.2352,
    "gateOi": 14368432.6698,
    "realisedShare": 0.0000011299214307572756,
-   "impliedShare": 0.07996559414337423,
-   "impliedUsd": 2371317.6011026665,
+   "impliedShare": 0.053670176438474645,
+   "impliedUsd": 1506955.1641044742,
    "binanceOiChange": 0.04162764933446894,
-   "ratio": 0.000014130094859689082
+   "ratio": 0.000021053059738914265
   },
   {
    "coin": "useless-3",
@@ -2198,10 +2292,10 @@
    "realisedUsd": 4453.4861,
    "gateOi": 13649937.8493,
    "realisedShare": 0.0003262642034834162,
-   "impliedShare": 0.08774586196332233,
-   "impliedUsd": 2602035.4019315657,
+   "impliedShare": 0.05843577891570671,
+   "impliedUsd": 1640764.1012032107,
    "binanceOiChange": -0.029960937951592825,
-   "ratio": 0.0037182859246376113
+   "ratio": 0.005583295192386337
   },
   {
    "coin": "useless-3",
@@ -2213,10 +2307,10 @@
    "realisedUsd": 0.9424,
    "gateOi": 13778048.805900002,
    "realisedShare": 6.83986545029836e-8,
-   "impliedShare": 0.04778853193490837,
-   "impliedUsd": 1417131.8067733594,
+   "impliedShare": 0.06177299107736687,
+   "impliedUsd": 1734466.5898933886,
    "binanceOiChange": -0.0006083381051525949,
-   "ratio": 0.0000014312775834199677
+   "ratio": 0.0000011072582581814518
   },
   {
    "coin": "useless-3",
@@ -2228,10 +2322,10 @@
    "realisedUsd": 7154.1274,
    "gateOi": 13930636.121100001,
    "realisedShare": 0.0005135535332204981,
-   "impliedShare": 0.06117937520975375,
-   "impliedUsd": 1814226.8661099402,
+   "impliedShare": 0.043153994577587895,
+   "impliedUsd": 1211681.035835268,
    "binanceOiChange": 0.03980325789447514,
-   "ratio": 0.008394226509502223
+   "ratio": 0.011900486577138632
   },
   {
    "coin": "useless-3",
@@ -2243,10 +2337,10 @@
    "realisedUsd": 69.8211,
    "gateOi": 14029484.3994,
    "realisedShare": 0.000004976740271580191,
-   "impliedShare": 0.04294245154119388,
-   "impliedUsd": 1273425.0556752577,
+   "impliedShare": 0.056392653216555816,
+   "impliedUsd": 1583397.0674506845,
    "binanceOiChange": -0.011446910744512317,
-   "ratio": 0.0001158932499884432
+   "ratio": 0.00008825157157385023
   },
   {
    "coin": "useless-3",
@@ -2258,10 +2352,10 @@
    "realisedUsd": 1718.3007,
    "gateOi": 12143232.340799998,
    "realisedShare": 0.0001415027442262377,
-   "impliedShare": 0.09172070246987486,
-   "impliedUsd": 2719906.210692947,
+   "impliedShare": 0.11229419851670973,
+   "impliedUsd": 3153004.7706796424,
    "binanceOiChange": 0.047751064316796654,
-   "ratio": 0.0015427568740297587
+   "ratio": 0.0012601073438818983
   },
   {
    "coin": "useless-3",
@@ -2273,10 +2367,10 @@
    "realisedUsd": 76.32,
    "gateOi": 11397864.8514,
    "realisedShare": 0.000006695990959273886,
-   "impliedShare": 0.05115362014185597,
-   "impliedUsd": 1516920.8845621229,
+   "impliedShare": 0.06771953172324924,
+   "impliedUsd": 1901433.995807217,
    "binanceOiChange": 0.04411702928551442,
-   "ratio": 0.0001308996497355415
+   "ratio": 0.00009887828206843671
   },
   {
    "coin": "useless-3",
@@ -2288,10 +2382,10 @@
    "realisedUsd": 25421.1042,
    "gateOi": 10026893.364,
    "realisedShare": 0.0025352921664920183,
-   "impliedShare": 0.04778853193490837,
-   "impliedUsd": 1417131.8067733594,
+   "impliedShare": 0.06177299107736687,
+   "impliedUsd": 1734466.5898933886,
    "binanceOiChange": 0.016533763030030624,
-   "ratio": 0.05305231326095725
+   "ratio": 0.04104208202119792
   },
   {
    "coin": "useless-3",
@@ -2303,8 +2397,8 @@
    "realisedUsd": 0,
    "gateOi": 9838242.7521,
    "realisedShare": 0,
-   "impliedShare": 0.05887213071402443,
-   "impliedUsd": 1745807.3221625697,
+   "impliedShare": 0.03815106356152044,
+   "impliedUsd": 1071208.3705559964,
    "binanceOiChange": -0.019863633875290332,
    "ratio": 0
   },
@@ -2318,10 +2412,10 @@
    "realisedUsd": 20.5352,
    "gateOi": 10762956.8532,
    "realisedShare": 0.0000019079515304286066,
-   "impliedShare": 0.062488154446478705,
-   "impliedUsd": 1853037.6981090012,
+   "impliedShare": 0.046275491430877266,
+   "impliedUsd": 1299326.6542206055,
    "binanceOiChange": -0.024919005545429473,
-   "ratio": 0.00003053301137358398
+   "ratio": 0.00004123028133107039
   },
   {
    "coin": "useless-3",
@@ -2333,10 +2427,10 @@
    "realisedUsd": 587.438,
    "gateOi": 9976089.2922,
    "realisedShare": 0.00005888459723985228,
-   "impliedShare": 0.059291175046449374,
-   "impliedUsd": 1758233.7564530466,
+   "impliedShare": 0.0414016628325216,
+   "impliedUsd": 1162478.9361276391,
    "binanceOiChange": 0.0060418598944465,
-   "ratio": 0.0009931426927147493
+   "ratio": 0.001422276140889626
   },
   {
    "coin": "useless-3",
@@ -2348,8 +2442,8 @@
    "realisedUsd": 0,
    "gateOi": 10643819.475,
    "realisedShare": 0,
-   "impliedShare": 0.05887213071402443,
-   "impliedUsd": 1745807.3221625697,
+   "impliedShare": 0.03815106356152044,
+   "impliedUsd": 1071208.3705559964,
    "binanceOiChange": 0.0018522295820910806,
    "ratio": 0
   },
@@ -2363,10 +2457,10 @@
    "realisedUsd": 87.576,
    "gateOi": 12047155.2357,
    "realisedShare": 0.000007269434010485828,
-   "impliedShare": 0.059291175046449374,
-   "impliedUsd": 1758233.7564530466,
+   "impliedShare": 0.04014034426353629,
+   "impliedUsd": 1127063.5405160333,
    "binanceOiChange": -0.014719651919669174,
-   "ratio": 0.00012260566610108287
+   "ratio": 0.0001811004400649703
   },
   {
    "coin": "useless-3",
@@ -2378,10 +2472,10 @@
    "realisedUsd": 1030.005,
    "gateOi": 13280671.2681,
    "realisedShare": 0.00007755669718849669,
-   "impliedShare": 0.04139900200134062,
-   "impliedUsd": 1227655.258058227,
+   "impliedShare": 0.05470720235178992,
+   "impliedUsd": 1536072.8540224882,
    "binanceOiChange": -0.014899295454656736,
-   "ratio": 0.0018733953341673593
+   "ratio": 0.00141766885993868
   },
   {
    "coin": "useless-3",
@@ -2393,10 +2487,10 @@
    "realisedUsd": 191.3531,
    "gateOi": 12166230.199199999,
    "realisedShare": 0.000015728216289428963,
-   "impliedShare": 0.07196087636187304,
-   "impliedUsd": 2133943.910949124,
+   "impliedShare": 0.04884141412313369,
+   "impliedUsd": 1371372.8204228228,
    "binanceOiChange": -0.004971645912639544,
-   "ratio": 0.00021856621381784934
+   "ratio": 0.0003220262265498023
   },
   {
    "coin": "useless-3",
@@ -2408,10 +2502,10 @@
    "realisedUsd": 3319.0794,
    "gateOi": 14474653.4856,
    "realisedShare": 0.00022930285711516074,
-   "impliedShare": 0.06159724090591804,
-   "impliedUsd": 1826618.3488573174,
+   "impliedShare": 0.04517122156461378,
+   "impliedUsd": 1268320.8836426318,
    "binanceOiChange": 0.03279556641699588,
-   "ratio": 0.003722615716918096
+   "ratio": 0.005076304097447565
   },
   {
    "coin": "useless-3",
@@ -2423,10 +2517,10 @@
    "realisedUsd": 86.7596,
    "gateOi": 15738250.7385,
    "realisedShare": 0.0000055126583914286394,
-   "impliedShare": 0.056972348797846996,
-   "impliedUsd": 1689470.7646174473,
+   "impliedShare": 0.03769734008264341,
+   "impliedUsd": 1058468.6893225464,
    "binanceOiChange": -0.031918183767499664,
-   "ratio": 0.00009676024435975097
+   "ratio": 0.00014623467807923073
   },
   {
    "coin": "useless-3",
@@ -2438,10 +2532,10 @@
    "realisedUsd": 2118.3122,
    "gateOi": 17109377.206800003,
    "realisedShare": 0.00012381001215860105,
-   "impliedShare": 0.0687856475694321,
-   "impliedUsd": 2039784.966671874,
+   "impliedShare": 0.04829056894218077,
+   "impliedUsd": 1355906.1488904373,
    "binanceOiChange": -0.021905350695911485,
-   "ratio": 0.0017999396172526756
+   "ratio": 0.0025638549072975548
   },
   {
    "coin": "useless-3",
@@ -2453,10 +2547,10 @@
    "realisedUsd": 143.7999,
    "gateOi": 17319958.8201,
    "realisedShare": 0.000008302554382122356,
-   "impliedShare": 0.07555200172898989,
-   "impliedUsd": 2240435.9452050347,
+   "impliedShare": 0.04908179122960018,
+   "impliedUsd": 1378122.1465096753,
    "binanceOiChange": 0.021023364747277506,
-   "ratio": 0.00010989191804479486
+   "ratio": 0.00016915752612376673
   },
   {
    "coin": "useless-3",
@@ -2468,8 +2562,8 @@
    "realisedUsd": 0,
    "gateOi": 18013230.5364,
    "realisedShare": 0,
-   "impliedShare": 0.06383162736133194,
-   "impliedUsd": 1892877.3441933435,
+   "impliedShare": 0.0830625744322091,
+   "impliedUsd": 2332237.078220182,
    "binanceOiChange": 0.07429774235401032,
    "ratio": 0
   },
@@ -2483,10 +2577,10 @@
    "realisedUsd": 4310.8448,
    "gateOi": 16999177.6038,
    "realisedShare": 0.00025359137368129815,
-   "impliedShare": 0.08857059573918206,
-   "impliedUsd": 2626492.241649577,
+   "impliedShare": 0.10702762406537529,
+   "impliedUsd": 3005129.5056210826,
    "binanceOiChange": 0.0682121440548824,
-   "ratio": 0.002863155334622118
+   "ratio": 0.0023694011326122486
   },
   {
    "coin": "useless-3",
@@ -2498,10 +2592,10 @@
    "realisedUsd": 271.3824,
    "gateOi": 16942616.7453,
    "realisedShare": 0.000016017738232512602,
-   "impliedShare": 0.07753042522636491,
-   "impliedUsd": 2299104.557775447,
+   "impliedShare": 0.049605592443208044,
+   "impliedUsd": 1392829.4755365406,
    "binanceOiChange": -0.05666729371989454,
-   "ratio": 0.00020659938579913306
+   "ratio": 0.0003229018633504041
   },
   {
    "coin": "dogwifcoin",
@@ -2513,10 +2607,10 @@
    "realisedUsd": 20871.416100000002,
    "gateOi": 1005205.62385,
    "realisedShare": 0.020763330014073322,
-   "impliedShare": 0.09056808767971032,
-   "impliedUsd": 2325699.1473393794,
+   "impliedShare": 0.11437625032782428,
+   "impliedUsd": 2898157.136910579,
    "binanceOiChange": 0.012901511595247994,
-   "ratio": 0.22925657972929536
+   "ratio": 0.18153532708548878
   },
   {
    "coin": "dogwifcoin",
@@ -2528,10 +2622,10 @@
    "realisedUsd": 3738.7965,
    "gateOi": 848312.3774,
    "realisedShare": 0.0044073346088136425,
-   "impliedShare": 0.08772793373968807,
-   "impliedUsd": 2252766.795935629,
+   "impliedShare": 0.09876398388660108,
+   "impliedUsd": 2502561.012013194,
    "binanceOiChange": 0.001735436533402579,
-   "ratio": 0.05023866881318974
+   "ratio": 0.04462491725601166
   },
   {
    "coin": "dogwifcoin",
@@ -2543,10 +2637,10 @@
    "realisedUsd": 1209.497,
    "gateOi": 827159.2135,
    "realisedShare": 0.001462229979742588,
-   "impliedShare": 0.08059226749307073,
-   "impliedUsd": 2069529.9259672002,
+   "impliedShare": 0.07770087086293018,
+   "impliedUsd": 1968846.9659578148,
    "binanceOiChange": -0.014064403885377885,
-   "ratio": 0.018143551797550672
+   "ratio": 0.018818707737807278
   },
   {
    "coin": "dogwifcoin",
@@ -2558,10 +2652,10 @@
    "realisedUsd": 2067.4301,
    "gateOi": 900978.6320999999,
    "realisedShare": 0.002294649424905046,
-   "impliedShare": 0.04098400988741534,
-   "impliedUsd": 1052428.9437002654,
+   "impliedShare": 0.014384664160883682,
+   "impliedUsd": 364490.15403493424,
    "binanceOiChange": -0.01707878220225001,
-   "ratio": 0.05598889496680625
+   "ratio": 0.1595205421023942
   },
   {
    "coin": "dogwifcoin",
@@ -2573,10 +2667,10 @@
    "realisedUsd": 3.891,
    "gateOi": 967147.76075,
    "realisedShare": 0.000004023170148253895,
-   "impliedShare": 0.0236641584961718,
-   "impliedUsd": 607672.2457879627,
+   "impliedShare": 0.007107988410907529,
+   "impliedUsd": 180107.90949262277,
    "binanceOiChange": -0.01842377253419325,
-   "ratio": 0.00017001112247049612
+   "ratio": 0.000566006852526681
   },
   {
    "coin": "bonk",
@@ -2588,10 +2682,10 @@
    "realisedUsd": 1220.857,
    "gateOi": 358117.43200000003,
    "realisedShare": 0.0034090968238597217,
-   "impliedShare": 0.12342486753835924,
-   "impliedUsd": 2353601.52604075,
+   "impliedShare": 0.13136016071407366,
+   "impliedUsd": 2447739.9331568624,
    "binanceOiChange": -0.006642596619709229,
-   "ratio": 0.02762082627149839
+   "ratio": 0.025952288771023693
   },
   {
    "coin": "bonk",
@@ -2603,10 +2697,10 @@
    "realisedUsd": 856.919,
    "gateOi": 346631.478,
    "realisedShare": 0.002472132666497184,
-   "impliedShare": 0.12561078197755926,
-   "impliedUsd": 2395284.9538823618,
+   "impliedShare": 0.135354679571818,
+   "impliedUsd": 2522173.0281584077,
    "binanceOiChange": -0.017582947586522235,
-   "ratio": 0.019680895442071508
+   "ratio": 0.018264109333475186
   },
   {
    "coin": "bonk",
@@ -2618,10 +2712,10 @@
    "realisedUsd": 3857.173,
    "gateOi": 319358.5235,
    "realisedShare": 0.012077877107294428,
-   "impliedShare": 0.086048522241773,
-   "impliedUsd": 1640868.143519343,
+   "impliedShare": 0.10625068169324385,
+   "impliedUsd": 1979854.7374784688,
    "binanceOiChange": 0.0009881616806128868,
-   "ratio": 0.14036123796941996
+   "ratio": 0.11367340815905957
   },
   {
    "coin": "bonk",
@@ -2633,10 +2727,10 @@
    "realisedUsd": 8.991,
    "gateOi": 359550.49399999995,
    "realisedShare": 0.000025006223465236015,
-   "impliedShare": 0.026233208451358035,
-   "impliedUsd": 500243.756995505,
+   "impliedShare": 0.011476271800151077,
+   "impliedUsd": 213846.6382523402,
    "binanceOiChange": -0.002719888110941704,
-   "ratio": 0.0009532277956622381
+   "ratio": 0.0021789500894277202
   },
   {
    "coin": "bonk",
@@ -2648,8 +2742,8 @@
    "realisedUsd": 0,
    "gateOi": 368829.05350000004,
    "realisedShare": 0,
-   "impliedShare": 0.01660845156989563,
-   "impliedUsd": 316708.2755663607,
+   "impliedShare": 0.006620218266231205,
+   "impliedUsd": 123359.8720371578,
    "binanceOiChange": 0.028109708380167797,
    "ratio": 0
   },
@@ -2663,10 +2757,10 @@
    "realisedUsd": 829.499,
    "gateOi": 2298120.7939999998,
    "realisedShare": 0.0003609466491777456,
-   "impliedShare": 0.08631348999679413,
-   "impliedUsd": 2649492.342170924,
+   "impliedShare": 0.0871212151276824,
+   "impliedUsd": 2633321.3211603174,
    "binanceOiChange": -0.016602988798542384,
-   "ratio": 0.004181810388980354
+   "ratio": 0.004143039656285238
   },
   {
    "coin": "grass",
@@ -2678,8 +2772,8 @@
    "realisedUsd": 0,
    "gateOi": 2269500.692,
    "realisedShare": 0,
-   "impliedShare": 0.008293190423679495,
-   "impliedUsd": 254569.06586120173,
+   "impliedShare": 0.0056185631285904265,
+   "impliedUsd": 169826.39715387978,
    "binanceOiChange": -0.0222951957980404,
    "ratio": 0
   },
@@ -2693,8 +2787,8 @@
    "realisedUsd": 0,
    "gateOi": 2301773.8535,
    "realisedShare": 0,
-   "impliedShare": 0.08414336931303239,
-   "impliedUsd": 2582877.9794168863,
+   "impliedShare": 0.08632403721098317,
+   "impliedUsd": 2609225.862875838,
    "binanceOiChange": 0.0319274915613772,
    "ratio": 0
   },
@@ -2708,10 +2802,10 @@
    "realisedUsd": 2176.9030000000002,
    "gateOi": 2336202.3605,
    "realisedShare": 0.0009318126874651791,
-   "impliedShare": 0.10038804023551731,
-   "impliedUsd": 3081526.9300248283,
+   "impliedShare": 0.10144295508996692,
+   "impliedUsd": 3066209.489025348,
    "binanceOiChange": 0.005976241386511871,
-   "ratio": 0.009282108558739486
+   "ratio": 0.009185583036680867
   },
   {
    "coin": "grass",
@@ -2723,10 +2817,10 @@
    "realisedUsd": 646.531,
    "gateOi": 2242648.82,
    "realisedShare": 0.0002882890063902203,
-   "impliedShare": 0.07046908189131482,
-   "impliedUsd": 2163129.9213806447,
+   "impliedShare": 0.0736010191929332,
+   "impliedUsd": 2224660.581419012,
    "binanceOiChange": -0.004015720701101233,
-   "ratio": 0.004090999891766028
+   "ratio": 0.003916915955124441
   },
   {
    "coin": "grass",
@@ -2738,8 +2832,8 @@
    "realisedUsd": 0,
    "gateOi": 2226318.8145,
    "realisedShare": 0,
-   "impliedShare": 0.005363181654723288,
-   "impliedUsd": 164629.06000427876,
+   "impliedShare": 0.004891848216157296,
+   "impliedUsd": 147860.7499747089,
    "binanceOiChange": 0.03687637865058857,
    "ratio": 0
   },
@@ -2753,8 +2847,8 @@
    "realisedUsd": 0,
    "gateOi": 2264113.117,
    "realisedShare": 0,
-   "impliedShare": 0.0051762766425307236,
-   "impliedUsd": 158891.79461811544,
+   "impliedShare": 0.004891848216157296,
+   "impliedUsd": 147860.7499747089,
    "binanceOiChange": 0.018919516910266054,
    "ratio": 0
   },
@@ -2768,8 +2862,8 @@
    "realisedUsd": 0,
    "gateOi": 2330825.571,
    "realisedShare": 0,
-   "impliedShare": 0.00764006718219295,
-   "impliedUsd": 234520.69304164915,
+   "impliedShare": 0.004891848216157296,
+   "impliedUsd": 147860.7499747089,
    "binanceOiChange": 0.019147796167672926,
    "ratio": 0
   },
@@ -2783,10 +2877,10 @@
    "realisedUsd": 431.547,
    "gateOi": 1613741.5765,
    "realisedShare": 0.0002674201410463567,
-   "impliedShare": 0.07784968294789948,
-   "impliedUsd": 2389686.0017890027,
+   "impliedShare": 0.07997015996697965,
+   "impliedUsd": 2417173.899480376,
    "binanceOiChange": 0.03321706709160632,
-   "ratio": 0.0034350832388787803
+   "ratio": 0.0033439990761151
   },
   {
    "coin": "grass",
@@ -2798,10 +2892,10 @@
    "realisedUsd": 1109.801,
    "gateOi": 1512646.6205,
    "realisedShare": 0.0007336816047843078,
-   "impliedShare": 0.07867510298576602,
-   "impliedUsd": 2415023.22392523,
+   "impliedShare": 0.08041902475543809,
+   "impliedUsd": 2430741.2632508813,
    "binanceOiChange": 0.015983748526470887,
-   "ratio": 0.009325461002790759
+   "ratio": 0.009123234297052264
   },
   {
    "coin": "grass",
@@ -2813,8 +2907,8 @@
    "realisedUsd": 0,
    "gateOi": 1552364.912,
    "realisedShare": 0,
-   "impliedShare": 0.00764006718219295,
-   "impliedUsd": 234520.69304164915,
+   "impliedShare": 0.0056185631285904265,
+   "impliedUsd": 169826.39715387978,
    "binanceOiChange": -0.004274992866863503,
    "ratio": 0
   },
@@ -2828,8 +2922,8 @@
    "realisedUsd": 0,
    "gateOi": 1712796.6045,
    "realisedShare": 0,
-   "impliedShare": 0.00764006718219295,
-   "impliedUsd": 234520.69304164915,
+   "impliedShare": 0.0056185631285904265,
+   "impliedUsd": 169826.39715387978,
    "binanceOiChange": -0.007297929114767121,
    "ratio": 0
   },
@@ -2843,8 +2937,8 @@
    "realisedUsd": 0,
    "gateOi": 1690076.479,
    "realisedShare": 0,
-   "impliedShare": 0.008293190423679495,
-   "impliedUsd": 254569.06586120173,
+   "impliedShare": 0.007429310470229461,
+   "impliedUsd": 224557.9522060468,
    "binanceOiChange": -0.018635529146628804,
    "ratio": 0
   },
@@ -2858,8 +2952,8 @@
    "realisedUsd": 0,
    "gateOi": 1982865.6830000002,
    "realisedShare": 0,
-   "impliedShare": 0.0051762766425307236,
-   "impliedUsd": 158891.79461811544,
+   "impliedShare": 0.004891848216157296,
+   "impliedUsd": 147860.7499747089,
    "binanceOiChange": -0.0034432564738293703,
    "ratio": 0
   },
@@ -2873,10 +2967,10 @@
    "realisedUsd": 399.321,
    "gateOi": 1989098.76,
    "realisedShare": 0.00020075473778888688,
-   "impliedShare": 0.08856663954091745,
-   "impliedUsd": 2718655.3717638925,
+   "impliedShare": 0.08955320725484336,
+   "impliedUsd": 2706830.588816435,
    "binanceOiChange": -0.007410003075179028,
-   "ratio": 0.0022667083094661047
+   "ratio": 0.002241736995723616
   },
   {
    "coin": "grass",
@@ -2888,10 +2982,10 @@
    "realisedUsd": 306.368,
    "gateOi": 1805880.1260000002,
    "realisedShare": 0.00016965024177911572,
-   "impliedShare": 0.08334338744753776,
-   "impliedUsd": 2558321.611384701,
+   "impliedShare": 0.08528914987336358,
+   "impliedUsd": 2577945.4119872856,
    "binanceOiChange": 0.030758303538666043,
-   "ratio": 0.0020355573126410974
+   "ratio": 0.0019891186866208724
   },
   {
    "coin": "grass",
@@ -2903,9 +2997,24 @@
    "realisedUsd": 0,
    "gateOi": 1775532.8865,
    "realisedShare": 0,
-   "impliedShare": 0.009922631743114028,
-   "impliedUsd": 304586.6505750053,
+   "impliedShare": 0.00959690188715771,
+   "impliedUsd": 290075.4577343596,
    "binanceOiChange": -0.009953401778153959,
+   "ratio": 0
+  },
+  {
+   "coin": "grass",
+   "symbol": "GRASS",
+   "side": "down",
+   "from": 1796306400000,
+   "to": 1796317200000,
+   "move": 0.05110336817653893,
+   "realisedUsd": 0,
+   "gateOi": 1876152.052,
+   "realisedShare": 0,
+   "impliedShare": 0.07325412697649286,
+   "impliedUsd": 2214175.4353112797,
+   "binanceOiChange": 0.007908726178763592,
    "ratio": 0
   },
   {
@@ -2918,10 +3027,10 @@
    "realisedUsd": 158.797,
    "gateOi": 100663.023,
    "realisedShare": 0.001577510740959965,
-   "impliedShare": 0.11076321243040985,
-   "impliedUsd": 423597.722765649,
+   "impliedShare": 0.1410863713425814,
+   "impliedUsd": 526410.8958531464,
    "binanceOiChange": 0.023328861152974945,
-   "ratio": 0.014242190221334373
+   "ratio": 0.011181170271432554
   },
   {
    "coin": "doublezero",
@@ -2933,8 +3042,8 @@
    "realisedUsd": 0,
    "gateOi": 87027.66549999999,
    "realisedShare": 0,
-   "impliedShare": 0.08282885223700698,
-   "impliedUsd": 316766.8435847547,
+   "impliedShare": 0.11503218499530374,
+   "impliedUsd": 429199.4682341568,
    "binanceOiChange": 0.0036052495427496556,
    "ratio": 0
   },
@@ -2948,8 +3057,8 @@
    "realisedUsd": 0,
    "gateOi": 83717.262,
    "realisedShare": 0,
-   "impliedShare": 0.08189089112752874,
-   "impliedUsd": 313179.74836333946,
+   "impliedShare": 0.11503218499530374,
+   "impliedUsd": 429199.4682341568,
    "binanceOiChange": 0.015548070335759334,
    "ratio": 0
   },
@@ -2963,8 +3072,8 @@
    "realisedUsd": 0,
    "gateOi": 88836.3455,
    "realisedShare": 0,
-   "impliedShare": 0.09118213638669559,
-   "impliedUsd": 348712.75834996253,
+   "impliedShare": 0.12418152143851698,
+   "impliedUsd": 463336.78672708845,
    "binanceOiChange": 0.010413949048080795,
    "ratio": 0
   },
@@ -2978,8 +3087,8 @@
    "realisedUsd": 0,
    "gateOi": 81426.606,
    "realisedShare": 0,
-   "impliedShare": 0.008735713591989429,
-   "impliedUsd": 33408.46029203559,
+   "impliedShare": 0.003695530278350487,
+   "impliedUsd": 13788.485634485765,
    "binanceOiChange": -0.00033620574587645,
    "ratio": 0
   },
@@ -2993,8 +3102,8 @@
    "realisedUsd": 0,
    "gateOi": 118536.95599999999,
    "realisedShare": 0,
-   "impliedShare": 0.11313497038007153,
-   "impliedUsd": 432668.16451596597,
+   "impliedShare": 0.1439734846899508,
+   "impliedUsd": 537183.0768168765,
    "binanceOiChange": 0.017569746425680544,
    "ratio": 0
   },
@@ -3008,8 +3117,8 @@
    "realisedUsd": 0,
    "gateOi": 106137.29500000001,
    "realisedShare": 0,
-   "impliedShare": 0.00995618925826258,
-   "impliedUsd": 38075.99115882956,
+   "impliedShare": 0.004947516995005041,
+   "impliedUsd": 18459.804648779897,
    "binanceOiChange": 0.05196830618771631,
    "ratio": 0
   },
@@ -3023,8 +3132,8 @@
    "realisedUsd": 0,
    "gateOi": 115315.114,
    "realisedShare": 0,
-   "impliedShare": 0.09229408186353184,
-   "impliedUsd": 352965.2313641714,
+   "impliedShare": 0.1249740405733154,
+   "impliedUsd": 466293.7747320956,
    "binanceOiChange": 0.04259033243480537,
    "ratio": 0
   },
@@ -3038,8 +3147,8 @@
    "realisedUsd": 0,
    "gateOi": 99464.988,
    "realisedShare": 0,
-   "impliedShare": 0.011788867940714624,
-   "impliedUsd": 45084.80301444073,
+   "impliedShare": 0.00715340956905027,
+   "impliedUsd": 26690.265713224948,
    "binanceOiChange": -0.004086124233155908,
    "ratio": 0
   },
@@ -3053,10 +3162,10 @@
    "realisedUsd": 13318.4874,
    "gateOi": 3567320.8488,
    "realisedShare": 0.0037334705692312945,
-   "impliedShare": 0.10900627087535375,
-   "impliedUsd": 1718009.9405167226,
+   "impliedShare": 0.11090400002425876,
+   "impliedUsd": 1714284.4734086802,
    "binanceOiChange": 0.013539994625368479,
-   "ratio": 0.03425005313226828
+   "ratio": 0.03366398478336803
   },
   {
    "coin": "pyth-network",
@@ -3068,10 +3177,10 @@
    "realisedUsd": 1539.5988,
    "gateOi": 3346420.1406,
    "realisedShare": 0.00046007337253353844,
-   "impliedShare": 0.10804705257324988,
-   "impliedUsd": 1702892.0343182397,
+   "impliedShare": 0.11010804679810875,
+   "impliedUsd": 1701981.127660555,
    "binanceOiChange": -0.01087258485917697,
-   "ratio": 0.004258083506920601
+   "ratio": 0.004178381016758176
   },
   {
    "coin": "pyth-network",
@@ -3083,10 +3192,10 @@
    "realisedUsd": 28185.8715,
    "gateOi": 3615951.9171,
    "realisedShare": 0.007794868998867972,
-   "impliedShare": 0.09990206335111516,
-   "impliedUsd": 1574521.69069801,
+   "impliedShare": 0.09673024459520886,
+   "impliedUsd": 1495195.4517629559,
    "binanceOiChange": -0.0008210857639532332,
-   "ratio": 0.07802510516196422
+   "ratio": 0.08058357581423979
   },
   {
    "coin": "pyth-network",
@@ -3098,10 +3207,10 @@
    "realisedUsd": 100.958,
    "gateOi": 3454713.6573,
    "realisedShare": 0.000029223261322011503,
-   "impliedShare": 0.07311880790736959,
-   "impliedUsd": 1152400.112533306,
+   "impliedShare": 0.08495570852034932,
+   "impliedUsd": 1313192.058104414,
    "binanceOiChange": 0.003238671536418769,
-   "ratio": 0.00039966818604363644
+   "ratio": 0.0003439823153851009
   },
   {
    "coin": "pyth-network",
@@ -3113,8 +3222,8 @@
    "realisedUsd": 0,
    "gateOi": 3560240.0664000004,
    "realisedShare": 0,
-   "impliedShare": 0.022177450871001387,
-   "impliedUsd": 349531.0934475446,
+   "impliedShare": 0.012371538608585909,
+   "impliedUsd": 191231.48438501597,
    "binanceOiChange": 0.008685362147906606,
    "ratio": 0
   },
@@ -3128,8 +3237,8 @@
    "realisedUsd": 0,
    "gateOi": 3901467.3078,
    "realisedShare": 0,
-   "impliedShare": 0.027523910370677824,
-   "impliedUsd": 433794.7829880971,
+   "impliedShare": 0.01721464319009409,
+   "impliedUsd": 266093.1574117586,
    "binanceOiChange": -0.01822439658409669,
    "ratio": 0
   },
@@ -3143,8 +3252,8 @@
    "realisedUsd": 0,
    "gateOi": 2904852.9564,
    "realisedShare": 0,
-   "impliedShare": 0.025994451485337466,
-   "impliedUsd": 409689.51319466485,
+   "impliedShare": 0.016168036431384245,
+   "impliedUsd": 249915.36656716853,
    "binanceOiChange": 0.011697051974399297,
    "ratio": 0
   },
@@ -3158,8 +3267,8 @@
    "realisedUsd": 0,
    "gateOi": 2641066.3353000004,
    "realisedShare": 0,
-   "impliedShare": 0.0802271020075634,
-   "impliedUsd": 1264431.4647315077,
+   "impliedShare": 0.08648888543668526,
+   "impliedUsd": 1336890.945268884,
    "binanceOiChange": -0.00468665452158723,
    "ratio": 0
   },
@@ -3173,10 +3282,10 @@
    "realisedUsd": 387.91999999999996,
    "gateOi": 2451440.0049,
    "realisedShare": 0.00015824168620264648,
-   "impliedShare": 0.08900339342574379,
-   "impliedUsd": 1402751.54279882,
+   "impliedShare": 0.08840201526352885,
+   "impliedUsd": 1366462.9062175932,
    "binanceOiChange": 0.013546256771963527,
-   "ratio": 0.0017779286846480605
+   "ratio": 0.0017900235162164985
   },
   {
    "coin": "pyth-network",
@@ -3188,9 +3297,24 @@
    "realisedUsd": 0,
    "gateOi": 2381211.9771,
    "realisedShare": 0,
-   "impliedShare": 0.052024522308027794,
-   "impliedUsd": 819940.4103827039,
+   "impliedShare": 0.03415393403790528,
+   "impliedUsd": 527930.0910174414,
    "binanceOiChange": -0.02522683891525601,
+   "ratio": 0
+  },
+  {
+   "coin": "pyth-network",
+   "symbol": "PYTH",
+   "side": "down",
+   "from": 1796310000000,
+   "to": 1796320800000,
+   "move": 0.05994550408719346,
+   "realisedUsd": 0,
+   "gateOi": 2406055.9628999997,
+   "realisedShare": 0,
+   "impliedShare": 0.0920960417814469,
+   "impliedUsd": 1423562.8512388878,
+   "binanceOiChange": 0.016401665397042242,
    "ratio": 0
   },
   {
@@ -3203,10 +3327,10 @@
    "realisedUsd": 8477.6496,
    "gateOi": 3336287.1509999996,
    "realisedShare": 0.0025410431465585806,
-   "impliedShare": 0.10745689056006943,
-   "impliedUsd": 1221917.0242621307,
+   "impliedShare": 0.12629741994255447,
+   "impliedUsd": 1394159.8480885383,
    "binanceOiChange": -0.0005176066046955752,
-   "ratio": 0.023647093576917834
+   "ratio": 0.020119517466899616
   },
   {
    "coin": "jito-governance-token",
@@ -3218,10 +3342,10 @@
    "realisedUsd": 4570.8156,
    "gateOi": 2791372.0467,
    "realisedShare": 0.0016374798928733573,
-   "impliedShare": 0.10745689056006943,
-   "impliedUsd": 1221917.0242621307,
+   "impliedShare": 0.12833709127983195,
+   "impliedUsd": 1416675.1764540956,
    "binanceOiChange": 0.0034408902230944616,
-   "ratio": 0.015238482002771059
+   "ratio": 0.012759209956714094
   },
   {
    "coin": "jito-governance-token",
@@ -3233,10 +3357,10 @@
    "realisedUsd": 749.2176,
    "gateOi": 2382356.8830000004,
    "realisedShare": 0.00031448587965399297,
-   "impliedShare": 0.10671293087370937,
-   "impliedUsd": 1213457.2875119788,
+   "impliedShare": 0.1240048073163237,
+   "impliedUsd": 1368852.3756780522,
    "binanceOiChange": 0.007684085380892158,
-   "ratio": 0.002947026916786447
+   "ratio": 0.0025360781284210327
   },
   {
    "coin": "jito-governance-token",
@@ -3248,10 +3372,10 @@
    "realisedUsd": 427.7582,
    "gateOi": 2052634.5588,
    "realisedShare": 0.0002083947179813993,
-   "impliedShare": 0.006635723170335923,
-   "impliedUsd": 75456.33479494294,
+   "impliedShare": 0.0023739298984161877,
+   "impliedUsd": 26205.109716842337,
    "binanceOiChange": 0.013816738205674861,
-   "ratio": 0.031404974654910094
+   "ratio": 0.08778469748429968
   },
   {
    "coin": "jito-governance-token",
@@ -3263,8 +3387,8 @@
    "realisedUsd": 0,
    "gateOi": 2830125.0273,
    "realisedShare": 0,
-   "impliedShare": 0.09875864196368014,
-   "impliedUsd": 1123007.2383396467,
+   "impliedShare": 0.10666290006143499,
+   "impliedUsd": 1177420.1928588143,
    "binanceOiChange": -0.02962878241424427,
    "ratio": 0
   },
@@ -3278,9 +3402,24 @@
    "realisedUsd": 0,
    "gateOi": 2559027.0933,
    "realisedShare": 0,
-   "impliedShare": 0.012369721257891268,
-   "impliedUsd": 140658.94622127758,
+   "impliedShare": 0.0035742505652738756,
+   "impliedUsd": 39455.09439051975,
    "binanceOiChange": 0.00870856436706613,
+   "ratio": 0
+  },
+  {
+   "coin": "jito-governance-token",
+   "symbol": "JTO",
+   "side": "down",
+   "from": 1796310000000,
+   "to": 1796320800000,
+   "move": 0.0593485051316377,
+   "realisedUsd": 0,
+   "gateOi": 2600641.4511,
+   "realisedShare": 0,
+   "impliedShare": 0.1390845206164989,
+   "impliedUsd": 1535312.8688009789,
+   "binanceOiChange": -0.004948295030177352,
    "ratio": 0
   },
   {
@@ -3293,10 +3432,10 @@
    "realisedUsd": 350.649,
    "gateOi": 1014286.96265,
    "realisedShare": 0.00034570985619677974,
-   "impliedShare": 0.037963555822032764,
-   "impliedUsd": 329978.1867845749,
+   "impliedShare": 0.04746776305136286,
+   "impliedUsd": 407077.6105142816,
    "binanceOiChange": -0.012486469830520375,
-   "ratio": 0.00910636131708562
+   "ratio": 0.007283045038855142
   },
   {
    "coin": "book-of-meme",
@@ -3308,10 +3447,10 @@
    "realisedUsd": 869.0647,
    "gateOi": 815288.1639999999,
    "realisedShare": 0.0010659601578614359,
-   "impliedShare": 0.037139384516071405,
-   "impliedUsd": 322814.51238020917,
+   "impliedShare": 0.046464948449274186,
+   "impliedUsd": 398477.5976683978,
    "binanceOiChange": -0.016089159446807,
-   "ratio": 0.028701610749638586
+   "ratio": 0.022941167340907422
   },
   {
    "coin": "book-of-meme",
@@ -3323,10 +3462,10 @@
    "realisedUsd": 202.176,
    "gateOi": 777591.41325,
    "realisedShare": 0.0002600028711158096,
-   "impliedShare": 0.027066200808834227,
-   "impliedUsd": 235258.675660274,
+   "impliedShare": 0.041163298126116694,
+   "impliedUsd": 353011.3063034995,
    "binanceOiChange": -0.010002457615551075,
-   "ratio": 0.009606182742534978
+   "ratio": 0.006316376066835294
   },
   {
    "coin": "book-of-meme",
@@ -3338,10 +3477,10 @@
    "realisedUsd": 7.1835,
    "gateOi": 835343.40695,
    "realisedShare": 0.000008599457349197674,
-   "impliedShare": 0.08323803059257746,
-   "impliedUsd": 723502.6807082418,
+   "impliedShare": 0.05206888425579218,
+   "impliedUsd": 446536.251604214,
    "binanceOiChange": 0.03962912687507303,
-   "ratio": 0.00010331163877830273
+   "ratio": 0.00016515539889336238
   },
   {
    "coin": "book-of-meme",
@@ -3353,8 +3492,8 @@
    "realisedUsd": 0,
    "gateOi": 877828.4311500001,
    "realisedShare": 0,
-   "impliedShare": 0.08369724395404665,
-   "impliedUsd": 727494.1506610356,
+   "impliedShare": 0.05387936920881553,
+   "impliedUsd": 462062.7445579966,
    "binanceOiChange": -0.018767717196089717,
    "ratio": 0
   },
@@ -3368,8 +3507,8 @@
    "realisedUsd": 0,
    "gateOi": 807219.2152,
    "realisedShare": 0,
-   "impliedShare": 0.0704851500935185,
-   "impliedUsd": 612654.9929129494,
+   "impliedShare": 0.039358083963025106,
+   "impliedUsd": 337530.0149862175,
    "binanceOiChange": 0.002978805149471464,
    "ratio": 0
   },
@@ -3383,8 +3522,8 @@
    "realisedUsd": 0,
    "gateOi": 722040.30345,
    "realisedShare": 0,
-   "impliedShare": 0.0704851500935185,
-   "impliedUsd": 612654.9929129494,
+   "impliedShare": 0.03897638085727522,
+   "impliedUsd": 334256.5767994125,
    "binanceOiChange": -0.008350481315899771,
    "ratio": 0
   },
@@ -3398,10 +3537,10 @@
    "realisedUsd": 816.84291,
    "gateOi": 518699.86118,
    "realisedShare": 0.0015747891432662982,
-   "impliedShare": 0.02014314284397755,
-   "impliedUsd": 155398.41566443502,
+   "impliedShare": 0.06485379032436725,
+   "impliedUsd": 468921.0921129709,
    "binanceOiChange": -0.0031949619357932724,
-   "ratio": 0.07817991241307871
+   "ratio": 0.02428214504333464
   },
   {
    "coin": "swarms",
@@ -3413,8 +3552,8 @@
    "realisedUsd": 0,
    "gateOi": 509824.17607,
    "realisedShare": 0,
-   "impliedShare": 0.09045073623998465,
-   "impliedUsd": 697800.7958464029,
+   "impliedShare": 0.06164094916221995,
+   "impliedUsd": 445690.8540805523,
    "binanceOiChange": 0.005428653734163902,
    "ratio": 0
   },
@@ -3428,8 +3567,8 @@
    "realisedUsd": 0,
    "gateOi": 524724.68996,
    "realisedShare": 0,
-   "impliedShare": 0.09228030794212444,
-   "impliedUsd": 711915.4027902747,
+   "impliedShare": 0.06641612966965024,
+   "impliedUsd": 480217.48463493434,
    "binanceOiChange": 0.053234396553405006,
    "ratio": 0
   },
@@ -3443,10 +3582,10 @@
    "realisedUsd": 674.41125,
    "gateOi": 427868.137275,
    "realisedShare": 0.0015762128357937096,
-   "impliedShare": 0.01544470110603646,
-   "impliedUsd": 119151.3211656738,
+   "impliedShare": 0.0501186410516791,
+   "impliedUsd": 362379.5583824365,
    "binanceOiChange": 0.006600431595928269,
-   "ratio": 0.10205525020990255
+   "ratio": 0.031449632366696074
   },
   {
    "coin": "swarms",
@@ -3458,8 +3597,8 @@
    "realisedUsd": 0,
    "gateOi": 424897.131135,
    "realisedShare": 0,
-   "impliedShare": 0.08988801288390905,
-   "impliedUsd": 693459.5508545536,
+   "impliedShare": 0.06164094916221995,
+   "impliedUsd": 445690.8540805523,
    "binanceOiChange": 0.016858888251503057,
    "ratio": 0
   },
@@ -3473,8 +3612,8 @@
    "realisedUsd": 0,
    "gateOi": 431603.323515,
    "realisedShare": 0,
-   "impliedShare": 0.08104461765543233,
-   "impliedUsd": 625235.3607048729,
+   "impliedShare": 0.05598485549412422,
+   "impliedUsd": 404794.83849424066,
    "binanceOiChange": 0.0003973531824623677,
    "ratio": 0
   },
@@ -3488,8 +3627,8 @@
    "realisedUsd": 0,
    "gateOi": 458582.02045,
    "realisedShare": 0,
-   "impliedShare": 0.10092805551604199,
-   "impliedUsd": 778630.2288957022,
+   "impliedShare": 0.07067434047909041,
+   "impliedUsd": 511006.19957700773,
    "binanceOiChange": 0.0936323620099151,
    "ratio": 0
   },
@@ -3503,8 +3642,8 @@
    "realisedUsd": 0,
    "gateOi": 486253.41055999993,
    "realisedShare": 0,
-   "impliedShare": 0.01544470110603646,
-   "impliedUsd": 119151.3211656738,
+   "impliedShare": 0.052158830110789735,
+   "impliedUsd": 377131.01202809403,
    "binanceOiChange": 0.05946986371557328,
    "ratio": 0
   },
@@ -3518,8 +3657,8 @@
    "realisedUsd": 0,
    "gateOi": 576877.42318,
    "realisedShare": 0,
-   "impliedShare": 0.3859295829035319,
-   "impliedUsd": 2977333.090758274,
+   "impliedShare": 0.3366497329511266,
+   "impliedUsd": 2434123.890761546,
    "binanceOiChange": 0.29615837814819934,
    "ratio": 0
   },
@@ -3533,10 +3672,10 @@
    "realisedUsd": 795.175,
    "gateOi": 834089.7322450001,
    "realisedShare": 0.0009533446693555873,
-   "impliedShare": 0.24053112442614055,
-   "impliedUsd": 1855626.7978302476,
+   "impliedShare": 0.18461621154674837,
+   "impliedUsd": 1334855.4511197745,
    "binanceOiChange": 0.13426617157460985,
-   "ratio": 0.003963498161121884
+   "ratio": 0.005163927162020558
   },
   {
    "coin": "swarms",
@@ -3548,10 +3687,10 @@
    "realisedUsd": 5238.99782,
    "gateOi": 730138.19459,
    "realisedShare": 0.007175350993577173,
-   "impliedShare": 0.1734084241760163,
-   "impliedUsd": 1337794.9304408594,
+   "impliedShare": 0.22443995602867142,
+   "impliedUsd": 1622798.4327264314,
    "binanceOiChange": -0.06401065630473057,
-   "ratio": 0.04137832996102838
+   "ratio": 0.03197002494805581
   },
   {
    "coin": "swarms",
@@ -3563,8 +3702,8 @@
    "realisedUsd": 0,
    "gateOi": 784329.6669099999,
    "realisedShare": 0,
-   "impliedShare": 0.07633214501486646,
-   "impliedUsd": 588880.0219239198,
+   "impliedShare": 0.05130030481537037,
+   "impliedUsd": 370923.50099256093,
    "binanceOiChange": 0.023003444522873062,
    "ratio": 0
   },
@@ -3578,8 +3717,8 @@
    "realisedUsd": 0,
    "gateOi": 811275.5010899999,
    "realisedShare": 0,
-   "impliedShare": 0.08104461765543233,
-   "impliedUsd": 625235.3607048729,
+   "impliedShare": 0.05545393866492276,
+   "impliedUsd": 400956.07906128943,
    "binanceOiChange": -0.06200006848448336,
    "ratio": 0
   },
@@ -3593,10 +3732,10 @@
    "realisedUsd": 19.99746,
    "gateOi": 821682.989535,
    "realisedShare": 0.000024337196041160347,
-   "impliedShare": 0.01940690168624752,
-   "impliedUsd": 149718.53192710638,
+   "impliedShare": 0.06037027901927181,
+   "impliedUsd": 436503.3566626456,
    "binanceOiChange": -0.020371690890630068,
-   "ratio": 0.0012540485047340978
+   "ratio": 0.0004031320781769331
   },
   {
    "coin": "swarms",
@@ -3608,8 +3747,8 @@
    "realisedUsd": 0,
    "gateOi": 772485.550085,
    "realisedShare": 0,
-   "impliedShare": 0.02014314284397755,
-   "impliedUsd": 155398.41566443502,
+   "impliedShare": 0.06318658579003542,
+   "impliedUsd": 456866.4786955521,
    "binanceOiChange": -0.033640981738106035,
    "ratio": 0
   },
@@ -3623,8 +3762,8 @@
    "realisedUsd": 0,
    "gateOi": 794497.590685,
    "realisedShare": 0,
-   "impliedShare": 0.02972250665814087,
-   "impliedUsd": 229300.38673839133,
+   "impliedShare": 0.07925740772724922,
+   "impliedUsd": 573065.506327711,
    "binanceOiChange": -0.03103767224060061,
    "ratio": 0
   },
@@ -3638,10 +3777,10 @@
    "realisedUsd": 318776.55865,
    "gateOi": 814036.308485,
    "realisedShare": 0.39159992659697684,
-   "impliedShare": 0.24053112442614055,
-   "impliedUsd": 1855626.7978302476,
+   "impliedShare": 0.1768589512330107,
+   "impliedUsd": 1278767.0874338706,
    "binanceOiChange": 0.06350656368183305,
-   "ratio": 1.6280634264328844
+   "ratio": 2.21419342287655
   },
   {
    "coin": "arcium",
@@ -3653,8 +3792,8 @@
    "realisedUsd": 0,
    "gateOi": 429874.5775,
    "realisedShare": 0,
-   "impliedShare": 0.061033708259368914,
-   "impliedUsd": 759928.524062089,
+   "impliedShare": 0.05102305340474828,
+   "impliedUsd": 628481.355097434,
    "binanceOiChange": -0.0014984998571979657,
    "ratio": 0
   },
@@ -3668,8 +3807,8 @@
    "realisedUsd": 0,
    "gateOi": 440984.73099999997,
    "realisedShare": 0,
-   "impliedShare": 0.05555435061365109,
-   "impliedUsd": 691705.237500118,
+   "impliedShare": 0.06413708517802845,
+   "impliedUsd": 790014.6995306177,
    "binanceOiChange": -0.01913334232234165,
    "ratio": 0
   },
@@ -3683,8 +3822,8 @@
    "realisedUsd": 0,
    "gateOi": 292433.197,
    "realisedShare": 0,
-   "impliedShare": 0.08059874651809185,
-   "impliedUsd": 1003532.1174073667,
+   "impliedShare": 0.09081937310894787,
+   "impliedUsd": 1118676.3408263456,
    "binanceOiChange": 0.0056127825904099815,
    "ratio": 0
   },
@@ -3698,10 +3837,10 @@
    "realisedUsd": 109.85,
    "gateOi": 258928.269,
    "realisedShare": 0.0004242487713846339,
-   "impliedShare": 0.09347929181868693,
-   "impliedUsd": 1163907.327410989,
+   "impliedShare": 0.11116044571720392,
+   "impliedUsd": 1369229.4540546173,
    "binanceOiChange": 0.006467979738433938,
-   "ratio": 0.004538425175572679
+   "ratio": 0.0038165443530510635
   },
   {
    "coin": "arcium",
@@ -3713,8 +3852,8 @@
    "realisedUsd": 0,
    "gateOi": 248321.5785,
    "realisedShare": 0,
-   "impliedShare": 0.07442565096310375,
-   "impliedUsd": 926671.1248872826,
+   "impliedShare": 0.08525069943026105,
+   "impliedUsd": 1050083.6685706547,
    "binanceOiChange": 0.0036274428407876425,
    "ratio": 0
   },
@@ -3728,8 +3867,8 @@
    "realisedUsd": 0,
    "gateOi": 223467.20600000003,
    "realisedShare": 0,
-   "impliedShare": 0.05555435061365109,
-   "impliedUsd": 691705.237500118,
+   "impliedShare": 0.06604731305054563,
+   "impliedUsd": 813544.1146038591,
    "binanceOiChange": 0.0028864230129324042,
    "ratio": 0
   },
@@ -3743,8 +3882,8 @@
    "realisedUsd": 0,
    "gateOi": 217471.7915,
    "realisedShare": 0,
-   "impliedShare": 0.024649245837916122,
-   "impliedUsd": 306906.8805265622,
+   "impliedShare": 0.018323163024677076,
+   "impliedUsd": 225697.3183488186,
    "binanceOiChange": -0.0030966990862826282,
    "ratio": 0
   },
@@ -3758,8 +3897,8 @@
    "realisedUsd": 0,
    "gateOi": 242731.77399999998,
    "realisedShare": 0,
-   "impliedShare": 0.037969337139722385,
-   "impliedUsd": 472754.8621097571,
+   "impliedShare": 0.027925006683036428,
+   "impliedUsd": 343968.9487424203,
    "binanceOiChange": 0.0004173855020235262,
    "ratio": 0
   },
@@ -3773,10 +3912,10 @@
    "realisedUsd": 4.284,
    "gateOi": 250435.41950000002,
    "realisedShare": 0.00001710620649648162,
-   "impliedShare": 0.05925004841457575,
-   "impliedUsd": 737720.2389694916,
+   "impliedShare": 0.07433186744443233,
+   "impliedUsd": 915589.9081110696,
    "binanceOiChange": 0.004343521500739245,
-   "ratio": 0.0002887121100186886
+   "ratio": 0.00023013287684813736
   },
   {
    "coin": "arcium",
@@ -3788,8 +3927,8 @@
    "realisedUsd": 0,
    "gateOi": 283776.02,
    "realisedShare": 0,
-   "impliedShare": 0.08435068693525453,
-   "impliedUsd": 1050247.3936849746,
+   "impliedShare": 0.07126925301985138,
+   "impliedUsd": 877865.8611311124,
    "binanceOiChange": 0.025493657404937364,
    "ratio": 0
   },
@@ -3803,8 +3942,8 @@
    "realisedUsd": 0,
    "gateOi": 311608.7685,
    "realisedShare": 0,
-   "impliedShare": 0.05555435061365109,
-   "impliedUsd": 691705.237500118,
+   "impliedShare": 0.06413708517802845,
+   "impliedUsd": 790014.6995306177,
    "binanceOiChange": -0.015391901486235704,
    "ratio": 0
   },
@@ -3818,8 +3957,8 @@
    "realisedUsd": 0,
    "gateOi": 318607.071,
    "realisedShare": 0,
-   "impliedShare": 0.032337970835618596,
-   "impliedUsd": 402638.9211653747,
+   "impliedShare": 0.026019995362143975,
+   "impliedUsd": 320503.78904425487,
    "binanceOiChange": 0.03913146000479406,
    "ratio": 0
   },
@@ -3833,8 +3972,8 @@
    "realisedUsd": 0,
    "gateOi": 325045.1075,
    "realisedShare": 0,
-   "impliedShare": 0.13665327921464232,
-   "impliedUsd": 1701465.1041768678,
+   "impliedShare": 0.1440610587365088,
+   "impliedUsd": 1774485.9111678784,
    "binanceOiChange": 0.005090510416684069,
    "ratio": 0
   },
@@ -3848,8 +3987,8 @@
    "realisedUsd": 0,
    "gateOi": 307432.45,
    "realisedShare": 0,
-   "impliedShare": 0.06000326558709503,
-   "impliedUsd": 747098.5191123,
+   "impliedShare": 0.07544952764873288,
+   "impliedUsd": 929356.7948978158,
    "binanceOiChange": -0.004469515683230951,
    "ratio": 0
   },
@@ -3863,8 +4002,8 @@
    "realisedUsd": 0,
    "gateOi": 308895.8735,
    "realisedShare": 0,
-   "impliedShare": 0.03134167672159195,
-   "impliedUsd": 390234.09869601746,
+   "impliedShare": 0.02374140113099003,
+   "impliedUsd": 292436.9860100884,
    "binanceOiChange": -0.003617612238391854,
    "ratio": 0
   },
@@ -3878,10 +4017,10 @@
    "realisedUsd": 304.9878,
    "gateOi": 63781.39635,
    "realisedShare": 0.004781767371889781,
-   "impliedShare": 0.07252978991368063,
-   "impliedUsd": 221267.2507940518,
+   "impliedShare": 0.0716129597425047,
+   "impliedUsd": 213715.7434996893,
    "binanceOiChange": -0.016868024194913178,
-   "ratio": 0.06592832238423237
+   "ratio": 0.0667723745685607
   },
   {
    "coin": "kamino",
@@ -3893,8 +4032,8 @@
    "realisedUsd": 0,
    "gateOi": 57422.0762,
    "realisedShare": 0,
-   "impliedShare": 0.012613173102488238,
-   "impliedUsd": 38479.115126330114,
+   "impliedShare": 0.007732821763730426,
+   "impliedUsd": 23077.188242581986,
    "binanceOiChange": 0.0014095130170372894,
    "ratio": 0
   },
@@ -3908,8 +4047,8 @@
    "realisedUsd": 0,
    "gateOi": 40563.034499999994,
    "realisedShare": 0,
-   "impliedShare": 0.01759329142958597,
-   "impliedUsd": 53672.004726278334,
+   "impliedShare": 0.0113891147212318,
+   "impliedUsd": 33988.7239572732,
    "binanceOiChange": -0.04122812084368055,
    "ratio": 0
   },
@@ -3923,10 +4062,10 @@
    "realisedUsd": 333.6685,
    "gateOi": 194317.237065,
    "realisedShare": 0.0017171327929512829,
-   "impliedShare": 0.06069294688073219,
-   "impliedUsd": 611946.9438936344,
+   "impliedShare": 0.07206513788691601,
+   "impliedUsd": 698357.6817479876,
    "binanceOiChange": -0.048555084917376146,
-   "ratio": 0.02829213081918107
+   "ratio": 0.023827509990278415
   },
   {
    "coin": "raydium",
@@ -3938,10 +4077,10 @@
    "realisedUsd": 1841.10816,
    "gateOi": 211672.71134999997,
    "realisedShare": 0.008697900396597345,
-   "impliedShare": 0.07562743392097121,
-   "impliedUsd": 762526.4456741731,
+   "impliedShare": 0.08336083584510498,
+   "impliedUsd": 807820.2828212664,
    "binanceOiChange": -0.03043021690781167,
-   "ratio": 0.11500985747693668
+   "ratio": 0.10434036929235149
   },
   {
    "coin": "raydium",
@@ -3953,8 +4092,8 @@
    "realisedUsd": 0,
    "gateOi": 199791.62681000002,
    "realisedShare": 0,
-   "impliedShare": 0.037835883349484095,
-   "impliedUsd": 381486.71921849373,
+   "impliedShare": 0.019321080851227322,
+   "impliedUsd": 187233.7391944172,
    "binanceOiChange": -0.018553548667046393,
    "ratio": 0
   },
@@ -3968,8 +4107,8 @@
    "realisedUsd": 0,
    "gateOi": 204022.181905,
    "realisedShare": 0,
-   "impliedShare": 0.04987288078611705,
-   "impliedUsd": 502851.79001457803,
+   "impliedShare": 0.027858137195974835,
+   "impliedUsd": 269963.3231886255,
    "binanceOiChange": -0.006373701856885572,
    "ratio": 0
   },
@@ -3983,8 +4122,8 @@
    "realisedUsd": 0,
    "gateOi": 172315.09732499998,
    "realisedShare": 0,
-   "impliedShare": 0.0665867136792145,
-   "impliedUsd": 671371.8485277839,
+   "impliedShare": 0.043864668068773066,
+   "impliedUsd": 425076.93458136066,
    "binanceOiChange": 0.00743422318833753,
    "ratio": 0
   },
@@ -3998,10 +4137,10 @@
    "realisedUsd": 1907.38674,
    "gateOi": 163503.40575499999,
    "realisedShare": 0.01166573094421106,
-   "impliedShare": 0.05712867282658692,
-   "impliedUsd": 576009.5454522677,
+   "impliedShare": 0.03574183969880802,
+   "impliedUsd": 346361.4869180671,
    "binanceOiChange": 0.07784964492644075,
-   "ratio": 0.20420097942100246
+   "ratio": 0.32638865381627535
   },
   {
    "coin": "raydium",
@@ -4013,8 +4152,8 @@
    "realisedUsd": 0,
    "gateOi": 173555.63364999997,
    "realisedShare": 0,
-   "impliedShare": 0.06220931772921891,
-   "impliedUsd": 627236.010485908,
+   "impliedShare": 0.07537449642320505,
+   "impliedUsd": 730427.5011258719,
    "binanceOiChange": -0.028220705550557335,
    "ratio": 0
   },
@@ -4028,144 +4167,9 @@
    "realisedUsd": 0,
    "gateOi": 171309.536865,
    "realisedShare": 0,
-   "impliedShare": 0.09074180255906396,
-   "impliedUsd": 914919.6342128388,
+   "impliedShare": 0.06321758116848555,
+   "impliedUsd": 612619.148801411,
    "binanceOiChange": 0.05654003498642446,
-   "ratio": 0
-  },
-  {
-   "coin": "melania-meme",
-   "symbol": "MELANIA",
-   "side": "up",
-   "from": 1794697200000,
-   "to": 1794708000000,
-   "move": 0.060881417537482996,
-   "realisedUsd": 0,
-   "gateOi": 113595.13418000001,
-   "realisedShare": 0,
-   "impliedShare": 0.05463401662930805,
-   "impliedUsd": 682039.4171394138,
-   "binanceOiChange": 0.16373500662041485,
-   "ratio": 0
-  },
-  {
-   "coin": "melania-meme",
-   "symbol": "MELANIA",
-   "side": "up",
-   "from": 1794960000000,
-   "to": 1794970800000,
-   "move": 0.06265611990008324,
-   "realisedUsd": 0,
-   "gateOi": 136447.47854,
-   "realisedShare": 0,
-   "impliedShare": 0.057865973294178426,
-   "impliedUsd": 722386.4751799082,
-   "binanceOiChange": 0.3090880213519145,
-   "ratio": 0
-  },
-  {
-   "coin": "melania-meme",
-   "symbol": "MELANIA",
-   "side": "up",
-   "from": 1795431600000,
-   "to": 1795442400000,
-   "move": 0.06196142798522786,
-   "realisedUsd": 0,
-   "gateOi": 119816.00755,
-   "realisedShare": 0,
-   "impliedShare": 0.056807299003553934,
-   "impliedUsd": 709170.2110158221,
-   "binanceOiChange": 0.01229621286708027,
-   "ratio": 0
-  },
-  {
-   "coin": "melania-meme",
-   "symbol": "MELANIA",
-   "side": "up",
-   "from": 1795777200000,
-   "to": 1795788000000,
-   "move": 0.0539155391553916,
-   "realisedUsd": 0,
-   "gateOi": 134985.40894,
-   "realisedShare": 0,
-   "impliedShare": 0.04338285001770061,
-   "impliedUsd": 541582.251597559,
-   "binanceOiChange": 0.058807695264608606,
-   "ratio": 0
-  },
-  {
-   "coin": "melania-meme",
-   "symbol": "MELANIA",
-   "side": "down",
-   "from": 1795831200000,
-   "to": 1795842000000,
-   "move": 0.1273100616016426,
-   "realisedUsd": 12830.9625,
-   "gateOi": 149785.986755,
-   "realisedShare": 0.08566196863921044,
-   "impliedShare": 0.16979124504085652,
-   "impliedUsd": 2119637.7082939697,
-   "binanceOiChange": 0.15832712092681334,
-   "ratio": 0.5045134607417348
-  },
-  {
-   "coin": "melania-meme",
-   "symbol": "MELANIA",
-   "side": "up",
-   "from": 1795942800000,
-   "to": 1795953600000,
-   "move": 0.13199723565998633,
-   "realisedUsd": 46.48644,
-   "gateOi": 152012.59412,
-   "realisedShare": 0.0003058065041854573,
-   "impliedShare": 0.1646415877268981,
-   "impliedUsd": 2055350.4841509846,
-   "binanceOiChange": 0.06314504632778162,
-   "ratio": 0.0018574074048211854
-  },
-  {
-   "coin": "melania-meme",
-   "symbol": "MELANIA",
-   "side": "up",
-   "from": 1796079600000,
-   "to": 1796090400000,
-   "move": 0.07896360271437386,
-   "realisedUsd": 0,
-   "gateOi": 247920.265305,
-   "realisedShare": 0,
-   "impliedShare": 0.0848903188634552,
-   "impliedUsd": 1059752.6444239262,
-   "binanceOiChange": 0.0011650485067820071,
-   "ratio": 0
-  },
-  {
-   "coin": "melania-meme",
-   "symbol": "MELANIA",
-   "side": "up",
-   "from": 1796126400000,
-   "to": 1796137200000,
-   "move": 0.10233745825967411,
-   "realisedUsd": 664.85364,
-   "gateOi": 246858.56433000002,
-   "realisedShare": 0.002693257338688987,
-   "impliedShare": 0.10898672186020539,
-   "impliedUsd": 1360567.0027488756,
-   "binanceOiChange": 0.21640136680411848,
-   "ratio": 0.02471179325994925
-  },
-  {
-   "coin": "melania-meme",
-   "symbol": "MELANIA",
-   "side": "up",
-   "from": 1796295600000,
-   "to": 1796306400000,
-   "move": 0.07454228421970366,
-   "realisedUsd": 0,
-   "gateOi": 217185.100505,
-   "realisedShare": 0,
-   "impliedShare": 0.0802452587089613,
-   "impliedUsd": 1001764.7036535414,
-   "binanceOiChange": -0.0006504035320988866,
    "ratio": 0
   },
   {
@@ -4178,10 +4182,10 @@
    "realisedUsd": 834.1298,
    "gateOi": 909190.1672,
    "realisedShare": 0.0009174426100194631,
-   "impliedShare": 0.2158774327271294,
-   "impliedUsd": 2286567.622007025,
+   "impliedShare": 0.2611929672867877,
+   "impliedUsd": 2707685.6226805565,
    "binanceOiChange": -0.010280797907979311,
-   "ratio": 0.00424983101952633
+   "ratio": 0.003512508853318852
   },
   {
    "coin": "pippin",
@@ -4193,10 +4197,10 @@
    "realisedUsd": 2922.9366,
    "gateOi": 851413.27825,
    "realisedShare": 0.0034330408917368797,
-   "impliedShare": 0.19388803353003284,
-   "impliedUsd": 2053656.5316892944,
+   "impliedShare": 0.2611929672867877,
+   "impliedUsd": 2707685.6226805565,
    "binanceOiChange": 0.01035866779493011,
-   "ratio": 0.01770630620793371
+   "ratio": 0.013143695741116297
   },
   {
    "coin": "pippin",
@@ -4208,10 +4212,10 @@
    "realisedUsd": 219.2233,
    "gateOi": 952621.5793000001,
    "realisedShare": 0.00023012632168283275,
-   "impliedShare": 0.1438533749374679,
-   "impliedUsd": 1523690.8522264175,
+   "impliedShare": 0.12273387860311774,
+   "impliedUsd": 1272334.2514218343,
    "binanceOiChange": 0.6307465696072612,
-   "ratio": 0.0015997283468870101
+   "ratio": 0.0018750024386256705
   },
   {
    "coin": "pippin",
@@ -4223,10 +4227,10 @@
    "realisedUsd": 6612.600300000001,
    "gateOi": 1813280.57785,
    "realisedShare": 0.0036467606727694267,
-   "impliedShare": 0.03474055257769721,
-   "impliedUsd": 367970.9439346705,
+   "impliedShare": 0.02697942902864954,
+   "impliedUsd": 279685.21835733246,
    "binanceOiChange": 0.36319956232509454,
-   "ratio": 0.1049712915364098
+   "ratio": 0.135168193103602
   },
   {
    "coin": "pippin",
@@ -4238,10 +4242,10 @@
    "realisedUsd": 10713.0993,
    "gateOi": 1900580.023,
    "realisedShare": 0.005636752554669991,
-   "impliedShare": 0.004131323344332569,
-   "impliedUsd": 43758.85925572006,
+   "impliedShare": 0.003218454951027362,
+   "impliedUsd": 33364.46723151364,
    "binanceOiChange": 0.004218727122602406,
-   "ratio": 1.3643939447157045
+   "ratio": 1.7513846365538486
   },
   {
    "coin": "pippin",
@@ -4253,10 +4257,10 @@
    "realisedUsd": 7689.9738,
    "gateOi": 1956160.7236,
    "realisedShare": 0.003931156426578199,
-   "impliedShare": 0.42298494470479275,
-   "impliedUsd": 4480244.4930913085,
+   "impliedShare": 0.4838774527094771,
+   "impliedUsd": 5016168.832762509,
    "binanceOiChange": -0.038095944902084455,
-   "ratio": 0.009293844794693128
+   "ratio": 0.008124281064483674
   },
   {
    "coin": "pippin",
@@ -4268,10 +4272,10 @@
    "realisedUsd": 3480.1922999999997,
    "gateOi": 1863365.8371000001,
    "realisedShare": 0.0018676913737005634,
-   "impliedShare": 0.28101580011810395,
-   "impliedUsd": 2976511.3551014704,
+   "impliedShare": 0.3128338226523686,
+   "impliedUsd": 3243026.229546056,
    "binanceOiChange": -0.043808727462913866,
-   "ratio": 0.006646214813955725
+   "ratio": 0.005970234797073092
   },
   {
    "coin": "pippin",
@@ -4283,10 +4287,10 @@
    "realisedUsd": 2466.514,
    "gateOi": 1845597.7941,
    "realisedShare": 0.0013364309428007242,
-   "impliedShare": 0.24346666481189327,
-   "impliedUsd": 2578791.9828590364,
+   "impliedShare": 0.30450809948016777,
+   "impliedUsd": 3156716.704576978,
    "binanceOiChange": 0.0411063334113444,
-   "ratio": 0.005489174231853362
+   "ratio": 0.0043888190333267775
   },
   {
    "coin": "pippin",
@@ -4298,10 +4302,10 @@
    "realisedUsd": 7907.358200000001,
    "gateOi": 1934556.3284,
    "realisedShare": 0.004087427222416358,
-   "impliedShare": 0.0020738015082458613,
-   "impliedUsd": 21965.64653989609,
+   "impliedShare": 0.0005699475767440608,
+   "impliedUsd": 5908.424239987493,
    "binanceOiChange": -0.01711495271657215,
-   "ratio": 1.9709828574065102
+   "ratio": 7.171584526714898
   },
   {
    "coin": "pippin",
@@ -4313,10 +4317,10 @@
    "realisedUsd": 1249.2444,
    "gateOi": 2102894.29155,
    "realisedShare": 0.0005940595326259636,
-   "impliedShare": 0.003155654503329226,
-   "impliedUsd": 33424.60266642998,
+   "impliedShare": 0.0012956612531863365,
+   "impliedUsd": 13431.614884427167,
    "binanceOiChange": -0.0059421305821435455,
-   "ratio": 0.1882523996208168
+   "ratio": 0.4584991109096078
   },
   {
    "coin": "pippin",
@@ -4328,10 +4332,10 @@
    "realisedUsd": 10686.362700000001,
    "gateOi": 2109676.5384,
    "realisedShare": 0.00506540339501744,
-   "impliedShare": 0.4150969490358432,
-   "impliedUsd": 4396695.067515409,
+   "impliedShare": 0.4684604171305457,
+   "impliedUsd": 4856346.437791239,
    "binanceOiChange": -0.029434587419330693,
-   "ratio": 0.01220294055830328
+   "ratio": 0.010812873851849612
   },
   {
    "coin": "pippin",
@@ -4343,10 +4347,10 @@
    "realisedUsd": 156.9004,
    "gateOi": 2055507.2090500002,
    "realisedShare": 0.0000763317196403875,
-   "impliedShare": 0.0065987714719942005,
-   "impliedUsd": 69893.99958242783,
+   "impliedShare": 0.0037238334853102522,
+   "impliedUsd": 38603.529391202865,
    "binanceOiChange": -0.028018891438603255,
-   "ratio": 0.011567565260343748
+   "ratio": 0.020498155984014922
   },
   {
    "coin": "pippin",
@@ -4358,10 +4362,10 @@
    "realisedUsd": 114.3424,
    "gateOi": 1939864.12925,
    "realisedShare": 0.00005894350963858878,
-   "impliedShare": 0.2489421912082028,
-   "impliedUsd": 2636788.60257552,
+   "impliedShare": 0.30450809948016777,
+   "impliedUsd": 3156716.704576978,
    "binanceOiChange": -0.050220234344657055,
-   "ratio": 0.00023677589303972734
+   "ratio": 0.00019356959548600674
   },
   {
    "coin": "pippin",
@@ -4373,10 +4377,10 @@
    "realisedUsd": 1378.4897,
    "gateOi": 1916955.16005,
    "realisedShare": 0.0007191037791223269,
-   "impliedShare": 0.0026075327349346046,
-   "impliedUsd": 27618.91249911834,
+   "impliedShare": 0.0007162164249216434,
+   "impliedUsd": 7424.736341996066,
    "binanceOiChange": -0.017332556512408948,
-   "ratio": 0.27577938696150694
+   "ratio": 1.004031399029978
   },
   {
    "coin": "pippin",
@@ -4388,10 +4392,10 @@
    "realisedUsd": 67.7638,
    "gateOi": 1852319.8853499999,
    "realisedShare": 0.000036583206030418385,
-   "impliedShare": 0.2321485474152679,
-   "impliedUsd": 2458910.8055897565,
+   "impliedShare": 0.29395026754339104,
+   "impliedUsd": 3047267.778601497,
    "binanceOiChange": -0.00880519428795512,
-   "ratio": 0.00015758533248531707
+   "ratio": 0.00012445372591817153
   },
   {
    "coin": "pippin",
@@ -4403,10 +4407,10 @@
    "realisedUsd": 311.4648,
    "gateOi": 1836130.5586,
    "realisedShare": 0.00016963107473004724,
-   "impliedShare": 0.25284515919544404,
-   "impliedUsd": 2678128.72838958,
+   "impliedShare": 0.30450809948016777,
+   "impliedUsd": 3156716.704576978,
    "binanceOiChange": -0.020550968088253962,
-   "ratio": 0.0006708891531473852
+   "ratio": 0.000557065887638549
   },
   {
    "coin": "pippin",
@@ -4418,8 +4422,8 @@
    "realisedUsd": 0,
    "gateOi": 1800333.6735999999,
    "realisedShare": 0,
-   "impliedShare": 0.002477337280770488,
-   "impliedUsd": 26239.885954919697,
+   "impliedShare": 0.0005699475767440608,
+   "impliedUsd": 5908.424239987493,
    "binanceOiChange": 0.013868452558691846,
    "ratio": 0
   },
@@ -4433,8 +4437,8 @@
    "realisedUsd": 0,
    "gateOi": 1910586.9005,
    "realisedShare": 0,
-   "impliedShare": 0.0017903106805779296,
-   "impliedUsd": 18962.919763444093,
+   "impliedShare": 0.00042200811164160105,
+   "impliedUsd": 4374.793503884419,
    "binanceOiChange": 0.02983265655620637,
    "ratio": 0
   },
@@ -4448,10 +4452,10 @@
    "realisedUsd": 14.0722,
    "gateOi": 2028253.4062,
    "realisedShare": 0.000006938087695050262,
-   "impliedShare": 0.0012695159130725732,
-   "impliedUsd": 13446.676411626746,
+   "impliedShare": 0.00015023177246793778,
+   "impliedUsd": 1557.3941925266704,
    "binanceOiChange": 0.028392681416869348,
-   "ratio": 0.005465144330690748
+   "ratio": 0.046182558995840756
   },
   {
    "coin": "pippin",
@@ -4463,10 +4467,10 @@
    "realisedUsd": 6772.8645,
    "gateOi": 2067491.1546999998,
    "realisedShare": 0.003275885599124977,
-   "impliedShare": 0.2158774327271294,
-   "impliedUsd": 2286567.622007025,
+   "impliedShare": 0.2656681039890359,
+   "impliedUsd": 2754077.6195022124,
    "binanceOiChange": -0.04996681770427125,
-   "ratio": 0.015174747808242281
+   "ratio": 0.012330744827614582
   },
   {
    "coin": "pippin",
@@ -4478,8 +4482,8 @@
    "realisedUsd": 0,
    "gateOi": 1961457.3498000002,
    "realisedShare": 0,
-   "impliedShare": 0.0026075327349346046,
-   "impliedUsd": 27618.91249911834,
+   "impliedShare": 0.0007162164249216434,
+   "impliedUsd": 7424.736341996066,
    "binanceOiChange": -0.011563005487303157,
    "ratio": 0
   },
@@ -4493,10 +4497,10 @@
    "realisedUsd": 232.65820000000002,
    "gateOi": 1928977.8539,
    "realisedShare": 0.00012061216749047303,
-   "impliedShare": 0.2227255791243365,
-   "impliedUsd": 2359102.9936982873,
+   "impliedShare": 0.27311625983670534,
+   "impliedUsd": 2831289.746282315,
    "binanceOiChange": -0.02547628375424038,
-   "ratio": 0.0005415281350470362
+   "ratio": 0.0004416147451733059
   },
   {
    "coin": "pippin",
@@ -4508,129 +4512,144 @@
    "realisedUsd": 150.6006,
    "gateOi": 1239285.4512,
    "realisedShare": 0.00012152212378041995,
-   "impliedShare": 0.1613530166849165,
-   "impliedUsd": 1709046.559448564,
+   "impliedShare": 0.24668364608976548,
+   "impliedUsd": 2557273.148684291,
    "binanceOiChange": 0.005781022495070731,
-   "ratio": 0.0007531444176077806
+   "ratio": 0.0004926233485952262
   },
   {
-   "coin": "peanut-the-squirrel",
-   "symbol": "PNUT",
-   "side": "down",
-   "from": 1794675600000,
-   "to": 1794686400000,
-   "move": 0.050254668930390545,
-   "realisedUsd": 2348.3612,
-   "gateOi": 432579.7104,
-   "realisedShare": 0.005428736354343816,
-   "impliedShare": 0.036245965004862414,
-   "impliedUsd": 221944.585968673,
-   "binanceOiChange": 0.004009812368741761,
-   "ratio": 0.1497749157351873
+   "coin": "melania-meme",
+   "symbol": "MELANIA",
+   "side": "up",
+   "from": 1794697200000,
+   "to": 1794708000000,
+   "move": 0.060881417537482996,
+   "realisedUsd": 0,
+   "gateOi": 113595.13418000001,
+   "realisedShare": 0,
+   "impliedShare": 0.0404255579710111,
+   "impliedUsd": 488820.3781074364,
+   "binanceOiChange": 0.16373500662041485,
+   "ratio": 0
   },
   {
-   "coin": "peanut-the-squirrel",
-   "symbol": "PNUT",
-   "side": "down",
-   "from": 1795176000000,
-   "to": 1795186800000,
-   "move": 0.060319767441860406,
-   "realisedUsd": 418.1562,
-   "gateOi": 400690.1512,
-   "realisedShare": 0.0010435899129232202,
-   "impliedShare": 0.053876588042871244,
-   "impliedUsd": 329902.01874817506,
-   "binanceOiChange": 0.0018585129352621799,
-   "ratio": 0.019370007471386345
+   "coin": "melania-meme",
+   "symbol": "MELANIA",
+   "side": "up",
+   "from": 1794960000000,
+   "to": 1794970800000,
+   "move": 0.06265611990008324,
+   "realisedUsd": 0,
+   "gateOi": 136447.47854,
+   "realisedShare": 0,
+   "impliedShare": 0.043155618509672866,
+   "impliedUsd": 521831.90081101435,
+   "binanceOiChange": 0.3090880213519145,
+   "ratio": 0
   },
   {
-   "coin": "peanut-the-squirrel",
-   "symbol": "PNUT",
-   "side": "down",
-   "from": 1795226400000,
-   "to": 1795237200000,
-   "move": 0.0513307984790875,
-   "realisedUsd": 3948.7505,
-   "gateOi": 347007.65345,
-   "realisedShare": 0.011379433452665826,
-   "impliedShare": 0.0403609315582391,
-   "impliedUsd": 247141.72302493866,
-   "binanceOiChange": -0.010380657812159688,
-   "ratio": 0.2819417940402537
-  },
-  {
-   "coin": "peanut-the-squirrel",
-   "symbol": "PNUT",
+   "coin": "melania-meme",
+   "symbol": "MELANIA",
    "side": "up",
    "from": 1795431600000,
    "to": 1795442400000,
-   "move": 0.05505279034690802,
+   "move": 0.06196142798522786,
    "realisedUsd": 0,
-   "gateOi": 428810.50815,
+   "gateOi": 119816.00755,
    "realisedShare": 0,
-   "impliedShare": 0.05525513820979532,
-   "impliedUsd": 338343.2823755599,
-   "binanceOiChange": 0.007841344675338036,
+   "impliedShare": 0.04179916667060356,
+   "impliedUsd": 505429.86867743527,
+   "binanceOiChange": 0.01229621286708027,
    "ratio": 0
   },
   {
-   "coin": "peanut-the-squirrel",
-   "symbol": "PNUT",
+   "coin": "melania-meme",
+   "symbol": "MELANIA",
    "side": "up",
-   "from": 1796202000000,
-   "to": 1796212800000,
-   "move": 0.06042188058634257,
+   "from": 1795777200000,
+   "to": 1795788000000,
+   "move": 0.0539155391553916,
    "realisedUsd": 0,
-   "gateOi": 392922.33435,
+   "gateOi": 134985.40894,
    "realisedShare": 0,
-   "impliedShare": 0.06065144449191791,
-   "impliedUsd": 371386.43527230795,
-   "binanceOiChange": 0.17442761492060344,
+   "impliedShare": 0.03413465829677019,
+   "impliedUsd": 412751.6702963151,
+   "binanceOiChange": 0.058807695264608606,
    "ratio": 0
   },
   {
-   "coin": "peanut-the-squirrel",
-   "symbol": "PNUT",
+   "coin": "melania-meme",
+   "symbol": "MELANIA",
    "side": "down",
-   "from": 1796216400000,
-   "to": 1796227200000,
-   "move": 0.06440013076168682,
-   "realisedUsd": 0,
-   "gateOi": 404680.8556,
-   "realisedShare": 0,
-   "impliedShare": 0.06013375016009595,
-   "impliedUsd": 368216.4423056663,
-   "binanceOiChange": -0.013649612289860391,
-   "ratio": 0
+   "from": 1795831200000,
+   "to": 1795842000000,
+   "move": 0.1273100616016426,
+   "realisedUsd": 12830.9625,
+   "gateOi": 149785.986755,
+   "realisedShare": 0.08566196863921044,
+   "impliedShare": 0.1953412873899135,
+   "impliedUsd": 2362040.4208249613,
+   "binanceOiChange": 0.15832712092681334,
+   "ratio": 0.43852464465550367
   },
   {
-   "coin": "peanut-the-squirrel",
-   "symbol": "PNUT",
-   "side": "down",
-   "from": 1796270400000,
-   "to": 1796281200000,
-   "move": 0.05100306018361089,
-   "realisedUsd": 1116.4,
-   "gateOi": 424811.298,
-   "realisedShare": 0.002627990369502838,
-   "impliedShare": 0.03949077034399716,
-   "impliedUsd": 241813.47282122585,
-   "binanceOiChange": -0.05703939001309766,
-   "ratio": 0.06654695126508993
-  },
-  {
-   "coin": "peanut-the-squirrel",
-   "symbol": "PNUT",
+   "coin": "melania-meme",
+   "symbol": "MELANIA",
    "side": "up",
-   "from": 1796299200000,
-   "to": 1796310000000,
-   "move": 0.05049037413730484,
+   "from": 1795942800000,
+   "to": 1795953600000,
+   "move": 0.13199723565998633,
+   "realisedUsd": 46.48644,
+   "gateOi": 152012.59412,
+   "realisedShare": 0.0003058065041854573,
+   "impliedShare": 0.13425251215279568,
+   "impliedUsd": 1623363.2149112772,
+   "binanceOiChange": 0.06314504632778162,
+   "ratio": 0.0022778456751514067
+  },
+  {
+   "coin": "melania-meme",
+   "symbol": "MELANIA",
+   "side": "up",
+   "from": 1796079600000,
+   "to": 1796090400000,
+   "move": 0.07896360271437386,
    "realisedUsd": 0,
-   "gateOi": 411262.55874999997,
+   "gateOi": 247920.265305,
    "realisedShare": 0,
-   "impliedShare": 0.05054872540580375,
-   "impliedUsd": 309524.54790292436,
-   "binanceOiChange": -0.039701019170504614,
+   "impliedShare": 0.06439321588375234,
+   "impliedUsd": 778634.0551791851,
+   "binanceOiChange": 0.0011650485067820071,
+   "ratio": 0
+  },
+  {
+   "coin": "melania-meme",
+   "symbol": "MELANIA",
+   "side": "up",
+   "from": 1796126400000,
+   "to": 1796137200000,
+   "move": 0.10233745825967411,
+   "realisedUsd": 664.85364,
+   "gateOi": 246858.56433000002,
+   "realisedShare": 0.002693257338688987,
+   "impliedShare": 0.10102461629122277,
+   "impliedUsd": 1221575.9933121107,
+   "binanceOiChange": 0.21640136680411848,
+   "ratio": 0.02665941666064
+  },
+  {
+   "coin": "melania-meme",
+   "symbol": "MELANIA",
+   "side": "up",
+   "from": 1796295600000,
+   "to": 1796306400000,
+   "move": 0.07454228421970366,
+   "realisedUsd": 0,
+   "gateOi": 217185.100505,
+   "realisedShare": 0,
+   "impliedShare": 0.06029167130052039,
+   "impliedUsd": 729038.7329467087,
+   "binanceOiChange": -0.0006504035320988866,
    "ratio": 0
   },
   {
@@ -4643,10 +4662,10 @@
    "realisedUsd": 6135.3150000000005,
    "gateOi": 374186.1065,
    "realisedShare": 0.016396426519914097,
-   "impliedShare": 0.032714566102523206,
-   "impliedUsd": 215534.82102361458,
+   "impliedShare": 0.02209139492062813,
+   "impliedUsd": 146969.81025853378,
    "binanceOiChange": 0.08273320599942635,
-   "ratio": 0.5011965149875387
+   "ratio": 0.7422087459313725
   },
   {
    "coin": "huma-finance",
@@ -4658,10 +4677,10 @@
    "realisedUsd": 1200.6480000000001,
    "gateOi": 341965.857,
    "realisedShare": 0.003511017183215458,
-   "impliedShare": 0.16410261959820058,
-   "impliedUsd": 1081164.537954134,
+   "impliedShare": 0.16491060253478254,
+   "impliedUsd": 1097118.5862747836,
    "binanceOiChange": 0.00999596469757047,
-   "ratio": 0.021395253724846432
+   "ratio": 0.02129042723299081
   },
   {
    "coin": "huma-finance",
@@ -4673,8 +4692,8 @@
    "realisedUsd": 0,
    "gateOi": 351468.239,
    "realisedShare": 0,
-   "impliedShare": 0.06237334497300896,
-   "impliedUsd": 410937.0640365846,
+   "impliedShare": 0.05466311264112838,
+   "impliedUsd": 363663.1965465343,
    "binanceOiChange": 0.11486051080463255,
    "ratio": 0
   },
@@ -4688,10 +4707,10 @@
    "realisedUsd": 39.028,
    "gateOi": 470677.7825,
    "realisedShare": 0.00008291872157785566,
-   "impliedShare": 0.06582106727931748,
-   "impliedUsd": 433651.84521083394,
+   "impliedShare": 0.0564764741485169,
+   "impliedUsd": 375727.1426046514,
    "binanceOiChange": 0.15800696324230779,
-   "ratio": 0.0012597596028940518
+   "ratio": 0.0014681993312791314
   },
   {
    "coin": "huma-finance",
@@ -4703,10 +4722,10 @@
    "realisedUsd": 19078.004999999997,
    "gateOi": 572635.339,
    "realisedShare": 0.03331615026295119,
-   "impliedShare": 0.05119159307486809,
-   "impliedUsd": 337267.83405066794,
+   "impliedShare": 0.041159449223651015,
+   "impliedUsd": 273825.91567801946,
    "binanceOiChange": 0.05506979096410203,
-   "ratio": 0.6508129218449222
+   "ratio": 0.809441109911818
   },
   {
    "coin": "huma-finance",
@@ -4718,10 +4737,10 @@
    "realisedUsd": 4493.8820000000005,
    "gateOi": 583118.8795,
    "realisedShare": 0.007706630942653264,
-   "impliedShare": 0.07926746181975974,
-   "impliedUsd": 522241.32035791845,
+   "impliedShare": 0.10658768280049,
+   "impliedUsd": 709107.3955885529,
    "binanceOiChange": -0.029385558610962703,
-   "ratio": 0.09722313249005987
+   "ratio": 0.07230320371143142
   },
   {
    "coin": "huma-finance",
@@ -4733,10 +4752,10 @@
    "realisedUsd": 5376.240000000001,
    "gateOi": 563143.0085,
    "realisedShare": 0.00954684674914152,
-   "impliedShare": 0.1702711240861235,
-   "impliedUsd": 1121804.7685664324,
+   "impliedShare": 0.1668137959974328,
+   "impliedUsd": 1109780.1670892122,
    "binanceOiChange": 0.05719313284295624,
-   "ratio": 0.05606850134091266
+   "ratio": 0.05723055873201545
   },
   {
    "coin": "huma-finance",
@@ -4748,10 +4767,10 @@
    "realisedUsd": 3497.8190000000004,
    "gateOi": 578410.515,
    "realisedShare": 0.006047294973536226,
-   "impliedShare": 0.07564767983123917,
-   "impliedUsd": 498392.95077859174,
+   "impliedShare": 0.10583843682180029,
+   "impliedUsd": 704122.8059000958,
    "binanceOiChange": 0.02223930699772869,
-   "ratio": 0.07994025708424912
+   "ratio": 0.05713703976673456
   },
   {
    "coin": "huma-finance",
@@ -4763,10 +4782,10 @@
    "realisedUsd": 1940.211,
    "gateOi": 421204.939,
    "realisedShare": 0.004606334874909907,
-   "impliedShare": 0.01276060284287077,
-   "impliedUsd": 84071.24341103366,
+   "impliedShare": 0.0052827578266146005,
+   "impliedUsd": 35145.17386561013,
    "binanceOiChange": -0.01952197322941618,
-   "ratio": 0.3609809764970017
+   "ratio": 0.8719564716185045
   },
   {
    "coin": "huma-finance",
@@ -4778,10 +4797,10 @@
    "realisedUsd": 5539.882,
    "gateOi": 611616.4005,
    "realisedShare": 0.009057772151745953,
-   "impliedShare": 0.05021091257655746,
-   "impliedUsd": 330806.77340195497,
+   "impliedShare": 0.040068376095666165,
+   "impliedUsd": 266567.2155744608,
    "binanceOiChange": -0.0045280257615580854,
-   "ratio": 0.1803944936857184
+   "ratio": 0.22605787991307316
   },
   {
    "coin": "huma-finance",
@@ -4793,8 +4812,8 @@
    "realisedUsd": 0,
    "gateOi": 541835.2834999999,
    "realisedShare": 0,
-   "impliedShare": 0.004860980882072159,
-   "impliedUsd": 32025.81507984076,
+   "impliedShare": 0.0021308579912761383,
+   "impliedUsd": 14176.189226208899,
    "binanceOiChange": -0.038804861001102364,
    "ratio": 0
   },
@@ -4808,10 +4827,10 @@
    "realisedUsd": 0.86,
    "gateOi": 550935.1950000001,
    "realisedShare": 0.0000015609821405582917,
-   "impliedShare": 0.07492117178574915,
-   "impliedUsd": 493606.4657288992,
+   "impliedShare": 0.1050118499772399,
+   "impliedUsd": 698623.6822755481,
    "binanceOiChange": 0.013854944614721587,
-   "ratio": 0.000020834993678718838
+   "ratio": 0.00001486481897896872
   },
   {
    "coin": "huma-finance",
@@ -4823,10 +4842,10 @@
    "realisedUsd": 12.446,
    "gateOi": 487878.43600000005,
    "realisedShare": 0.000025510453181824987,
-   "impliedShare": 0.039183626591911325,
-   "impliedUsd": 258155.2180174682,
+   "impliedShare": 0.02968709779901655,
+   "impliedUsd": 197502.5636146629,
    "binanceOiChange": 0.06460586241691502,
-   "ratio": 0.0006510488027948671
+   "ratio": 0.0008593111173928924
   },
   {
    "coin": "huma-finance",
@@ -4838,8 +4857,8 @@
    "realisedUsd": 0,
    "gateOi": 548155.208,
    "realisedShare": 0,
-   "impliedShare": 0.034915460005559694,
-   "impliedUsd": 230035.0675497743,
+   "impliedShare": 0.02645524933332255,
+   "impliedUsd": 176001.69608257883,
    "binanceOiChange": -0.030139190912468194,
    "ratio": 0
   },
@@ -4853,8 +4872,8 @@
    "realisedUsd": 0,
    "gateOi": 504746.1435,
    "realisedShare": 0,
-   "impliedShare": 0.10689225613796029,
-   "impliedUsd": 704242.9730935263,
+   "impliedShare": 0.1265913274995001,
+   "impliedUsd": 842187.8043384522,
    "binanceOiChange": -0.028702104932327388,
    "ratio": 0
   },
@@ -4868,8 +4887,8 @@
    "realisedUsd": 0,
    "gateOi": 540102.0115,
    "realisedShare": 0,
-   "impliedShare": 0.0610227966948112,
-   "impliedUsd": 402039.1871546823,
+   "impliedShare": 0.053611702939683495,
+   "impliedUsd": 356668.3696068807,
    "binanceOiChange": 0.09811524328376242,
    "ratio": 0
   },
@@ -4883,10 +4902,10 @@
    "realisedUsd": 1527.996,
    "gateOi": 557775.8795,
    "realisedShare": 0.002739444382876008,
-   "impliedShare": 0.12658893423023454,
-   "impliedUsd": 834011.4674722627,
+   "impliedShare": 0.152667360826807,
+   "impliedUsd": 1015666.6491184599,
    "binanceOiChange": -0.0752502781265072,
-   "ratio": 0.02164047275959859
+   "ratio": 0.017943877250775047
   },
   {
    "coin": "huma-finance",
@@ -4898,8 +4917,8 @@
    "realisedUsd": 0,
    "gateOi": 477270.58550000004,
    "realisedShare": 0,
-   "impliedShare": 0.01555825295761668,
-   "impliedUsd": 102503.12524858452,
+   "impliedShare": 0.009567557929585512,
+   "impliedUsd": 63651.126540484285,
    "binanceOiChange": -0.009802207511174332,
    "ratio": 0
   },
@@ -4913,8 +4932,8 @@
    "realisedUsd": 0,
    "gateOi": 344617.47849999997,
    "realisedShare": 0,
-   "impliedShare": 0.007325248083343743,
-   "impliedUsd": 48261.25554131364,
+   "impliedShare": 0.003502365341828621,
+   "impliedUsd": 23300.564386903887,
    "binanceOiChange": -0.015178041239652273,
    "ratio": 0
   },
@@ -4928,8 +4947,8 @@
    "realisedUsd": 0,
    "gateOi": 345926.63300000003,
    "realisedShare": 0,
-   "impliedShare": 0.12971598327451317,
-   "impliedUsd": 854613.542828496,
+   "impliedShare": 0.15580643179974235,
+   "impliedUsd": 1036550.2857986222,
    "binanceOiChange": -0.039233695911801925,
    "ratio": 0
   },
@@ -4943,8 +4962,8 @@
    "realisedUsd": 0,
    "gateOi": 281309.062,
    "realisedShare": 0,
-   "impliedShare": 0.010337270374532777,
-   "impliedUsd": 68105.49505884449,
+   "impliedShare": 0.004789517224313478,
+   "impliedUsd": 31863.738809451177,
    "binanceOiChange": -0.00611222127744715,
    "ratio": 0
   },
@@ -4958,10 +4977,130 @@
    "realisedUsd": 313.959,
    "gateOi": 274541.9575,
    "realisedShare": 0.0011435738378896055,
-   "impliedShare": 0.09681397239291728,
-   "impliedUsd": 637843.7710865185,
+   "impliedShare": 0.11611118080448567,
+   "impliedUsd": 772465.3999008026,
    "binanceOiChange": -0.0012537622098766077,
-   "ratio": 0.011812074327953793
+   "ratio": 0.009848955371621079
+  },
+  {
+   "coin": "peanut-the-squirrel",
+   "symbol": "PNUT",
+   "side": "down",
+   "from": 1794675600000,
+   "to": 1794686400000,
+   "move": 0.050254668930390545,
+   "realisedUsd": 2348.3612,
+   "gateOi": 432579.7104,
+   "realisedShare": 0.005428736354343816,
+   "impliedShare": 0.052542258092920076,
+   "impliedUsd": 312989.2762799532,
+   "binanceOiChange": 0.004009812368741761,
+   "ratio": 0.10332133698447428
+  },
+  {
+   "coin": "peanut-the-squirrel",
+   "symbol": "PNUT",
+   "side": "down",
+   "from": 1795176000000,
+   "to": 1795186800000,
+   "move": 0.060319767441860406,
+   "realisedUsd": 418.1562,
+   "gateOi": 400690.1512,
+   "realisedShare": 0.0010435899129232202,
+   "impliedShare": 0.061454386679189364,
+   "impliedUsd": 366077.98577921564,
+   "binanceOiChange": 0.0018585129352621799,
+   "ratio": 0.016981536539792966
+  },
+  {
+   "coin": "peanut-the-squirrel",
+   "symbol": "PNUT",
+   "side": "down",
+   "from": 1795226400000,
+   "to": 1795237200000,
+   "move": 0.0513307984790875,
+   "realisedUsd": 3948.7505,
+   "gateOi": 347007.65345,
+   "realisedShare": 0.011379433452665826,
+   "impliedShare": 0.05462925818042471,
+   "impliedUsd": 325421.338979449,
+   "binanceOiChange": -0.010380657812159688,
+   "ratio": 0.20830291004653284
+  },
+  {
+   "coin": "peanut-the-squirrel",
+   "symbol": "PNUT",
+   "side": "up",
+   "from": 1795431600000,
+   "to": 1795442400000,
+   "move": 0.05505279034690802,
+   "realisedUsd": 0,
+   "gateOi": 428810.50815,
+   "realisedShare": 0,
+   "impliedShare": 0.04795708704735907,
+   "impliedUsd": 285675.8447819774,
+   "binanceOiChange": 0.007841344675338036,
+   "ratio": 0
+  },
+  {
+   "coin": "peanut-the-squirrel",
+   "symbol": "PNUT",
+   "side": "up",
+   "from": 1796202000000,
+   "to": 1796212800000,
+   "move": 0.06042188058634257,
+   "realisedUsd": 0,
+   "gateOi": 392922.33435,
+   "realisedShare": 0,
+   "impliedShare": 0.05446955971857521,
+   "impliedUsd": 324470.0303031279,
+   "binanceOiChange": 0.17442761492060344,
+   "ratio": 0
+  },
+  {
+   "coin": "peanut-the-squirrel",
+   "symbol": "PNUT",
+   "side": "down",
+   "from": 1796216400000,
+   "to": 1796227200000,
+   "move": 0.06440013076168682,
+   "realisedUsd": 0,
+   "gateOi": 404680.8556,
+   "realisedShare": 0,
+   "impliedShare": 0.06473775569346839,
+   "impliedUsd": 385636.7053477926,
+   "binanceOiChange": -0.013649612289860391,
+   "ratio": 0
+  },
+  {
+   "coin": "peanut-the-squirrel",
+   "symbol": "PNUT",
+   "side": "down",
+   "from": 1796270400000,
+   "to": 1796281200000,
+   "move": 0.05100306018361089,
+   "realisedUsd": 1116.4,
+   "gateOi": 424811.298,
+   "realisedShare": 0.002627990369502838,
+   "impliedShare": 0.0537807084243182,
+   "impliedUsd": 320366.6081077453,
+   "binanceOiChange": -0.05703939001309766,
+   "ratio": 0.048864926597257885
+  },
+  {
+   "coin": "peanut-the-squirrel",
+   "symbol": "PNUT",
+   "side": "up",
+   "from": 1796299200000,
+   "to": 1796310000000,
+   "move": 0.05049037413730484,
+   "realisedUsd": 0,
+   "gateOi": 411262.55874999997,
+   "realisedShare": 0,
+   "impliedShare": 0.04226505880169896,
+   "impliedUsd": 251768.96932901192,
+   "binanceOiChange": -0.039701019170504614,
+   "ratio": 0
   },
   {
    "coin": "meteora",
@@ -4973,10 +5112,10 @@
    "realisedUsd": 172.9571,
    "gateOi": 149420.57425,
    "realisedShare": 0.0011575186407102166,
-   "impliedShare": 0.09158421096231527,
-   "impliedUsd": 603220.6657421454,
+   "impliedShare": 0.0868705339697535,
+   "impliedUsd": 563037.6113185767,
    "binanceOiChange": -0.006502918348397224,
-   "ratio": 0.012638844933506149
+   "ratio": 0.01332464056354529
   },
   {
    "coin": "meteora",
@@ -4988,8 +5127,8 @@
    "realisedUsd": 0,
    "gateOi": 139319.4481,
    "realisedShare": 0,
-   "impliedShare": 0.029479484720667175,
-   "impliedUsd": 194167.03176329585,
+   "impliedShare": 0.0257673427994521,
+   "impliedUsd": 167006.9524941773,
    "binanceOiChange": -0.02367339754183817,
    "ratio": 0
   },
@@ -5003,10 +5142,10 @@
    "realisedUsd": 9.468,
    "gateOi": 120416.2024,
    "realisedShare": 0.00007862729276704046,
-   "impliedShare": 0.0934030455401092,
-   "impliedUsd": 615200.4447167455,
+   "impliedShare": 0.0876397393765423,
+   "impliedUsd": 568023.0943708911,
    "binanceOiChange": 0.014172012409153112,
-   "ratio": 0.0008418065204659335
+   "ratio": 0.0008971648401328528
   },
   {
    "coin": "meteora",
@@ -5018,8 +5157,8 @@
    "realisedUsd": 0,
    "gateOi": 91386.16345,
    "realisedShare": 0,
-   "impliedShare": 0.08963509576653364,
-   "impliedUsd": 590382.7916844509,
+   "impliedShare": 0.08092695628652972,
+   "impliedUsd": 524515.2536384239,
    "binanceOiChange": -0.002078935902506407,
    "ratio": 0
   },
@@ -5033,10 +5172,10 @@
    "realisedUsd": 787.7015,
    "gateOi": 84882.40375,
    "realisedShare": 0.009279915096655118,
-   "impliedShare": 0.0963743445449511,
-   "impliedUsd": 634770.9464985124,
+   "impliedShare": 0.10032612871638269,
+   "impliedUsd": 650247.9181833958,
    "binanceOiChange": 0.024386751330433665,
-   "ratio": 0.09629030568738926
+   "ratio": 0.0924974900894363
   },
   {
    "coin": "meteora",
@@ -5048,10 +5187,10 @@
    "realisedUsd": 150.3142,
    "gateOi": 90125.95695,
    "realisedShare": 0.0016678236224819357,
-   "impliedShare": 0.026091420695214907,
-   "impliedUsd": 171851.50143840956,
+   "impliedShare": 0.021520126027032047,
+   "impliedUsd": 139479.28946486753,
    "binanceOiChange": -0.019515848227658172,
-   "ratio": 0.0639223000527453
+   "ratio": 0.07750064383391318
   },
   {
    "coin": "wormhole",
@@ -5063,10 +5202,10 @@
    "realisedUsd": 613.2138480000001,
    "gateOi": 1001280.6811215001,
    "realisedShare": 0.0006124295210741111,
-   "impliedShare": 0.05252142810542595,
-   "impliedUsd": 472137.6781974507,
+   "impliedShare": 0.05103736511677705,
+   "impliedUsd": 449870.37192319473,
    "binanceOiChange": 0.032327278063463805,
-   "ratio": 0.011660564900192452
+   "ratio": 0.011999630460405425
   },
   {
    "coin": "wormhole",
@@ -5078,10 +5217,10 @@
    "realisedUsd": 715.145105,
    "gateOi": 1300906.6433495,
    "realisedShare": 0.0005497282288901879,
-   "impliedShare": 0.07792074143195213,
-   "impliedUsd": 700463.0161475961,
+   "impliedShare": 0.08336576244753963,
+   "impliedUsd": 734829.9911667476,
    "binanceOiChange": 0.03521423012707148,
-   "ratio": 0.0070549666082202695
+   "ratio": 0.006594172628555046
   },
   {
    "coin": "wormhole",
@@ -5093,10 +5232,10 @@
    "realisedUsd": 111.98075,
    "gateOi": 1257146.270753,
    "realisedShare": 0.00008907535471821132,
-   "impliedShare": 0.05192570378157979,
-   "impliedUsd": 466782.456352723,
+   "impliedShare": 0.049463297181392876,
+   "impliedUsd": 435995.7033170978,
    "binanceOiChange": 0.005620462568217022,
-   "ratio": 0.001715438563777542
+   "ratio": 0.0018008373843650626
   },
   {
    "coin": "wormhole",
@@ -5108,8 +5247,8 @@
    "realisedUsd": 0,
    "gateOi": 1260365.4691749997,
    "realisedShare": 0,
-   "impliedShare": 0.040339130901190935,
-   "impliedUsd": 362625.7756350638,
+   "impliedShare": 0.024637191965450368,
+   "impliedUsd": 217165.2609275652,
    "binanceOiChange": -0.009645479840082904,
    "ratio": 0
   },
@@ -5123,8 +5262,8 @@
    "realisedUsd": 0,
    "gateOi": 1252291.2348335,
    "realisedShare": 0,
-   "impliedShare": 0.03285759782126614,
-   "impliedUsd": 295371.06103319273,
+   "impliedShare": 0.021463316494539218,
+   "impliedUsd": 189189.04124479508,
    "binanceOiChange": -0.0010701246950393095,
    "ratio": 0
   },
@@ -5138,10 +5277,10 @@
    "realisedUsd": 1028.411404,
    "gateOi": 1432540.8853715002,
    "realisedShare": 0.0007178932304841704,
-   "impliedShare": 0.06269052769151791,
-   "impliedUsd": 563552.0825868109,
+   "impliedShare": 0.03638410980173296,
+   "impliedUsd": 320708.817376221,
    "binanceOiChange": 0.040055683992586744,
-   "ratio": 0.011451382799275784
+   "ratio": 0.019730954924997983
   },
   {
    "coin": "wormhole",
@@ -5153,8 +5292,8 @@
    "realisedUsd": 0,
    "gateOi": 1337553.901365,
    "realisedShare": 0,
-   "impliedShare": 0.0352882565171743,
-   "impliedUsd": 317221.29615766305,
+   "impliedShare": 0.02256800696551519,
+   "impliedUsd": 198926.36823847654,
    "binanceOiChange": -0.009253995548332505,
    "ratio": 0
   },
@@ -5168,8 +5307,8 @@
    "realisedUsd": 0,
    "gateOi": 1472676.1059714998,
    "realisedShare": 0,
-   "impliedShare": 0.06849871454973319,
-   "impliedUsd": 615764.3692038119,
+   "impliedShare": 0.040555081698722566,
+   "impliedUsd": 357473.97314565734,
    "binanceOiChange": -0.003974160696996409,
    "ratio": 0
   },
@@ -5183,8 +5322,8 @@
    "realisedUsd": 0,
    "gateOi": 857798.10065,
    "realisedShare": 0,
-   "impliedShare": 0.07266525310742533,
-   "impliedUsd": 747904.5253921164,
+   "impliedShare": 0.07966984519734156,
+   "impliedUsd": 814292.5320293066,
    "binanceOiChange": -0.0005481816154052632,
    "ratio": 0
   },
@@ -5198,8 +5337,8 @@
    "realisedUsd": 0,
    "gateOi": 899488.8973,
    "realisedShare": 0,
-   "impliedShare": 0.03695970451875657,
-   "impliedUsd": 380406.4402812745,
+   "impliedShare": 0.03032784848147313,
+   "impliedUsd": 309976.0074819873,
    "binanceOiChange": 0.056493235338693104,
    "ratio": 0
   },
@@ -5213,8 +5352,8 @@
    "realisedUsd": 0,
    "gateOi": 1021885.9662,
    "realisedShare": 0,
-   "impliedShare": 0.023263977191760963,
-   "impliedUsd": 239443.6553412219,
+   "impliedShare": 0.018104037979821987,
+   "impliedUsd": 185038.4281534401,
    "binanceOiChange": 0.0002522681617458389,
    "ratio": 0
   },
@@ -5228,8 +5367,8 @@
    "realisedUsd": 0,
    "gateOi": 1157735.3991,
    "realisedShare": 0,
-   "impliedShare": 0.026231095497453862,
-   "impliedUsd": 269982.6146553916,
+   "impliedShare": 0.02032322396099018,
+   "impliedUsd": 207720.3671878803,
    "binanceOiChange": 0.0029259575188214093,
    "ratio": 0
   },
@@ -5243,8 +5382,8 @@
    "realisedUsd": 0,
    "gateOi": 1175924.68555,
    "realisedShare": 0,
-   "impliedShare": 0.03203825459147419,
-   "impliedUsd": 329752.5924695331,
+   "impliedShare": 0.024052952680478596,
+   "impliedUsd": 245841.31790959687,
    "binanceOiChange": -0.0036537301680574785,
    "ratio": 0
   },
@@ -5258,8 +5397,8 @@
    "realisedUsd": 0,
    "gateOi": 1257815.06755,
    "realisedShare": 0,
-   "impliedShare": 0.121592278926822,
-   "impliedUsd": 1251484.1932452852,
+   "impliedShare": 0.1251437171077515,
+   "impliedUsd": 1279073.5819658723,
    "binanceOiChange": -0.0156029640591282,
    "ratio": 0
   },
@@ -5273,10 +5412,10 @@
    "realisedUsd": 913.3523,
    "gateOi": 2235051.97185,
    "realisedShare": 0.00040864924462763116,
-   "impliedShare": 0.10432107840445731,
-   "impliedUsd": 1236434.30539631,
+   "impliedShare": 0.10905500214774527,
+   "impliedUsd": 1278394.284094422,
    "binanceOiChange": 0.04645646524579683,
-   "ratio": 0.003917226037898884
+   "ratio": 0.0037471847836379143
   },
   {
    "coin": "jelly-my-jelly",
@@ -5288,8 +5427,8 @@
    "realisedUsd": 0,
    "gateOi": 2151197.87585,
    "realisedShare": 0,
-   "impliedShare": 0.0585075743507347,
-   "impliedUsd": 693443.4838979073,
+   "impliedShare": 0.044241221848388,
+   "impliedUsd": 518616.5147721453,
    "binanceOiChange": 0.09896150476835164,
    "ratio": 0
   },
@@ -5303,8 +5442,8 @@
    "realisedUsd": 0,
    "gateOi": 2386833.64245,
    "realisedShare": 0,
-   "impliedShare": 0.05987248577826464,
-   "impliedUsd": 709620.6873800501,
+   "impliedShare": 0.04635150881008124,
+   "impliedUsd": 543354.2960430377,
    "binanceOiChange": 0.06811944036019946,
    "ratio": 0
   },
@@ -5318,8 +5457,8 @@
    "realisedUsd": 0,
    "gateOi": 2492798.40995,
    "realisedShare": 0,
-   "impliedShare": 0.04167004205890302,
-   "impliedUsd": 493881.68045177526,
+   "impliedShare": 0.028987458453686322,
+   "impliedUsd": 339804.68999865395,
    "binanceOiChange": 0.12905979711219895,
    "ratio": 0
   },
@@ -5333,8 +5472,8 @@
    "realisedUsd": 0,
    "gateOi": 2582371.44085,
    "realisedShare": 0,
-   "impliedShare": 0.10090185350325769,
-   "impliedUsd": 1195908.9673690537,
+   "impliedShare": 0.10744147693590404,
+   "impliedUsd": 1259479.7788682834,
    "binanceOiChange": -0.04854869645781579,
    "ratio": 0
   },
@@ -5348,10 +5487,10 @@
    "realisedUsd": 15.9203,
    "gateOi": 2404261.30645,
    "realisedShare": 0.000006621701209136472,
-   "impliedShare": 0.11235260003430114,
-   "impliedUsd": 1331625.5075920026,
+   "impliedShare": 0.11312662876154696,
+   "impliedUsd": 1326123.8158677465,
    "binanceOiChange": -0.033334782426421294,
-   "ratio": 0.00005893678657293978
+   "ratio": 0.00005853353256989538
   },
   {
    "coin": "jelly-my-jelly",
@@ -5363,8 +5502,8 @@
    "realisedUsd": 0,
    "gateOi": 2438016.556,
    "realisedShare": 0,
-   "impliedShare": 0.09474544956830175,
-   "impliedUsd": 1122942.035474961,
+   "impliedShare": 0.08997009000503364,
+   "impliedUsd": 1054671.9227612584,
    "binanceOiChange": -0.014816377820311089,
    "ratio": 0
   },
@@ -5378,10 +5517,10 @@
    "realisedUsd": 0.3879,
    "gateOi": 2147253.00625,
    "realisedShare": 1.806494152626361e-7,
-   "impliedShare": 0.0645728372835301,
-   "impliedUsd": 765330.19438878,
+   "impliedShare": 0.053943408020492585,
+   "impliedUsd": 632350.1271821,
    "binanceOiChange": 0.044456026380500724,
-   "ratio": 0.0000027976069019459427
+   "ratio": 0.0000033488691555047675
   },
   {
    "coin": "jelly-my-jelly",
@@ -5393,10 +5532,10 @@
    "realisedUsd": 0.3715,
    "gateOi": 2195215.9808,
    "realisedShare": 1.692316397335148e-7,
-   "impliedShare": 0.014245942178350034,
-   "impliedUsd": 168845.7586079902,
+   "impliedShare": 0.0070078546609526355,
+   "impliedUsd": 82149.38485984456,
    "binanceOiChange": 0.03482905650451773,
-   "ratio": 0.000011879287281588225
+   "ratio": 0.000024148851242087513
   },
   {
    "coin": "popcat",
@@ -5408,10 +5547,10 @@
    "realisedUsd": 292.8934,
    "gateOi": 232850.67855,
    "realisedShare": 0.0012578593363948777,
-   "impliedShare": 0.0380874047523441,
-   "impliedUsd": 200875.5956117893,
+   "impliedShare": 0.04687615612453156,
+   "impliedUsd": 244285.06978612137,
    "binanceOiChange": 0.02819140087361882,
-   "ratio": 0.03302559847734079
+   "ratio": 0.026833670684371792
   },
   {
    "coin": "popcat",
@@ -5423,10 +5562,10 @@
    "realisedUsd": 791.2971,
    "gateOi": 230859.02349999998,
    "realisedShare": 0.0034276204066158154,
-   "impliedShare": 0.043428155197070405,
-   "impliedUsd": 229043.08125630007,
+   "impliedShare": 0.0502054491829665,
+   "impliedUsd": 261634.9690602346,
    "binanceOiChange": 0.007031443505571833,
-   "ratio": 0.07892622634007344
+   "ratio": 0.06827188009262397
   },
   {
    "coin": "popcat",
@@ -5438,8 +5577,8 @@
    "realisedUsd": 0,
    "gateOi": 214278.22439999998,
    "realisedShare": 0,
-   "impliedShare": 0.060222046553241405,
-   "impliedUsd": 317615.2208060001,
+   "impliedShare": 0.052806773254676406,
+   "impliedUsd": 275191.2135335611,
    "binanceOiChange": -0.009228414114243022,
    "ratio": 0
   },
@@ -5453,10 +5592,10 @@
    "realisedUsd": 3300.7372,
    "gateOi": 170090.2561,
    "realisedShare": 0.01940579828429102,
-   "impliedShare": 0.05124709432560249,
-   "impliedUsd": 270280.704683492,
+   "impliedShare": 0.05860219145930042,
+   "impliedUsd": 305392.79697387747,
    "binanceOiChange": 0.013960802177879872,
-   "ratio": 0.3786711917946945
+   "ratio": 0.33114458352241766
   },
   {
    "coin": "popcat",
@@ -5468,8 +5607,8 @@
    "realisedUsd": 0,
    "gateOi": 174557.2894,
    "realisedShare": 0,
-   "impliedShare": 0.06757530735851833,
-   "impliedUsd": 356396.8246866877,
+   "impliedShare": 0.06010597316870795,
+   "impliedUsd": 313229.4339807558,
    "binanceOiChange": 0.02788932092711649,
    "ratio": 0
   },
@@ -5483,8 +5622,8 @@
    "realisedUsd": 0,
    "gateOi": 175713.96659999999,
    "realisedShare": 0,
-   "impliedShare": 0.06426296918768998,
-   "impliedUsd": 338927.3250644574,
+   "impliedShare": 0.056500611175548214,
+   "impliedUsd": 294440.8604517428,
    "binanceOiChange": 0.05539594449338181,
    "ratio": 0
   },
@@ -5498,8 +5637,8 @@
    "realisedUsd": 0,
    "gateOi": 176251.87205,
    "realisedShare": 0,
-   "impliedShare": 0.05248790804013058,
-   "impliedUsd": 276824.84166446514,
+   "impliedShare": 0.058784573420486486,
+   "impliedUsd": 306343.2415879304,
    "binanceOiChange": 0.1241901262749705,
    "ratio": 0
   },
@@ -5513,8 +5652,8 @@
    "realisedUsd": 0,
    "gateOi": 178556.08595,
    "realisedShare": 0,
-   "impliedShare": 0.0775161387477279,
-   "impliedUsd": 408825.45402407896,
+   "impliedShare": 0.0694301314952519,
+   "impliedUsd": 361820.2924429031,
    "binanceOiChange": -0.021118225616390762,
    "ratio": 0
   },
@@ -5528,10 +5667,100 @@
    "realisedUsd": 0,
    "gateOi": 171544.07455,
    "realisedShare": 0,
-   "impliedShare": 0.10272976940645023,
-   "impliedUsd": 541803.8784937799,
+   "impliedShare": 0.0902927722022372,
+   "impliedUsd": 470541.4859530848,
    "binanceOiChange": -0.028704769452863932,
    "ratio": 0
+  },
+  {
+   "coin": "bitcoin",
+   "symbol": "BTC",
+   "side": "down",
+   "from": 1796277600000,
+   "to": 1796288400000,
+   "move": 0.07064205962141445,
+   "realisedUsd": 58655236.740768,
+   "gateOi": 4005488951.7036366,
+   "realisedShare": 0.014643714524744958,
+   "impliedShare": 0.0909032540084518,
+   "impliedUsd": 2049343806.084165,
+   "binanceOiChange": 0.07561509012864764,
+   "ratio": 0.16109120277898356
+  },
+  {
+   "coin": "bitcoin",
+   "symbol": "BTC",
+   "side": "up",
+   "from": 1796299200000,
+   "to": 1796310000000,
+   "move": 0.06405445832487677,
+   "realisedUsd": 8537860.6242,
+   "gateOi": 3740343076.756826,
+   "realisedShare": 0.0022826410436133046,
+   "impliedShare": 0.0032973164513940053,
+   "impliedUsd": 74335458.28552468,
+   "binanceOiChange": 0.02006911957556512,
+   "ratio": 0.6922723606489978
+  },
+  {
+   "coin": "ethereum",
+   "symbol": "ETH",
+   "side": "down",
+   "from": 1794682800000,
+   "to": 1794693600000,
+   "move": 0.0501906491891273,
+   "realisedUsd": 28328842.52246,
+   "gateOi": 1337437417.2470002,
+   "realisedShare": 0.021181434104612148,
+   "impliedShare": 0.03053450414946237,
+   "impliedUsd": 380146473.0511887,
+   "binanceOiChange": -0.01845296244494954,
+   "ratio": 0.6936884909259315
+  },
+  {
+   "coin": "ethereum",
+   "symbol": "ETH",
+   "side": "down",
+   "from": 1795176000000,
+   "to": 1795186800000,
+   "move": 0.057537373045760565,
+   "realisedUsd": 15644749.88473,
+   "gateOi": 1295816333.2497501,
+   "realisedShare": 0.012073277271860638,
+   "impliedShare": 0.04585742008588476,
+   "impliedUsd": 570912709.8821014,
+   "binanceOiChange": -0.028639092326727456,
+   "ratio": 0.26327859808181575
+  },
+  {
+   "coin": "ethereum",
+   "symbol": "ETH",
+   "side": "up",
+   "from": 1795230000000,
+   "to": 1795240800000,
+   "move": 0.05252494165320187,
+   "realisedUsd": 8109573.89865,
+   "gateOi": 1238586942.5133,
+   "realisedShare": 0.006547440167740118,
+   "impliedShare": 0.004803150194159004,
+   "impliedUsd": 59797945.200195,
+   "binanceOiChange": -0.019178682314690776,
+   "ratio": 1.3631554090693028
+  },
+  {
+   "coin": "ethereum",
+   "symbol": "ETH",
+   "side": "up",
+   "from": 1796299200000,
+   "to": 1796310000000,
+   "move": 0.06880639664785937,
+   "realisedUsd": 7725545.93686,
+   "gateOi": 1317796081.7262502,
+   "realisedShare": 0.005862474508757001,
+   "impliedShare": 0.010463798982471613,
+   "impliedUsd": 130271520.32443398,
+   "binanceOiChange": -0.0055452755632360295,
+   "ratio": 0.5602625316653636
   }
  ]
 }

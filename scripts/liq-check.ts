@@ -71,6 +71,22 @@ async function main() {
   const mean = (a: number[]) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
   const BUCKETS: [number, number][] = [[0.05, 0.08], [0.08, 0.12], [0.12, 0.2], [0.2, 9]];
   const label = (lo: number, hi: number) => (hi === 9 ? `${lo * 100}% and above` : `${lo * 100}% to ${hi * 100}%`);
+  // v1.8 (R6): a 95% bootstrap interval for a Spearman correlation (2,000 resamples of the events, fixed seed), so a small positive value is not read as zero or as skill
+  const ciOf = (xs: number[], ys: number[]): [number, number] | null => {
+    const n = xs.length;
+    if (n < 8) return null;
+    let seed = 20261204;
+    const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+    const rs: number[] = [];
+    for (let d = 0; d < 2000; d++) {
+      const bx: number[] = [], by: number[] = [];
+      for (let i = 0; i < n; i++) { const j = Math.floor(rnd() * n); bx.push(xs[j]); by.push(ys[j]); }
+      const r = spearman(bx, by);
+      if (r != null && Number.isFinite(r)) rs.push(r);
+    }
+    rs.sort((a, b) => a - b);
+    return rs.length ? [rs[Math.floor(0.025 * rs.length)], rs[Math.min(rs.length - 1, Math.floor(0.975 * rs.length))]] : null;
+  };
   const bucket = (lo: number, hi: number) => {
     const e = events.filter((x) => x.move >= lo && x.move < hi && x.ratio != null);
     const mr = mean(e.map((x) => x.realisedShare)), mi = mean(e.map((x) => x.impliedShare));
@@ -82,12 +98,30 @@ async function main() {
       ratioOfMeans: mr != null && mi ? mr / mi : null, medianRatio: med(e.map((x) => x.ratio!)),
       // within-bucket rank test: does a bigger modelled fuel share go with a bigger realised share among events of the same size?
       spearman: spearman(e.map((x) => x.impliedShare), e.map((x) => x.realisedShare)),
+      spearmanCI: ciOf(e.map((x) => x.impliedShare), e.map((x) => x.realisedShare)),
+      spearmanBySide: (['up', 'down'] as const).map((sd) => { const f = e.filter((x) => x.side === sd); return { side: sd, events: f.length, spearman: f.length >= 8 ? spearman(f.map((x) => x.impliedShare), f.map((x) => x.realisedShare)) : null }; }),
       binance: { events: bin.length, medianTokenOiChange: med(bin.map((x) => x.binanceOiChange!)), medianRealisedDrop: med(bin.map((x) => Math.max(0, -x.binanceOiChange!))), meanImpliedShare: mean(bin.map((x) => x.impliedShare)), ratioOfMeans: (() => { const d = mean(bin.map((x) => Math.max(0, -x.binanceOiChange!))), i = mean(bin.map((x) => x.impliedShare)); return d != null && i ? d / i : null; })() },
     };
   };
   const buckets = BUCKETS.map(([lo, hi]) => bucket(lo, hi));
   const hard = events.filter((x) => x.move >= 0.12 && x.ratio != null);
   const all = events.filter((x) => x.ratio != null);
+  // v1.8 (R6): cuts the pooled ratio hides. A squeeze is a rise (shorts liquidated); a flush is a fall (longs liquidated: the side the hero sentence is about).
+  const cut = (e: Event[]) => {
+    const b = e.filter((x) => x.binanceOiChange != null);
+    const r = e.reduce((a, x) => a + x.realisedShare, 0), i = e.reduce((a, x) => a + x.impliedShare, 0);
+    return { events: e.length, coins: new Set(e.map((x) => x.coin)).size, ratioOfMeans: i > 0 ? r / i : null, meanRealisedShare: e.length ? r / e.length : null, meanImpliedShare: e.length ? i / e.length : null, binanceEvents: b.length, binanceMedianTokenOiChange: med(b.map((x) => x.binanceOiChange!)) };
+  };
+  const bySide = {
+    hardFlush: { label: "falls of 12% or more (long flushes)", ...cut(hard.filter((x) => x.side === "down")) },
+    hardSqueeze: { label: "rises of 12% or more (short squeezes)", ...cut(hard.filter((x) => x.side === "up")) },
+    allFlush: { label: "all falls of 5% or more", ...cut(all.filter((x) => x.side === "down")) },
+    allSqueeze: { label: "all rises of 5% or more", ...cut(all.filter((x) => x.side === "up")) },
+  };
+  const coinCount = new Map<string, { symbol: string; events: number }>();
+  for (const x of hard) coinCount.set(x.coin, { symbol: x.symbol, events: (coinCount.get(x.coin)?.events ?? 0) + 1 });
+  const byCoin = [...coinCount.values()].sort((a, b) => b.events - a.events);
+  const concentration = { hardMoveEvents: hard.length, coins: byCoin.length, top: byCoin.slice(0, 6), topCoinShare: hard.length && byCoin.length ? byCoin[0].events / hard.length : null, topCoinSymbol: byCoin[0]?.symbol ?? null };
   const sumReal = all.reduce((a, x) => a + x.realisedShare, 0), sumImp = all.reduce((a, x) => a + x.impliedShare, 0);
   const hardReal = hard.reduce((a, x) => a + x.realisedShare, 0), hardImp = hard.reduce((a, x) => a + x.impliedShare, 0);
   const overall = { events: all.length, medianRatio: med(all.map((x) => x.ratio!)), pooledRatio: sumImp > 0 ? sumReal / sumImp : null, hardMoveEvents: hard.length, hardMoveRatioOfMeans: hardImp > 0 ? hardReal / hardImp : null, spearmanPooled: spearman(all.map((x) => x.impliedShare), all.map((x) => x.realisedShare)) };
@@ -111,7 +145,7 @@ async function main() {
   const summary = {
     at: out.at, venue: out.venue, windowHours: W, minMovePct: MIN_MOVE * 100, marketsWithData: marketsWith, hours, events: overall.events,
     medianRatio: overall.medianRatio, pooledRatio: overall.pooledRatio, hardMoveEvents: overall.hardMoveEvents, hardMoveRatioOfMeans: overall.hardMoveRatioOfMeans, spearmanPooled: overall.spearmanPooled,
-    buckets, binance,
+    buckets, binance, bySide, concentration, windows5pct: overall.events,
     verdict: (overall.hardMoveRatioOfMeans != null && overall.hardMoveRatioOfMeans > 0.5 && overall.hardMoveRatioOfMeans < 2 ? "near-1" : "far-from-1") as "near-1" | "far-from-1",
     headline: "",
     whatKIsFor: "k is a rank and a review trigger, not a liquidation estimate. It ranks markets by how little spot moves the price through a modelled share of their leveraged open interest; the forward test from 5 Dec scores that ranking against hard moves. The liquidation check shows Q overstates what liquidates, and that the fuel map does not rank realised liquidations within a move size.",
@@ -122,7 +156,7 @@ async function main() {
   const rt = (x: number | null | undefined) => (x == null ? "n/a" : x < 0.01 ? x.toFixed(4) : x.toFixed(2));
   const rho = (x: number | null | undefined) => (x == null ? "n/a" : x.toFixed(2));
   const hardB = buckets.filter((b) => b.range.startsWith("12%") || b.range.startsWith("20%"));
-  summary.headline = `On hard moves (12% and above, ${overall.hardMoveEvents} windows) Gate liquidated ${rt(overall.hardMoveRatioOfMeans)} of what the fuel map implies (ratio of means); across all ${overall.events} windows the median ratio is ${rt(overall.medianRatio)}, dominated by small moves. Within a move size the fuel map has no rank skill against realised liquidations (Spearman ${buckets.map((b) => rho(b.spearman)).join(", ")}). Binance token open interest ${binance.medianTokenOiChangeHard == null ? "n/a" : (binance.medianTokenOiChangeHard * 100).toFixed(1) + "%"} (median) across the hard moves: no deleveraging of the size Q implies.`;
+  summary.headline = `On hard moves (12% and above, ${overall.hardMoveEvents} windows) Gate liquidated ${rt(overall.hardMoveRatioOfMeans)} of what the fuel map implies (ratio of means); across all ${overall.events} windows the median ratio is ${rt(overall.medianRatio)}, dominated by small moves. Within a move size the fuel map has no rank skill against realised liquidations (Spearman ${buckets.map((b) => rho(b.spearman)).join(", ")}). Binance token open interest ${binance.medianTokenOiChangeHard == null ? "n/a" : binance.medianTokenOiChangeHard >= 0 ? "rose" : "fell"} ${binance.medianTokenOiChangeHard == null ? "" : Math.abs(binance.medianTokenOiChangeHard * 100).toFixed(1) + "%"} (median) across the ${binance.hardMoveEvents} hard moves (${bySide.hardFlush.events} flushes ${bySide.hardFlush.binanceMedianTokenOiChange == null ? "n/a" : (bySide.hardFlush.binanceMedianTokenOiChange * 100).toFixed(1) + "%"}, ${bySide.hardSqueeze.events} squeezes ${bySide.hardSqueeze.binanceMedianTokenOiChange == null ? "n/a" : (bySide.hardSqueeze.binanceMedianTokenOiChange * 100).toFixed(1) + "%"}): no deleveraging of the size Q implies. On the long flushes, the side the hero is about, realised was ${rt(bySide.hardFlush.ratioOfMeans)} of implied against ${rt(bySide.hardSqueeze.ratioOfMeans)} on squeezes; ${concentration.top[0]?.events ?? 0} of the ${concentration.hardMoveEvents} hard moves are ${concentration.topCoinSymbol}.`;
   void hardB;
   await st.putJSON("record/liq-check.json", summary);
   const ev = (e: Event) => `| ${e.symbol} | ${e.side === "down" ? "fall (longs)" : "rise (shorts)"} | ${new Date(e.from).toISOString().slice(0, 13).replace("T", " ")}h | ${(e.move * 100).toFixed(1)}% | $${Math.round(e.realisedUsd).toLocaleString("en-US")} | ${pct(e.realisedShare)} | ${pct(e.impliedShare)} | ${rt(e.ratio)} | ${e.binanceOiChange == null ? "n/a" : pct(e.binanceOiChange, 1)} |`;
@@ -152,9 +186,21 @@ async function main() {
     "",
     `Pooled over all windows the median ratio is ${rt(overall.medianRatio)} and the pooled ratio is ${rt(overall.pooledRatio)}, but those are dominated by the ${buckets[0].events} windows of 5 to 8%, where ${pct(buckets[0].zeroLiqShare, 0)} had no Gate liquidation at all. The figure to read is the hard-move rows: for moves of 12% and above (${overall.hardMoveEvents} windows) Gate liquidated ${rt(overall.hardMoveRatioOfMeans)} of what the fuel map implies, a factor of ${overall.hardMoveRatioOfMeans ? (1 / overall.hardMoveRatioOfMeans).toFixed(1) : "n/a"} below it. Gate is a small retail venue (a few percent of a market's open interest), so its share is a floor for the market, not the market.`,
     "",
-    `**Rank skill.** Within a move size the Spearman correlation between implied and realised share is ${buckets.map((b) => `${rho(b.spearman)} (${b.range}, n ${b.events})`).join(", ")}: no usable skill. The pooled ${rho(overall.spearmanPooled)} is move size. The fuel map is not a ranking of realised liquidations on this tape, and this page does not claim it is.`,
+    `**Rank skill.** Within a move size the Spearman correlation between implied and realised share is ${buckets.map((b) => `${rho(b.spearman)} (${b.range}, n ${b.events}${b.spearmanCI ? ", 95% interval " + rho(b.spearmanCI[0]) + " to " + rho(b.spearmanCI[1]) : ""})`).join(", ")}: a weak positive in the 5% to 8% bucket and not distinguishable from zero in the others, no usable skill. The pooled ${rho(overall.spearmanPooled)} is move size. The fuel map is not a ranking of realised liquidations on this tape, and this page does not claim it is.`,
     "",
-    `**Binance deleveraging.** Across ${binance.events} windows with a Binance perp (${binance.hardMoveEvents} hard moves) Binance's open interest in tokens changed by a median of ${binance.medianTokenOiChangeAll == null ? "n/a" : pct(binance.medianTokenOiChangeAll, 1)} (hard moves: ${binance.medianTokenOiChangeHard == null ? "n/a" : pct(binance.medianTokenOiChangeHard, 1)}), against a median implied share of ${pct(binance.medianImpliedShareHard, 1)} for the hard moves. In ${pct(binance.fellByHalfOfImplied, 0)} of the hard moves did token open interest fall by half of the implied share or more. ${binance.fightFlush ? `FIGHT's 11:00 UTC flush on 3 Dec (${(binance.fightFlush.move * 100).toFixed(1)}% in the window): Binance token open interest changed by ${pct(binance.fightFlush.binanceTokenOiChange, 1)} while the fuel map implied ${pct(binance.fightFlush.impliedShare, 1)} of open interest inside the move.` : ""} This supports one statement: Q is an upper bound on what a spark liquidates, and the position count on the largest venue did not fall by anything like Q.`,
+    `**Binance deleveraging.** Across ${binance.events} windows with a Binance perp (${binance.hardMoveEvents} hard moves) Binance's open interest in tokens ${binance.medianTokenOiChangeAll == null ? "n/a" : binance.medianTokenOiChangeAll >= 0 ? "rose" : "fell"} by a median of ${binance.medianTokenOiChangeAll == null ? "n/a" : pct(Math.abs(binance.medianTokenOiChangeAll), 1)} (hard moves: ${binance.medianTokenOiChangeHard == null ? "n/a" : (binance.medianTokenOiChangeHard >= 0 ? "rose " : "fell ") + pct(Math.abs(binance.medianTokenOiChangeHard), 1)}; long flushes only: ${bySide.hardFlush.binanceMedianTokenOiChange == null ? "n/a" : (bySide.hardFlush.binanceMedianTokenOiChange >= 0 ? "rose " : "fell ") + pct(Math.abs(bySide.hardFlush.binanceMedianTokenOiChange), 1)}, squeezes: ${bySide.hardSqueeze.binanceMedianTokenOiChange == null ? "n/a" : (bySide.hardSqueeze.binanceMedianTokenOiChange >= 0 ? "rose " : "fell ") + pct(Math.abs(bySide.hardSqueeze.binanceMedianTokenOiChange), 1)}), against a median implied share of ${pct(binance.medianImpliedShareHard, 1)} for the hard moves. In ${pct(binance.fellByHalfOfImplied, 0)} of the hard moves did token open interest fall by half of the implied share or more. ${binance.fightFlush ? `FIGHT's 11:00 UTC flush on 3 Dec (${(binance.fightFlush.move * 100).toFixed(1)}% in the window): Binance token open interest changed by ${pct(binance.fightFlush.binanceTokenOiChange, 1)} while the fuel map implied ${pct(binance.fightFlush.impliedShare, 1)} of open interest inside the move.` : ""} This supports one statement: Q is an upper bound on what a spark liquidates, and the position count on the largest venue did not fall by anything like Q.`,
+    "",
+    "## By side and by coin (what the pooled ratio hides)",
+    "",
+    "A squeeze is a rise of the price (shorts are liquidated); a flush is a fall (longs are liquidated), which is the side the hero sentence is about.",
+    "",
+    "| Cut | Windows | Coins | Realised / implied (ratio of means) | Mean realised share | Mean implied share | Binance median token OI change |",
+    "|---|---|---|---|---|---|---|",
+    ...Object.values(bySide).map((c) => `| ${c.label} | ${c.events} | ${c.coins} | ${rt(c.ratioOfMeans)} | ${pct(c.meanRealisedShare)} | ${pct(c.meanImpliedShare)} | ${c.binanceMedianTokenOiChange == null ? "n/a" : pct(c.binanceMedianTokenOiChange, 1)} (n ${c.binanceEvents}) |`),
+    "",
+    `Concentration: ${concentration.top[0]?.events ?? 0} of the ${concentration.hardMoveEvents} hard moves (12% and above) are ${concentration.topCoinSymbol}, and only ${concentration.coins} coins appear (${concentration.top.map((c) => c.symbol + " " + c.events).join(", ")}). The hard-move rows are a small sample from few markets; read them as a description of this tape, not an estimate for the board.`,
+    "",
+    `Rank skill by side inside the 5% to 8% bucket: ${buckets[0].spearmanBySide.map((b) => `${b.side === "up" ? "rises" : "falls"} ${rho(b.spearman)} (n ${b.events})`).join(", ")}; the pooled ${rho(buckets[0].spearman)} (95% bootstrap interval ${buckets[0].spearmanCI ? rho(buckets[0].spearmanCI[0]) + " to " + rho(buckets[0].spearmanCI[1]) : "n/a"}) mixes the two sides.`,
     "",
     "## Wording",
     "",

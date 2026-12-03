@@ -271,10 +271,20 @@ export type LiqBucket = {
   ratioOfMeans: number | null; medianRatio: number | null;
   /** within the bucket: Spearman correlation of the fuel map's implied share with the realised share (rank skill at equal move size) */
   spearman: number | null;
+  /** v1.8: 95% bootstrap interval of the Spearman value (2,000 resamples) and the same value split by side (rises and falls) */
+  spearmanCI?: [number, number] | null;
+  spearmanBySide?: { side: "up" | "down"; events: number; spearman: number | null }[];
   /** Binance open interest in tokens across the same windows (the deleveraging test) */
   binance: { events: number; medianTokenOiChange: number | null; medianRealisedDrop: number | null; meanImpliedShare: number | null; ratioOfMeans: number | null };
 };
+export type LiqCut = { label: string; events: number; coins: number; ratioOfMeans: number | null; meanRealisedShare: number | null; meanImpliedShare: number | null; binanceEvents: number; binanceMedianTokenOiChange: number | null };
 export type LiqCheckSummary = {
+  /** v1.8: cuts by side (a flush is a fall that liquidates longs, a squeeze a rise that liquidates shorts) */
+  bySide?: { hardFlush: LiqCut; hardSqueeze: LiqCut; allFlush: LiqCut; allSqueeze: LiqCut };
+  /** v1.8: how few coins the hard moves come from */
+  concentration?: { hardMoveEvents: number; coins: number; top: { symbol: string; events: number }[]; topCoinShare: number | null; topCoinSymbol: string | null };
+  /** v1.8: the number of 5%-or-more windows (the 28 hard moves of 12% or more are hardMoveEvents; the two must never be confused) */
+  windows5pct?: number;
   at: number; venue: string; windowHours: number; minMovePct: number; marketsWithData: number; hours: number; events: number;
   medianRatio: number | null; pooledRatio: number | null; hardMoveEvents: number; hardMoveRatioOfMeans: number | null; spearmanPooled: number | null;
   buckets: LiqBucket[];

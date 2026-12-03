@@ -74,7 +74,7 @@ export async function getCgKey() {
 /** Pre-registration addenda (addendum 1 = model v1.2, addendum 2 = model v1.3 and the scoring additions, addendum 3 = model v1.4 and the float baselines, addendum 4 = model v1.5, addendum 5 = model v1.6), each with its devnet memo. */
 export async function getAddenda() {
   const st = getStore();
-  const rows = await Promise.all([st.getJSON<Prereg>("record/prereg-addendum.json"), st.getJSON<Prereg>("record/prereg-addendum-2.json"), st.getJSON<Prereg>("record/prereg-addendum-3.json"), st.getJSON<Prereg>("record/prereg-addendum-4.json"), st.getJSON<Prereg>("record/prereg-addendum-5.json"), st.getJSON<Prereg>("record/prereg-addendum-6.json")]);
+  const rows = await Promise.all([st.getJSON<Prereg>("record/prereg-addendum.json"), st.getJSON<Prereg>("record/prereg-addendum-2.json"), st.getJSON<Prereg>("record/prereg-addendum-3.json"), st.getJSON<Prereg>("record/prereg-addendum-4.json"), st.getJSON<Prereg>("record/prereg-addendum-5.json"), st.getJSON<Prereg>("record/prereg-addendum-6.json"), st.getJSON<Prereg>("record/prereg-addendum-7.json")]);
   return rows.filter(Boolean) as Prereg[];
 }
 

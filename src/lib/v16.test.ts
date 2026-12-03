@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { baselineCheck, capView, classStability, spearman } from "./v16";
+import { baselineCheck, capView, classStability, spearman, solanaFuel } from "./v16";
 import type { SideSummary } from "./types";
 
 const sens = (ks: number[]) => [{ group: "Base", label: "Central", up: { cls: "moderate" as const, k: 1.45 }, down: { cls: "moderate" as const, k: 1.45 } },
@@ -44,5 +44,31 @@ describe("baselineCheck", () => {
     expect(b.doors.index).toBe(2);
     expect(b.lowCount).toBe(0);
     expect(b.spearman).toBeCloseTo(1, 6);
+  });
+});
+
+describe("solanaFuel (v1.8)", () => {
+  it("counts Jupiter at (long + short) / 2 and shows the rated side's on-chain figure beside it", () => {
+    const jup = { longOi: 34_900_000, shortOi: 6_070_000 };
+    const counted = [{ id: "jupiter_perps", name: "Jupiter Perps", oi: (jup.longOi + jup.shortOi) / 2 }];
+    const f = solanaFuel(counted, 800_000_000, jup, "down", 1.2);
+    expect(f.jupiter!.countedOi).toBe(Math.round((jup.longOi + jup.shortOi) / 2));
+    expect(f.jupiter!.ratedSideOi).toBe(34_900_000);
+    expect(f.jupiter!.ratedSide).toBe("long");
+    expect(f.jupiter!.longOi + f.jupiter!.shortOi).toBeCloseTo(2 * f.jupiter!.countedOi, -1);
+    expect(f.jupiter!.convention).toMatch(/\(long \+ short\) \/ 2/);
+  });
+  it("reports Drift as counted, verified-not-counted or not listed, and splits Solana-native from the rest", () => {
+    const drift = { name: "SOL-PERP", long: 375_000, short: -396_000, mult: 1, maxLev: 20, verified: true, at: 1, slot: 2 };
+    const counted = [{ id: "drift", name: "Drift", oi: 25_700_000 }];
+    const a = solanaFuel(counted, 1_000_000_000, null, "down", 1, drift, 66.8);
+    expect(a.drift.status).toBe("counted");
+    expect(a.drift.longUsd).toBe(Math.round(375_000 * 66.8));
+    expect(a.split.solanaNative.oi).toBe(25_700_000);
+    expect(a.split.cex.oi).toBe(974_300_000);
+    expect(solanaFuel([], 1e9, null, "down", 1, drift, 66.8).drift.status).toBe("verified");
+    expect(solanaFuel([], 1e9, null, "down", 1, { ...drift, verified: false }, 66.8).drift.status).toBe("unverified");
+    expect(solanaFuel([], 1e9, null, "down", 1).drift.status).toBe("not-listed");
+    expect(solanaFuel([], 1e9, null, "down", 1).split.text).toMatch(/offshore/);
   });
 });
