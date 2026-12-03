@@ -8,7 +8,7 @@ type Opt = { coin: string; symbol: string };
 type Mkt = { inputs: MarketInputs; params?: Record<ScenarioId, Params>; underlying: { price: number }; slat: { worst: { spark: number; moveQ: number; side: "up" | "down"; cls: string }; up: Record<ScenarioId, { spark: number; moveQ: number }>; down: Record<ScenarioId, { spark: number; moveQ: number }> } };
 /** GET /api/v1/position?wallet=ADDR: that wallet's open Jupiter Perps positions with liquidation price and, where Tinderbox rates the market, the spot to reach it. */
 type Pos = {
-  market: string; direction?: string; side: "long" | "short"; sizeUsd: number; leverage: number; markPrice: number | null; liquidationPrice: number | null; move: number | null; pastLiquidation: boolean; sentence: string;
+  market: string; venue?: string; direction?: string; side: "long" | "short"; sizeUsd: number; leverage: number; markPrice: number | null; liquidationPrice: number | null; move: number | null; pastLiquidation: boolean; sentence: string;
   tinderbox: { rated: true; coin: string; symbol: string; spotToReach: { usd: number | null; text: string }; sparkFirst: boolean; spark: number; classLabel: string; sentence: string } | { rated: false; reason: string };
 };
 
@@ -206,7 +206,7 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
         {sample && <p className="pos-sample"><span className="tag demo">Sample, not a real position</span> A long that liquidates 15% under the current price.</p>}
         {sel && (
           <div className="pos-sel">
-            <span className="tag">Your {sel.market} {sel.side}, read from Jupiter Perps</span>
+            <span className="tag">Your {sel.market} {sel.side}, read from {sel.venue === "hyperliquid" ? "Hyperliquid" : "Jupiter Perps"}</span>
             <p>Your {sel.leverage.toFixed(1)}× {sel.market} {sel.side} ({usd(sel.sizeUsd)}) {sel.pastLiquidation ? "is past its liquidation price." : !hasLiq(sel.liquidationPrice) ? "has no liquidation price at current margin (the cross-margin account covers it)." : <>liquidates at <b>{fmtPx(sel.liquidationPrice)}</b>{sel.move != null ? <>, {(sel.move * 100).toFixed(1)}% {sel.direction === "up" ? "above" : "below"} the current price{sel.markPrice != null ? ` of ${fmtPx(sel.markPrice)}` : ""}</> : null}.</>} {sel.tinderbox.rated ? sel.tinderbox.sentence : sel.tinderbox.reason}</p>
           </div>
         )}
