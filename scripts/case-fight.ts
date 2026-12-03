@@ -44,6 +44,9 @@ async function main() {
 
   const liq = ((await st.getJSON<{ t: number; longLiqUsd: number; shortLiqUsd: number; mark: number; oiUsd: number }[]>("liq/gate/" + COIN + ".json")) ?? []).filter((x) => x.t >= day + 6 * 3600_000 && x.t <= day + 14 * 3600_000);
   const c0935 = commits.find((c) => c.date === "2026-12-03" && !c.sealed);
+  const cSealed = (root: string) => commits.find((c) => c.root.startsWith(root));
+  const c13 = cSealed("d9ba29eb"), c14 = cSealed("1f2ff08b");
+  const ex = (c?: { signature: string; cluster: string }) => (c ? explorerTx(c.signature, c.cluster === "devnet" ? "devnet" : "mainnet-beta") : null);
 
   const out = {
     slug: "fight-2026-12-03", token: "FIGHT", coin: COIN, date: "2026-12-03", builtAt: Date.now(),
@@ -53,7 +56,7 @@ async function main() {
       move1100to1200: open && close ? close.price / open.price - 1 : null,
       moveFrom0935: pre && close ? close.price / pre.price - 1 : null,
       oi24hChangePctAt1200: close?.ch24h ?? null, oi1hChangePctAt1200: close?.ch1h ?? null,
-      note: "Prices are Coingecko's 5-minute underlying samples stored by the worker. The aggregate OI change is Coingecko's.",
+      note: "Prices are Coingecko's 5-minute underlying samples stored by the worker (the exchange hourly candle for 11:00 shows -18.5%; the samples, which end at the 12:00 reading rather than the candle close, show a larger fall from the 11:00 reading). The aggregate OI change is Coingecko's.",
     },
     series: series.filter((s) => s.t >= day + 8 * 3600_000 && s.t <= day + 14 * 3600_000).map((s) => ({ t: s.t, price: s.price, oi: s.oi })),
     boards: [
@@ -61,15 +64,16 @@ async function main() {
         label: "09:35 UTC board, model v1.2, committed on devnet", at: archive?.at ?? null, root: archive?.root ?? null, committed: Boolean(c0935),
         signature: c0935?.signature ?? null, memo: c0935?.memo ?? null, explorer: c0935 ? explorerTx(c0935.signature, c0935.cluster === "devnet" ? "devnet" : "mainnet-beta") : null,
         rated: leaf0935 ? { side: leaf0935.side, cls: leaf0935.cls, k: leaf0935.k, up: leaf0935.up ?? null, down: leaf0935.down ?? null } : null,
-        verdict: "Wrong side. This board rated the UP side as the worst (a squeeze of shorts). The 11:00 candle was a fall of the price: the long side, which this board rated lower, is the one that was liquidated.",
+        verdict: "Both sides were rated Extreme, and the headline named the UP side (a squeeze of shorts) as the worse one: the 09:35 root rated the up side worst. The 11:00 candle was a fall, so the side that was liquidated was the down side, which this board also rated Extreme but ranked second. The class was right, the worst-side call was wrong.",
       },
       {
-        label: "11:21 UTC board, model v1.3, sealed in the repository (sealed after the fact: its root was not on chain before the candle)", at: old.at, root: "d9ba29eb (stored board root of the sealed copy; devnet commit: see the reseal note)",
-        committed: false,
+        label: "11:21 UTC board, model v1.3, sealed in the repository; its root was put on devnet afterwards (marked sealed, memo after the candle)", at: old.at, root: c13?.root ?? "d9ba29eb",
+        committed: Boolean(c13), sealed: true, signature: c13?.signature ?? null, memo: c13?.memo ?? null, explorer: ex(c13),
         rated: { side: old.slat.worst.side, cls: old.slat.worst.cls, k: old.slat.worst.k, up: pick(old.slat.up.central), down: pick(old.slat.down.central) },
         verdict: "Right side, 21 minutes into the hour. Under v1.3 the down side (longs) was the worse one, k 25 against 15.6 for the up side.",
       },
     ],
+    sealedV14: c14 ? { label: "12:46 UTC board, model v1.4, sealed and committed on devnet (after the candle)", root: c14.root, signature: c14.signature, memo: c14.memo, explorer: ex(c14) } : null,
     hourly: hist.filter((h) => h.at >= day + 6 * 3600_000 && h.at <= day + 14 * 3600_000).map((h) => ({ at: h.at, v: h.leaf.v ?? "pre-v1.3", side: h.leaf.side, cls: h.leaf.cls, k: h.leaf.k, up: h.leaf.up ?? null, down: h.leaf.down ?? null })),
     rerated: {
       note: "The same stored inputs (the 11:21 sealed board's) rated by the model as it stands now. The inputs for the 09:35 board were not stored, so that board cannot be re-rated.",
@@ -83,6 +87,8 @@ async function main() {
     honesty: [
       "The committed (on-chain) 09:35 board rated the wrong side. That is stated first because it is the only pre-event board that was on chain.",
       "The v1.3 board that rated the right side was sealed in the repository at 11:21 UTC, 21 minutes into the candle; it is evidence of what the model said, not of a timestamped prediction.",
+      "Every pre-event board rated BOTH sides Extreme (k 92 to 230) and named the up side as the worse one (the 09:28, 10:02 and 11:00 snapshots, v1.1 and v1.2); the first snapshot that named the down side was the sealed 11:21 board. Extreme on both sides was the right class; the side was wrong until 11:21.",
+      "Gate's own measured liquidations were small in the flush hour ($4.6k of longs at 11:00); Gate's open interest fell 18% in that hour. The liquidation series is Gate only, so it is not the size of the whole flush.",
       "One event is an anecdote. It says nothing about the pre-registered forward test, which scores boards from Dec 5 00:05 UTC.",
     ],
   };
