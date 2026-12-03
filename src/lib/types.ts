@@ -28,6 +28,15 @@ export type SideSummary = {
   sparkIndex?: number | null;
   indexVenue?: string | null;
   indexLeg?: string | null;
+  /** v1.5: share of the reported venue index priced from a book or pool; under 0.8 the index result is a lower bound and cannot set the rating */
+  indexMeasured?: number | null;
+  /** v1.5: the path that set the rating, and whether an index result that is worse is only a lower bound (shown, but not used) */
+  pathUsed?: "spot" | "perp" | "index";
+  lowerBound?: boolean;
+  /** v1.5: k across the reference-price window (the venues' last, mark and index prices) and across the window plus every sensitivity row; spark band is Q divided by those ks */
+  kRef?: { lo: number; hi: number } | null;
+  kBand?: { lo: number; hi: number } | null;
+  sparkBand?: { lo: number; hi: number } | null;
   kSpot?: number;
   kPerp?: number | null;
   sparkPerp?: number | null;
@@ -78,6 +87,8 @@ export type FloatInfo = {
   marketCap: number | null; fdv: number | null; circulating: number | null; volume24h: number | null;
   /** traced OI divided by circulating market cap, and the aggregate OI divided by it */
   oiToMcap: number | null; oiToMcapAggregate: number | null;
+  /** v1.5: the most spot can hedge (circulating market cap / traced OI, at most 1); the hedged share of every scenario is capped at it */
+  hedgeCap?: number;
   /** traced OI divided by Coingecko's 24 h volume for the coin (all markets) */
   oiToVolume: number | null;
   at: number | null;
@@ -141,7 +152,7 @@ export type MarketFile = {
   inputs: MarketInputs;
   slat: Slat;
   underlying: { oi: number; oiCh1h: number | null; oiCh24h: number | null; funding: number | null; volume: number | null; price: number; parts: { id: string; oi: number; multiplier: number }[]; at: number };
-  venues: { id: string; name: string; oi: number; maxLev: number | null; solana: boolean; funding: number | null; symbols: string[] }[];
+  venues: { id: string; name: string; oi: number; maxLev: number | null; solana: boolean; funding: number | null; symbols: string[]; /** v1.5: the venue's last price and index price from the 15-minute derivatives read (not set for folded underlyings quoted per 1000) */ px?: number | null; idx?: number | null; maxLevSource?: string | null }[];
   depth: {
     venues: { id: string; name: string; pair: string; up: number; down: number; volumeUsd: number; spreadPct: number | null; lastFetch: string; oracleSet?: boolean; trust?: number | null; weight?: number; dupOf?: string | null; dedup?: string | null; capped?: boolean }[];
     /** v1.3: deduplicated, trust-weighted sum over the usable CEX spot books (what the rating uses) */
@@ -168,10 +179,15 @@ export type MarketFile = {
   };
   /** v1.4: float (circulating market cap, 24 h volume) and the OI ratios */
   float?: FloatInfo | null;
+  /** v1.5: the reference price (median of the venues' last, index and mark prices and Coingecko's), its window, and what went into it */
+  reference?: { price: number; lo: number; hi: number; n: number; coingeckoPrice: number; method: string; parts: { src: string; px: number; at: number }[] } | null;
   /** v1.4: the index path per venue: legs, weights and the cost of moving the mark */
   indexPath?: {
     venue: string; oi: number; unmeasured: number;
-    legs: { id: string; name: string; w: number; kind: "cex" | "chain"; up2: number | null; down2: number | null }[];
+    legs: { id: string; name: string; w: number; kind: "cex" | "chain" | "dex" | "perp"; up2: number | null; down2: number | null }[];
+    /** v1.5: share of the index weight that is priced; under 0.8 the venue's index result is a lower bound */
+    measured?: number;
+    lowerBound?: boolean;
     up: { spark: number; k: number; door: string; chainShare: number; moveQ: number } | null;
     down: { spark: number; k: number; door: string; chainShare: number; moveQ: number } | null;
   }[];
@@ -200,4 +216,4 @@ export type StoredLs = {
   /** share of accounts that are long, by source */
   accountsLong: Record<string, number>;
 };
-export type SensitivityRow = { group: string; label: string; up: { cls: ClassId; k: number }; down: { cls: ClassId; k: number }; flips: boolean };
+export type SensitivityRow = { group: string; label: string; up: { cls: ClassId; k: number; spark?: number }; down: { cls: ClassId; k: number; spark?: number }; flips: boolean };

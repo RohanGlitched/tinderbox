@@ -15,6 +15,7 @@ import { solanaApi } from "../src/lib/sources/solana";
 import { getStore } from "../src/lib/store";
 import { poolType } from "../src/lib/model/poolmath";
 import type { StoredInputs } from "../src/lib/build";
+import { dexFamily, matchPools, PLATFORM_NETWORK, type DexLeg } from "../src/lib/dexlegs";
 
 export const MIN_OI = 1_000_000;
 export const MIN_POOL = 50_000;
@@ -164,6 +165,12 @@ async function fetchVenues(ids: Set<string>, foldLog: string[]) {
         if (!row) rows.push((row = { id: v.id, name: v.name, oi: 0, maxLev: null, solana: v.solana, funding: null, symbols: [] }));
         row.oi += t.open_interest_usd ?? 0;
         row.symbols.push(t.symbol);
+        // v1.5: the venue's last and index price (for the reference-price median); a folded underlying (1000BONK) is quoted per 1000 tokens, so it is left out
+        if (!fold) {
+          const px = Number(t.price);
+          if (row.px == null && px > 0) row.px = px;
+          if (row.idx == null && t.index != null && Number(t.index) > 0) row.idx = Number(t.index);
+        }
         if (row.funding == null && t.funding_rate != null) row.funding = t.funding_rate;
         venueRows.set(coin, rows);
       }
@@ -197,6 +204,39 @@ async function fetchHl(hlCgOi: Map<string, number>) {
 function hlSymbolFor(venues: VenueRow[], symbol: string) {
   const hlRow = venues.find((v) => v.id === "hyperliquid");
   return { hlRow, sym: hlRow ? hlRow.symbols[0].replace(/-USD.*$/, "").toUpperCase() : symbol };
+}
+
+/**
+ * v1.5: price the off-Solana DEX constituents of a market's venue indexes (PancakeSwap v3 on BSC is 31% of Binance's SOON index) from Coingecko's onchain
+ * pools: for each network the coin has a contract on, the pools of that token, filtered to the constituent's DEX family and summed. One call per network.
+ * A leg already priced less than 3 hours ago is kept, so the 2-hour job does not spend calls twice.
+ */
+export async function dexLegsFor(coin: string, index: StoredInputs["index"], platforms: Record<string, string> | undefined, prev: DexLeg[] | null): Promise<DexLeg[] | null> {
+  const names = new Map<string, NonNullable<ReturnType<typeof dexFamily>>>();
+  for (const x of index ?? []) for (const c of x.constituents) { const f = dexFamily(c.exchange); if (f) names.set(c.exchange, f); }
+  if (!names.size) return prev && prev.length ? prev : null;
+  const out: DexLeg[] = [];
+  for (const [exchange, fam] of names) {
+    const old = prev?.find((d) => d.exchange === exchange);
+    if (old && Date.now() - old.at < 3 * HOUR) { out.push(old); continue; }
+    let best: DexLeg | null = null;
+    for (const [plat, addr] of Object.entries(platforms ?? {})) {
+      const net = PLATFORM_NETWORK[plat];
+      if (!net || !addr) continue;
+      try {
+        const r = await cgApi.tokenPools(net, addr);
+        const pools = (r.data.data ?? []).map((p) => ({ address: p.attributes.address, dex: p.relationships.dex.data.id, name: p.attributes.name, reserveUsd: Number(p.attributes.reserve_in_usd) || 0, volume24h: Number(p.attributes.volume_usd?.h24) || 0 }));
+        const hit = matchPools(pools, fam);
+        const reserve = hit.reduce((a, p) => a + p.reserveUsd, 0);
+        if (reserve > 0 && (!best || reserve > best.reserveUsd)) best = { exchange, label: fam.label, network: net, token: addr, reserveUsd: reserve, volume24h: hit.reduce((a, p) => a + p.volume24h, 0), pools: hit.sort((a, b) => b.reserveUsd - a.reserveUsd).slice(0, 5), at: Date.now() };
+      } catch (e) {
+        log(`dex leg ${coin} ${exchange} ${net}: ${(e as Error).message}`);
+      }
+    }
+    if (best) out.push(best);
+    else if (old) out.push(old);
+  }
+  return out.length ? out : null;
 }
 
 export async function refreshVenues() {
@@ -254,6 +294,8 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
   for (const c of list.data) if (c.platforms?.solana) mintOf.set(c.id, c.platforms.solana);
   mintOf.set("solana", WSOL);
   const known = new Set(list.data.map((c) => c.id));
+  const platOf = new Map<string, Record<string, string>>();
+  for (const c of list.data) if (c.platforms && Object.keys(c.platforms).length) platOf.set(c.id, c.platforms);
 
   const { groups, byId, foldLog } = rollUp(all, known);
   // folded coins whose parent is outside the top 250 still need the parent's own row
@@ -331,6 +373,7 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
       log(`chart ${m.symbol} failed: ${(e as Error).message}`);
     }
     const prev = await store.getJSON<StoredInputs>(`inputs/${m.id}.json`);
+    const dexLegs = await dexLegsFor(m.id, prev?.index, platOf.get(m.id), prev?.dexLegs ?? null);
     if (!chart && prev?.chart) {
       chart = { prices: prev.chart.prices, total_volumes: prev.chart.vols };
       chartAt = prev.chartAt;
@@ -364,7 +407,7 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
       chart: chart ? { prices: chart.prices, vols: chart.total_volumes } : null, chartAt,
       hl: h ? { coin: h.name, maxLev: h.maxLev, oiApiUsd: h.oiApiUsd, oiCgUsd: hlRow?.oi ?? null, markPx: h.markPx, oraclePx: h.oraclePx, funding: h.funding, impactPxs: h.impactPxs, dayNtlVlm: h.dayNtlVlm, at: hl.at } : null,
       book,
-      perp: prev?.perp ?? null, ls: prev?.ls ?? null, index: prev?.index ?? null, float: m.float ?? prev?.float ?? null,
+      perp: prev?.perp ?? null, ls: prev?.ls ?? null, index: prev?.index ?? null, dexLegs, float: m.float ?? prev?.float ?? null,
     };
     await store.putJSON(`inputs/${m.id}.json`, stored);
     log(`${m.symbol.padEnd(9)} OI $${(m.oi / 1e6).toFixed(1)}M  venues ${venues.length}  oracle ±2% $${Math.round(stored.depth.up / 1e3)}k/$${Math.round(stored.depth.down / 1e3)}k  pool $${Math.round(m.pools[0].reserveUsd / 1e3)}k ${m.pools[0].dex}  HL ${h ? h.name + " " + h.maxLev + "x" : "-"}`);

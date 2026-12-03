@@ -30,8 +30,8 @@ export type Params = {
 const base = { brink: 0.01, qShare: 0.1, cexCap: 20, resilience: 2 };
 
 export const SCENARIOS: Record<ScenarioId, Params> = {
-  cautious: { ...base, legCap: 0.03, hedged: 0.7, levMix: { 2: 0.45, 3: 0.25, 5: 0.18, 10: 0.09, 20: 0.03 }, entryDays: 14, depthExp: 0.8, alpha: 0.4 },
-  central: { ...base, legCap: 0.05, hedged: 0.5, levMix: { 2: 0.35, 3: 0.25, 5: 0.2, 10: 0.12, 20: 0.08 }, entryDays: 7, depthExp: 0.5, alpha: 0.6 },
+  cautious: { ...base, legCap: 0.02, hedged: 0.7, levMix: { 2: 0.45, 3: 0.25, 5: 0.18, 10: 0.09, 20: 0.03 }, entryDays: 14, depthExp: 0.8, alpha: 0.4 },
+  central: { ...base, legCap: 0.03, hedged: 0.5, levMix: { 2: 0.35, 3: 0.25, 5: 0.2, 10: 0.12, 20: 0.08 }, entryDays: 7, depthExp: 0.5, alpha: 0.6 },
   hot: { ...base, legCap: 0.1, hedged: 0.3, levMix: { 2: 0.2, 3: 0.2, 5: 0.25, 10: 0.2, 20: 0.15 }, entryDays: 3, depthExp: 0.3, alpha: 0.9 },
 };
 
@@ -50,10 +50,22 @@ export function isMajor(oiAggregate: number, _depth2?: number) {
   return oiAggregate >= MAJOR_RULE.minOi;
 }
 /** The scenarios as they apply to one market. */
-export function paramsFor(oi: number, _depth2?: number): Record<ScenarioId, Params> {
+/**
+ * v1.5: the hedged share cannot exceed what the float could hedge. Spot hedges against perp longs need tokens: at most the circulating market cap, so with traced
+ * OI of r times the circulating market cap no more than 1/r of it can be hedged on spot (FIGHT: 1.6x, so at most 63%). The cap only binds when OI is large against
+ * the float; it is the most lenient reading (every circulating token used as a hedge).
+ */
+export function floatHedgeCap(marketCap: number | null | undefined, tracedOi: number) {
+  return marketCap && marketCap > 0 && tracedOi > 0 ? Math.min(1, marketCap / tracedOi) : 1;
+}
+
+export function paramsFor(oi: number, _depth2?: number, hedgeCap = 1): Record<ScenarioId, Params> {
   const major = isMajor(oi);
   const out = {} as Record<ScenarioId, Params>;
-  for (const sc of Object.keys(SCENARIOS) as ScenarioId[]) out[sc] = major ? { ...SCENARIOS[sc], hedged: MAJOR_HEDGED[sc] } : SCENARIOS[sc];
+  for (const sc of Object.keys(SCENARIOS) as ScenarioId[]) {
+    const p = major ? { ...SCENARIOS[sc], hedged: MAJOR_HEDGED[sc] } : SCENARIOS[sc];
+    out[sc] = p.hedged > hedgeCap ? { ...p, hedged: hedgeCap } : p;
+  }
   return out;
 }
 
@@ -81,7 +93,7 @@ export const STALE_MS = 2 * 3600_000;
 /** Age limits per input, by how often the worker refreshes it (an input older than its limit greys the rating). */
 export const STALE_BY_SOURCE: Record<string, number> = {
   underlyings: 30 * 60_000, venues: 60 * 60_000, hyperliquid: 60 * 60_000,
-  depth: 3 * 3600_000, pools: 3 * 3600_000, jupiter: 3 * 3600_000, prices: 8 * 3600_000,
+  depth: 3 * 3600_000, pools: 3 * 3600_000, jupiter: 3 * 3600_000, prices: 3 * 3600_000,
 };
 
-export const MODEL_VERSION = "v1.4";
+export const MODEL_VERSION = "v1.5";

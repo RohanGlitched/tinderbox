@@ -7,6 +7,17 @@ import { STALE_BY_SOURCE } from "@/lib/model/params";
 
 export const revalidate = 30;
 
+// What each input is and how often the worker refreshes it, so the ages below can be read without the source code.
+const WHAT: Record<string, { what: string; refreshMin: number }> = {
+  underlyings: { what: "Coingecko underlying: price and aggregate open interest", refreshMin: 5 },
+  venues: { what: "Coingecko derivatives exchanges: open interest, last and index price per venue", refreshMin: 15 },
+  hyperliquid: { what: "Hyperliquid mark, oracle and funding", refreshMin: 15 },
+  depth: { what: "Coingecko spot tickers with depth: the +-2% books", refreshMin: 120 },
+  pools: { what: "Coingecko onchain pools on Solana", refreshMin: 120 },
+  prices: { what: "Coingecko 14-day hourly price and volume history (the entry-price map)", refreshMin: 120 },
+  jupiter: { what: "Jupiter quote ladders ($100 to $1M, both directions)", refreshMin: 120 },
+};
+
 // Freshness of every input the board rests on, when each worker job last ran, and the Coingecko call budget.
 // Read from the stored board and worker state only: no upstream call, no per-viewer cost. CDN-cached.
 export async function GET() {
@@ -14,7 +25,7 @@ export async function GET() {
   const [board, key, state] = await Promise.all([getBoard(), getCgKey(), getStore().getJSON<{ lastRun: Record<string, number> }>("worker/state.json")]);
   if (!board) return NextResponse.json({ ok: false, error: "No board has been computed yet." }, { status: 503 });
   const calls = await getCallsOn(new Date(now).toISOString().slice(0, 10));
-  const sources: Record<string, { oldestMs: number; newestMs: number; ageMin: number; limitMin: number; ok: boolean }> = {};
+  const sources: Record<string, { oldestMs: number; newestMs: number; ageMin: number; limitMin: number; ok: boolean; what?: string; refreshMin?: number }> = {};
   for (const s of board.slats) {
     for (const [k, t] of Object.entries(s.ages)) {
       const cur = sources[k] ?? { oldestMs: Infinity, newestMs: 0, ageMin: 0, limitMin: 0, ok: true };
@@ -27,6 +38,8 @@ export async function GET() {
     v.ageMin = Math.round((now - v.oldestMs) / 60_000);
     v.limitMin = Math.round((STALE_BY_SOURCE[k] ?? 2 * 3600_000) / 60_000);
     v.ok = v.ageMin <= v.limitMin;
+    v.what = WHAT[k]?.what;
+    v.refreshMin = WHAT[k]?.refreshMin;
   }
   const jobs = Object.fromEntries(Object.entries(state?.lastRun ?? {}).map(([k, t]) => [k, { lastRun: t, ageMin: Math.round((now - t) / 60_000) }]));
   const cg = calls.coingecko ?? 0;

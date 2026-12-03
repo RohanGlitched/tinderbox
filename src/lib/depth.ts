@@ -39,14 +39,19 @@ const close = (a: number, b: number, tol: number) => Math.abs(a - b) <= tol * Ma
 
 export function cleanDepth(input: DepthRow[]): DepthOut {
   const rows: DepthOut["rows"] = input.map((r) => ({ ...r, dedup: null, capped: false, counted: 0 }));
-  const byVol = [...rows].sort((a, b) => b.volumeUsd - a.volumeUsd);
+  // v1.5: an exchange that lists the token against several quote currencies keeps its DEEPEST book (v1.4 kept the biggest by volume, which on Binance was the
+  // smaller USDC book); order books are tried deepest first within an exchange, and by volume across exchanges
+  const depthOf = (r: DepthRow) => r.up + r.down;
+  const bestOfEx = new Map<string, DepthRow>();
+  for (const r of rows) { const b = bestOfEx.get(r.id); if (!b || depthOf(r) > depthOf(b)) bestOfEx.set(r.id, r); }
+  const byVol = [...rows].sort((a, b) => (bestOfEx.get(a.id) === a ? 0 : 1) - (bestOfEx.get(b.id) === b ? 0 : 1) || b.volumeUsd - a.volumeUsd);
   const kept: typeof rows = [];
   for (const v of byVol) {
     let reason: string | null = null;
     const sameEx = kept.find((k) => k.id === v.id);
     const twin = kept.find(
       (k) => k.id !== v.id &&
-        ((k.up >= TWIN.minDepth && v.up >= TWIN.minDepth && k.down >= TWIN.minDepth && v.down >= TWIN.minDepth && close(k.up, v.up, TWIN.depth) && close(k.down, v.down, TWIN.depth) && close(k.volumeUsd, v.volumeUsd, TWIN.volume)) ||
+        ((k.up >= TWIN.minDepth && v.up >= TWIN.minDepth && k.down >= TWIN.minDepth && v.down >= TWIN.minDepth && close(k.up, v.up, TWIN.depth) && close(k.down, v.down, TWIN.depth)) ||
           (Math.abs(k.volumeUsd - v.volumeUsd) <= 100 && close(k.up, v.up, 0.1))),
     );
     // white-label clones keep the v1.3 group rule through dupOf set by the sweep

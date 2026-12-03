@@ -2,13 +2,15 @@
 // Used by worker/rate.ts and scripts/reproduce-board.ts, so the board is recomputable offline.
 import { PERP_STEPS, bookAt, bookSpark, dexCurve, fuelBands, fuelMap, ladderImpacts, rateSide, worse, type Ladder, type MarketInputs, type SideResult, firebreak, fuelAt } from "./model/model";
 import { classOf } from "./model/model";
-import { STALE_BY_SOURCE, STALE_MS, paramsFor, type ScenarioId, type Side, CLASS_INDEX, type Params } from "./model/params";
+import { STALE_BY_SOURCE, STALE_MS, paramsFor, floatHedgeCap, type ScenarioId, type Side, CLASS_INDEX, type Params } from "./model/params";
 import { MODEL_VERSION } from "./model/params";
 import { cannotRate, gateMarket } from "./gate";
 import { cleanDepth, trustWeight, type DepthOut } from "./depth";
-import { COVERAGE_FLOOR, adjustedVenues, tracedOiOf } from "./oi";
-import { indexPath, type IndexSet } from "./model/model";
+import { COVERAGE_FLOOR, OI_CONVENTION, adjustedVenues, tracedOiOf } from "./oi";
+import { indexPath, INDEX_MIN_MEASURED, measuredWeight, type IndexSet } from "./model/model";
 import { cpmmImpact, reserveSummary } from "./model/poolmath";
+import { referencePrice } from "./refprice";
+import { dexFamily, perpVenueOf, perSideReserve, type DexLeg } from "./dexlegs";
 import type { BookSummary, CalEntry, FloatInfo, MarketFile, SensitivityRow, SideSummary, Slat, StoredLs } from "./types";
 
 export type StoredInputs = {
@@ -28,6 +30,8 @@ export type StoredInputs = {
   jupiterPerps?: { longOi: number; shortOi: number; at: number } | null;
   float?: { marketCap: number | null; fdv: number | null; circulating: number | null; volume24h: number | null; at: number } | null;
   index?: { venue: string; constituents: { exchange: string; weight: number }[]; at: number }[] | null;
+  /** v1.5: off-Solana DEX constituents of the venue indexes, priced from Coingecko onchain pools (worker/pipeline.ts) */
+  dexLegs?: DexLeg[] | null;
 };
 export type PerpBookStored = { venue: string; symbol: string; mid: number; up: [number, number][]; down: [number, number][]; reachUp: number; reachDown: number; at: number };
 export type StoredCurves = {
@@ -66,6 +70,20 @@ export function indexInputs(s: StoredInputs, rows: DepthOut["rows"]): IndexSet[]
     for (const c of x.constituents) {
       const key = c.exchange.toLowerCase().replace(/[^a-z]/g, "");
       if (/alpha/.test(key)) { legs.push({ id: "binance_alpha", w: c.weight, kind: "chain", up: 0, down: 0 }); continue; }
+      const pv = perpVenueOf(c.exchange);
+      if (pv) {
+        const b = s.perp?.books.find((p) => p.venue === pv);
+        if (b && b.up.length && b.down.length) { legs.push({ id: pv, w: c.weight, kind: "perp", up: bookAt(b.up, 0.02), down: bookAt(b.down, 0.02) }); continue; }
+        unmeasured += c.weight;
+        continue;
+      }
+      const fam = dexFamily(c.exchange);
+      if (fam) {
+        const dl = (s.dexLegs ?? []).filter((d) => d.exchange.toLowerCase().replace(/[^a-z0-9]/g, "") === c.exchange.toLowerCase().replace(/[^a-z0-9]/g, "") && d.reserveUsd > 0).sort((a, b) => b.reserveUsd - a.reserveUsd)[0];
+        if (dl) { const R = perSideReserve(dl); legs.push({ id: `${dl.label} (${dl.network})`, w: c.weight, kind: "dex", up: R, down: R }); continue; }
+        unmeasured += c.weight;
+        continue;
+      }
       const id = EX_ALIAS[key];
       const row = id ? rows.filter((r) => r.id === id && !r.dedup && !r.dupOf).sort((a, b) => b.volumeUsd - a.volumeUsd)[0] : undefined;
       if (row) legs.push({ id: row.id, w: c.weight, kind: "cex", up: row.up, down: row.down });
@@ -77,9 +95,9 @@ export function indexInputs(s: StoredInputs, rows: DepthOut["rows"]): IndexSet[]
 }
 
 /** Perp books of the venues we hold a book for (and a live OI): their OI and the summed notional at the stored distances. */
-export function perpInputs(s: StoredInputs, raw = false): MarketInputs["perp"] {
+export function perpInputs(s: StoredInputs, conv: Record<string, number> = OI_CONVENTION): MarketInputs["perp"] {
   const have: { oi: number; up: [number, number][]; down: [number, number][] }[] = [];
-  const venues = raw ? s.venues : adjustedVenues(s.venues);
+  const venues = adjustedVenues(s.venues, conv);
   for (const b of s.perp?.books ?? []) {
     const v = venues.find((x) => x.id === b.venue);
     if (v && v.oi > 0 && b.up.length && b.down.length) have.push({ oi: v.oi, up: b.up, down: b.down });
@@ -114,7 +132,9 @@ export function toMarketInputs(s: StoredInputs, c: StoredCurves | null): MarketI
   const vols = new Map((s.chart?.vols ?? []).map(([t, v]) => [t, v]));
   const entry = prices.map(([t, p]) => ({ t, p, v: vols.get(t) ?? 0 })).filter((e) => e.p > 0);
   // v1.3: the reference price is the live price (Coingecko underlying, refreshed every 5 minutes), not the last hourly chart point
-  const live = s.underlying.price;
+  // v1.5: the reference price is a short robust median across venues (refprice.ts), not one 5-minute tick
+  const ref = referencePrice(s);
+  const live = ref?.price ?? s.underlying.price;
   const price = live > 0 ? live : entry.length ? entry[entry.length - 1].p : 0;
   if (live > 0 && (!entry.length || entry[entry.length - 1].t < s.underlying.at)) entry.push({ t: s.underlying.at, p: live, v: 0 });
   return {
@@ -162,6 +182,7 @@ export function summarise(r: SideResult): SideSummary {
     spread: { finalMove: r4(r.spread.finalMove), burn: r0(r.spread.burn), steps: r.spread.steps.length, capped: r.spread.capped },
     solanaOnlyOverride: r.solanaOnlyOverride,
     kIndex: r.kIndex == null ? null : r4(r.kIndex), sparkIndex: r.sparkIndex == null ? null : r0(r.sparkIndex), indexVenue: r.indexVenue ?? null, indexLeg: r.indexLeg ?? null,
+    indexMeasured: r.indexMeasured == null ? null : r4(r.indexMeasured), pathUsed: r.pathUsed ?? r.path, lowerBound: r.lowerBound ?? false,
     path: r.path, kSpot: r4(r.kSpot), kPerp: r.kPerp == null ? null : r4(r.kPerp), sparkPerp: r.sparkPerp == null ? null : r0(r.sparkPerp), perpOi: r.perpOi == null ? null : r0(r.perpOi),
   };
 }
@@ -175,10 +196,13 @@ export const usd = (x: number) => {
 };
 
 export function sentenceFor(symbol: string, venues: string[], s: SideSummary) {
-  const where = venues.length ? ` on ${venues.slice(0, 3).join(", ").replace(/, ([^,]*)$/, " and $1")}` : "";
+  // v1.5: when only one venue's index sets the number, only that venue is named (its own OI forms Q)
+  const named = s.path === "index" && s.indexVenue ? [s.indexVenue] : venues;
+  const where = named.length ? ` on ${named.slice(0, 3).join(", ").replace(/, ([^,]*)$/, " and $1")}` : "";
   const act = s.side === "up" ? "buying" : "selling";
   const who = s.side === "up" ? "short" : "long";
-  return `${symbol}${where}: ${usd(s.spark)} of spot ${act} would trigger ${usd(s.q)} of ${who} liquidations.`;
+  const band = s.sparkBand && s.sparkBand.hi > s.sparkBand.lo * 1.05 ? ` (range ${usd(s.sparkBand.lo)} to ${usd(s.sparkBand.hi)})` : "";
+  return `${symbol}${where}: about ${usd(s.spark)}${band} of spot ${act} would trigger ${usd(s.q)} of ${who} liquidations.`;
 }
 
 const SOLANA_PERP_IDS = new Set(["pacifica", "phoenix", "backpack-futures", "jupiter_perps"]);
@@ -252,7 +276,7 @@ export function sensitivity(inp: MarketInputs, PS: Record<ScenarioId, Params>): 
   const rows: SensitivityRow[] = [];
   const add = (group: string, label: string, i: MarketInputs, p: Params) => {
     const u = rateSide(i, "up", p), d = rateSide(i, "down", p);
-    rows.push({ group, label, up: { cls: u.cls, k: r4(u.k) }, down: { cls: d.cls, k: r4(d.k) }, flips: u.cls !== base.up.cls || d.cls !== base.down.cls });
+    rows.push({ group, label, up: { cls: u.cls, k: r4(u.k), spark: r0(u.spark) }, down: { cls: d.cls, k: r4(d.k), spark: r0(d.spark) }, flips: u.cls !== base.up.cls || d.cls !== base.down.cls });
   };
   add("Base", "Central as rated", inp, C);
   for (const h of [0.3, 0.5, 0.7, 0.85]) add("Hedged share", `${Math.round(h * 100)}% of OI hedged`, inp, { ...C, hedged: h });
@@ -282,14 +306,16 @@ export function floatInfo(s: StoredInputs, traced: number): FloatInfo | null {
   const vol = f.volume24h && f.volume24h > 0 ? f.volume24h : null;
   return {
     marketCap: mc, fdv: f.fdv ?? null, circulating: f.circulating ?? null, volume24h: vol,
-    oiToMcap: mc ? r4(traced / mc) : null, oiToMcapAggregate: mc ? r4(s.underlying.oi / mc) : null, oiToVolume: vol ? r4(traced / vol) : null, at: f.at,
+    oiToMcap: mc ? r4(traced / mc) : null, oiToMcapAggregate: mc ? r4(s.underlying.oi / mc) : null, oiToVolume: vol ? r4(traced / vol) : null, hedgeCap: r4(floatHedgeCap(mc, traced)), at: f.at,
   };
 }
 
 export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number, folds: string[]): MarketFile {
   const inp = toMarketInputs(s, c);
+  const ref = referencePrice(s);
   const cd = cleanedDepth(s);
-  const PS = paramsFor(s.underlying.oi);
+  const hedgeCap = floatHedgeCap(s.float?.marketCap, inp.oi);
+  const PS = paramsFor(s.underlying.oi, undefined, hedgeCap);
   const run = (side: Side, sc: ScenarioId) => rateSide(inp, side, PS[sc]);
   const res = {
     up: { cautious: run("up", "cautious"), central: run("up", "central"), hot: run("up", "hot") },
@@ -351,9 +377,10 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
     ab("Aggregate OI of all venues (v1.2: the untraced share assumed to look like the traced one)", (i) => ({ ...i, oi: i.oiAggregate ?? i.oi })),
     ab("Spot firebreak only (no perp-book path, no index path)", (i) => ({ ...i, perp: null, index: null })),
     ab("Without the index path (v1.3: spot and perp paths only)", (i) => ({ ...i, index: null })),
-    ab("Bitget open interest as Coingecko reports it (v1.3: half of the exchange's own figure)", (i) => {
-      const t = s.venues.reduce((a, v) => a + v.oi, 0);
-      return { ...i, oi: t > 0 ? (s.underlying.oi > 0 ? Math.min(t, s.underlying.oi) : t) : 0, venues: s.venues, perp: perpInputs(s, true) };
+    ab("Every venue's open interest as Coingecko reports it (v1.3: Bitget and KuCoin not doubled)", (i) => ({ ...i, oi: tracedOiOf(s.venues, s.underlying.oi, {}), venues: s.venues, perp: perpInputs(s, {}) })),
+    ab("Bitget, KuCoin and MEXC all counted at the exchanges' own figures (all three doubled)", (i) => {
+      const conv = { bitget_futures: 2, kumex: 2, mxc_futures: 2 };
+      return { ...i, oi: tracedOiOf(s.venues, s.underlying.oi, conv), venues: adjustedVenues(s.venues, conv), perp: perpInputs(s, conv) };
     }),
     ab("Depth as in v1.3 (no same-exchange rule, no twin rule, no venue cap)", (i) => ({ ...i, cex: { up: s.depth.up, down: s.depth.down } })),
     ab("Plain sum of every spot book (v1.2: no de-duplication, no venue weights)", (i) => ({ ...i, cex: { up: s.depth.rawUp ?? i.cex.up, down: s.depth.rawDown ?? i.cex.down } })),
@@ -379,6 +406,21 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
     : null;
 
   const sens = sensitivity(inp, PS);
+  // v1.5: k with an interval: the reference-price window (the middle half of the venues' prices) and every sensitivity row
+  const refWin = ref && ref.hi > ref.lo ? [ref.lo, ref.hi] : [];
+  const refRuns = refWin.map((px) => ({ up: rateSide({ ...inp, price: px }, "up", C), down: rateSide({ ...inp, price: px }, "down", C) }));
+  for (const side of ["up", "down"] as Side[]) {
+    const mid = res[side].central;
+    const lohi = (xs: number[]) => { const f = xs.filter((x) => Number.isFinite(x) && x > 0); return f.length ? { lo: Math.min(...f), hi: Math.max(...f) } : null; };
+    const kr = lohi([mid.k, ...refRuns.map((r) => r[side].k)]);
+    const kb = lohi([mid.k, ...refRuns.map((r) => r[side].k), ...sens.map((r) => r[side].k)]);
+    const sb = lohi([mid.spark, ...refRuns.map((r) => r[side].spark), ...sens.map((r) => r[side].spark ?? NaN)]);
+    const put = (t: SideSummary) => { t.kRef = kr ? { lo: r4(kr.lo), hi: r4(kr.hi) } : null; t.kBand = kb ? { lo: r4(kb.lo), hi: r4(kb.hi) } : null; t.sparkBand = sb ? { lo: r0(sb.lo), hi: r0(sb.hi) } : null; };
+    put(slat.up.central.side === side ? slat.up.central : slat.down.central);
+    if (worstSum.side === side) put(worstSum);
+  }
+  // a market that cannot be rated carries no "$X would trigger $Y" sentence (v1.5: the board JSON used to ship one for STONK)
+  slat.sentence = slat.cannotRate ? "" : sentenceFor(s.symbol, venuesSorted, worstSum);
   const cap = oiCap(inp, PS, s.underlying.oi, sens, adjustedVenues(s.venues));
   return {
     version: MODEL_VERSION, at: now, params: PS, coin: s.coin, symbol: s.symbol, name: s.name, image: s.image, mint: s.mint, mintInfo: s.mintInfo,
@@ -393,13 +435,14 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
     },
     oiCap: cap,
     float: slat.float,
+    reference: ref ? { price: ref.price, lo: ref.lo, hi: ref.hi, n: ref.n, coingeckoPrice: s.underlying.price, method: ref.method, parts: ref.parts.map((p) => ({ src: p.src, px: p.px, at: p.at })) } : null,
     indexPath: (inp.index ?? []).map((set) => {
       const one = { ...inp, index: [set] };
       const res = (side: Side) => {
         const r = indexPath(one, side, PS.central);
         return r ? { spark: r0(r.spark), k: r4(r.k), door: r.door, chainShare: r4(r.chainShare), moveQ: r4(r.moveQ) } : null;
       };
-      return { venue: set.venue, oi: r0(set.oi), unmeasured: r4(set.unmeasured), legs: set.legs.map((l) => ({ id: l.id, name: l.id, w: r4(l.w), kind: l.kind, up2: l.kind === "chain" ? null : r0(l.up), down2: l.kind === "chain" ? null : r0(l.down) })), up: res("up"), down: res("down") };
+      return { venue: set.venue, oi: r0(set.oi), unmeasured: r4(set.unmeasured), legs: set.legs.map((l) => ({ id: l.id, name: l.id, w: r4(l.w), kind: l.kind, up2: l.kind === "chain" ? null : r0(l.up), down2: l.kind === "chain" ? null : r0(l.down) })), measured: r4(measuredWeight(set)), lowerBound: measuredWeight(set) < INDEX_MIN_MEASURED, up: res("up"), down: res("down") };
     }),
     hygiene: { duplicates: cd.duplicates, capped: cd.capped, capShare: cd.capShare, weakShare: { up: r4(cd.weakShare.up), down: r4(cd.weakShare.down) }, liquidUp: r0(cd.liquidUp), liquidDown: r0(cd.liquidDown) },
     perp: perpSummary(s),

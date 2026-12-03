@@ -49,8 +49,17 @@ export type MarketInputs = {
    */
   index?: IndexSet[] | null;
 };
-export type IndexLeg = { id: string; w: number; kind: "cex" | "chain"; up: number; down: number };
+/** kind: cex = a spot exchange's +-2% book; perp = a perp venue's +-2% book used as a reference; chain = the Solana pools (Jupiter curve); dex = an off-Solana pool priced as constant product on its reserve (up and down hold the per-side reserve in USD) */
+export type IndexLeg = { id: string; w: number; kind: "cex" | "chain" | "dex" | "perp"; up: number; down: number };
 export type IndexSet = { venue: string; oi: number; legs: IndexLeg[]; unmeasured: number };
+/** v1.5: the index path may set the rating only when at least this share of the index weight is measured (priced from a book or pool); below it the result is a lower bound */
+export const INDEX_MIN_MEASURED = 0.8;
+export const measuredWeight = (set: IndexSet) => set.legs.reduce((a, l) => a + (l.w > 0 ? l.w : 0), 0);
+/** cost of moving a constant-product pool with per-side reserve R (USD) by y: buying (up) R(sqrt(1+y)-1), selling (down) R(1/sqrt(1-y)-1). Concentrated pools can be deeper near the price: a stated approximation. */
+export function cpCost(R: number, side: Side, y: number) {
+  if (!(R > 0) || !(y > 0)) return 0;
+  return side === "up" ? R * (Math.sqrt(1 + y) - 1) : R * (1 / Math.sqrt(Math.max(1 - y, 1e-6)) - 1);
+}
 
 /** Long/short skew applied to the unhedged share of one side: 1 when nothing is measured, else 2 x the side's share, clamped to 0.5..1.5. */
 export function skewFactor(inp: Pick<MarketInputs, "skew">, side: Side) {
@@ -279,6 +288,11 @@ export type SideResult = {
   sparkIndex?: number | null;
   indexVenue?: string | null;
   indexLeg?: string | null;
+  /** v1.5: share of the reported venue index's weight that was priced (book or pool); under 0.8 the index result is a lower bound */
+  indexMeasured?: number | null;
+  /** v1.5: the path that set the rating (same as path) and whether an unmeasured index would have been worse but may not set it */
+  pathUsed?: "spot" | "perp" | "index";
+  lowerBound?: boolean;
   side: Side;
   levOi: number;
   q: number;
@@ -352,7 +366,7 @@ export function perpPath(inp: MarketInputs, side: Side, p: Params) {
  * The on-chain leg (Binance Alpha) costs what the Jupiter curve says. Unmeasured legs cost nothing here, so the cost is a lower bound.
  */
 export function indexCost(set: IndexSet, dex: Curve, side: Side, p: Params, x: number) {
-  const cost = (l: IndexLeg, y: number) => (l.kind === "chain" ? curveAt(dex, y) : cexAt(side === "up" ? l.up : l.down, y, p.depthExp));
+  const cost = (l: IndexLeg, y: number) => (l.kind === "chain" ? curveAt(dex, y) : l.kind === "dex" ? cpCost(side === "up" ? l.up : l.down, side, y) : cexAt(side === "up" ? l.up : l.down, y, p.depthExp));
   const legs = set.legs.filter((l) => l.w > 0 && (l.kind === "chain" ? dex.length > 1 : (side === "up" ? l.up : l.down) > 0));
   if (!legs.length || !(x > 0)) return { cost: 0, door: "none", chain: 0 };
   const A = { cost: legs.reduce((a, l) => a + cost(l, x), 0), door: "all legs", chain: legs.filter((l) => l.kind === "chain").reduce((a, l) => a + cost(l, x), 0) };
@@ -374,8 +388,10 @@ export function indexCost(set: IndexSet, dex: Curve, side: Side, p: Params, x: n
 }
 
 /** The index path: for each venue with a public index, that venue's OI against the cost of moving its own index. The worst venue sets the path. */
-export function indexPath(inp: MarketInputs, side: Side, p: Params) {
-  let out: null | { f: FuelMap; Q: number; moveQ: number; spark: number; k: number; F: (x: number) => number; venue: string; door: string; chainShare: number } = null;
+export function indexPaths(inp: MarketInputs, side: Side, p: Params) {
+  type IP = { f: FuelMap; Q: number; moveQ: number; spark: number; k: number; F: (x: number) => number; venue: string; door: string; chainShare: number; measured: number; lowerBound: boolean };
+  let out: null | IP = null;
+  let any: null | IP = null; // the worst venue regardless of how much of its index is measured
   for (const set of inp.index ?? []) {
     if (!(set.oi > 0) || !set.legs.some((l) => (side === "up" ? l.up : l.down) > 0 || l.kind === "chain")) continue;
     const dex = side === "up" ? inp.dex.up : inp.dex.down;
@@ -387,22 +403,35 @@ export function indexPath(inp: MarketInputs, side: Side, p: Params) {
     const at = indexCost(set, dex, side, p, moveQ);
     const spark = at.cost;
     const k = spark > 0 ? Q / spark : Infinity;
-    if (!out || k > out.k) out = { f, Q, moveQ, spark, k, F, venue: set.venue, door: at.door, chainShare: spark > 0 ? at.chain / spark : 0 };
+    const measured = measuredWeight(set);
+    const cur: IP = { f, Q, moveQ, spark, k, F, venue: set.venue, door: at.door, chainShare: spark > 0 ? at.chain / spark : 0, measured, lowerBound: measured < INDEX_MIN_MEASURED };
+    if (!any || k > any.k) any = cur;
+    if (!cur.lowerBound && (!out || k > out.k)) out = cur;
   }
-  return out;
+  // out: the worst venue whose index is measured well enough to set the rating (null if none); any: the worst venue of all, a lower bound when its measured weight is under the threshold
+  return out || any ? { set: out, any } : null;
+}
+
+/** The worst venue index, whether or not it is measured well enough to set the rating (the v1.4 shape, with measured and lowerBound added). */
+export function indexPath(inp: MarketInputs, side: Side, p: Params) {
+  const r = indexPaths(inp, side, p);
+  return r ? (r.any as NonNullable<typeof r.any>) : null;
 }
 
 export function rateSide(inp: MarketInputs, side: Side, p: Params): SideResult {
   const sp = sparkAt(inp, side, p);
   const kSpot = sp.spark > 0 ? sp.Q / sp.spark : Infinity;
   const pp = perpPath(inp, side, p);
-  const ip = indexPath(inp, side, p);
-  // v1.4: the rating is the worst of three firebreaks: spot books, perp books and the venue index
+  const ipAll = indexPaths(inp, side, p);
+  const ip = ipAll?.set ?? null; // a venue index measured on at least INDEX_MIN_MEASURED of its weight
+  const ipShow = ip ?? ipAll?.any ?? null; // what is reported: the worst venue, even when it is only a lower bound
+  // v1.5: the rating is the worst of three firebreaks: spot books, perp books and the venue index. An index whose measured weight is under INDEX_MIN_MEASURED is a lower bound: it cannot set the rating
   let path: "spot" | "perp" | "index" = "spot";
   let best: { f: FuelMap; Q: number; moveQ: number; spark: number; F: (x: number) => number } = sp;
   let bestK = kSpot;
   if (pp && pp.k > bestK) (path = "perp", best = pp, bestK = pp.k);
   if (ip && ip.k > bestK) (path = "index", best = ip, bestK = ip.k);
+  const lowerBound = Boolean(ipAll?.any && ipAll.any.lowerBound && ipAll.any.k > bestK);
   const { f, Q, moveQ, spark, F } = best;
   const Fsol = firebreak(inp, side, p, "solana");
   const Fcex = firebreak(inp, side, p, "cex");
@@ -427,7 +456,8 @@ export function rateSide(inp: MarketInputs, side: Side, p: Params): SideResult {
     cls,
     solanaShare: path === "index" ? (ip?.chainShare ?? 0) : sp.spark > 0 ? sparkSolana / sp.spark : 0,
     path,
-    kIndex: ip ? ip.k : null, sparkIndex: ip ? ip.spark : null, indexVenue: ip?.venue ?? null, indexLeg: ip?.door ?? null,
+    kIndex: ipShow ? ipShow.k : null, sparkIndex: ipShow ? ipShow.spark : null, indexVenue: ipShow?.venue ?? null, indexLeg: ipShow?.door ?? null,
+    indexMeasured: ipShow ? ipShow.measured : null, pathUsed: path, lowerBound,
     kSpot,
     kPerp: pp ? pp.k : null,
     sparkPerp: pp ? pp.spark : null,

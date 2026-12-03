@@ -72,8 +72,10 @@ export const cgApi = {
   depthAll: (id: string) => cg<{ tickers: SpotTicker[] }>(`/coins/${id}/tickers?depth=true&order=volume_desc`, 110 * MIN),
   /** Coingecko's exchange trust scores (0 to 10), two pages of 250, refreshed daily */
   exchanges: (page: number) => cg<{ id: string; name: string; trust_score: number | null }[]>(`/exchanges?per_page=250&page=${page}`, 23 * HOUR),
+  /** v1.5: a token's pools on any network (index constituents that are off-Solana DEXs) */
+  tokenPools: (network: string, address: string) => cg<{ data: GtPool[] }>(`/onchain/networks/${network}/tokens/${address}/pools?page=1&include=dex`, 110 * MIN),
   solanaPools: (mint: string) => cg<{ data: GtPool[] }>(`/onchain/networks/solana/tokens/${mint}/pools?page=1&include=dex`, 110 * MIN),
-  chart14: (id: string) => cg<{ prices: [number, number][]; total_volumes: [number, number][] }>(`/coins/${id}/market_chart?vs_currency=usd&days=14`, 4 * HOUR),
+  chart14: (id: string) => cg<{ prices: [number, number][]; total_volumes: [number, number][] }>(`/coins/${id}/market_chart?vs_currency=usd&days=14`, 100 * MIN),
   chartRange: (id: string, from: number, to: number) =>
     cg<{ prices: [number, number][]; total_volumes: [number, number][]; market_caps: [number, number][] }>(
       `/coins/${id}/market_chart/range?vs_currency=usd&from=${from}&to=${to}`, 365 * 24 * HOUR),
