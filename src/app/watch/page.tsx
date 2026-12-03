@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MFold } from "@/components/MFold";
 import { getBoard, getWatchStatus } from "@/lib/data";
 import { WatchAction } from "@/components/WatchAction";
 import { Chip, Faq, PageHead, Sec } from "@/components/bits";
@@ -83,6 +84,7 @@ export default async function Watch() {
               <li>An alert when the spark falls below the dollar line you set, whatever the class.</li>
               <li>The rating card in each alert, with the spark sentence and a link to the market page.</li>
             </ul>
+            <MFold label="Show how it works and what the transaction contains">
             <h2>How it works</h2>
             <ol className="tl" style={{ margin: "18px 0 34px" }}>
               <li><time>Step 1</time>Choose the market on the card and sign. The transaction sends {usdc} USDC to the Tinderbox treasury with a memo that names the market, so the payment and the watch are tied together without an account.</li>
@@ -102,6 +104,7 @@ export default async function Watch() {
               </table>
             </div>
             <p className="note" style={{ marginTop: 8 }}>Nothing else is signed. Tinderbox never holds your keys; your wallet shows the full transaction before you approve it. If your USDC balance is short, the card says so before anything is signed.</p>
+            </MFold>
           </div>
           <div className="watch-side">
             {options.length ? <WatchAction options={options} initial={initial} /> : <p className="status">The first scan has not run yet, so there is nothing to watch.</p>}
@@ -123,6 +126,7 @@ export default async function Watch() {
       </section>
 
       <Sec id="delivery" eyebrow="Delivery" title="How an alert reaches you" alt sub={shipped ? "Three channels work today. None needs an account, and none holds your keys." : "Three channels are being switched on. None needs an account, and none holds your keys."}>
+<MFold label="Show the delivery channels">
         <div className="chan">
           <div>
             <h3>In-page <span className={shipped ? "schip on" : "schip"}><i />{shipped ? "live" : "next"}</span></h3>
@@ -141,11 +145,14 @@ export default async function Watch() {
             <p>A bot for the same alerts, once its token is set. The three channels above do not wait for it.</p>
           </div>
         </div>
+      </MFold>
       </Sec>
 
       <Sec id="webhook" eyebrow="Attach a webhook" title="Send alerts to Discord or Slack" sub="For a watch you have already paid for. You prove the payer wallet owns the watch by signing a short message; nothing is spent and no key leaves your wallet.">
+<MFold label="Show the webhook setup">
         <WebhookSetup />
         <p className="note" style={{ marginTop: 10 }}>A test message is posted to the webhook first, and the URL is stored only if it accepts it. One webhook per watch. The URL is never shown again. Discord and Slack hosts only. Prefer curl? <a href="/api/v1/watch/webhook">The same call, documented</a>.</p>
+      </MFold>
       </Sec>
 
       <Sec id="record" eyebrow="Alert record" title="Alerts that have fired" sub="This is the public log and the delivery log, read from the same files the worker writes. The FIGHT row is an end-to-end test, run against a receiver on our own machine to prove the path works; it is labelled and is not a market alert. A real alert never carries the label.">
@@ -185,6 +192,7 @@ export default async function Watch() {
 
       {hot.length > 0 && (
         <Sec id="watchlist" eyebrow="Today" title="Markets worth a watch" alt sub="The six markets with the most leveraged open interest at Very High or Extreme. A watch on these is the one most likely to ring.">
+<MFold label="Show markets worth a watch">
           <div className="tbl-wrap">
             <table className="tbl">
               <thead><tr><th>Market</th><th>Rating</th><th className="r">Spark</th><th className="r">Ignition k</th><th className="r">Fuel</th></tr></thead>
@@ -202,7 +210,8 @@ export default async function Watch() {
             </table>
           </div>
           <p className="note" style={{ marginTop: 8 }}>Ratings computed {utc(board?.at)} from Coingecko, Jupiter and Hyperliquid data.</p>
-        </Sec>
+        </MFold>
+      </Sec>
       )}
 
       <Sec id="questions" eyebrow="Questions" title="Before you pay">

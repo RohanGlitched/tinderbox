@@ -13,7 +13,7 @@ type Props = {
   rows: TermRow[];
   dangerCoin: string | null;
   variant: "hero" | "full";
-  meta: { at: number; calls?: string; solana?: { share: number; median: number; some: number; n: number } | null };
+  meta: { at: number; calls?: string; solana?: { share: number; median: number; some: number; n: number } | null; jup?: { long: number; short: number } | null };
 };
 
 const ORDER: ClassId[] = ["extreme", "veryhigh", "high", "moderate", "low"];
@@ -372,6 +372,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
       <div className="panel board-wrap" id="board">
         <div className="bar">
           <div className="bar-t"><span className="dot" /><b>BOARD</b><span className="muted">{nRated} rated{boardNote} · {usd(totalOi)} open interest</span></div>
+          {meta.jup && <a className="jup-pill" href="/position" title="Read from the Jupiter Perps program accounts on Solana mainnet, right now"><i aria-hidden="true" />Live mainnet read · Jupiter Perps SOL: {usd(meta.jup.long)} long / {usd(meta.jup.short)} short</a>}
         </div>
         {map}
         {otherRow}

@@ -47,7 +47,7 @@ export default async function RecordPage() {
         <div className="rec-score" aria-label="How the ratings have held up so far">
           <div><span className="lab">Back-test, 29 markets</span><b className="num">AUC 0.79</b><p>k ranked the markets with a violent past above the rest (interval 0.61 to 0.94). Realised volatility scored 0.98: we publish that too. <a href="#retrospective">Read it</a></p></div>
           <div><span className="lab">Baseline to beat</span><b className="num">rank corr. {board?.baselineCheck?.spearman != null ? board.baselineCheck.spearman.toFixed(2) : "n/a"}</b><p>k orders the board almost like open interest over spot depth does{board?.baselineCheck ? `, and the index path sets ${board.baselineCheck.doors.index} of ${board.baselineCheck.n} ratings` : ""}. The forward test asks whether it adds anything. <Link href="/docs/v1-6">What v1.6 checked</Link></p></div>
-          {board?.liqCheck && <div><span className="lab">Liquidation check, {board.liqCheck.venue}</span><b className="num">{board.liqCheck.medianRatio != null ? `${(board.liqCheck.medianRatio * 100).toFixed(2)}%` : "n/a"} of the range</b><p>Over {board.liqCheck.events} hard-move windows, realised liquidations were a small fraction of the model&apos;s range (median {board.liqCheck.medianRatio?.toFixed(4)}, pooled {board.liqCheck.pooledRatio?.toFixed(2)}). So we say &ldquo;inside the liquidation range&rdquo;, not &ldquo;would trigger&rdquo;. <Link href="/docs/liq-check">Read the check</Link></p></div>}
+          {board?.liqCheck && <div><span className="lab">Liquidation check</span><b className="num">{board.liqCheck.events} hard moves</b><p>Realised liquidations on Gate were a small fraction of the model&apos;s range in every size of move. k is a ranking and a review trigger, not a liquidation estimate. <a href="#liqcheck">The table</a></p></div>}
           <div><span className="lab">Solana leg vs Jupiter</span><b className="num">{s ? `${(s.maeTo250k * 100).toFixed(2)} pp` : "pending"}</b><p>Mean absolute error of the reserve model against live quotes, up to $250k. <a href="#calibration">Calibration</a></p></div>
           {(() => { const lc = commits[commits.length - 1] as ((typeof commits)[number] & { archive?: string }) | undefined; return lc?.archive ? (
             <div><span className="lab">Latest seal, checked here</span><b className="num">{lc.root.slice(0, 12)}…</b><VerifyRoot archive={lc.archive} root={lc.root} auto /></div>
@@ -56,6 +56,7 @@ export default async function RecordPage() {
       </PageHead>
 
       <Sec id="roots" eyebrow="01 · Seal" title="Daily roots on Solana" sub={<>Each board is canonicalised (sorted-key JSON), one sha256 leaf per market, and the Merkle root goes into an SPL Memo signed by the lookout key{process.env.LOOKOUT_PUBKEY ? ` ${short(process.env.LOOKOUT_PUBKEY, 4)}` : ""}. During the build this runs on devnet.</>} first>
+<MFold label="Show the sealed boards">
         {commits.length ? (
           <div className="tbl-wrap">
             <table className="tbl stack">
@@ -77,9 +78,11 @@ export default async function RecordPage() {
             No root has been committed to Solana yet. Today&apos;s root is computed and archived: <span className="num" style={{ wordBreak: "break-all" }}>{board?.merkle.root}</span>. The devnet lookout key is waiting for test SOL, and the first commitment follows.
           </div>
         )}
+      </MFold>
       </Sec>
 
       <Sec id="forward" eyebrow="02 · Forward test" title="Pre-registration" alt sub={frozen ? `Frozen ${utc(prereg!.frozenAt)}, in the repository and in a devnet memo, before any scoring. We report counts, base rates and what the ratings did, whatever it shows.` : "Frozen in the repository and in a memo before any scoring. We report counts, base rates and what the ratings did, whatever it shows."}>
+<MFold label="Show the pre-registration and counts">
         <div className="split even">
           <div className="prose">
             <p>A <b>flare-up</b> is a 1-hour move of at least {(PREREG.moveThreshold * 100).toFixed(0)}% (Coingecko hourly) together with an aggregate open-interest drop of at least {Math.abs(PREREG.oiDropThresholdPct)}% in the same hour (Coingecko derivatives underlyings, sampled every 5 minutes), within {PREREG.horizonsH[0]} hours of a rating (and, as a second horizon, {PREREG.horizonsH[1]}).</p>
@@ -129,6 +132,7 @@ export default async function RecordPage() {
             </div>
           </div>
         </div>
+      </MFold>
       </Sec>
 
       <Sec id="addenda" eyebrow="02b · Addenda" title="Changes we froze after the pre-registration" sub="The first pre-registration stays as written. Anything added later is a numbered addendum, hashed and written to a devnet memo before the first board it applies to is scored.">
@@ -170,6 +174,19 @@ export default async function RecordPage() {
         ) : <p className="note" style={{ marginTop: 14 }}>The addendum-2 comparison table appears here once the first windows close. Nothing is back-filled.</p>}
 </MFold>
       </Sec>
+
+      {board?.liqCheck && (
+        <Sec id="liqcheck" eyebrow="03b · Liquidation check" title="Did the range turn into liquidations?" alt sub={`We asked it of ${board.liqCheck.hours.toLocaleString("en-US")} market-hours of Gate's public hourly liquidations across ${board.liqCheck.marketsWithData} markets: for every move of ${board.liqCheck.minMovePct}% or more over ${board.liqCheck.windowHours} hours, how much of the model's range was actually liquidated?`}>
+          <MFold label="Show the liquidation check">
+            <div className="tbl-wrap"><table className="tbl">
+              <thead><tr><th>Size of move</th><th className="r">Windows</th><th className="r">Share of range realised (median)</th><th className="r">Realised, of the venue&apos;s OI</th><th className="r">Implied by the model</th></tr></thead>
+              <tbody>{board.liqCheck.buckets.map((b) => <tr key={b.range}><td>{b.range}</td><td className="r num">{b.events}</td><td className="r num">{b.medianRatio != null ? pct(b.medianRatio, 2) : "n/a"}</td><td className="r num">{b.meanRealisedShare != null ? pct(b.meanRealisedShare, 2) : "n/a"}</td><td className="r num">{b.meanImpliedShare != null ? pct(b.meanImpliedShare, 1) : "n/a"}</td></tr>)}</tbody>
+              <tfoot><tr><td><b>All</b></td><td className="r num"><b>{board.liqCheck.events}</b></td><td className="r num"><b>{board.liqCheck.medianRatio != null ? pct(board.liqCheck.medianRatio, 2) : "n/a"}</b></td><td className="r muted">pooled {board.liqCheck.pooledRatio != null ? pct(board.liqCheck.pooledRatio, 1) : "n/a"}</td><td /></tr></tfoot>
+            </table></div>
+            <p className="note" style={{ marginTop: 8 }}>The bigger the move, the closer realised liquidations get to the range, but never near it. That is why Tinderbox says &ldquo;leveraged positions inside the liquidation range&rdquo; and not &ldquo;liquidations it would trigger&rdquo;. <b>What k is for:</b> a ranking of which markets are most fragile and a trigger for review, not an estimate of dollars that will liquidate. <Link href="/docs/liq-check">Read the full check</Link></p>
+          </MFold>
+        </Sec>
+      )}
 
       <Sec id="retrospective" eyebrow="03 · Retrospective" title="A first look back, and what it can and cannot show" alt sub="Before any forward data exists, we checked the v1.3 ranking against the last 14 days of hourly prices. It is a descriptive check on 29 markets, not a forecast test, and it is published with the part that does not flatter k.">
 <MFold label="Show the retrospective">

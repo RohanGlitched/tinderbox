@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Countdown } from "@/components/Countdown";
 import { getCommits, getForward, getPrereg } from "@/lib/data";
 import { PREREG } from "@/lib/forward";
 import { SCORING_STARTS } from "@/app/_lib/prereg";
@@ -49,7 +50,13 @@ export default async function Home() {
   return (
     <>
       {process.env.NEXT_PUBLIC_DEMO_URL ? <p className="demo-strip"><a className="btn" href={process.env.NEXT_PUBLIC_DEMO_URL} target="_blank" rel="noopener">Watch the 3-min demo</a></p> : null}
-      <Terminal rows={rows} dangerCoin={danger?.coin ?? null} variant="hero" meta={{ at: board.at, solana: t.solana }} />
+      <Terminal rows={rows} dangerCoin={danger?.coin ?? null} variant="hero" meta={{ at: board.at, solana: t.solana, jup: (() => { const j = board.slats.find((x) => x.v16?.solanaFuel.jupiter)?.v16?.solanaFuel.jupiter; return j ? { long: j.longOi, short: j.shortOi } : null; })() }} />
+      <section className="fwd-strip" aria-label="Forward test"><div className="fwd-in">
+        <span className="lab">Forward test</span>
+        {fwd && fwd.scored > 0 ? <span><b className="num">{fwd.scored}</b> scored windows · <b className="num">{fwd.events}</b> flare-ups · base rate {pct(fwd.baseRate, 1)}</span> : <><span>First board scored in</span><Countdown to={SCORING_STARTS} label="" compact /></>}
+        <span className="muted">{fwd && fwd.scored > 0 ? "Hits and misses, as pre-registered." : "Nothing is scored yet, and nothing will be backfilled."}</span>
+        <Link className="btn sm" href="/record#forward">How it is scored</Link>
+      </div></section>
       <section className="start" aria-labelledby="start-h">
         <div className="start-in">
           <h2 id="start-h" className="start-t">This already happened</h2>
