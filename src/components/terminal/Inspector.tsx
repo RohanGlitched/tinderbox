@@ -1,5 +1,5 @@
 import { FillLadder } from "./FillLadder";
-import { V17Lines } from "@/components/V17Lines";
+import { V17Lines, HeldLine } from "@/components/V17Lines";
 import { LivePrice } from "@/components/LivePrice";
 import Link from "next/link";
 import { CLASSES, CLASS_INDEX } from "@/lib/model/params";
@@ -58,9 +58,10 @@ export function Inspector({ r, hideV17 }: { r: TermRow; hideV17?: boolean }) {
       <p className="i-sent">
         <b>{r.symbol}</b>{r.v16 ? <> on {r.v16.setBy}</> : <> on {r.venues.slice(0, 3).join(", ")}</>}: <span className="n">{usd(r.spark)}</span> of {up ? "spot buying" : "spot selling"} puts <span className="n">{usd(r.q)}</span> of leveraged {up ? "shorts" : "longs"} inside the liquidation range.
       </p>
+      <HeldLine cls={r.cls} smooth={r.smooth} />
       {!hideV17 && <V17Lines r24={r.r24} smooth={r.smooth} spread={r.spread} />}
       {r.v16 && !r.v16.firm && <p className="i-stab"><b>{r.v16.stab}</b>. {r.v16.flipCount} of {r.v16.stabRows} sensitivity checks move it.</p>}
-      {r.v16 && <p className="i-age">Fresh: oldest input {r.v16.oldestMin} min · perp books {r.v16.ages.perpBooks} min · depth {r.v16.ages.depth} min · Jupiter {r.v16.ages.jupiter} min</p>}
+      {r.fresh ? <p className="i-age">Input ages: {r.fresh.ownOi != null ? `exchange open interest ${r.fresh.ownOi} min · ` : ""}perp books {r.fresh.perp ?? "n/a"} min · spot books {r.fresh.spot ?? "n/a"} min · oldest input {r.fresh.oldest ?? "n/a"} min</p> : r.v16 && <p className="i-age">Fresh: oldest input {r.v16.oldestMin} min · perp books {r.v16.ages.perpBooks} min · depth {r.v16.ages.depth} min · Jupiter {r.v16.ages.jupiter} min</p>}
       <div className="i-3">
         <div><div className="lab" title="Fuel: the leveraged positions a move can force-close">{up ? "Shorts" : "Longs"} at risk</div><div className="val">{usd(r.levOi)}<small>leveraged {up ? "shorts" : "longs"} a move can force-close</small></div></div>
         <div><div className="lab" title="Firebreak: the spot you would have to trade to move the price 2%">Spot to move 2%</div><div className="val">{usd(r.firebreak2)}<small>{r.path === "index" ? `moves the ${r.indexVenue ?? "exchange"} index 2%` : r.path === "perp" ? "perp books, within 2%" : "spot depth within 2%"}</small></div></div>

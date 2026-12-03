@@ -64,6 +64,7 @@ export default async function Docs({ params }: { params: Promise<{ tab?: string[
           {slug === "data" && <Data board={board} />}
           {slug === "api" && <Api m={ex} markets={(board?.slats ?? []).map((s) => ({ coin: s.coin, symbol: s.symbol }))} />}
           {slug === "audit" && <Audit />}
+          {slug === "v1-8" && <MdDoc file="MODEL-V1.8.md" when="3 Dec 2026" />}
           {slug === "v1-7" && <MdDoc file="MODEL-V1.7.md" when="3 Dec 2026" />}
           {slug === "v1-6" && <MdDoc file="MODEL-V1.6.md" when="3 Dec 2026" />}
           {slug === "liq-check" && <MdDoc file="LIQ-CHECK.md" when="3 Dec 2026" />}

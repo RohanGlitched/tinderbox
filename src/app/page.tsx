@@ -62,7 +62,7 @@ export default async function Home() {
   return (
     <>
       {process.env.NEXT_PUBLIC_DEMO_URL ? <p className="demo-strip"><a className="btn" href={process.env.NEXT_PUBLIC_DEMO_URL} target="_blank" rel="noopener">Watch the 3-min demo</a></p> : null}
-      <Terminal rows={rows} dangerCoin={danger?.coin ?? null} variant="hero" meta={{ at: board.at, rule: board.danger?.rule, heroNote, liq: board.liqCheck?.hardMoveRatioOfMeans != null ? { ratio: board.liqCheck.hardMoveRatioOfMeans, n: board.liqCheck.hardMoveEvents } : null, solana: t.solana, jup: (() => { const j = board.slats.find((x) => x.v16?.solanaFuel.jupiter)?.v16?.solanaFuel.jupiter; return j ? { long: j.longOi, short: j.shortOi } : null; })() }} />
+      <Terminal rows={rows} dangerCoin={danger?.coin ?? null} variant="hero" meta={{ at: board.at, rule: board.danger?.rule, heroNote, liq: (() => { const lc = board.liqCheck; const cut = lc?.bySide ? (dangerRow?.side === "up" ? lc.bySide.hardSqueeze : lc.bySide.hardFlush) : null; if (cut && cut.ratioOfMeans != null) return { ratio: cut.ratioOfMeans, n: cut.events, label: cut.label }; return lc?.hardMoveRatioOfMeans != null ? { ratio: lc.hardMoveRatioOfMeans, n: lc.hardMoveEvents, label: "hard moves of 12% or more" } : null; })(), solana: t.solana, jup: (() => { const j = board.slats.find((x) => x.v16?.solanaFuel.jupiter)?.v16?.solanaFuel.jupiter; return j ? { long: j.longOi, short: j.shortOi } : null; })() }} />
       <section className="fwd-strip" aria-label="Forward test"><div className="fwd-in">
         <span className="lab">Forward test</span>
         {sb.state === "waiting"

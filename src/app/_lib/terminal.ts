@@ -55,8 +55,12 @@ export type TermRow = {
   /** v1.6: the display fields: what sets the rating, how firm the class is, the Q basis and the age of the oldest input */
   v16: { setBy: string; qBasis: string; oldestMin: number; ages: Record<string, number>; stab: string; firm: boolean; flipCount: number; stabRows: number; why: string; foot: string[] } | null;
   /** v1.7: the range over the last 24 h, the smoothing of the headline and the three-scenario spread */
-  r24: { n: number; spanH: number; k: { lo: number; hi: number }; spark: { lo: number; hi: number }; q: { lo: number; hi: number } } | null;
-  smooth: { n: number; windowMin: number; rawK: number; rawCls: string; held: boolean } | null;
+  r24: { n: number; spanH: number; k: { lo: number; hi: number }; spark: { lo: number; hi: number }; q: { lo: number; hi: number }; enough?: boolean; minSpanH?: number } | null;
+  smooth: { n: number; windowMin: number; rawK: number; rawCls: string; held: boolean; medianCls?: string; heldReason?: string | null } | null;
+  /** v1.8: how much of the traced open interest sits on Solana-native perps, and Drift's status for this token */
+  solFuel: { share: number; oi: number; cexShare: number; text: string; drift: string; driftOi: number } | null;
+  /** v1.8: the real age of each input, in minutes */
+  fresh: { youngest: number | null; oldest: number | null; ownOi: number | null; perp: number | null; spot: number | null } | null;
   spread: { text: string; wide: boolean } | null;
   /** [spot spent in USD, liquidations triggered in USD], log-spaced */
   curve: [number, number][];
@@ -99,7 +103,9 @@ export const getTerminal = cache(async () => {
       cascadeCapped: Boolean(w.spread?.capped), solPerpOi: s.solanaPerp?.oi ?? 0, oiMcap: s.float?.oiToMcap ?? m.float?.oiToMcap ?? null, kBand: kBandOf(s), lowerBound: Boolean((w as { lowerBound?: boolean }).lowerBound), indexMeasured: (w as { indexMeasured?: number | null }).indexMeasured ?? null, price: m.underlying?.price ?? null, ratedAt: m.at, indexVenue: (w as { indexVenue?: string | null }).indexVenue ?? null,
       v16: s.v16 ? { setBy: s.v16.hero.setBy.text, qBasis: s.v16.hero.qBasis, oldestMin: s.v16.hero.oldestMin, ages: s.v16.hero.agesMin as unknown as Record<string, number>, stab: s.v16.classStability.text, firm: s.v16.classStability.firm, flipCount: s.v16.classStability.flipCount, stabRows: s.v16.classStability.rows, why: s.v16.hero.wording.why, foot: s.v16.footnotes.map((f) => f.text) } : null,
       r24: w.range24h ?? null,
-      smooth: w.smoothing ? { n: w.smoothing.n, windowMin: w.smoothing.windowMin, rawK: w.smoothing.rawK, rawCls: w.smoothing.rawCls, held: w.smoothing.held } : null,
+      smooth: w.smoothing ? { n: w.smoothing.n, windowMin: w.smoothing.windowMin, rawK: w.smoothing.rawK, rawCls: w.smoothing.rawCls, held: w.smoothing.held, medianCls: (w.smoothing as { medianCls?: string }).medianCls, heldReason: (w.smoothing as { heldReason?: string | null }).heldReason ?? null } : null,
+      solFuel: s.v16?.solanaFuel ? { share: s.v16.solanaFuel.split.solanaNative.share, oi: s.v16.solanaFuel.split.solanaNative.oi, cexShare: s.v16.solanaFuel.split.cex.share, text: s.v16.solanaFuel.split.text, drift: s.v16.solanaFuel.drift.status, driftOi: s.v16.solanaFuel.drift.oiUsd } : null,
+      fresh: s.freshness ? (() => { const f = s.freshness!; const mx = (a: { ageMin: number }[]) => (a.length ? Math.max(...a.map((x) => x.ageMin)) : null); return { youngest: f.youngestMin, oldest: f.oldestMin, ownOi: mx(f.oiOwn), perp: mx(f.perpBooks), spot: mx(f.spotBooks) }; })() : null,
       spread: s.scenarioSpread ? { text: s.scenarioSpread.text, wide: s.scenarioSpread.wide } : null,
       curve: curveFor(m.inputs, w.side, p, w.spark, w.path ?? "spot"),
     });

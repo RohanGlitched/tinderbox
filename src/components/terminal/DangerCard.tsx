@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { kfmt, label, usd } from "@/lib/format";
 import { Chip } from "@/components/bits";
 import { LivePrice } from "@/components/LivePrice";
-import { V17Lines } from "@/components/V17Lines";
+import { V17Lines, HeldLine } from "@/components/V17Lines";
 import type { TermRow } from "@/app/_lib/terminal";
 
 /** Liquidations set off by a spend, read off the stored ladder curve (log-linear between its points). */
@@ -34,7 +34,7 @@ const TODO: Record<string, string> = {
   veryhigh: "Small spot moves reach a lot of leverage. Avoid high leverage here, and do not rely on stops filling.",
   extreme: "A small amount of spot could set off a cascade. Avoid leverage on the exposed side or hedge it.",
 };
-export function DangerCard({ row, onOpen, solana, rule, note, liq: liqCk }: { row: TermRow; onOpen: () => void; solana?: Sol; rule?: string; note?: string; liq?: { ratio: number; n: number } | null }) {
+export function DangerCard({ row, onOpen, solana, rule, note, liq: liqCk }: { row: TermRow; onOpen: () => void; solana?: Sol; rule?: string; note?: string; liq?: { ratio: number; n: number; label?: string } | null }) {
   const up = row.side === "up";
   const act = up ? "buying" : "selling";
   const out = up ? "short" : "long";
@@ -57,10 +57,11 @@ export function DangerCard({ row, onOpen, solana, rule, note, liq: liqCk }: { ro
         <span className="dc-k"><i />Most combustible now</span>
         <Chip c={row.cls} />
       </div>
+      <HeldLine cls={row.cls} smooth={row.smooth} />
       <p className="dc-big"><b>{usd(row.spark)}</b> of {act === "buying" ? "buying" : "selling"} moves {row.symbol} <b>{up ? "+" : "−"}{(row.moveQ * 100).toFixed(1)}%</b>. Modelled: that puts <b>{usd(row.q)}</b> of leveraged {out === "short" ? "shorts" : "longs"} inside the liquidation range.</p>
-      {liqCk && <p className="dc-bound">An upper bound, not a forecast: on past hard moves, realised liquidations were about <b>{(liqCk.ratio * 100).toFixed(0)}%</b> of the modelled amount. <Link href="/docs/liq-check">Read the check</Link></p>}
+      {liqCk && <p className="dc-bound">An upper bound, not a forecast: on past {liqCk.label ?? "hard moves"} ({liqCk.n} events), realised liquidations were about <b>{(liqCk.ratio * 100).toFixed(0)}%</b> of the modelled amount. <Link href="/docs/liq-check">Read the check</Link></p>}
       <p className="dc-drift"><LivePrice driftOnly coin={row.coin} symbol={row.symbol} price={row.price} at={row.ratedAt} /></p>
-      <p className="dc-int">{row.r24 && row.r24.spanH >= 12 ? <>24 h range: {usd(row.r24.spark.lo)} to {usd(row.r24.spark.hi)} of spot.</> : row.kBand ? <>Range across the model&apos;s scenarios: {kfmt(row.kBand.low)} to {kfmt(row.kBand.high)} dollars of {out === "short" ? "shorts" : "longs"} per $1 of spot.</> : null}</p>
+      <p className="dc-int">{row.r24 && (row.r24.enough ?? row.r24.spanH >= 12) ? <>24 h range: {usd(row.r24.spark.lo)} to {usd(row.r24.spark.hi)} of spot.</> : row.kBand ? <>Range across the model&apos;s scenarios: {kfmt(row.kBand.low)} to {kfmt(row.kBand.high)} dollars of {out === "short" ? "shorts" : "longs"} per $1 of spot.</> : null}</p>
       <p className="dc-todo"><b>What to do with this:</b> {TODO[row.cls] ?? ""}</p>
       <p className="dc-why1">{note ?? rule ?? "Headline rule: the highest class among markets with at least $5M of leveraged open interest and a Q of at least $1M."}</p>
       <details className="dc-more" open={wide}>
@@ -69,7 +70,7 @@ export function DangerCard({ row, onOpen, solana, rule, note, liq: liqCk }: { ro
       {row.v16 && !row.v16.firm && <p className="dc-stab"><b>{row.v16.stab}</b>: {row.v16.flipCount} of {row.v16.stabRows} sensitivity checks move it.</p>}
       <p className="dc-lb">A modelled minimum, not a forecast: the first figure is the least spot that could start the cascade. The second is leveraged positions inside the move, not liquidations that will happen. <Link href="/docs/liq-check">Read the check</Link></p>
       <p className="dc-sub">{row.symbol} perps on {row.venues.length} venue{row.venues.length === 1 ? "" : "s"} ({row.venues.join(", ")}). That is {kfmt(row.k)} dollars of forced {out === "short" ? "buying" : "selling"} for every $1 of spot{row.kBand ? <> <span className="kband" title={row.kBand.source === "scenarios" ? "Range of k across the Cautious, Central and Hot scenarios" : "The model's own band for k"}>(k {kfmt(row.k)}, band {kfmt(row.kBand.low)} to {kfmt(row.kBand.high)})</span></> : null}.</p>
-      <p className="dc-path">Rated on <b>{row.v16?.setBy ?? (row.path === "index" ? `the ${row.indexVenue ?? "exchange"} index` : row.path === "perp" ? "the perp books" : "the spot books")}</b>, the cheapest route to the price. The spend buttons below run along the same path.{row.v16 ? <> Inputs are at most {row.v16.oldestMin} min old.</> : null}</p>
+      <p className="dc-path">Rated on <b>{row.v16?.setBy ?? (row.path === "index" ? `the ${row.indexVenue ?? "exchange"} index` : row.path === "perp" ? "the perp books" : "the spot books")}</b>, the cheapest route to the price. The spend buttons below run along the same path.{row.v16 ? <> Inputs are {row.fresh?.youngest != null ? `${row.fresh.youngest} to ${row.fresh.oldest} min old` : `at most ${row.v16.oldestMin} min old`}.</> : null}</p>
       </details>
       <div className="dc-try">
         <span className="dc-l" id="try-l">Try a different spend</span>

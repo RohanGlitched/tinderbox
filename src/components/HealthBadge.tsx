@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-type Health = { ok: boolean; boardAgeMin: number; version: string; sources: Record<string, { ageMin: number; limitMin: number; ok: boolean }>; coingecko?: { callsToday: number; dailyCap: number } };
+type Health = { ok: boolean; boardAgeMin: number; version: string; sources: Record<string, { ageMin: number; limitMin: number; ok: boolean }>; coingecko?: { callsToday: number; dailyCap: number }; freshness?: { indiaFast?: { ageMin: number } } };
 
 const ago = (m: number) => (m < 1 ? "just now" : m < 90 ? `${m} min ago` : `${Math.round(m / 60)} h ago`);
 
@@ -22,6 +22,7 @@ export function HealthBadge({ stamp, className }: { stamp: string; className?: s
     <a className={`${className ?? "stamp"} hb`} data-ok={h.ok ? "1" : "0"} href="/api/v1/health" title={tip} aria-label={h.ok ? `Fresh · rated ${ago(h.boardAgeMin)} · ${h.version}. Open the health report` : `Stale: ${bad[0] ?? "board"}${bad.length > 1 ? ` +${bad.length - 1}` : ""} · ${h.version}. Some inputs are stale: ${bad.join(", ") || "board age"}`}>
       <i aria-hidden="true" />
       {h.ok ? `Fresh · rated ${ago(h.boardAgeMin)}` : `Stale: ${bad[0] ?? "board"}${bad.length > 1 ? ` +${bad.length - 1}` : ""}`}
+      {h.ok && h.freshness?.indiaFast ? <span className="hb-x"> · top markets re-read {h.freshness.indiaFast.ageMin} min ago</span> : null}
       <span className="hb-v"> · {h.version}</span>
     </a>
   );

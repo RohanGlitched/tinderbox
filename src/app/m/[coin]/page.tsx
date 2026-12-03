@@ -9,7 +9,8 @@ import { SectionNav } from "@/components/SectionNav";
 import { SparkCalc } from "@/components/SparkCalc";
 import { FuelMap } from "@/components/FuelMap";
 import { CopyButton } from "@/components/CopyButton";
-import { V17Lines } from "@/components/V17Lines";
+import { ContextSeries } from "@/components/ContextSeries";
+import { V17Lines, HeldLine } from "@/components/V17Lines";
 import { CannotChip, FlagList, CgCredit, Chip, PageHead, RangeBar, TokenImg, rangeWords } from "@/components/bits";
 import { LadderChart } from "@/components/terminal/LadderChart";
 import { IndexList, Paths, PerpBooks, Positioning, SensTable, TracedBar } from "@/components/V13";
@@ -87,16 +88,16 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
             </div>
           )}
           {!s.cannotRate && <p className="bigsent"><b>{usd(w.spark)}</b> of {up ? "spot buying" : "spot selling"} puts <span className="n">{usd(w.q)}</span> of leveraged {up ? "shorts" : "longs"} inside the liquidation range: <span className="n">{kv}×</span> ignition.</p>}
-          {!s.cannotRate && <div style={{ maxWidth: 820 }}><V17Lines r24={w.range24h ?? null} smooth={w.smoothing ? { n: w.smoothing.n, windowMin: w.smoothing.windowMin, rawK: w.smoothing.rawK, rawCls: w.smoothing.rawCls, held: w.smoothing.held } : null} spread={s.scenarioSpread ? { text: s.scenarioSpread.text, wide: s.scenarioSpread.wide } : null} /></div>}
+          {!s.cannotRate && <div style={{ maxWidth: 820 }}><HeldLine cls={w.cls} smooth={w.smoothing ? { n: w.smoothing.n, windowMin: w.smoothing.windowMin, rawK: w.smoothing.rawK, rawCls: w.smoothing.rawCls, held: w.smoothing.held, heldReason: (w.smoothing as { heldReason?: string | null }).heldReason ?? null } : null} /><V17Lines r24={w.range24h ?? null} smooth={w.smoothing ? { n: w.smoothing.n, windowMin: w.smoothing.windowMin, rawK: w.smoothing.rawK, rawCls: w.smoothing.rawCls, held: w.smoothing.held, heldReason: (w.smoothing as { heldReason?: string | null }).heldReason ?? null } : null} spread={s.scenarioSpread ? { text: s.scenarioSpread.text, wide: s.scenarioSpread.wide } : null} /></div>}
           {!s.cannotRate && s.v16 && <div className="note" style={{ maxWidth: 820, marginTop: 6 }}>
             <p style={{ margin: 0 }}>Set by {s.v16.hero.setBy.text}. {s.v16.hero.qBasis.replace(/\s*\(docs\/LIQ-CHECK\.md\)/g, "")} <Link href="/docs/liq-check">Why we say &ldquo;inside the liquidation range&rdquo;</Link>.</p>
-            <p style={{ margin: "4px 0 0" }}>Inputs are at most {s.v16.hero.oldestMin} min old.</p>
+            <p style={{ margin: "4px 0 0" }}>{s.freshness ? <>Input ages: {s.freshness.oiOwn.length ? `exchange open interest ${Math.max(...s.freshness.oiOwn.map((x) => x.ageMin))} min, ` : ""}perp books up to {s.freshness.perpBooks.length ? Math.max(...s.freshness.perpBooks.map((x) => x.ageMin)) : "n/a"} min, spot books up to {s.freshness.spotBooks.length ? Math.max(...s.freshness.spotBooks.map((x) => x.ageMin)) : "n/a"} min.</> : <>Inputs are at most {s.v16.hero.oldestMin} min old.</>}</p>
           </div>}
           <div className="metrics" style={s.cannotRate ? { opacity: 0.72 } : undefined}>
             <div className="metric"><div className="lab">Fuel</div><div className="v">{usd(w.levOi)}</div><small>{up ? "Short" : "Long"} positions a move can force-close, of {usd(s.tracedOi ?? m.underlying.oi)} traced open interest{s.aggregateOi && s.aggregateOi > (s.tracedOi ?? 0) * 1.02 ? ` (${usd(s.aggregateOi)} counting venues we do not read)` : ""}.</small></div>
             <div className="metric"><div className="lab">Firebreak</div><div className="v">{usd(w.firebreak2)}</div><small>{w.path === "index" ? <>Moves {pathName} 2%, the path that sets the rating. Moving the spot price 2% on the spot books alone takes {usd(spot2)}.</> : w.path === "perp" ? <>Moves the price 2% through the perp order books we read, the path that sets the rating. The spot books alone would take {usd(spot2)}.</> : <>Moves the spot price 2%, across the exchange spot books we read and Solana.</>}</small></div>
             <div className="metric"><div className="lab">Spark</div><div className="v">{usd(w.spark)}</div><small>Moves {pathName} {(w.moveQ * 100).toFixed(1)}% and puts {usd(w.q)} of leveraged {up ? "shorts" : "longs"} inside the range.</small></div>
-            <div className="metric"><div className="lab">Ignition k</div><div className="v">{kv}×</div><small>Each $1 of spot puts ${kv} of leveraged positions inside the range{kb ? <> ({kBandText(kb, kfmt)}{kb.source === "scenarios" ? ", across the three scenarios" : ""})</> : null}. Low is under 0.5, Extreme is 10 or more.</small></div>
+            <div className="metric"><div className="lab">Ignition k</div><div className="v">{kv}×</div><small>Each $1 of spot puts ${kv} of leveraged positions inside the range{kb ? <> ({kBandText(kb, kfmt)}{kb.source === "scenarios" ? ", across the three scenarios" : ""})</> : null}. Low is under 0.5, Extreme is 10 or more, with a 10% hold at each edge.</small></div>
             <div className="metric sol"><div className="lab">Solana share</div><div className="v">{pct(w.solanaShare, 0)}</div><small>{w.solanaShare >= 0.005 ? <>of the spark ({usd(w.sparkSolana)}) is Solana liquidity. </> : <>{m.symbol}&apos;s spot and index trade on exchanges, so Solana carries none of this spark. </>}{s.v16 ? <>Solana perp venues hold at least {pct(s.v16.solanaFuel.solanaShare, 1)} of the traced open interest (a floor: Drift cannot be read{s.v16.solanaFuel.jupiter ? `; Jupiter Perps on-chain, ${usd(s.v16.solanaFuel.jupiter.longOi)} long, ${usd(s.v16.solanaFuel.jupiter.shortOi)} short` : ""}). </> : null}Across the whole board Solana carries {solOverall ? pct(solOverall.share, 0) : "…"} of the spark.</small></div>
           </div>
           <div className="row" style={{ marginTop: 22 }}>
@@ -185,10 +186,11 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
         <div className="body-in">
           <h2 id="hist">Rating history, last 24 hours and before</h2>
           <p className="lede">Each dot is one stored rating read of this market (every 15 minutes since the board started, hourly before). The class and k are for the worse side. A market that is calm one hour and Extreme the next is a finding in itself.</p>
-          {m.wind && <p className="note" style={{ marginTop: 6 }}>Context now: open interest {usd(m.underlying.oi)}{m.wind.oiChange24hPct != null ? `, ${m.wind.oiChange24hPct >= 0 ? "up" : "down"} ${Math.abs(m.wind.oiChange24hPct).toFixed(1)}% in 24 h` : ""}{m.wind.hlFundingHourlyPct != null ? `; Hyperliquid funding ${m.wind.hlFundingHourlyPct.toFixed(4)}% an hour` : ""}. A line of open interest and funding over the day appears here once the backend stores them per read.</p>}
+          {m.wind && <p className="note" style={{ marginTop: 6 }}>Context now: open interest {usd(m.underlying.oi)}{m.wind.oiChange24hPct != null ? `, ${m.wind.oiChange24hPct >= 0 ? "up" : "down"} ${Math.abs(m.wind.oiChange24hPct).toFixed(1)}% in 24 h` : ""}{m.wind.hlFundingHourlyPct != null ? `; Hyperliquid funding ${m.wind.hlFundingHourlyPct.toFixed(4)}% an hour` : ""}. Open interest and funding over the same reads are charted below the rating history.</p>}
           <MFold label="Show the history">
           {hist.length >= 2 ? (
-            <div className="chartbox"><HistoryChart pts={hist} symbol={m.symbol} /></div>
+            <><div className="chartbox"><HistoryChart pts={hist} symbol={m.symbol} /></div>
+            <ContextSeries pts={hist} /></>
           ) : (
             <p className="status">Only {hist.length} stored run so far, so there is no line to draw yet. Runs are kept hourly and the chart fills in as they accumulate.</p>
           )}
@@ -210,6 +212,13 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
         <div className="body-in">
           <h2 id="venues">Venues and fuel</h2>
           <p className="lede">Open interest per venue from Coingecko&apos;s derivatives exchange tickers. The rating uses the {usd(s.tracedOi ?? totalVenueOi)} traced to the venues listed here. The aggregate across every venue Coingecko lists is {usd(aggOi)}{s.unscannedShare ? `, of which ${pct(s.unscannedShare, 0)} sits on venues we do not read` : ""}; shares below are of that aggregate.</p>
+          {s.v16?.solanaFuel && (() => { const sf = s.v16!.solanaFuel; return (
+            <div className="note solfuel" style={{ margin: "10px 0 14px", maxWidth: 820 }}>
+              <p style={{ margin: 0 }}><b>Solana-native fuel vs exchange fuel.</b> {sf.split.text} {sf.split.solanaNative.share > 0 ? <>Solana-native {usd(sf.split.solanaNative.oi)} ({pct(sf.split.solanaNative.share, sf.split.solanaNative.share < 0.1 ? 1 : 0)}), exchanges {usd(sf.split.cex.oi)} ({pct(sf.split.cex.share, 0)}).</> : null}</p>
+              {sf.jupiter && <p style={{ margin: "6px 0 0" }}>Jupiter Perps: {sf.jupiter.convention} The rated side holds {usd(sf.jupiter.ratedSideOi)} ({sf.jupiter.ratedSide}s); counting only that side would make k {kfmt(sf.jupiter.kIfRatedSideCounted)}×.</p>}
+              <p style={{ margin: "6px 0 0" }}>Drift: {sf.drift.status === "counted" ? `counted, ${usd(sf.drift.oiUsd)} one-sided on ${sf.drift.market}. ` : sf.drift.status === "not-listed" ? "no Drift perp for this token. " : sf.drift.status === "unverified" ? "a market was found but its decode failed the checks, so it is kept out. " : `read and verified (${usd(sf.drift.oiUsd)}), not counted. `}{sf.drift.status !== "not-listed" ? sf.drift.check : ""}</p>
+            </div>
+          ); })()}
           <MFold label="Show the venue table">
           <TableMore noun="venues" limit={8}
             head={<tr><th>Venue</th><th className="r">Open interest</th><th className="r">Share</th><th className="r">Funding</th><th className="r">Max leverage</th><th>Tickers</th></tr>}
@@ -223,7 +232,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
                 <td className="muted" style={{ fontSize: 13 }}>{v.symbols.join(", ")}</td>
               </tr>
             ))}
-            foot={untraced > aggOi * 0.005 ? <tr><td><b>Not traced</b> <span className="muted">venues we do not read</span></td><td className="r num">{usd(untraced)}</td><td className="r num">{pct(untraced / aggOi, 0)}</td><td className="r num">—</td><td className="r num">—</td><td className="muted">not in the rating</td></tr> : undefined}
+            foot={<>{(() => { const dr = s.v16?.solanaFuel?.drift; if (!dr || dr.status === "counted") return null; return <tr><td><b>Drift</b> <span className="tag" style={{ marginLeft: 8 }}>Solana</span></td><td className="r num">{dr.status === "not-listed" ? "—" : usd(dr.oiUsd)}</td><td className="r num">—</td><td className="r num">—</td><td className="r num">{dr.maxLev ? `${dr.maxLev}x` : "—"}</td><td className="muted">{dr.status === "not-listed" ? "no Drift perp for this token" : dr.status === "unverified" ? "found, decode failed checks, not counted" : "read and verified, not counted"}</td></tr>; })()}{untraced > aggOi * 0.005 ? <tr><td><b>Not traced</b> <span className="muted">venues we do not read</span></td><td className="r num">{usd(untraced)}</td><td className="r num">{pct(untraced / aggOi, 0)}</td><td className="r num">—</td><td className="r num">—</td><td className="muted">not in the rating</td></tr> : undefined}</>}
           />
           </MFold>
         </div>

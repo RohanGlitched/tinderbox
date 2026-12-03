@@ -7,7 +7,7 @@ import { kfmt, usd, utc } from "@/lib/format";
 import { getAlerts, getDeliveries } from "@/lib/alerts";
 import { WebhookSetup } from "@/components/WebhookSetup";
 
-type AlertRow = { id: string; coin: string; symbol: string; fromLabel: string; toLabel: string; to: string; k: number; spark: number; message: string; url: string; at: number; demo?: string };
+type AlertRow = { id: string; coin: string; symbol: string; fromLabel: string; toLabel: string; to: string; k: number; spark: number; message: string; url: string; at: number; demo?: string; review?: { status: "ok" | "suspect" | "withdrawn"; reason: string; at: number } };
 type DeliveryRow = { id: string; at: number; symbol: string; channel: string; ok: boolean; status: number | string; demo?: string };
 
 export const revalidate = 60;
@@ -157,9 +157,10 @@ export default async function Watch() {
 
       <Sec id="record" eyebrow="Alert record" title="Alerts that have fired" sub="This is the public log and the delivery log, read from the same files the worker writes. The FIGHT row is an end-to-end test, run against a receiver on our own machine to prove the path works; it is labelled and is not a market alert. A real alert never carries the label.">
         {alertItems.length ? (
+          <>
           <div className="tbl-wrap">
             <table className="tbl">
-              <thead><tr><th>When</th><th>Market</th><th>Class change</th><th className="r">Spark</th><th className="r">k</th><th>Record</th></tr></thead>
+              <thead><tr><th>When</th><th>Market</th><th>Class change</th><th className="r">Spark</th><th className="r">k</th><th>Record</th><th>Review</th></tr></thead>
               <tbody>
                 {alertItems.slice(0, 10).map((a) => (
                   <tr className="alert-row" key={a.id}>
@@ -169,11 +170,14 @@ export default async function Watch() {
                     <td className="r num">{usd(a.spark)}</td>
                     <td className="r num">{kfmt(a.k)}×</td>
                     <td>{a.demo ? <span className="tag demo" title={a.demo}>test delivery, local receiver</span> : <span className="tag">real</span>}</td>
+                    <td>{a.review ? <span className={`tag${a.review.status === "ok" ? "" : " demo"}`} title={a.review.reason}>{a.review.status}</span> : <span className="muted">not reviewed</span>}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
+          <p className="note" style={{ marginTop: 8 }}>Review: <b>ok</b> means the alert came from a smoothed rating of a market still rated; <b>suspect</b> means it fired across a model change or before smoothing existed, so treat it as noise; <b>withdrawn</b> alerts (the market is now Cannot rate) are hidden from the feed.</p>
+          </>
         ) : <p className="status">No alert has fired yet. The first class rise on a watched market appears here, and in the feed, within a minute of the scan that finds it.</p>}
         {deliveryItems.length > 0 && (
           <div className="tbl-wrap" style={{ marginTop: 16 }}>

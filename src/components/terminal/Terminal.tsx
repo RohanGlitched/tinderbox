@@ -14,7 +14,7 @@ type Props = {
   rows: TermRow[];
   dangerCoin: string | null;
   variant: "hero" | "full";
-  meta: { at: number; calls?: string; solana?: { share: number; median: number; some: number; n: number } | null; jup?: { long: number; short: number } | null; rule?: string; heroNote?: string; liq?: { ratio: number; n: number } | null };
+  meta: { at: number; calls?: string; solana?: { share: number; median: number; some: number; n: number } | null; jup?: { long: number; short: number } | null; rule?: string; heroNote?: string; liq?: { ratio: number; n: number; label?: string } | null };
 };
 
 const ORDER: ClassId[] = ["extreme", "veryhigh", "high", "moderate", "low"];
@@ -34,7 +34,7 @@ const COLS: { key: SortKey; label: string; r?: boolean; title?: string }[] = [
   { key: "moveQ", label: "Move", r: true, title: "Price move that reaches the liquidations" },
   { key: "solanaShare", label: "Solana share", r: true, title: "Share of the spark paid by Solana pools (Jupiter quotes). The rest is exchange spot." },
   { key: "sparkSolana", label: "Solana spark", r: true, title: "Dollars of the spark that Solana pools (Jupiter quotes) supply" },
-  { key: "solPerpOi", label: "Solana perp OI", r: true, title: "Open interest on Solana perp venues: Pacifica, Phoenix, Backpack" },
+  { key: "solPerpOi", label: "Solana-native fuel", r: true, title: "Open interest on Solana-native perps (Jupiter Perps, Drift, Pacifica, Phoenix, Backpack), and its share of the traced open interest. The rest is on exchanges." },
   { key: "oiCap", label: "OI cap", r: true, title: "Suggested open-interest cap" },
 ];
 const pc = (v: number) => (v * 100).toFixed(3);
@@ -293,7 +293,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
                   <td className="num r">{x.side === "up" ? "+" : "−"}{(x.moveQ * 100).toFixed(1)}%</td>
                   <td className="num r"><b>{(x.solanaShare * 100).toFixed(0)}%</b></td>
                   <td className="num r">{x.sparkSolana >= 1 ? usd(x.sparkSolana) : "—"}</td>
-                  <td className="num r">{x.solPerpOi > 0 ? usd(x.solPerpOi) : "—"}</td>
+                  <td className="num r">{x.solFuel && x.solFuel.oi > 0 ? <>{usd(x.solFuel.oi)}<small> {(x.solFuel.share * 100).toFixed(x.solFuel.share < 0.1 ? 1 : 0)}%</small></> : x.solPerpOi > 0 ? usd(x.solPerpOi) : "0%"}</td>
                   <td className="num r">{x.oiCap != null ? usd(x.oiCap) : "—"}</td>
                 </>
               )}
@@ -309,7 +309,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
     <p className="legend">
       <span><b>Size</b> is open interest (square-root scale).</span>
       <span><b>!</b> means the sanity checks raised a warning; open the market to read it.</span>
-      <span><b>×</b> is dollars of leveraged positions put inside the liquidation range per $1 of spot (ignition k). &ldquo;Spot needed&rdquo; is the spark; &ldquo;at risk&rdquo; is the fuel.</span>
+      <span><b>×</b> is dollars of leveraged positions put inside the liquidation range per $1 of spot (ignition k). &ldquo;Spot needed&rdquo; is the spark; &ldquo;at risk&rdquo; is the fuel. A class changes only when k clears an edge by 10%, so a market just under an edge can still show the class above it (marked &ldquo;held&rdquo;).</span>
     </p>
   );
 

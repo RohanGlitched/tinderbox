@@ -23,13 +23,19 @@ export default async function BoardPage() {
         <div className="row"><Link className="btn" href="/spark">Open the calculator</Link><Link className="btn" href="/docs">How to read it</Link></div>
       </header>
       <Terminal rows={rows} dangerCoin={board.danger?.coin ?? null} variant="full" meta={{ at: board.at, calls: `Fuel ${utc(board.scanAt, false)} · ladders ${utc(board.ladderAt.max, false)}`, solana: t.solana }} />
+      {(() => {
+        const rated = rows.filter((r) => !r.cannot && r.solFuel);
+        const tot = rated.reduce((a, r) => a + r.tracedOi, 0), nat = rated.reduce((a, r) => a + (r.solFuel?.oi ?? 0), 0);
+        const none = rated.filter((r) => (r.solFuel?.oi ?? 0) <= 0).length;
+        return tot > 0 ? <p className="note wrap-wide" style={{ paddingBottom: 6 }}><b>On most Solana tokens the leverage is mostly offshore.</b> Solana-native perps (Jupiter Perps, Drift and the rest) hold {((nat / tot) * 100).toFixed(1)}% of the open interest we trace across this board, and {none} of {rated.length} rated markets have none. The rest sits on exchanges.</p> : null;
+      })()}
       <div className="wrap-wide" style={{ paddingBottom: 10 }}><CgCredit onchain jup hl /></div>
 
       {(board.anchors ?? []).length > 0 && (
         <Sec id="anchors" eyebrow="For scale" title="Reference anchors for scale: BTC, ETH (not ranked)" sub={board.anchors![0].label} alt>
           <div className="tbl-wrap" tabIndex={0} role="group" aria-label="Reference anchors, scrollable"><table className="tbl">
             <thead><tr><th>Market</th><th>Class</th><th className="r">k</th><th className="r">Spot to ignite</th><th className="r">Q, inside the range</th><th className="r">Side</th></tr></thead>
-            <tbody>{board.anchors!.map((a) => <tr key={a.coin}><td><b>{a.symbol}</b> <span className="muted">{a.name}</span></td><td>{a.cannotRate ? <CannotChip line /> : <Chip c={a.cls}>{label(a.cls)}</Chip>}</td><td className="r num">{kfmt(a.k)}</td><td className="r num">{usd(a.spark)}</td><td className="r num">{usd(a.q)}</td><td className="r">{a.side === "up" ? "▲ squeeze" : "▼ cascade"}</td></tr>)}</tbody>
+            <tbody>{board.anchors!.map((a) => <tr key={a.coin}><td><b>{a.symbol}</b> <span className="muted">{a.name}</span></td><td>{a.cannotRate ? <CannotChip line /> : <><Chip c={a.cls}>{label(a.cls)}</Chip>{a.held ? <small className="muted"> held{a.rawCls ? `; latest raw read ${label(a.rawCls)}` : ""}</small> : null}</>}</td><td className="r num">{kfmt(a.k)}</td><td className="r num">{usd(a.spark)}</td><td className="r num">{usd(a.q)}</td><td className="r">{a.side === "up" ? "▲ squeeze" : "▼ cascade"}</td></tr>)}</tbody>
           </table></div>
           <p className="note" style={{ marginTop: 8 }}>No market rates Low under this scale, not even the deepest in crypto: k is relative to the leveraged open interest each market carries. They are not in the ranking, the counts, the hero or the sealed root. <Link href="/docs/v1-7">How anchors are rated</Link></p>
         </Sec>

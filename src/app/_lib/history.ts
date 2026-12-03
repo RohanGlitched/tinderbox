@@ -4,7 +4,7 @@ import { cache } from "react";
 import { getStore } from "@/lib/store";
 import type { ClassId, Side } from "@/lib/model/params";
 
-export type HistPoint = { at: number; cls: ClassId; k: number; spark: number; q: number; side: Side };
+export type HistPoint = { at: number; cls: ClassId; k: number; spark: number; q: number; side: Side; oi?: number; funding?: number; price?: number };
 type Snap = { at: number; leaves?: { coin: string; at: number; side: Side; cls: ClassId; k: number; q: number; spark: number }[] };
 
 const load = cache(async () => {
@@ -14,7 +14,7 @@ const load = cache(async () => {
   return snaps.filter((s): s is Snap => !!s && Array.isArray(s.leaves));
 });
 
-type Fine = { t: number; up: { k: number; spark: number; q: number; cls: ClassId }; down: { k: number; spark: number; q: number; cls: ClassId }; pub?: { up: ClassId; down: ClassId } };
+type Fine = { oi?: number; oiAgg?: number; funding?: number; price?: number; t: number; up: { k: number; spark: number; q: number; cls: ClassId }; down: { k: number; spark: number; q: number; cls: ClassId }; pub?: { up: ClassId; down: ClassId } };
 
 /** The raw 15-minute reads of the last 26 hours (rating/hist/<coin>.json): the worse side at each read. */
 async function fine(coin: string): Promise<HistPoint[]> {
@@ -22,7 +22,7 @@ async function fine(coin: string): Promise<HistPoint[]> {
   return rows.filter((r) => r?.up && r?.down).map((r) => {
     const side: Side = r.down.k >= r.up.k ? "down" : "up";
     const x = r[side];
-    return { at: r.t, cls: (r.pub?.[side] ?? x.cls) as ClassId, k: x.k, spark: x.spark, q: x.q, side };
+    return { at: r.t, cls: (r.pub?.[side] ?? x.cls) as ClassId, k: x.k, spark: x.spark, q: x.q, side, oi: r.oi ?? r.oiAgg, funding: r.funding, price: r.price };
   });
 }
 
