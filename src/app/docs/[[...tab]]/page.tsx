@@ -63,6 +63,8 @@ export default async function Docs({ params }: { params: Promise<{ tab?: string[
           {slug === "data" && <Data board={board} />}
           {slug === "api" && <Api m={ex} markets={(board?.slats ?? []).map((s) => ({ coin: s.coin, symbol: s.symbol }))} />}
           {slug === "audit" && <Audit />}
+          {slug === "v1-6" && <MdDoc file="MODEL-V1.6.md" when="3 Dec 2026" />}
+          {slug === "liq-check" && <MdDoc file="LIQ-CHECK.md" when="3 Dec 2026" />}
           {slug === "v1-5" && <MdDoc file="MODEL-V1.5.md" when="3 Dec 2026" />}
           {slug === "v1-4" && <MdDoc file="MODEL-V1.4.md" when="3 Dec 2026" />}
           {slug === "v1-3" && <MdDoc file="MODEL-V1.3.md" when="3 Dec 2026" />}
@@ -87,7 +89,7 @@ export default async function Docs({ params }: { params: Promise<{ tab?: string[
 function Reading({ board }: { board: BoardT }) {
   return (
     <>
-      <p>A rating answers one question for one perp market: how many dollars of liquidations does one dollar of spot buying (or selling) set off? That number is the ignition, k. The class is a band of k on the worse of the two sides.</p>
+      <p>A rating answers one question for one perp market: how many dollars of leveraged positions does one dollar of spot buying (or selling) put inside the liquidation range? That number is the ignition, k. The class is a band of k on the worse of the two sides.</p>
       <h2 id="classes">The five classes</h2>
       <div className="tbl-wrap">
         <table className="tbl stack">
@@ -101,7 +103,7 @@ function Reading({ board }: { board: BoardT }) {
         <dt>Fuel load</dt><dd>Leveraged open interest a move can force-close, per side.</dd>
         <dt>Firebreak</dt><dd>Spot that must be bought or sold to move the reference price by x: de-duplicated, trust-weighted exchange spot books plus Solana pools.</dd>
         <dt>Spark</dt><dd>Spark@Q, the firebreak at the move that liquidates Q, which is 10% of leveraged OI.</dd>
-        <dt>Ignition</dt><dd>k = Q ÷ Spark@Q: dollars of liquidations set off per $1 of spot.</dd>
+        <dt>Ignition</dt><dd>k = Q ÷ Spark@Q: dollars of leveraged positions put inside the liquidation range per $1 of spot.</dd>
         <dt>Spread</dt><dd>The cascade: forced flow from each burnt ring pushes price into the next ring.</dd>
         <dt>Wind</dt><dd>Funding and the 1-hour OI change. Shown, never rated.</dd>
         <dt>Range bar</dt><dd>The classes between the Cautious and Hot scenarios, with Central outlined.</dd>

@@ -35,7 +35,7 @@ export function MethodLab({ rows, dangerCoin }: { rows: SlimRow[]; dangerCoin: s
           <div className="cr"><span className="k">Fuel</span><span className="d">Leveraged {up ? "short" : "long"} positions that a price move can force-close<em>of {usd(r.oi)} total open interest</em></span><span className="v">{usd(r.levOi)}</span></div>
           <div className="cr"><span className="k">Q</span><span className="d">The liquidations we test for: 10% of the fuel<em>a {up ? "+" : "−"}{(r.moveQ * 100).toFixed(1)}% price move reaches it</em></span><span className="v">{usd(r.q)}</span></div>
           <div className="cr"><span className="k">Spark</span><span className="d">Spot {up ? "buying" : "selling"} needed to move the price that far<em>Solana pools pay {pct(r.solanaShare, 0)} of it</em></span><span className="v">{usd(r.spark)}</span></div>
-          <div className="cr"><span className="k">k</span><span className="d">Ignition: liquidations set off per $1 of spot<em>{usd(r.q)} ÷ {usd(r.spark)}</em></span><span className="v">{kfmt(r.k)}×</span></div>
+          <div className="cr"><span className="k">k</span><span className="d">Ignition: leveraged positions inside the range per $1 of spot<em>{usd(r.q)} ÷ {usd(r.spark)}</em></span><span className="v">{kfmt(r.k)}×</span></div>
           <div className="cr res"><span className="k">Rating</span><span className="d">{def.meaning}<em>{rule(r.cls)}</em></span><span className="v"><Chip c={r.cls} /></span></div>
         </div>
       </div>

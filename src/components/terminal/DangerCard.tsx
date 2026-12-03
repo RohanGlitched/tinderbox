@@ -46,10 +46,11 @@ export function DangerCard({ row, onOpen, solana }: { row: TermRow; onOpen: () =
         <span className="dc-k"><i />Most combustible now</span>
         <Chip c={row.cls} />
       </div>
-      <p className="dc-big"><b>{usd(row.spark)}</b> of {act === "buying" ? "buying" : "selling"} sets off <b>{usd(row.q)}</b> of liquidations</p>
-      <p className="dc-lb">A modelled minimum, not a forecast: the first figure is the least spot that could start the cascade, and the second is what the model says it reaches. Both rest on stated assumptions.</p>
+      <p className="dc-big"><b>{usd(row.spark)}</b> of {act === "buying" ? "buying" : "selling"} puts <b>{usd(row.q)}</b> of leveraged {out === "short" ? "shorts" : "longs"} inside the liquidation range</p>
+      <p className="dc-lb">A modelled minimum, not a forecast: the first figure is the least spot that could start the cascade. The second is leveraged positions inside the move, not liquidations that will happen: realised liquidations were a small fraction of it in our check. <Link href="/docs/liq-check">Read the check</Link></p>
+      {row.v16 && !row.v16.firm && <p className="dc-stab"><b>{row.v16.stab}</b>: {row.v16.flipCount} of {row.v16.stabRows} sensitivity rows put it in another class.</p>}
       <p className="dc-sub">{row.symbol} perps on {row.venues.slice(0, 3).join(", ")}. That is {kfmt(row.k)} dollars of forced {out === "short" ? "buying" : "selling"} for every $1 of spot{row.kBand ? <> <span className="kband" title={row.kBand.source === "scenarios" ? "Range of k across the Cautious, Central and Hot scenarios" : "The model's own band for k"}>(k {kfmt(row.k)}, band {kfmt(row.kBand.low)} to {kfmt(row.kBand.high)})</span></> : null}.</p>
-      <p className="dc-path">Rated on <b>{row.path === "index" ? `the ${row.indexVenue ?? "exchange"} index` : row.path === "perp" ? "the perp books" : "the spot books"}</b>, the cheapest route to the price. The spend buttons below run along the same path.</p>
+      <p className="dc-path">Rated on <b>{row.v16?.setBy ?? (row.path === "index" ? `the ${row.indexVenue ?? "exchange"} index` : row.path === "perp" ? "the perp books" : "the spot books")}</b>, the cheapest route to the price. The spend buttons below run along the same path.{row.v16 ? <> Inputs are at most {row.v16.oldestMin} min old.</> : null}</p>
       <div className="dc-try">
         <span className="dc-l" id="try-l">Try a different spend</span>
         <div className="dc-btns" role="group" aria-labelledby="try-l">
@@ -59,8 +60,8 @@ export function DangerCard({ row, onOpen, solana }: { row: TermRow; onOpen: () =
         </div>
         <p className="dc-out" aria-live="polite">
           {below
-            ? <>{usd(spend)} of {act} is below the spark: it sets off only <b>{usd(liq)}</b>. The cascade needs the price to move first.</>
-            : <>{usd(spend)} of {act} sets off <b>{usd(liq)}</b> of {out} liquidations{spend > 0 && liq > 0 ? `, ${kfmt(atHead ? row.k : liq / spend)}× the spot` : ""}.</>}
+            ? <>{usd(spend)} of {act} is below the spark: it puts only <b>{usd(liq)}</b> inside the range. The cascade needs the price to move first.</>
+            : <>{usd(spend)} of {act} puts <b>{usd(liq)}</b> of leveraged {out === "short" ? "shorts" : "longs"} inside the range{spend > 0 && liq > 0 ? `, ${kfmt(atHead ? row.k : liq / spend)}× the spot` : ""}.</>}
         </p>
       </div>
       <dl className="dc-paths" aria-label="The three firebreak paths">

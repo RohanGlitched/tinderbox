@@ -54,8 +54,10 @@ export function Inspector({ r }: { r: TermRow }) {
       </div>
       <p className="i-px"><LivePrice coin={r.coin} symbol={r.symbol} price={r.price} at={r.ratedAt} /></p>
       <p className="i-sent">
-        <b>{r.symbol}</b> on {r.venues.slice(0, 3).join(", ")}: <span className="n">{usd(r.spark)}</span> of {up ? "spot buying" : "spot selling"} would trigger <span className="n">{usd(r.q)}</span> of {up ? "short" : "long"} liquidations.
+        <b>{r.symbol}</b>{r.v16 ? <> on {r.v16.setBy}</> : <> on {r.venues.slice(0, 3).join(", ")}</>}: <span className="n">{usd(r.spark)}</span> of {up ? "spot buying" : "spot selling"} puts <span className="n">{usd(r.q)}</span> of leveraged {up ? "shorts" : "longs"} inside the liquidation range.
       </p>
+      {r.v16 && !r.v16.firm && <p className="i-stab"><b>{r.v16.stab}</b>. {r.v16.flipCount} of {r.v16.stabRows} sensitivity rows move the class.</p>}
+      {r.v16 && <p className="i-age">Fresh: oldest input {r.v16.oldestMin} min · perp books {r.v16.ages.perpBooks} min · depth {r.v16.ages.depth} min · Jupiter {r.v16.ages.jupiter} min</p>}
       <div className="i-3">
         <div><div className="lab">Fuel</div><div className="val">{usd(r.levOi)}<small>{up ? "shorts" : "longs"} that can be force-closed</small></div></div>
         <div><div className="lab">Firebreak</div><div className="val">{usd(r.firebreak2)}<small>{r.path === "index" ? `moves the ${r.indexVenue ?? "exchange"} index 2%` : r.path === "perp" ? "perp books, within 2%" : "spot depth within 2%"}</small></div></div>
@@ -75,7 +77,7 @@ export function Inspector({ r }: { r: TermRow }) {
         </div>
       </div>
       <p className="i-what">
-        <b>k is ignition</b>: dollars of liquidations set off per $1 of spot. Here $1 sets off ${kv}.
+        <b>k is ignition</b>: dollars of leveraged positions put inside the range per $1 of spot. Here $1 puts ${kv} inside it.
       </p>
       <dl className="i-rows">
         <dt>Move to reach it</dt><dd>{up ? "+" : "−"}{(r.moveQ * 100).toFixed(1)}%</dd>
@@ -89,6 +91,7 @@ export function Inspector({ r }: { r: TermRow }) {
         <dt>Venues</dt><dd><span className="venues">{r.venues.slice(0, 5).map((v) => <span key={v}>{v}</span>)}</span></dd>
       </dl>
       {notes.length > 0 && (<><div className="i-sec">{notes.some((f) => f.severity === "warn") ? "Read with care" : "Notes"}</div><FlagList flags={notes.slice(0, 2)} />{notes.length > 2 && <p className="note"><Link href={`/m/${r.coin}#flags`}>{notes.length - 2} more on the market page</Link></p>}</>)}
+      {r.v16 && r.v16.foot.length > 0 && r.v16.foot.map((t, i) => <p key={i} className="note"><b>Note:</b> {t}</p>)}
       <div className="i-links">
         <Link className="btn primary" href={`/m/${r.coin}`}>Open {r.symbol}</Link>
         <Link className="btn" href={`/spark/${r.coin}?side=${r.side}&path=${r.path ?? "spot"}&usd=${Math.round(r.spark)}`}>Calculator</Link>

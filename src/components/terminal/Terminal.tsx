@@ -27,7 +27,7 @@ const COLS: { key: SortKey; label: string; r?: boolean; title?: string }[] = [
   { key: "cls", label: "Rating" },
   { key: "spark", label: "Spark", r: true, title: "Spot dollars that start the cascade" },
   { key: "q", label: "Sets off", r: true, title: "Liquidations triggered" },
-  { key: "k", label: "Ignition k", r: true, title: "Dollars of liquidations per $1 of spot" },
+  { key: "k", label: "Ignition k", r: true, title: "Dollars of leveraged positions inside the range per $1 of spot" },
   { key: "levOi", label: "Fuel", r: true, title: "Leveraged open interest on the worse side" },
   { key: "oi", label: "Open interest", r: true },
   { key: "moveQ", label: "Move", r: true, title: "Price move that reaches the liquidations" },
@@ -193,7 +193,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
             data-c={rowClass(x)}
             data-w={nw > 0 && !x.cannot ? nw : undefined}
             aria-pressed={pin === x.coin}
-            aria-label={x.cannot ? `${x.symbol}, cannot rate. ${x.flags.find((f) => f.severity === "block")?.message ?? ""}` : `${x.symbol}, ${label(x.cls)}. ${usd(x.spark)} of ${x.side === "up" ? "buying" : "selling"} sets off ${usd(x.q)}. ${kv} times ignition.${nw ? ` ${nw} warning${nw === 1 ? "" : "s"}.` : ""}`}
+            aria-label={x.cannot ? `${x.symbol}, cannot rate. ${x.flags.find((f) => f.severity === "block")?.message ?? ""}` : `${x.symbol}, ${x.v16 ? x.v16.stab : label(x.cls)}. ${usd(x.spark)} of ${x.side === "up" ? "buying" : "selling"} sets off ${usd(x.q)}. ${kv} times ignition.${nw ? ` ${nw} warning${nw === 1 ? "" : "s"}.` : ""}`}
             title={((capped.has(x.coin) ? `Tile area capped so danger leads the map; open interest is ${usd(x.oi)}. ` : "") + (nw && !x.cannot ? `${nw} warning${nw === 1 ? "" : "s"}: ${x.flags.filter((f) => f.severity === "warn").map((f) => f.message).join(" ")}` : "")) || undefined}
             style={{ left: `${pc(p.x / dim.w)}%`, top: `${pc(p.y / dim.h)}%`, width: `${pc(p.w / dim.w)}%`, height: `${pc(p.h / dim.h)}%`, ["--d" as string]: `${120 + (delay[x.coin] ?? 0) * 17}ms` }}
             onClick={() => choose(x.coin, true)}
@@ -215,11 +215,11 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
                 )
               ) : mid ? (
                 <span className="meta">
-                  <span className="rt"><Pips c={x.cls} />{label(x.cls)}</span>
+                  <span className="rt"><Pips c={x.cls} />{label(x.cls)}{x.v16 && !x.v16.firm ? <i className="soft" title={x.v16.stab}>{big ? x.v16.stab.replace(/^[^,]*,/, " ·") : " ±"}</i> : null}</span>
                   {lens === "solana" ? (
                     <span className="kk">{x.sparkSolana >= 1 ? <><b>{usd(x.sparkSolana)}</b> Solana<br />{(x.solanaShare * 100).toFixed(0)}% of spark</> : "No Solana"}</span>
                   ) : big ? (
-                    <span className="kk"><b>{usd(x.spark)}</b> sets off <b>{usd(x.q)}</b><br />{kv}×{capped.has(x.coin) ? <><br /><em className="capn">area capped; OI {usd(x.oi)}</em></> : null}</span>
+                    <span className="kk"><b>{usd(x.spark)}</b> puts <b>{usd(x.q)}</b> in range<br />{kv}×{capped.has(x.coin) ? <><br /><em className="capn">area capped; OI {usd(x.oi)}</em></> : null}</span>
                   ) : (
                     <span className="kk">{kv}×</span>
                   )}
@@ -268,7 +268,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
           {(narrow && !showAll ? sorted.slice(0, 10) : sorted).map((x) => (
             <tr key={x.coin} data-c={rowClass(x)} className={`cl${pin === x.coin ? " sel" : ""}`} onClick={() => choose(x.coin, true)}>
               <td><span className="mk"><TokenImg src={x.image} size={24} />{x.symbol}{!x.cannot && <span className="muted num" style={{ fontSize: 11, fontWeight: 400 }}>{x.side === "up" ? "▲" : "▼"}</span>}</span></td>
-              <td>{x.cannot ? <CannotChip /> : <Chip c={x.cls} />}{warnCount(x.flags) > 0 && !x.cannot && <span className="tag" title={x.flags.filter((f) => f.severity === "warn").map((f) => f.message).join(" ")} style={{ marginLeft: 6 }}>! {warnCount(x.flags)}</span>}</td>
+              <td>{x.cannot ? <CannotChip /> : <Chip c={x.cls} />}{!x.cannot && x.v16 && !x.v16.firm && <span className="soft-t" title={x.v16.stab}>{x.v16.stab.replace(/^[^,]*, /, "")}</span>}{warnCount(x.flags) > 0 && !x.cannot && <span className="tag" title={x.flags.filter((f) => f.severity === "warn").map((f) => f.message).join(" ")} style={{ marginLeft: 6 }}>! {warnCount(x.flags)}</span>}</td>
               {x.cannot ? (
                 <>
                   <td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td>
@@ -300,7 +300,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
     <p className="legend">
       <span><b>Size</b> is open interest (square-root scale).</span>
       <span><b>!</b> means the sanity checks raised a warning; open the market to read it.</span>
-      <span><b>×</b> is dollars of liquidations set off per $1 of spot (ignition k).</span>
+      <span><b>×</b> is dollars of leveraged positions put inside the liquidation range per $1 of spot (ignition k).</span>
     </p>
   );
 

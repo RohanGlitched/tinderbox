@@ -24,7 +24,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ coin: s
   const [bg, ink, edge] = BG[cannot ? "none" : s.cls];
   const sub = cannot
     ? "Inputs fail the sanity checks, so no class is given"
-    : `${usd(s.spark)} of spot ${s.side === "up" ? "buying" : "selling"} sets off ${usd(s.q)} of ${s.side === "up" ? "short" : "long"} liquidations`;
+    : `${usd(s.spark)} of spot ${s.side === "up" ? "buying" : "selling"} puts ${usd(s.q)} of leveraged ${s.side === "up" ? "shorts" : "longs"} inside the liquidation range`;
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", background: "#101114", padding: 28, fontFamily: "sans-serif" }}>

@@ -176,8 +176,8 @@ export function SparkCalc({ rated, inputs, symbol, coin, ladderAt, initial, para
           </p>
           <p className="sc-readout" aria-live="polite">
             <b className="num">{usd(spend, { exact: true })}</b> {act} {where} moves {symbol}{" "}
-            <b className="num">{offChart ? `beyond ${move(XMAX, side, 0)}` : move(model.x, side)}</b> and triggers{" "}
-            <b className="num">{usd(model.burn, { exact: model.burn < 1e7 })}</b> of {who} liquidations. Each $1 ignites{" "}
+            <b className="num">{offChart ? `beyond ${move(XMAX, side, 0)}` : move(model.x, side)}</b> and puts{" "}
+            <b className="num">{usd(model.burn, { exact: model.burn < 1e7 })}</b> of leveraged {who}s inside the liquidation range. Each $1 puts{" "}
             <b className="num">${kfmt(spend > 0 ? model.burn / spend : 0)}</b>.
           </p>
           {spend > 0 && model.burn < 1 ? (
@@ -223,7 +223,7 @@ export function SparkCalc({ rated, inputs, symbol, coin, ladderAt, initial, para
           </div>
           <div className="legend">
             <span><i style={{ background: "var(--chart)" }} />Firebreak: spot needed to move the price</span>
-            <span><i style={{ background: "var(--ct)" }} />Fuel: liquidations a move of that size triggers</span>
+            <span><i style={{ background: "var(--ct)" }} />Fuel: leveraged positions a move of that size reaches</span>
             {shown > 0 && <span><i style={{ background: "#fff" }} />Cascade staircase</span>}
           </div>
         </div>

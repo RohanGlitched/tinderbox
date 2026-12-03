@@ -69,6 +69,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
               <span className="tag">{up ? "▲ short squeeze side" : "▼ long cascade side"}</span>
               <RangeBar {...s.range} />
               <span className="note">{rangeWords(s.range)}</span>
+              {s.v16 && !s.v16.classStability.firm && <span className="tag" title={`${s.v16.classStability.flipCount} of ${s.v16.classStability.rows} sensitivity rows move the class`}>{s.v16.classStability.text}</span>}
             </>}
           </div>
           {s.cannotRate && (
@@ -78,13 +79,14 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
               <p className="note" style={{ marginTop: 10 }}>The market stays on the board but is left out of the counts and the daily seal, and is never scored. The figures below are shown for transparency, not as a rating. <Link href="/docs#cannot-rate">What this means</Link> · <Link href="/docs/audit">Numbers audit</Link></p>
             </div>
           )}
-          {!s.cannotRate && <p className="bigsent"><b>{usd(w.spark)}</b> of {up ? "spot buying would trigger" : "spot selling would trigger"} <span className="n">{usd(w.q)}</span> of {up ? "short" : "long"} liquidations: <span className="n">{kv}×</span> ignition.</p>}
+          {!s.cannotRate && <p className="bigsent"><b>{usd(w.spark)}</b> of {up ? "spot buying" : "spot selling"} puts <span className="n">{usd(w.q)}</span> of leveraged {up ? "shorts" : "longs"} inside the liquidation range: <span className="n">{kv}×</span> ignition.</p>}
+          {!s.cannotRate && s.v16 && <p className="note" style={{ maxWidth: 820, marginTop: 6 }}>Set by {s.v16.hero.setBy.text}. {s.v16.hero.qBasis} Inputs are at most {s.v16.hero.oldestMin} min old. {s.v16.classStability.firm ? "" : `${s.v16.classStability.text}: ${s.v16.classStability.flipCount} of ${s.v16.classStability.rows} sensitivity rows put it in another class (see where the class flips below).`} <Link href="/docs/liq-check">Why we say &ldquo;inside the liquidation range&rdquo;</Link>.</p>}
           <div className="metrics" style={s.cannotRate ? { opacity: 0.72 } : undefined}>
             <div className="metric"><div className="lab">Fuel</div><div className="v">{usd(w.levOi)}</div><small>{up ? "Short" : "Long"} positions a move can force-close, of {usd(s.tracedOi ?? m.underlying.oi)} traced open interest{s.aggregateOi && s.aggregateOi > (s.tracedOi ?? 0) * 1.02 ? ` (${usd(s.aggregateOi)} counting venues we do not read)` : ""}.</small></div>
             <div className="metric"><div className="lab">Firebreak</div><div className="v">{usd(w.firebreak2)}</div><small>{w.path === "index" ? <>Moves {pathName} 2%, the path that sets the rating. Moving the spot price 2% on the spot books alone takes {usd(spot2)}.</> : w.path === "perp" ? <>Moves the price 2% through the perp order books we read, the path that sets the rating. The spot books alone would take {usd(spot2)}.</> : <>Moves the spot price 2%, across the exchange spot books we read and Solana.</>}</small></div>
-            <div className="metric"><div className="lab">Spark</div><div className="v">{usd(w.spark)}</div><small>Moves {pathName} {(w.moveQ * 100).toFixed(1)}% and triggers {usd(w.q)} of liquidations.</small></div>
-            <div className="metric"><div className="lab">Ignition k</div><div className="v">{kv}×</div><small>Each $1 of spot sets off ${kv} of liquidations{kb ? <> ({kBandText(kb, kfmt)}{kb.source === "scenarios" ? ", across the three scenarios" : ""})</> : null}. Low is under 0.5, Extreme is 10 or more.</small></div>
-            <div className="metric sol"><div className="lab">Solana share</div><div className="v">{pct(w.solanaShare, 0)}</div><small>{w.solanaShare >= 0.005 ? <>of the spark ({usd(w.sparkSolana)}) is Solana liquidity. </> : <>{m.symbol}&apos;s spot and index trade on exchanges, so Solana carries none of this spark. </>}Across the whole board Solana carries {solOverall ? pct(solOverall.share, 0) : "…"} of the spark.</small></div>
+            <div className="metric"><div className="lab">Spark</div><div className="v">{usd(w.spark)}</div><small>Moves {pathName} {(w.moveQ * 100).toFixed(1)}% and puts {usd(w.q)} of leveraged {up ? "shorts" : "longs"} inside the range.</small></div>
+            <div className="metric"><div className="lab">Ignition k</div><div className="v">{kv}×</div><small>Each $1 of spot puts ${kv} of leveraged positions inside the range{kb ? <> ({kBandText(kb, kfmt)}{kb.source === "scenarios" ? ", across the three scenarios" : ""})</> : null}. Low is under 0.5, Extreme is 10 or more.</small></div>
+            <div className="metric sol"><div className="lab">Solana share</div><div className="v">{pct(w.solanaShare, 0)}</div><small>{w.solanaShare >= 0.005 ? <>of the spark ({usd(w.sparkSolana)}) is Solana liquidity. </> : <>{m.symbol}&apos;s spot and index trade on exchanges, so Solana carries none of this spark. </>}{s.v16 ? <>Solana perp venues hold at least {pct(s.v16.solanaFuel.solanaShare, 1)} of the traced open interest (a floor: Drift cannot be read{s.v16.solanaFuel.jupiter ? `; Jupiter Perps on-chain, ${usd(s.v16.solanaFuel.jupiter.longOi)} long, ${usd(s.v16.solanaFuel.jupiter.shortOi)} short` : ""}). </> : null}Across the whole board Solana carries {solOverall ? pct(solOverall.share, 0) : "…"} of the spark.</small></div>
           </div>
           <div className="row" style={{ marginTop: 22 }}>
             {!s.cannotRate && <Link className="btn primary" href={`/watch?coin=${m.coin}`}>Watch {m.symbol} for 30 days</Link>}
@@ -148,7 +150,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
       <section className="body-sec alt" aria-labelledby="ladder">
         <div className="body-in">
           <h2 id="ladder">Liquidation ladder</h2>
-          <p className="lede">How many dollars of liquidations each dollar of spot sets off, for the worse side ({up ? "spot buying" : "spot selling"}). The dashed line is Q, the white line is the spark.</p>
+          <p className="lede">How many dollars of leveraged positions each dollar of spot puts inside the liquidation range, for the worse side ({up ? "spot buying" : "spot selling"}). The dashed line is Q, the white line is the spark.</p>
           <div className="cols2 ladder2">
             <div>
           <div className="chartbox" data-c={w.cls}>
@@ -241,7 +243,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
               <TableMore noun="books" limit={8}
                 head={<tr><th>Venue and pair</th><th className="r">Buy +2%</th><th className="r">Sell −2%</th></tr>}
                 rows={m.depth.venues.length ? [...m.depth.venues].sort((a, b) => b.up + b.down - a.up - a.down).map((v, i) => (
-                  <tr key={i}><td>{v.name} <span className="muted">{v.pair}</span></td><td className="r num">{usd(v.up)}</td><td className="r num">{usd(v.down)}</td></tr>
+                  <tr key={i}><td>{v.name} <span className="muted">{v.pair}</span>{(v as { checked?: string }).checked ? <span className="tag" style={{ marginLeft: 6 }} title={`Read from the exchange's own public book${(v as { cgUp?: number }).cgUp != null ? `; Coingecko said ${usd((v as { cgUp?: number }).cgUp!)} up, ${usd((v as { cgDown?: number }).cgDown ?? 0)} down` : ""}`}>{(v as { checked?: string }).checked}</span> : null}</td><td className="r num">{usd(v.up)}</td><td className="r num">{usd(v.down)}</td></tr>
                 )) : [<tr key="none"><td colSpan={3}>No usable exchange lists {m.symbol} spot: Solana is the whole spot firebreak.</td></tr>]}
                 foot={<tr><td><b>Total</b></td><td className="r num"><b>{usd(m.depth.up)}</b></td><td className="r num"><b>{usd(m.depth.down)}</b></td></tr>}
               />
@@ -341,9 +343,11 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
               <p className="lede" style={{ marginBottom: 0 }}>The largest traced open interest at which the worse side still rates k = {m.oiCap.targetK}, where High begins, found by re-running the model on scaled open interest. It is a starting point for a listing committee, not a venue limit.</p>
             </div>
             <dl className="kv">
+              {s.v16?.capView.band && s.v16.capView.band.low != null && s.v16.capView.band.high != null && <><dt>Cap band</dt><dd className="num"><b style={{ fontSize: 22 }}>{usd(s.v16.capView.band.low)} to {usd(s.v16.capView.band.high)}</b> <span className="muted">across {s.v16.capView.band.rows} sensitivity rows{s.v16.capView.bandToLiquidDepth.low != null && s.v16.capView.bandToLiquidDepth.high != null ? `; ${kfmt(s.v16.capView.bandToLiquidDepth.low)}× to ${kfmt(s.v16.capView.bandToLiquidDepth.high)}× the ${usd(s.v16.capView.liquidDepth.min)} of liquid depth within 2%` : ""}</span></dd></>}
               <dt>Now</dt><dd className="num">{usd(m.oiCap.current)} traced open interest, k = {kv}</dd>
               <dt>Cap</dt><dd className="num"><b style={{ fontSize: 22 }}>{m.oiCap.noCapNeeded || m.oiCap.cap == null ? "No cap needed" : usd(m.oiCap.cap)}</b> <span className="muted">{m.oiCap.noCapNeeded || m.oiCap.cap == null ? `already at or under k ${m.oiCap.targetK}` : `= traced OI × ${m.oiCap.targetK} ÷ k`}</span> {!m.oiCap.noCapNeeded && m.oiCap.cap != null && m.oiCap.cap < m.oiCap.current ? `(${pct(1 - m.oiCap.cap / m.oiCap.current, m.oiCap.cap / m.oiCap.current < 0.02 ? 1 : 0)} below today)` : ""}</dd>
               <dt>Range</dt><dd className="num">{m.oiCap.band && m.oiCap.band.low != null && m.oiCap.band.high != null ? <>{usd(m.oiCap.band.low)} to {usd(m.oiCap.band.high)} across the {m.oiCap.band.rows} scenario rows</> : <>{usd(m.oiCap.capCautious)} Cautious, {usd(m.oiCap.cap)} Central, {usd(m.oiCap.capHot)} Hot</>}</dd>
+              {s.v16 && <><dt>Set by</dt><dd>{s.v16.capView.note}</dd></>}
               <dt>Basis</dt><dd>Traced open interest ({usd(m.oiCap.tracedOi)}), not the {usd(m.oiCap.aggregateOi)} aggregate. It says nothing about funding, fee tiers or an insurance fund.</dd>
               <dt>Why it scales</dt><dd>The spark depends on the firebreak and on where positions were opened, not on how many there are. Double the open interest and k doubles.</dd>
             </dl>
@@ -394,6 +398,8 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
               </tbody>
             </table>
           </div>
+          {s.v16 && <p className="note" style={{ marginTop: 10 }}>{s.v16.conventionNote}</p>}
+          {(s.v16?.footnotes ?? []).map((f) => <p key={f.code} className="note" style={{ marginTop: 6 }}><b>Note:</b> {f.text}</p>)}
           <p className="note" style={{ marginTop: 10 }}>Full derivation in <Link href="/docs/model">the model docs</Link>; the limits are on <Link href="/docs/limits">the limits page</Link>.</p>
       </Fold>
 

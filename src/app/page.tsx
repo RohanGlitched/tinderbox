@@ -239,7 +239,7 @@ export default async function Home() {
             <div className="row"><Link className="btn primary" href="/watch">Watch a market</Link><Link className="btn" href="/docs/api#actions">How the Action works</Link></div>
             <p className="chips" style={{ marginTop: 12 }}><span className="schip warn"><i />Devnet · no real money</span><span className="schip on"><i />Payment checker live</span></p>
           </div>
-          <BlinkPreview symbol={dangerRow.symbol} cls={dangerRow.cls} sentence={`${usd(dangerRow.spark)} of ${dangerRow.side === "up" ? "spot buying would trigger" : "spot selling would trigger"} ${usd(dangerRow.q)} of ${dangerRow.side === "up" ? "short" : "long"} liquidations.`} />
+          <BlinkPreview symbol={dangerRow.symbol} cls={dangerRow.cls} sentence={`${usd(dangerRow.spark)} of ${dangerRow.side === "up" ? "spot buying puts" : "spot selling puts"} ${usd(dangerRow.q)} of leveraged ${dangerRow.side === "up" ? "shorts" : "longs"} inside the liquidation range.`} />
         </div>
       </Sec>
 

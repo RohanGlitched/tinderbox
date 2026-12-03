@@ -52,6 +52,8 @@ export type TermRow = {
   price: number | null;
   ratedAt: number;
   indexVenue: string | null;
+  /** v1.6: the display fields: what sets the rating, how firm the class is, the Q basis and the age of the oldest input */
+  v16: { setBy: string; qBasis: string; oldestMin: number; ages: Record<string, number>; stab: string; firm: boolean; flipCount: number; stabRows: number; why: string; foot: string[] } | null;
   /** [spot spent in USD, liquidations triggered in USD], log-spaced */
   curve: [number, number][];
 };
@@ -91,6 +93,7 @@ export const getTerminal = cache(async () => {
       venues: s.venues, oiCap: m.oiCap.cap, stale: s.stale, cannot: Boolean(s.cannotRate), flags: s.flags ?? [],
       kSpot: w.kSpot ?? null, kPerp: w.kPerp ?? null, kIndex: (w as { kIndex?: number | null }).kIndex ?? null, path: ((w as { pathUsed?: string }).pathUsed ?? w.path ?? null) as TermRow["path"],
       cascadeCapped: Boolean(w.spread?.capped), solPerpOi: s.solanaPerp?.oi ?? 0, oiMcap: s.float?.oiToMcap ?? m.float?.oiToMcap ?? null, kBand: kBandOf(s), lowerBound: Boolean((w as { lowerBound?: boolean }).lowerBound), indexMeasured: (w as { indexMeasured?: number | null }).indexMeasured ?? null, price: m.underlying?.price ?? null, ratedAt: m.at, indexVenue: (w as { indexVenue?: string | null }).indexVenue ?? null,
+      v16: s.v16 ? { setBy: s.v16.hero.setBy.text, qBasis: s.v16.hero.qBasis, oldestMin: s.v16.hero.oldestMin, ages: s.v16.hero.agesMin as unknown as Record<string, number>, stab: s.v16.classStability.text, firm: s.v16.classStability.firm, flipCount: s.v16.classStability.flipCount, stabRows: s.v16.classStability.rows, why: s.v16.hero.wording.why, foot: s.v16.footnotes.map((f) => f.text) } : null,
       curve: curveFor(m.inputs, w.side, p, w.spark, w.path ?? "spot"),
     });
   }

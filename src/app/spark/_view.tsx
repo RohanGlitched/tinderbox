@@ -39,7 +39,7 @@ export async function SparkView({ pick }: { pick?: string }) {
           ) : (
             <div className="row" style={{ alignItems: "center" }} data-c={w.cls}>
               <Chip c={w.cls} />
-              <span className="note">Rated {utc(m.at)}: {usd(w.spark)} sets off {usd(w.q)}</span>
+              <span className="note">Rated {utc(m.at)}: {usd(w.spark)} puts {usd(w.q)} inside the range</span>
             </div>
           )}
         </div>

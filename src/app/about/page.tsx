@@ -22,7 +22,7 @@ export default async function About() {
           <div className="prose">
             <h2>Why a rating</h2>
             <p>Fire services post a danger rating every morning, not because they know where a fire will start, but because fuel, dryness and wind are measurable.</p>
-            <p>Tinderbox does the same for perp markets: the fuel is leveraged open interest, the firebreak is the spot that has to trade to move the price, and the rating is how many dollars of liquidations one dollar of spot can set off.</p>
+            <p>Tinderbox does the same for perp markets: the fuel is leveraged open interest, the firebreak is the spot that has to trade to move the price, and the rating is how many dollars of leveraged positions one dollar of spot can put inside the liquidation range.</p>
           </div>
           <div>
             <h2 style={{ margin: "0 0 18px", font: "600 30px/1.12 var(--cond)" }}>The same fire, four times</h2>
