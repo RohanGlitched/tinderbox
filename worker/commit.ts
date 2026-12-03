@@ -68,7 +68,7 @@ export async function commitBoard(opts: CommitOpts = {}): Promise<Commit | null>
   const archiveKey = `record/boards/${date}-${new Date(board.at).toISOString().slice(11, 16).replace(":", "")}.json`;
   await store.putJSON(archiveKey, { at: board.at, root, leaves });
   const memo = `tinderbox:v1:${date}:${root}`;
-  const tx = new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: 30_000 }), memoIx(memo, lookout.publicKey));
+  const tx = new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: 100_000 }), memoIx(memo, lookout.publicKey));
   const signature = await sendAndConfirmTransaction(conn, tx, [lookout], { commitment: "confirmed" });
   const st = await conn.getSignatureStatus(signature);
   const c = { date, root, signature, cluster: CLUSTER, memo, slot: st.value?.slot, at: Date.now(), boardAt: board.at, leaves: leaves.length, archive: archiveKey } as Commit & { archive: string };
@@ -82,7 +82,7 @@ export async function commitBoard(opts: CommitOpts = {}): Promise<Commit | null>
 export async function memoOnly(text: string) {
   const lookout = loadOrCreate("lookout-devnet");
   const conn = await devnetConnection();
-  const tx = new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: 30_000 }), memoIx(text, lookout.publicKey));
+  const tx = new Transaction().add(ComputeBudgetProgram.setComputeUnitLimit({ units: 100_000 }), memoIx(text, lookout.publicKey));
   const signature = await sendAndConfirmTransaction(conn, tx, [lookout], { commitment: "confirmed" });
   const st = await conn.getSignatureStatus(signature);
   return { signature, slot: st.value?.slot };
