@@ -56,7 +56,7 @@ export function remember(wallet: string, value: PositionResponse, now = Date.now
 export async function buildMemoTx(account: PublicKey, text: string) {
   const conn = new Connection(rpcFor("devnet"), "confirmed");
   const tx = new Transaction();
-  tx.add(ComputeBudgetProgram.setComputeUnitLimit({ units: 30_000 }));
+  tx.add(ComputeBudgetProgram.setComputeUnitLimit({ units: 100_000 }));
   tx.add(memoIx(text, account));
   tx.feePayer = account;
   tx.recentBlockhash = (await conn.getLatestBlockhash("confirmed")).blockhash;
