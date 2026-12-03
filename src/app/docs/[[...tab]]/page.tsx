@@ -2,7 +2,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getBoard, getMarket } from "@/lib/data";
 import { CopyButton } from "@/components/CopyButton";
-import { Chip } from "@/components/bits";
+import { CannotChip, Chip } from "@/components/bits";
+import { Markdown, readDoc } from "@/app/_lib/md";
+import { GATE } from "@/lib/gate";
 import { ApiExplorer, type Endpoint } from "@/components/ApiExplorer";
 import { DocsSearch } from "@/components/DocsSearch";
 import { CLASSES, SCENARIOS } from "@/lib/model/params";
@@ -59,6 +61,7 @@ export default async function Docs({ params }: { params: Promise<{ tab?: string[
           {slug === "model" && <Model ex={ex} />}
           {slug === "data" && <Data board={board} />}
           {slug === "api" && <Api m={ex} markets={(board?.slats ?? []).map((s) => ({ coin: s.coin, symbol: s.symbol }))} />}
+          {slug === "audit" && <Audit />}
           {slug === "limits" && <Limits board={board} />}
         </div>
         <nav aria-label="Next page" style={{ marginTop: 40, display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
@@ -99,10 +102,29 @@ function Reading({ board }: { board: BoardT }) {
         <dt>Range bar</dt><dd>The classes between the Cautious and Hot scenarios, with Central outlined.</dd>
         <dt>▲ / ▼</dt><dd>Short squeeze (spot buying) or long cascade (spot selling).</dd>
       </dl>
+      <h2 id="cannot-rate">Cannot rate, and warnings</h2>
+      <p>Before a rating is published, a sanity gate checks the inputs and the output. Every rating carries its flags, each with a reason and a level. Nothing is rated silently.</p>
+      <dl className="kv">
+        <dt>Cannot rate</dt><dd><CannotChip /> The market stays on the board in neutral graphite with no class. It is left out of the counts, the Danger-today line and the daily seal, and it is never scored. The reason is shown with it.</dd>
+        <dt>Warning</dt><dd>The market is rated, and a <b>!</b> marker shows on its tile with the reason beside the rating.</dd>
+        <dt>Note</dt><dd>Context for a reader, for example that a token has a Binance perp but no Binance spot market.</dd>
+      </dl>
+      <p>A rating is refused when there is no open interest; when there is no spot depth and no Jupiter ladder; when depth for a 2% move is under {(GATE.thinBlock * 100).toFixed(3)}% of open interest; when Jupiter&apos;s price is {GATE.priceBlockPct}% or more away from Coingecko&apos;s; when {Math.round(GATE.unscannedBlock * 100)}% or more of the open interest cannot be traced to a venue we read; or when an input is {GATE.staleBlockFactor} times older than its limit. Warnings start at {(GATE.thinWarn * 100).toFixed(2)}% depth, {GATE.priceWarnPct}% price gap, {Math.round(GATE.unscannedWarn * 100)}% unscanned open interest, or fewer than {GATE.minSpotVenues} usable spot books. See the <Link href="/docs/audit">numbers audit</Link> for how this came about.</p>
       <h2 id="greyed">Greyed ratings</h2>
       <p>If any input is older than its limit, or the Jupiter ladder is missing, the rating greys out and says which input. Danger today ignores greyed markets.</p>
       <h2 id="danger-today">Danger today</h2>
       <p>The worst class among markets with at least $5M of leveraged OI on the worse side, the way a fire district posts its worst zone.</p>
+    </>
+  );
+}
+
+function Audit() {
+  const md = readDoc("NUMBERS-AUDIT.md");
+  if (!md) return <p className="status">The audit text is not available in this build.</p>;
+  return (
+    <>
+      <p className="note">Written 3 Dec 2026 from the repository file <code>docs/NUMBERS-AUDIT.md</code>. The evidence files and scripts named below are in the repository.</p>
+      <Markdown src={md} />
     </>
   );
 }

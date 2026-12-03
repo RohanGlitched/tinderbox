@@ -14,7 +14,7 @@ export default async function Watch() {
   const initial = board?.danger?.coin ?? slats[0]?.coin ?? "";
   const options = slats.map((s) => ({ coin: s.coin, symbol: s.symbol }));
   const usdc = process.env.WATCH_PRICE_USDC || "1";
-  const hot = slats.filter((s) => s.worst.cls === "veryhigh" || s.worst.cls === "extreme").sort((a, b) => b.worst.levOi - a.worst.levOi).slice(0, 6);
+  const hot = slats.filter((s) => !s.cannotRate && (s.worst.cls === "veryhigh" || s.worst.cls === "extreme")).sort((a, b) => b.worst.levOi - a.worst.levOi).slice(0, 6);
   return (
     <>
       <PageHead

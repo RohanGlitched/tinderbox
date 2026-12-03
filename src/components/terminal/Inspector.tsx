@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CLASSES, CLASS_INDEX } from "@/lib/model/params";
 import { kfmt, label, pct, usd } from "@/lib/format";
-import { Chip, TokenImg } from "@/components/bits";
+import { CannotChip, Chip, FlagList, TokenImg } from "@/components/bits";
 import type { TermRow } from "@/app/_lib/terminal";
 import { LadderChart } from "./LadderChart";
 
@@ -13,6 +13,34 @@ export function Inspector({ r }: { r: TermRow }) {
   const lo = Math.min(CLASS_INDEX[r.range.cautious], CLASS_INDEX[r.range.hot]);
   const hi = Math.max(CLASS_INDEX[r.range.cautious], CLASS_INDEX[r.range.hot]);
   const kv = Number.isFinite(r.k) ? kfmt(r.k) : "∞";
+  if (r.cannot) {
+    const why = r.flags.filter((f) => f.severity === "block");
+    return (
+      <div className="insp-in" data-c="none">
+        <div className="i-h">
+          <TokenImg src={r.image} />
+          <div>
+            <h3>{r.symbol}</h3>
+            <div className="sub2">no class given</div>
+          </div>
+          <CannotChip />
+        </div>
+        <p className="i-cr"><b>{r.symbol}</b> stays on the board, but we do not give it a rating: the inputs fail our sanity checks. It is left out of the counts and the daily seal, and it is never scored.</p>
+        <div className="i-sec">Why</div>
+        <FlagList flags={why} />
+        {r.flags.some((f) => f.severity !== "block") && (<><div className="i-sec">Also noted</div><FlagList flags={r.flags.filter((f) => f.severity !== "block")} /></>)}
+        <dl className="i-rows">
+          <dt>Open interest</dt><dd>{usd(r.oi)}</dd>
+          <dt>Venues</dt><dd><span className="venues">{r.venues.slice(0, 5).map((v) => <span key={v}>{v}</span>)}</span></dd>
+        </dl>
+        <div className="i-links">
+          <Link className="btn primary" href={`/m/${r.coin}`}>See the inputs</Link>
+          <Link className="btn" href="/docs/audit">Numbers audit</Link>
+        </div>
+      </div>
+    );
+  }
+  const notes = r.flags.filter((f) => f.severity !== "block");
   return (
     <div className="insp-in" data-c={r.cls}>
       <div className="i-h">
@@ -56,6 +84,7 @@ export function Inspector({ r }: { r: TermRow }) {
         <dt>Open interest</dt><dd>{usd(r.oi)}</dd>
         <dt>Venues</dt><dd><span className="venues">{r.venues.slice(0, 5).map((v) => <span key={v}>{v}</span>)}</span></dd>
       </dl>
+      {notes.length > 0 && (<><div className="i-sec">{notes.some((f) => f.severity === "warn") ? "Read with care" : "Notes"}</div><FlagList flags={notes.slice(0, 2)} />{notes.length > 2 && <p className="note"><Link href={`/m/${r.coin}#flags`}>{notes.length - 2} more on the market page</Link></p>}</>)}
       <div className="i-links">
         <Link className="btn primary" href={`/m/${r.coin}`}>Open {r.symbol}</Link>
         <Link className="btn" href={`/spark/${r.coin}`}>Calculator</Link>

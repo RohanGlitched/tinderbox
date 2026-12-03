@@ -35,6 +35,7 @@ export async function Footer() {
             <li><Link href="/record">The record</Link></li>
             <li><Link href="/record#forward">Forward test</Link></li>
             <li><Link href="/record#calibration">Calibration</Link></li>
+            <li><Link href="/docs/audit">Numbers audit</Link></li>
             <li><Link href="/record#roots">Daily roots on Solana</Link></li>
             <li><Link href="/docs/limits">Limits</Link></li>
           </ul>

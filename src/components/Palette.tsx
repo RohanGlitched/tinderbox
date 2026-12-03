@@ -5,7 +5,7 @@ import { DOC_INDEX, docHref } from "@/app/docs/_index";
 import { Pips } from "@/components/bits";
 import type { ClassId } from "@/lib/model/params";
 
-export type PalMarket = { coin: string; symbol: string; name: string; cls: ClassId; k: string };
+export type PalMarket = { coin: string; symbol: string; name: string; cls: ClassId | null; k: string };
 type Item = { id: string; g: string; label: string; kw: string; href: string; right?: React.ReactNode };
 
 const PAGES: [string, string, string][] = [
@@ -26,7 +26,7 @@ export function Palette({ markets, open, onClose }: { markets: PalMarket[]; open
   const [i, setI] = useState(0);
   const input = useRef<HTMLInputElement>(null);
   const items = useMemo<Item[]>(() => [
-    ...markets.map((m) => ({ id: `m-${m.coin}`, g: "Market", label: m.symbol, kw: `${m.name} ${m.coin} ${m.cls}`, href: `/m/${m.coin}`, right: <span className="r2" style={{ display: "inline-flex", gap: 8, alignItems: "center" }}><span data-c={m.cls} style={{ display: "inline-flex" }}><Pips c={m.cls} /></span>{m.k}×</span> })),
+    ...markets.map((m) => ({ id: `m-${m.coin}`, g: "Market", label: m.symbol, kw: `${m.name} ${m.coin} ${m.cls}`, href: `/m/${m.coin}`, right: <span className="r2" style={{ display: "inline-flex", gap: 8, alignItems: "center" }}>{m.cls ? <><span data-c={m.cls} style={{ display: "inline-flex" }}><Pips c={m.cls} /></span>{m.k}×</> : <span className="muted">Cannot rate</span>}</span> })),
     ...PAGES.map(([l, h, kw]) => ({ id: `p-${h}`, g: "Page", label: l, kw, href: h })),
     ...DOC_INDEX.map((d) => ({ id: `d-${d.tab}-${d.anchor}`, g: "Docs", label: d.title, kw: d.text, href: docHref(d) })),
   ], [markets]);

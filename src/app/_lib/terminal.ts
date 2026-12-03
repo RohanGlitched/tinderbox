@@ -5,7 +5,7 @@ import { cache } from "react";
 import { getBoard, getMarket } from "@/lib/data";
 import { fuelAt, fuelMap, firebreak, invert, xMaxFor } from "@/lib/model/model";
 import { SCENARIOS, CLASSES, type ClassId, type Side } from "@/lib/model/params";
-import type { Board } from "@/lib/types";
+import type { Board, Flag } from "@/lib/types";
 
 export type TermRow = {
   coin: string;
@@ -27,6 +27,9 @@ export type TermRow = {
   venues: string[];
   oiCap: number | null;
   stale: string[];
+  /** the sanity gate: block flags make the market Cannot rate, warn flags show a marker */
+  cannot: boolean;
+  flags: Flag[];
   /** [spot spent in USD, liquidations triggered in USD], log-spaced */
   curve: [number, number][];
 };
@@ -60,12 +63,13 @@ export const getTerminal = cache(async () => {
       coin: s.coin, symbol: s.symbol, name: s.name, image: s.image, oi: s.oi,
       cls: w.cls, side: w.side, k: w.k, q: w.q, spark: w.spark, moveQ: w.moveQ, sparkSolana: w.sparkSolana,
       solanaShare: w.solanaShare, levOi: w.levOi, firebreak2: w.firebreak2, range: s.range,
-      venues: s.venues, oiCap: m.oiCap.cap, stale: s.stale,
+      venues: s.venues, oiCap: m.oiCap.cap, stale: s.stale, cannot: Boolean(s.cannotRate), flags: s.flags ?? [],
       curve: curveFor(m.inputs, w.side, p, w.spark),
     });
   }
   rows.sort((a, b) => b.oi - a.oi);
-  return { board, rows };
+  const rated = rows.filter((r) => !r.cannot);
+  return { board, rows, rated };
 });
 
 export const slim = (rows: TermRow[]): SlimRow[] => rows.map(({ curve: _c, ...r }) => r);

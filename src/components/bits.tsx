@@ -1,6 +1,7 @@
 import { CLASSES, CLASS_INDEX, type ClassId } from "@/lib/model/params";
 import Link from "next/link";
 import { label } from "@/lib/format";
+import type { Flag } from "@/lib/types";
 
 export const level = (c: ClassId) => CLASS_INDEX[c] + 1;
 
@@ -19,6 +20,37 @@ export function Chip({ c, children, line }: { c: ClassId; children?: React.React
       <Pips c={c} />
       {children ?? label(c)}
     </span>
+  );
+}
+
+/** Neutral chip for a market the sanity gate refused to rate: no class, no colour from the ramp. */
+export function CannotChip({ line }: { line?: boolean }) {
+  return (
+    <span className={line ? "chip line" : "chip"} data-c="none">
+      <span className="pips off" aria-hidden="true"><i /><i /><i /><i /><i /></span>
+      Cannot rate
+    </span>
+  );
+}
+
+export const warnCount = (flags?: Flag[]) => (flags ?? []).filter((f) => f.severity === "warn").length;
+
+/** Flags from the sanity gate, worst first. Severity is shown with a symbol and a word, never colour alone. */
+export function FlagList({ flags, skipInfo }: { flags?: Flag[]; skipInfo?: boolean }) {
+  const order = { block: 0, warn: 1, info: 2 } as const;
+  const list = [...(flags ?? [])].filter((f) => !(skipInfo && f.severity === "info")).sort((a, b) => order[a.severity] - order[b.severity]);
+  if (!list.length) return null;
+  const mark = { block: "×", warn: "!", info: "i" } as const;
+  const word = { block: "Blocks the rating", warn: "Warning", info: "Note" } as const;
+  return (
+    <ul className="flags">
+      {list.map((f) => (
+        <li key={f.code} data-sev={f.severity}>
+          <span className="fm" aria-hidden="true">{mark[f.severity]}</span>
+          <span><b className="fw">{word[f.severity]}</b>{f.message}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 

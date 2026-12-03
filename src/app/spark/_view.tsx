@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getBoard, getMarket } from "@/lib/data";
 import { SparkCalc } from "@/components/SparkCalc";
-import { CgCredit, Chip, PageHead, Sec } from "@/components/bits";
+import { CannotChip, CgCredit, Chip, PageHead, Sec } from "@/components/bits";
 import { TokenPicker } from "@/components/TokenPicker";
 import { SCENARIOS } from "@/lib/model/params";
 import { kfmt, label, usd, utc } from "@/lib/format";
@@ -11,7 +11,7 @@ export async function SparkView({ pick }: { pick?: string }) {
   const sp: Record<string, string | undefined> = { coin: pick };
   const board = await getBoard();
   if (!board) return <div className="wrap" style={{ padding: "80px 24px" }}><h1 className="hero-h">No board yet</h1></div>;
-  const coin = sp.coin && board.slats.some((s) => s.coin === sp.coin) ? sp.coin : board.danger?.coin ?? board.slats[0].coin;
+  const coin = sp.coin && board.slats.some((s) => s.coin === sp.coin) ? sp.coin : board.danger?.coin ?? board.slats.find((s) => !s.cannotRate)?.coin ?? board.slats[0].coin;
   const m = await getMarket(coin);
   if (!m) return <div className="wrap" style={{ padding: "80px 24px" }}><h1 className="hero-h">Market not found</h1></div>;
   const w = m.slat.worst;
@@ -29,12 +29,19 @@ export async function SparkView({ pick }: { pick?: string }) {
       >
         <div className="row" style={{ alignItems: "end" }}>
           <div style={{ minWidth: 260, maxWidth: 420, flex: "1 1 260px" }}>
-            <TokenPicker current={coin} options={board.slats.map((s) => ({ coin: s.coin, label: `${s.symbol}, ${label(s.worst.cls)}, ${kfmt(s.worst.k)}×` }))} />
+            <TokenPicker current={coin} options={board.slats.map((s) => ({ coin: s.coin, label: s.cannotRate ? `${s.symbol}, cannot rate` : `${s.symbol}, ${label(s.worst.cls)}, ${kfmt(s.worst.k)}×` }))} />
           </div>
-          <div className="row" style={{ alignItems: "center" }} data-c={w.cls}>
-            <Chip c={w.cls} />
-            <span className="note">Rated {utc(m.at)}: {usd(w.spark)} sets off {usd(w.q)}</span>
-          </div>
+          {m.slat.cannotRate ? (
+            <div className="row" style={{ alignItems: "center" }} data-c="none">
+              <CannotChip />
+              <span className="note">No rating for {m.symbol}: {(m.slat.flags ?? []).find((f) => f.severity === "block")?.message ?? "the inputs fail the sanity checks."}</span>
+            </div>
+          ) : (
+            <div className="row" style={{ alignItems: "center" }} data-c={w.cls}>
+              <Chip c={w.cls} />
+              <span className="note">Rated {utc(m.at)}: {usd(w.spark)} sets off {usd(w.q)}</span>
+            </div>
+          )}
         </div>
       </PageHead>
 

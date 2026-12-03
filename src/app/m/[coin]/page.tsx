@@ -5,7 +5,7 @@ import { getBoard, getMarket } from "@/lib/data";
 import { SparkCalc } from "@/components/SparkCalc";
 import { FuelMap } from "@/components/FuelMap";
 import { CopyButton } from "@/components/CopyButton";
-import { CgCredit, Chip, PageHead, RangeBar, TokenImg, rangeWords } from "@/components/bits";
+import { CannotChip, FlagList, CgCredit, Chip, PageHead, RangeBar, TokenImg, rangeWords } from "@/components/bits";
 import { LadderChart } from "@/components/terminal/LadderChart";
 import { HistoryChart } from "@/components/HistoryChart";
 import { age, kfmt, label, move, pct, short, usd, utc } from "@/lib/format";
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<{ coin: str
   const { coin } = await params;
   const m = await getMarket(coin);
   if (!m) return { title: "Market not found" };
-  return { title: `${m.symbol} fire danger: ${label(m.slat.worst.cls)}`, description: m.slat.sentence };
+  return { title: m.slat.cannotRate ? `${m.symbol}: cannot rate` : `${m.symbol} fire danger: ${label(m.slat.worst.cls)}`, description: m.slat.sentence };
 }
 
 export default async function MarketPage({ params }: { params: Promise<{ coin: string }> }) {
@@ -46,22 +46,31 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
   return (
     <>
       <PageHead crumbs={[{ href: "/board", label: "Board" }, { label: m.symbol }]} title={<span className="mh-t"><TokenImg src={m.image} size={52} />{m.symbol} perps</span>} sub={m.name.toLowerCase() !== m.symbol.toLowerCase() ? m.name : undefined}>
-        <div data-c={w.cls}>
+        <div data-c={s.cannotRate ? "none" : w.cls}>
           <div className="row" style={{ marginTop: 16, alignItems: "center" }}>
-            <Chip c={w.cls} />
-            <span className="tag">{up ? "▲ short squeeze side" : "▼ long cascade side"}</span>
-            <RangeBar {...s.range} />
-            <span className="note">{rangeWords(s.range)}</span>
+            {s.cannotRate ? <CannotChip /> : <Chip c={w.cls} />}
+            {s.cannotRate ? <span className="note">No class is given to this market.</span> : <>
+              <span className="tag">{up ? "▲ short squeeze side" : "▼ long cascade side"}</span>
+              <RangeBar {...s.range} />
+              <span className="note">{rangeWords(s.range)}</span>
+            </>}
           </div>
-          <p className="bigsent"><b>{usd(w.spark)}</b> of {up ? "spot buying would trigger" : "spot selling would trigger"} <span className="n">{usd(w.q)}</span> of {up ? "short" : "long"} liquidations: <span className="n">{kv}×</span> ignition.</p>
-          <div className="metrics">
+          {s.cannotRate && (
+            <div style={{ marginTop: 16, maxWidth: 820 }}>
+              <p className="bigsent" style={{ marginBottom: 12 }}>We cannot rate {m.symbol}: its inputs fail our sanity checks.</p>
+              <FlagList flags={(s.flags ?? []).filter((f) => f.severity === "block")} />
+              <p className="note" style={{ marginTop: 10 }}>The market stays on the board but is left out of the counts and the daily seal, and is never scored. The figures below are shown for transparency, not as a rating. <Link href="/docs#cannot-rate">What this means</Link> · <Link href="/docs/audit">Numbers audit</Link></p>
+            </div>
+          )}
+          {!s.cannotRate && <p className="bigsent"><b>{usd(w.spark)}</b> of {up ? "spot buying would trigger" : "spot selling would trigger"} <span className="n">{usd(w.q)}</span> of {up ? "short" : "long"} liquidations: <span className="n">{kv}×</span> ignition.</p>}
+          <div className="metrics" style={s.cannotRate ? { opacity: 0.72 } : undefined}>
             <div className="metric"><div className="lab">Fuel</div><div className="v">{usd(w.levOi)}</div><small>{up ? "Short" : "Long"} positions a move can force-close, of {usd(m.underlying.oi)} open interest.</small></div>
             <div className="metric"><div className="lab">Firebreak</div><div className="v">{usd(w.firebreak2)}</div><small>Spot it takes to move the price 2%, across the oracle venues and Solana.</small></div>
             <div className="metric"><div className="lab">Spark</div><div className="v">{usd(w.spark)}</div><small>Spot that moves the price {(w.moveQ * 100).toFixed(1)}% and triggers Q. {pct(w.solanaShare, 0)} comes from Solana.</small></div>
             <div className="metric"><div className="lab">Ignition k</div><div className="v">{kv}×</div><small>Each $1 of spot sets off ${kv} of liquidations. Low is under 0.5, Extreme is 10 or more.</small></div>
           </div>
           <div className="row" style={{ marginTop: 22 }}>
-            <Link className="btn primary" href={`/watch?coin=${m.coin}`}>Watch {m.symbol} for 30 days</Link>
+            {!s.cannotRate && <Link className="btn primary" href={`/watch?coin=${m.coin}`}>Watch {m.symbol} for 30 days</Link>}
             <Link className="btn" href={`/spark/${m.coin}`}>Open in the calculator</Link>
             <a className="btn" href={`/api/v1/market/${m.coin}`}>This market as JSON</a>
           </div>
@@ -72,6 +81,16 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
           {s.stale.length > 0 && <p className="status" data-k="error" style={{ marginTop: 16 }}>This rating is greyed: {s.stale.join("; ")}.</p>}
         </div>
       </PageHead>
+
+      {(s.flags ?? []).some((f) => f.severity !== "block") && (
+        <section className="body-sec" aria-labelledby="flags">
+          <div className="body-in">
+            <h2 id="flags">{(s.flags ?? []).some((f) => f.severity === "warn") ? "Read with care" : "Notes on the inputs"}</h2>
+            <p className="lede">The sanity gate checks every rating. These are the other points it raised for {m.symbol}{s.cannotRate ? "." : "; the rating above stands, with these caveats."}</p>
+            <FlagList flags={(s.flags ?? []).filter((f) => f.severity !== "block")} />
+          </div>
+        </section>
+      )}
 
       <section className="body-sec" aria-labelledby="sides">
         <div className="body-in">

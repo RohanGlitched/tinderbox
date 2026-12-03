@@ -22,10 +22,12 @@ export const revalidate = 60;
 export default async function Home() {
   const t = await getTerminal();
   if (!t) return <Empty />;
-  const { board, rows } = t;
-  const sl = slim(rows);
+  const { board, rows, rated } = t;
+  const sl = slim(rated);
+  const cannot = rows.filter((r) => r.cannot);
+  const warned = rated.filter((r) => r.flags.some((f) => f.severity === "warn")).length;
   const danger = board.danger;
-  const dangerRow = rows.find((r) => r.coin === danger?.coin) ?? [...rows].sort((a, b) => b.k - a.k)[0];
+  const dangerRow = rated.find((r) => r.coin === danger?.coin) ?? [...rated].sort((a, b) => b.k - a.k)[0];
   const [commits, forward, prereg] = await Promise.all([getCommits(), getForward(), getPrereg()]);
   const last = commits[commits.length - 1] as (typeof commits)[number] & { archive?: string };
   const cal = board.calibration;
@@ -44,7 +46,7 @@ export default async function Home() {
   return (
     <>
       <Terminal rows={rows} dangerCoin={danger?.coin ?? null} variant="hero" meta={{ at: board.at, calls: `${board.callsToday.coingecko ?? 0} Coingecko · ${board.callsToday.jupiter ?? 0} Jupiter · ${board.callsToday.hyperliquid ?? 0} Hyperliquid calls today` }} />
-      <Ticker rows={sl} counts={board.counts} calls={board.callsToday} />
+      <Ticker rows={sl} counts={board.counts} calls={board.callsToday} cannot={cannot.length} />
       <div className="wrap-wide" style={{ paddingTop: 10 }}><CgCredit onchain jup hl /></div>
 
       {/* ---------------- how a rating is made ---------------- */}
@@ -68,6 +70,13 @@ export default async function Home() {
           <div className="kpi"><span className="lab">Coverage</span><div className="v">{cal.entries}</div><p>Token sweeps compared so far, over {cal.sweeps} sweep hour{cal.sweeps === 1 ? "" : "s"}. It grows with every run.</p></div>
           <div className="kpi"><span className="lab">Jupiter quotes</span><div className="v">{board.callsToday.jupiter ?? 0}</div><p>Pulled today to measure the Solana firebreak, from $100 to $1M, both sides.</p></div>
         </div>
+
+        <Link className="audit" href="/docs/audit">
+          <span className="lab">Numbers audit · 3 Dec</span>
+          <b>We re-checked the headline numbers against the exchanges&apos; own books.</b>
+          <span>No number was invented, but the first spark for SOON was understated by a method choice, and it is fixed in model v1.2. {cannot.length ? `${cannot.map((r) => r.symbol).join(" and ")} ${cannot.length === 1 ? "is" : "are"} now Cannot rate. ` : ""}{warned} rated market{warned === 1 ? "" : "s"} carry a warning.</span>
+          <span className="go">Read the audit →</span>
+        </Link>
 
         <div className="record-grid">
           <div className="panel">
@@ -218,7 +227,7 @@ export default async function Home() {
         <div className="cta-band" style={{ marginTop: 48 }}>
           <div>
             <h2>Check the market you are about to list, fund or trade</h2>
-            <p>{rows.length} markets rated today, {board.counts.extreme} of them Extreme. Pick one, or run any spend through the calculator.</p>
+            <p>{rated.length} markets rated today{cannot.length ? `, ${cannot.length} left unrated` : ""}, {board.counts.extreme} of them Extreme. Pick one, or run any spend through the calculator.</p>
           </div>
           <div className="row"><Link className="btn primary" href="/board">Open the board</Link><Link className="btn" href="/spark">Try the calculator</Link></div>
         </div>

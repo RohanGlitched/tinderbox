@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CLASSES, type ClassId } from "@/lib/model/params";
 import { kfmt, label, usd } from "@/lib/format";
 import type { TermRow } from "@/app/_lib/terminal";
-import { Chip, Pips, TokenImg } from "@/components/bits";
+import { CannotChip, Chip, Pips, TokenImg, warnCount } from "@/components/bits";
 import { Inspector } from "./Inspector";
 import { squarify, weights } from "./squarify";
 
@@ -16,6 +16,9 @@ type Props = {
 };
 
 const ORDER: ClassId[] = ["extreme", "veryhigh", "high", "moderate", "low"];
+type Filter = ClassId | "cannot";
+const rowClass = (r: TermRow) => (r.cannot ? "none" : r.cls);
+const inFilter = (r: TermRow, f: Filter | null) => !f || (f === "cannot" ? r.cannot : !r.cannot && r.cls === f);
 const th = (c: ClassId) => (c === "low" ? "k < 0.5" : `k ≥ ${CLASSES.find((x) => x.id === c)!.min}`);
 type SortKey = "symbol" | "cls" | "spark" | "q" | "k" | "levOi" | "oi" | "moveQ" | "solanaShare" | "oiCap";
 const COLS: { key: SortKey; label: string; r?: boolean; title?: string }[] = [
@@ -36,10 +39,10 @@ const clsRank: Record<ClassId, number> = { low: 0, moderate: 1, high: 2, veryhig
 export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
   const full = variant === "full";
   const byCoin = useMemo(() => Object.fromEntries(rows.map((r) => [r.coin, r])), [rows]);
-  const start = dangerCoin && byCoin[dangerCoin] ? dangerCoin : [...rows].sort((a, b) => b.k - a.k)[0]?.coin;
+  const start = dangerCoin && byCoin[dangerCoin] ? dangerCoin : [...rows].filter((x) => !x.cannot).sort((a, b) => b.k - a.k)[0]?.coin;
   const [sel, setSel] = useState(start);
   const [pin, setPin] = useState(start);
-  const [filter, setFilter] = useState<ClassId | null>(null);
+  const [filter, setFilter] = useState<Filter | null>(null);
   const [view, setView] = useState<"map" | "table">("map");
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "k", dir: -1 });
   const [sheet, setSheet] = useState(false);
@@ -47,9 +50,11 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
   const tmRef = useRef<HTMLDivElement>(null);
   const tiles = useRef<Record<string, HTMLButtonElement | null>>({});
 
+  const nCannot = useMemo(() => rows.filter((r) => r.cannot).length, [rows]);
+  const nRated = rows.length - nCannot;
   const counts = useMemo(() => {
     const c = { low: 0, moderate: 0, high: 0, veryhigh: 0, extreme: 0 } as Record<ClassId, number>;
-    rows.forEach((r) => { c[r.cls]++; });
+    rows.forEach((r) => { if (!r.cannot) c[r.cls]++; });
     return c;
   }, [rows]);
 
@@ -79,7 +84,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
   }, []);
   const hoverable = () => typeof window !== "undefined" && window.matchMedia("(hover:hover)").matches;
 
-  const toggleFilter = useCallback((c: ClassId) => setFilter((f) => (f === c ? null : c)), []);
+  const toggleFilter = useCallback((c: Filter) => setFilter((f) => (f === c ? null : c)), []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -89,6 +94,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
       if (e.key === "Escape") { setSheet(false); return; }
       if (e.key === "0") { setFilter(null); return; }
       if (/^[1-5]$/.test(e.key)) { toggleFilter(ORDER[Number(e.key) - 1]); return; }
+      if (e.key === "6" && nCannot) { toggleFilter("cannot"); return; }
       if (view !== "map") return;
       const dir = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, number[]>)[e.key];
       if (!dir) return;
@@ -97,7 +103,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
       if (!cur) return;
       let best: string | null = null, bd = 1e18;
       rows.forEach((r) => {
-        if (r.coin === pin || (filter && r.cls !== filter)) return;
+        if (r.coin === pin || !inFilter(r, filter)) return;
         const p = pos[r.coin];
         const dx = p.cx - cur.cx, dy = p.cy - cur.cy;
         const along = dx * dir[0] + dy * dir[1];
@@ -110,18 +116,19 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [pos, pin, rows, filter, view, choose, toggleFilter]);
+  }, [pos, pin, rows, filter, view, choose, toggleFilter, nCannot]);
 
   const r = byCoin[sel] ?? byCoin[start!];
   const worst = dangerCoin ? byCoin[dangerCoin] : null;
-  const totalOi = rows.reduce((s, x) => s + x.oi, 0);
+  const totalOi = rows.filter((x) => !x.cannot).reduce((s, x) => s + x.oi, 0);
+  const boardNote = nCannot ? ` · ${nCannot} cannot rate` : "";
 
   const sorted = useMemo(() => {
-    const list = filter ? rows.filter((x) => x.cls === filter) : rows;
+    const list = filter ? rows.filter((x) => inFilter(x, filter)) : rows;
     const { key, dir } = sort;
     return [...list].sort((a, b) => {
-      const av = key === "cls" ? clsRank[a.cls] : key === "symbol" ? a.symbol.toLowerCase() : (a[key] ?? -1);
-      const bv = key === "cls" ? clsRank[b.cls] : key === "symbol" ? b.symbol.toLowerCase() : (b[key] ?? -1);
+      const av = key === "cls" ? (a.cannot ? -1 : clsRank[a.cls]) : key === "symbol" ? a.symbol.toLowerCase() : (a[key] ?? -1);
+      const bv = key === "cls" ? (b.cannot ? -1 : clsRank[b.cls]) : key === "symbol" ? b.symbol.toLowerCase() : (b[key] ?? -1);
       return (av < bv ? -1 : av > bv ? 1 : 0) * dir;
     });
   }, [rows, filter, sort]);
@@ -136,6 +143,14 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
           {!full && <span className="th">{th(c)}</span>}
         </button>
       ))}
+      {nCannot > 0 && (
+        <button type="button" data-c="none" className={full ? "fp" : "f"} aria-pressed={filter === "cannot"} onClick={() => toggleFilter("cannot")} title="Markets the sanity gate refuses to rate, and why. Not counted above. Press 6">
+          <span className="sw" />
+          <span>Cannot rate</span>
+          <span className="fc">{nCannot}</span>
+          {!full && <span className="th">no class</span>}
+        </button>
+      )}
     </div>
   );
 
@@ -144,7 +159,8 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
       {placed.map((p) => {
         const x = p.r;
         const big = p.w > 230 && p.h > 150, mid = p.w >= 100 && p.h >= 74, sm = p.w >= 64 && p.h >= 48;
-        const cls = `t${big ? " big" : ""}${!mid && sm ? " sm" : ""}${!mid && !sm ? " xs" : ""}${pin === x.coin ? " sel" : ""}${filter && x.cls !== filter ? " dim" : ""}`;
+        const cls = `t${big ? " big" : ""}${!mid && sm ? " sm" : ""}${!mid && !sm ? " xs" : ""}${pin === x.coin ? " sel" : ""}${!inFilter(x, filter) ? " dim" : ""}`;
+        const nw = warnCount(x.flags);
         const kv = kfmt(x.k);
         return (
           <button
@@ -152,9 +168,11 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
             ref={(el) => { tiles.current[x.coin] = el; }}
             type="button"
             className={cls}
-            data-c={x.cls}
+            data-c={rowClass(x)}
+            data-w={nw > 0 && !x.cannot ? nw : undefined}
             aria-pressed={pin === x.coin}
-            aria-label={`${x.symbol}, ${label(x.cls)}. ${usd(x.spark)} of ${x.side === "up" ? "buying" : "selling"} sets off ${usd(x.q)}. ${kv} times ignition.`}
+            aria-label={x.cannot ? `${x.symbol}, cannot rate. ${x.flags.find((f) => f.severity === "block")?.message ?? ""}` : `${x.symbol}, ${label(x.cls)}. ${usd(x.spark)} of ${x.side === "up" ? "buying" : "selling"} sets off ${usd(x.q)}. ${kv} times ignition.${nw ? ` ${nw} warning${nw === 1 ? "" : "s"}.` : ""}`}
+            title={nw && !x.cannot ? `${nw} warning${nw === 1 ? "" : "s"}: ${x.flags.filter((f) => f.severity === "warn").map((f) => f.message).join(" ")}` : undefined}
             style={{ left: `${pc(p.x / dim.w)}%`, top: `${pc(p.y / dim.h)}%`, width: `${pc(p.w / dim.w)}%`, height: `${pc(p.h / dim.h)}%`, ["--d" as string]: `${120 + (delay[x.coin] ?? 0) * 17}ms` }}
             onClick={() => choose(x.coin, true)}
             onMouseEnter={() => hoverable() && setSel(x.coin)}
@@ -162,8 +180,18 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
             onFocus={() => hoverable() && setSel(x.coin)}
           >
             <span className="in">
-              <span className="sy">{x.symbol}<i>{x.side === "up" ? "▲" : "▼"}</i></span>
-              {mid ? (
+              {nw > 0 && !x.cannot && <span className="wm" aria-hidden="true">!{nw > 1 && (big || mid) ? nw : ""}</span>}
+              <span className="sy">{x.symbol}{!x.cannot && <i>{x.side === "up" ? "▲" : "▼"}</i>}</span>
+              {x.cannot ? (
+                mid ? (
+                  <span className="meta">
+                    <span className="rt"><span className="pips off" aria-hidden="true"><i /><i /><i /><i /><i /></span>Cannot rate</span>
+                    <span className="cr-note">{big ? "Data too thin or unreadable to rate. See why." : "No class"}</span>
+                  </span>
+                ) : (
+                  <span className="cr-note">{sm ? "No class" : "—"}</span>
+                )
+              ) : mid ? (
                 <span className="meta">
                   <span className="rt"><Pips c={x.cls} />{label(x.cls)}</span>
                   {big ? (
@@ -200,17 +228,26 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
         </thead>
         <tbody>
           {sorted.map((x) => (
-            <tr key={x.coin} data-c={x.cls} className={`cl${pin === x.coin ? " sel" : ""}`} onClick={() => choose(x.coin, true)}>
-              <td><span className="mk"><TokenImg src={x.image} size={24} />{x.symbol}<span className="muted num" style={{ fontSize: 11, fontWeight: 400 }}>{x.side === "up" ? "▲" : "▼"}</span></span></td>
-              <td><Chip c={x.cls} /></td>
-              <td className="num r">{usd(x.spark)}</td>
-              <td className="num r">{usd(x.q)}</td>
-              <td className="num r">{kfmt(x.k)}×</td>
-              <td className="num r">{usd(x.levOi)}</td>
-              <td className="num r">{usd(x.oi)}</td>
-              <td className="num r">{x.side === "up" ? "+" : "−"}{(x.moveQ * 100).toFixed(1)}%</td>
-              <td className="num r">{(x.solanaShare * 100).toFixed(0)}%</td>
-              <td className="num r">{x.oiCap != null ? usd(x.oiCap) : "—"}</td>
+            <tr key={x.coin} data-c={rowClass(x)} className={`cl${pin === x.coin ? " sel" : ""}`} onClick={() => choose(x.coin, true)}>
+              <td><span className="mk"><TokenImg src={x.image} size={24} />{x.symbol}{!x.cannot && <span className="muted num" style={{ fontSize: 11, fontWeight: 400 }}>{x.side === "up" ? "▲" : "▼"}</span>}</span></td>
+              <td>{x.cannot ? <CannotChip /> : <Chip c={x.cls} />}{warnCount(x.flags) > 0 && !x.cannot && <span className="tag" title={x.flags.filter((f) => f.severity === "warn").map((f) => f.message).join(" ")} style={{ marginLeft: 6 }}>! {warnCount(x.flags)}</span>}</td>
+              {x.cannot ? (
+                <>
+                  <td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td>
+                  <td className="num r">{usd(x.oi)}</td><td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td>
+                </>
+              ) : (
+                <>
+                  <td className="num r">{usd(x.spark)}</td>
+                  <td className="num r">{usd(x.q)}</td>
+                  <td className="num r">{kfmt(x.k)}×</td>
+                  <td className="num r">{usd(x.levOi)}</td>
+                  <td className="num r">{usd(x.oi)}</td>
+                  <td className="num r">{x.side === "up" ? "+" : "−"}{(x.moveQ * 100).toFixed(1)}%</td>
+                  <td className="num r">{(x.solanaShare * 100).toFixed(0)}%</td>
+                  <td className="num r">{x.oiCap != null ? usd(x.oiCap) : "—"}</td>
+                </>
+              )}
             </tr>
           ))}
         </tbody>
@@ -221,7 +258,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
   const keys = (
     <div className="keys">
       <span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> move</span>
-      <span><kbd>1</kbd>–<kbd>5</kbd> filter</span>
+      <span><kbd>1</kbd>–<kbd>{nCannot ? 6 : 5}</kbd> filter</span>
       <span><kbd>0</kbd> all</span>
       <span><kbd>Esc</kbd> close</span>
       <span><kbd>⌘</kbd><kbd>K</kbd> search</span>
@@ -232,7 +269,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
   );
 
   const inspector = (
-    <aside className={`panel insp${sheet ? " open" : ""}`} id="insp" data-c={r?.cls} aria-label="Market inspector">
+    <aside className={`panel insp${sheet ? " open" : ""}`} id="insp" data-c={r ? rowClass(r) : undefined} aria-label="Market inspector">
       <button className="insp-x" type="button" onClick={() => setSheet(false)} aria-label="Close inspector">Close</button>
       {r && <Inspector r={r} />}
     </aside>
@@ -244,7 +281,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
       <div className="bp">
         <div className="panel board-wrap" id="board">
           <div className="bar">
-            <div className="bar-t"><span className="dot" /><b>BOARD</b><span className="muted">{rows.length} markets · {usd(totalOi)} open interest</span></div>
+            <div className="bar-t"><span className="dot" /><b>BOARD</b><span className="muted">{nRated} rated{boardNote} · {usd(totalOi)} open interest</span></div>
             <div className="seg" role="group" aria-label="View">
               <button type="button" aria-pressed={view === "map"} onClick={() => setView("map")}>Map</button>
               <button type="button" aria-pressed={view === "table"} onClick={() => setView("table")}>Table</button>
@@ -282,7 +319,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
 
       <div className="panel board-wrap" id="board">
         <div className="bar">
-          <div className="bar-t"><span className="dot" /><b>BOARD</b><span className="muted">{rows.length} markets · {usd(totalOi)} open interest</span></div>
+          <div className="bar-t"><span className="dot" /><b>BOARD</b><span className="muted">{nRated} rated{boardNote} · {usd(totalOi)} open interest</span></div>
           <span className="chip-k" title="Area is proportional to the square root of open interest, so one giant market does not hide the rest">area ∝ √OI</span>
         </div>
         {map}

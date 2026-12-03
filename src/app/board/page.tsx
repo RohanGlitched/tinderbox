@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getTerminal } from "@/app/_lib/terminal";
 import { Terminal } from "@/components/terminal/Terminal";
-import { CgCredit, Sec } from "@/components/bits";
+import { CannotChip, CgCredit, Sec } from "@/components/bits";
 import { usd, utc } from "@/lib/format";
 
 export const revalidate = 60;
@@ -23,6 +23,22 @@ export default async function BoardPage() {
       </header>
       <Terminal rows={rows} dangerCoin={board.danger?.coin ?? null} variant="full" meta={{ at: board.at, calls: `Fuel ${utc(board.scanAt, false)} · ladders ${utc(board.ladderAt.max, false)}` }} />
       <div className="wrap-wide" style={{ paddingBottom: 10 }}><CgCredit onchain jup hl /></div>
+
+      {(board.unrated ?? []).length > 0 && (
+        <Sec id="cannot-rate" eyebrow="Sanity gate" title="On the board, but not rated" sub="These markets pass the listing rules, but their inputs fail our sanity checks, so we give them no class. They are left out of the counts and the daily seal, and are never scored.">
+          <div className="tbl-wrap">
+            <table className="tbl stack">
+              <thead><tr><th>Market</th><th>Why</th></tr></thead>
+              <tbody>
+                {(board.unrated ?? []).map((u) => (
+                  <tr key={u.coin}><td data-label="Market"><Link href={`/m/${u.coin}`}><b>{u.symbol}</b></Link> <CannotChip line /></td><td data-label="Why">{u.reasons.join(" ")}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="note" style={{ marginTop: 10 }}>How the gate works: <Link href="/docs#cannot-rate">Cannot rate and warnings</Link>. Why these two: <Link href="/docs/audit">numbers audit</Link>.</p>
+        </Sec>
+      )}
 
       <Sec id="excluded" eyebrow="Coverage" title="Not rated, and why" sub="Tokens with a Solana mint and enough open interest that we leave out. Bridged tokens trade mostly on their home chain, so Solana spot is not their firebreak." alt>
         <div className="tbl-wrap">
