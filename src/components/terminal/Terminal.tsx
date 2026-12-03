@@ -7,13 +7,13 @@ import type { TermRow } from "@/app/_lib/terminal";
 import { CannotChip, Chip, Pips, TokenImg, warnCount } from "@/components/bits";
 import { Inspector } from "./Inspector";
 import { DangerCard } from "./DangerCard";
-import { squarify, weights } from "./squarify";
+import { squarify, weights, cappedCoins } from "./squarify";
 
 type Props = {
   rows: TermRow[];
   dangerCoin: string | null;
   variant: "hero" | "full";
-  meta: { at: number; calls: string; solana?: { share: number; median: number; some: number; n: number } | null };
+  meta: { at: number; calls?: string; solana?: { share: number; median: number; some: number; n: number } | null };
 };
 
 const ORDER: ClassId[] = ["extreme", "veryhigh", "high", "moderate", "low"];
@@ -50,6 +50,8 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
   const [lens, setLens] = useState<"rating" | "solana">("rating");
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "k", dir: -1 });
   const [sheet, setSheet] = useState(false);
+  const [narrow, setNarrow] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const [dim, setDim] = useState({ w: 760, h: 640 });
   const tmRef = useRef<HTMLDivElement>(null);
   const tiles = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -63,7 +65,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
   }, [rows]);
 
   useEffect(() => {
-    if (full && window.matchMedia("(max-width:480px)").matches) setView("table");
+    if (full && window.matchMedia("(max-width:480px)").matches) { setView("table"); setNarrow(true); }
   }, [full]);
 
   // measure the map; SSR uses a plausible size and percentages, so there is no blank frame
@@ -91,6 +93,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
   // layout order: most dangerous first (top left), or, in the Solana lens, deepest Solana-routed spark first; area stays proportional to open interest
   const rank = useCallback((x: TermRow) => (lens === "solana" ? (x.cannot ? -1 : x.sparkSolana) : x.cannot ? -1 : clsRank[x.cls] * 1e6 + Math.min(x.k, 9e5)), [lens]);
   const placed = useMemo(() => squarify(weights(main, rank), 0, 0, dim.w, dim.h), [main, dim, rank]);
+  const capped = useMemo(() => cappedCoins(main), [main]);
   const order = useMemo(() => [...rows].sort((a, b) => b.k - a.k).map((r, i) => [r.coin, i] as const), [rows]);
   const delay = useMemo(() => Object.fromEntries(order), [order]);
   const pos = useMemo(() => Object.fromEntries(placed.map((p) => [p.r.coin, { cx: p.x + p.w / 2, cy: p.y + p.h / 2 }])), [placed]);
@@ -191,7 +194,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
             data-w={nw > 0 && !x.cannot ? nw : undefined}
             aria-pressed={pin === x.coin}
             aria-label={x.cannot ? `${x.symbol}, cannot rate. ${x.flags.find((f) => f.severity === "block")?.message ?? ""}` : `${x.symbol}, ${label(x.cls)}. ${usd(x.spark)} of ${x.side === "up" ? "buying" : "selling"} sets off ${usd(x.q)}. ${kv} times ignition.${nw ? ` ${nw} warning${nw === 1 ? "" : "s"}.` : ""}`}
-            title={nw && !x.cannot ? `${nw} warning${nw === 1 ? "" : "s"}: ${x.flags.filter((f) => f.severity === "warn").map((f) => f.message).join(" ")}` : undefined}
+            title={((capped.has(x.coin) ? `Tile area capped so danger leads the map; open interest is ${usd(x.oi)}. ` : "") + (nw && !x.cannot ? `${nw} warning${nw === 1 ? "" : "s"}: ${x.flags.filter((f) => f.severity === "warn").map((f) => f.message).join(" ")}` : "")) || undefined}
             style={{ left: `${pc(p.x / dim.w)}%`, top: `${pc(p.y / dim.h)}%`, width: `${pc(p.w / dim.w)}%`, height: `${pc(p.h / dim.h)}%`, ["--d" as string]: `${120 + (delay[x.coin] ?? 0) * 17}ms` }}
             onClick={() => choose(x.coin, true)}
             onMouseEnter={() => hoverable() && setSel(x.coin)}
@@ -216,7 +219,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
                   {lens === "solana" ? (
                     <span className="kk">{x.sparkSolana >= 1 ? <><b>{usd(x.sparkSolana)}</b> Solana<br />{(x.solanaShare * 100).toFixed(0)}% of spark</> : "No Solana"}</span>
                   ) : big ? (
-                    <span className="kk"><b>{usd(x.spark)}</b> sets off <b>{usd(x.q)}</b><br />{kv}×</span>
+                    <span className="kk"><b>{usd(x.spark)}</b> sets off <b>{usd(x.q)}</b><br />{kv}×{capped.has(x.coin) ? <><br /><em className="capn">area capped; OI {usd(x.oi)}</em></> : null}</span>
                   ) : (
                     <span className="kk">{kv}×</span>
                   )}
@@ -262,7 +265,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
           </tr>
         </thead>
         <tbody>
-          {sorted.map((x) => (
+          {(narrow && !showAll ? sorted.slice(0, 10) : sorted).map((x) => (
             <tr key={x.coin} data-c={rowClass(x)} className={`cl${pin === x.coin ? " sel" : ""}`} onClick={() => choose(x.coin, true)}>
               <td><span className="mk"><TokenImg src={x.image} size={24} />{x.symbol}{!x.cannot && <span className="muted num" style={{ fontSize: 11, fontWeight: 400 }}>{x.side === "up" ? "▲" : "▼"}</span>}</span></td>
               <td>{x.cannot ? <CannotChip /> : <Chip c={x.cls} />}{warnCount(x.flags) > 0 && !x.cannot && <span className="tag" title={x.flags.filter((f) => f.severity === "warn").map((f) => f.message).join(" ")} style={{ marginLeft: 6 }}>! {warnCount(x.flags)}</span>}</td>
@@ -289,6 +292,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
           ))}
         </tbody>
       </table>
+      {narrow && !showAll && sorted.length > 10 && <button type="button" className="btn show-all" onClick={() => setShowAll(true)}>Show all {sorted.length}</button>}
     </div>
   );
 
@@ -309,7 +313,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
       <span><kbd>⌘</kbd><kbd>K</kbd> search</span>
       <span className="keys-touch">Tap a tile to inspect</span>
       <span className="grow" />
-      <span>{meta.calls}</span>
+      {meta.calls ? <span>{meta.calls}</span> : null}
     </div>
   );
 

@@ -28,7 +28,10 @@ export function LadderChart({ curve, q, spark, side, cls, W = 300, H = 150, big 
   const ticks = [1e3, 1e4, 1e5, 1e6, 1e7, 1e8].filter((v) => v >= x0 && v <= x1);
   const inside = spark >= x0 && spark <= x1;
   const sx = inside ? lx(spark) : 0;
-  const right = sx > W * 0.6;
+  const tw = (`spark ${usd(spark)}`.length + 1) * (fs + 0.5) * 0.62;
+  // anchor on whichever side of the marker has room for the whole label
+  const right = sx + 6 + tw > W - R && sx - 6 - tw >= L - 2 ? true : sx - 6 - tw >= L - 2 && sx > W * 0.6;
+  const lblX = right ? Math.max(sx - 6, L + tw) : Math.min(sx + 6, W - R - tw);
   const c = `var(--ct)`;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Liquidations triggered as spot ${side === "up" ? "buying" : "selling"} grows, log scale. The spark is ${usd(spark)}.`}>
@@ -48,7 +51,7 @@ export function LadderChart({ curve, q, spark, side, cls, W = 300, H = 150, big 
         <g>
           <line x1={sx} x2={sx} y1={T} y2={H - B} stroke="#fff" strokeWidth="1.5" />
           <circle cx={sx} cy={qy} r={big ? 4.5 : 3.5} fill="var(--chart-strong)" stroke="var(--c)" strokeWidth="2" />
-          <text x={right ? sx - 6 : sx + 6} y={T + (big ? 14 : 11)} textAnchor={right ? "end" : "start"} style={{ fill: "var(--chart-strong)", fontWeight: 600, fontSize: fs + 0.5 }}>spark {usd(spark)}</text>
+          <text x={lblX} y={T + (big ? 14 : 11)} textAnchor={right ? "end" : "start"} style={{ fill: "var(--chart-strong)", fontWeight: 600, fontSize: fs + 0.5 }}>spark {usd(spark)}</text>
         </g>
       ) : (
         <text x={W - R - 2} y={T + 11} textAnchor="end" style={{ fill: "var(--chart-strong)", fontSize: fs }}>spark {usd(spark)} (beyond the chart)</text>

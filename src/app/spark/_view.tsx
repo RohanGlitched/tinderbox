@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { getBoard, getMarket } from "@/lib/data";
 import { SparkCalc } from "@/components/SparkCalc";
-import { niceSpend } from "@/components/niceSpend";
 import { CannotChip, CgCredit, Chip, PageHead, Sec } from "@/components/bits";
 import { TokenPicker } from "@/components/TokenPicker";
 import { SCENARIOS } from "@/lib/model/params";
@@ -18,7 +17,7 @@ export async function SparkView({ pick }: { pick?: string }) {
   const w = m.slat.worst;
   const side: Side = sp.side === "down" ? "down" : sp.side === "up" ? "up" : w.side;
   const sc: ScenarioId = sp.sc === "cautious" || sp.sc === "hot" ? sp.sc : "central";
-  const spend = niceSpend(w.spark);
+  const spend = Math.round(w.spark);
   const C = m.params?.central ?? SCENARIOS.central;
 
   return (

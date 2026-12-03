@@ -48,7 +48,8 @@ export default async function Home() {
 
   return (
     <>
-      <Terminal rows={rows} dangerCoin={danger?.coin ?? null} variant="hero" meta={{ at: board.at, calls: `${board.callsToday.coingecko ?? 0} Coingecko · ${board.callsToday.jupiter ?? 0} Jupiter · ${board.callsToday.hyperliquid ?? 0} Hyperliquid calls today`, solana: t.solana }} />
+      {process.env.NEXT_PUBLIC_DEMO_URL ? <p className="demo-strip"><a className="btn" href={process.env.NEXT_PUBLIC_DEMO_URL} target="_blank" rel="noopener">Watch the 3-min demo</a></p> : null}
+      <Terminal rows={rows} dangerCoin={danger?.coin ?? null} variant="hero" meta={{ at: board.at, solana: t.solana }} />
       <section className="start" aria-labelledby="start-h">
         <div className="start-in">
           <h2 id="start-h" className="start-t">This already happened</h2>

@@ -16,6 +16,7 @@ export async function Footer() {
             <span>Last scan <b>{utc(board?.scanAt)}</b></span>
             <span>Ratings <b>{utc(board?.at)}</b></span>
             <span>Model <b>{board?.version ?? "v1"}</b>{board ? <> · root <b>{board.merkle.root.slice(0, 10)}…</b></> : null}</span>
+            {board?.callsToday ? <span>Calls today <b>{board.callsToday.coingecko ?? 0}</b> Coingecko · <b>{board.callsToday.jupiter ?? 0}</b> Jupiter · <b>{board.callsToday.hyperliquid ?? 0}</b> Hyperliquid</span> : null}
             <span>Last devnet commit <b>{last ? utc(last.at) : "not yet"}</b></span>
           </div>
         </div>

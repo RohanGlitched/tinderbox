@@ -41,7 +41,20 @@ export function weights<T extends { oi: number }>(rows: T[], rank?: (r: T) => nu
   const tot = items.reduce((s, i) => s + i.v, 0);
   const floor = tot * 0.021;
   items.forEach((i) => { i.v = Math.max(i.v, floor); });
+  // one giant market (SOL) must not fill the first screen: cap any tile at 7% of the total weight
+  const cap = items.reduce((s, i) => s + i.v, 0) * 0.07;
+  items.forEach((i) => { if (i.v > cap) i.v = cap; });
   // area always follows the weight; `rank` only decides which tiles are laid out first (top left)
   items.sort((a, b) => (rank ? rank(b.r) - rank(a.r) || b.v - a.v : b.v - a.v));
   return items;
+}
+
+/** Coins whose tile area was capped: the same rule as `weights`, so the map can say so. */
+export function cappedCoins<T extends { oi: number; coin: string }>(rows: T[]): Set<string> {
+  const items = rows.map((r) => ({ c: r.coin, v: Math.pow(r.oi, 0.42) }));
+  const tot = items.reduce((s, i) => s + i.v, 0);
+  const floor = tot * 0.021;
+  const lifted = items.map((i) => Math.max(i.v, floor));
+  const cap = lifted.reduce((s, v) => s + v, 0) * 0.07;
+  return new Set(items.filter((_, n) => lifted[n] > cap).map((i) => i.c));
 }

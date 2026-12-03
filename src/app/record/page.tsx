@@ -44,6 +44,14 @@ export default async function RecordPage() {
         sub="A rating is only worth something if it can be checked. This page holds the sealed boards, the pre-registered forward test, and the calibration against live quotes. Misses and null results are published as prominently as hits."
       >
         <div className="row"><a className="btn" href="#roots">Daily roots</a><a className="btn" href="#forward">Forward test</a><a className="btn" href="#retrospective">Retrospective</a><a className="btn" href="#calibration">Calibration</a><a className="btn" href="#ledger">Call ledger</a></div>
+        <div className="rec-score" aria-label="How the ratings have held up so far">
+          <div><span className="lab">Back-test, 29 markets</span><b className="num">AUC 0.79</b><p>k ranked the markets with a violent past above the rest (interval 0.61 to 0.94). Realised volatility scored 0.98: we publish that too. <a href="#retrospective">Read it</a></p></div>
+          <div><span className="lab">Baseline to beat</span><b className="num">rank corr. 0.90</b><p>k orders the board almost like open interest over spot depth does. The forward test asks whether it adds anything.</p></div>
+          <div><span className="lab">Solana leg vs Jupiter</span><b className="num">{s ? `${(s.maeTo250k * 100).toFixed(2)} pp` : "pending"}</b><p>Mean absolute error of the reserve model against live quotes, up to $250k. <a href="#calibration">Calibration</a></p></div>
+          {(() => { const lc = commits[commits.length - 1] as ((typeof commits)[number] & { archive?: string }) | undefined; return lc?.archive ? (
+            <div><span className="lab">Latest seal, checked here</span><b className="num">{lc.root.slice(0, 12)}…</b><VerifyRoot archive={lc.archive} root={lc.root} auto /></div>
+          ) : null; })()}
+        </div>
       </PageHead>
 
       <Sec id="roots" eyebrow="01 · Seal" title="Daily roots on Solana" sub={<>Each board is canonicalised (sorted-key JSON), one sha256 leaf per market, and the Merkle root goes into an SPL Memo signed by the lookout key{process.env.LOOKOUT_PUBKEY ? ` ${short(process.env.LOOKOUT_PUBKEY, 4)}` : ""}. During the build this runs on devnet.</>} first>
@@ -241,7 +249,7 @@ export default async function RecordPage() {
         <div className="tbl-wrap"><table className="tbl">
           <thead><tr><th>Run</th><th>Danger today</th><th>Root</th></tr></thead>
           <tbody>{(() => {
-            const vers = [{ from: 0, v: "v1.0 to v1.1" }, ...[...allAdd].sort((a, b) => a.frozenAt - b.frozenAt).map((a, i) => ({ from: a.frozenAt, v: ["v1.2", "v1.3", "v1.4"][i] ?? `addendum ${i + 1}` }))];
+            const vers = [{ from: 0, v: "v1.0 to v1.1" }, ...[...allAdd].sort((a, b) => a.frozenAt - b.frozenAt).map((a, i) => ({ from: a.frozenAt, v: ["v1.2", "v1.3", "v1.4", "v1.5", "v1.6"][i] ?? `addendum ${i + 1}` }))];
             const verOf = (t: number) => [...vers].reverse().find((x) => t >= x.from)!.v;
             const rows: React.ReactNode[] = [];
             let prev = "";

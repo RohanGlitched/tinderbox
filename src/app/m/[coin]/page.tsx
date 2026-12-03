@@ -7,7 +7,6 @@ import { Fold } from "@/components/Fold";
 import { MFold } from "@/components/MFold";
 import { SectionNav } from "@/components/SectionNav";
 import { SparkCalc } from "@/components/SparkCalc";
-import { niceSpend } from "@/components/niceSpend";
 import { FuelMap } from "@/components/FuelMap";
 import { CopyButton } from "@/components/CopyButton";
 import { CannotChip, FlagList, CgCredit, Chip, PageHead, RangeBar, TokenImg, rangeWords } from "@/components/bits";
@@ -161,7 +160,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
           <h3 style={{ margin: "0 0 6px", font: "600 22px var(--cond)" }}>Try your own spend</h3>
           <MFold label="Show the calculator">
           <p className="note" style={{ marginBottom: 14 }}>Drag the spend or type one. The readout uses the same model as the rating, on the same stored inputs.</p>
-          <SparkCalc inputs={m.inputs} symbol={m.symbol} coin={m.coin} ladderAt={m.ladder?.at ?? null} params={m.params} cls={w.cls} initial={{ side: w.side, spend: niceSpend(w.spark) }} compact />
+          <SparkCalc inputs={m.inputs} symbol={m.symbol} coin={m.coin} ladderAt={m.ladder?.at ?? null} params={m.params} cls={w.cls} initial={{ side: w.side, spend: Math.round(w.spark) }} compact />
           </MFold>
             </div>
           </div>

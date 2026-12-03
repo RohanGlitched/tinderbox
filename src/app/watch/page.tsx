@@ -56,6 +56,9 @@ export default async function Watch() {
                 {la && <p className="note" style={{ marginTop: 8 }}>Last alert fired: <b>{la.symbol}</b> {la.fromLabel} → {la.toLabel}, {utc(la.at)}{la.demo ? " (test)" : " (real, a market moved up a class)"}.</p>}
                 {ld?.demo && <p className="note" style={{ marginTop: 6 }}>The delivery above was an end-to-end test: the real alert path posting to a Discord-shaped receiver running on our own machine, to prove the path works before any user attaches a webhook. It is labelled so it cannot pass for a customer alert.</p>}
               </div>
+            </div>
+            <details className="body-in dp-more">
+              <summary>What the Discord message looks like</summary>
               {(sent ?? alertItems.find((a) => a.demo)) && (() => {
                 const a = (sent ?? alertItems.find((x) => x.demo))!;
                 return (
@@ -66,7 +69,7 @@ export default async function Watch() {
                   </div>
                 );
               })()}
-            </div>
+            </details>
           </section>
         );
       })()}

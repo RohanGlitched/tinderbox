@@ -18,6 +18,8 @@ const NAV: { href: string; label: string; opt?: boolean; blurb: string }[] = [
   { href: "/pricing", label: "Pricing", blurb: "Free to desk plans", opt: true },
 ];
 
+const DEMO = process.env.NEXT_PUBLIC_DEMO_URL || "";
+
 export function HeaderBar({ markets, stamp }: { markets: PalMarket[]; stamp: string }) {
   const path = usePathname() || "/";
   const [pal, setPal] = useState(false);
@@ -51,6 +53,7 @@ export function HeaderBar({ markets, stamp }: { markets: PalMarket[]; stamp: str
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="M11 11l3.5 3.5" /></svg>
               <span className="kt">Search</span><kbd>⌘K</kbd>
             </button>
+            {DEMO ? <a className="btn demo-link" href={DEMO} target="_blank" rel="noopener">Watch the 3-min demo</a> : null}
             <Link className="btn" href="/watch">Watch a market</Link>
             <ThemeToggle />
             <button type="button" className="burger" aria-label="Open menu" aria-expanded={menu} onClick={() => setMenu(true)}>
@@ -74,6 +77,7 @@ export function HeaderBar({ markets, stamp }: { markets: PalMarket[]; stamp: str
           {NAV.concat([{ href: "/about", label: "About", blurb: "Why this exists" }]).map((n) => (
             <Link key={n.href} className="mi" href={n.href} aria-current={on(n.href) ? "page" : undefined}>{n.label}<span>{n.blurb}</span></Link>
           ))}
+          {DEMO ? <a className="btn" href={DEMO} target="_blank" rel="noopener">Watch the 3-min demo</a> : null}
           <Link className="btn primary" href="/watch">Watch a market</Link>
           <HealthBadge stamp={stamp} className="mstamp" />
         </div>

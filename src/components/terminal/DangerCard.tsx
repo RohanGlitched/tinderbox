@@ -1,9 +1,9 @@
 "use client";
+import { niceSpend } from "@/components/niceSpend";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { kfmt, label, usd } from "@/lib/format";
 import { Chip } from "@/components/bits";
-import { niceSpend } from "@/components/niceSpend";
 import type { TermRow } from "@/app/_lib/terminal";
 
 /** Liquidations set off by a spend, read off the stored ladder curve (log-linear between its points). */
@@ -30,12 +30,15 @@ export function DangerCard({ row, onOpen, solana }: { row: TermRow; onOpen: () =
   const act = up ? "buying" : "selling";
   const out = up ? "short" : "long";
   const presets = useMemo(() => {
-    const base = niceSpend(row.spark);
+    const base = Math.round(row.spark);
     const set = [base, niceSpend(row.spark * 3), niceSpend(row.spark * 10)];
     return [...new Set(set)].slice(0, 3);
   }, [row.spark]);
   const [spend, setSpend] = useState(presets[0]);
-  const liq = liqAt(row.curve, spend);
+  const ks = [row.kSpot, row.kPerp, row.kIndex].filter((v): v is number => v != null && Number.isFinite(v) && v > 0);
+  const spread = ks.length > 1 ? Math.max(...ks) / Math.min(...ks) : 1;
+  const atHead = spend === presets[0];
+  const liq = atHead ? row.q : liqAt(row.curve, spend);
   const below = spend < row.spark * 0.98;
   return (
     <div className="dcard" data-c={row.cls}>
@@ -44,19 +47,20 @@ export function DangerCard({ row, onOpen, solana }: { row: TermRow; onOpen: () =
         <Chip c={row.cls} />
       </div>
       <p className="dc-big"><b>{usd(row.spark)}</b> of {act === "buying" ? "buying" : "selling"} sets off <b>{usd(row.q)}</b> of liquidations</p>
+      <p className="dc-lb">A modelled minimum, not a forecast: the first figure is the least spot that could start the cascade, and the second is what the model says it reaches. Both rest on stated assumptions.</p>
       <p className="dc-sub">{row.symbol} perps on {row.venues.slice(0, 3).join(", ")}. That is {kfmt(row.k)} dollars of forced {out === "short" ? "buying" : "selling"} for every $1 of spot{row.kBand ? <> <span className="kband" title={row.kBand.source === "scenarios" ? "Range of k across the Cautious, Central and Hot scenarios" : "The model's own band for k"}>(k {kfmt(row.k)}, band {kfmt(row.kBand.low)} to {kfmt(row.kBand.high)})</span></> : null}.</p>
       <p className="dc-path">Rated on <b>{row.path === "index" ? `the ${row.indexVenue ?? "exchange"} index` : row.path === "perp" ? "the perp books" : "the spot books"}</b>, the cheapest route to the price. The spend buttons below run along the same path.</p>
       <div className="dc-try">
         <span className="dc-l" id="try-l">Try a different spend</span>
         <div className="dc-btns" role="group" aria-labelledby="try-l">
           {presets.map((p) => (
-            <button key={p} type="button" aria-pressed={spend === p} onClick={() => setSpend(p)}>{usd(p)}</button>
+            <button key={p} type="button" aria-pressed={spend === p} onClick={() => setSpend(p)}>{usd(p)}{p === presets[0] ? <small> as rated</small> : null}</button>
           ))}
         </div>
         <p className="dc-out" aria-live="polite">
           {below
             ? <>{usd(spend)} of {act} is below the spark: it sets off only <b>{usd(liq)}</b>. The cascade needs the price to move first.</>
-            : <>{usd(spend)} of {act} sets off <b>{usd(liq)}</b> of {out} liquidations{spend > 0 && liq > 0 ? `, ${kfmt(liq / spend)}× the spot` : ""}.</>}
+            : <>{usd(spend)} of {act} sets off <b>{usd(liq)}</b> of {out} liquidations{spend > 0 && liq > 0 ? `, ${kfmt(atHead ? row.k : liq / spend)}× the spot` : ""}.</>}
         </p>
       </div>
       <dl className="dc-paths" aria-label="The three firebreak paths">
@@ -64,6 +68,7 @@ export function DangerCard({ row, onOpen, solana }: { row: TermRow; onOpen: () =
         <div data-on={row.path === "perp" ? "1" : undefined}><dt>Perp books</dt><dd>{kk(row.kPerp)}</dd></div>
         <div data-on={row.path === "index" ? "1" : undefined}><dt>Index{row.lowerBound ? " (lower bound)" : ""}</dt><dd>{kk(row.kIndex)}</dd></div>
       </dl>
+      {spread >= 2 && <p className="dc-path">The cheapest route to the price sets the rating, and here the routes differ by {spread.toFixed(0)}×: the highest path is {kk(Math.max(...ks))}, the lowest {kk(Math.min(...ks))}. A cascade takes the cheapest one.</p>}
       {row.lowerBound && <p className="dc-path">The index figure is a lower bound: under 80% of its weight is priced, so it is shown but does not set the rating.</p>}
       <p className="dc-why">We rate the worst of the paths, because a cascade follows the cheapest route to the price.{row.cascadeCapped ? " The model stops a runaway at +300%, an assumption, not an observation." : ""}</p>
       <p className="dc-sol">{row.solanaShare >= 0.005

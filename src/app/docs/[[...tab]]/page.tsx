@@ -43,6 +43,7 @@ export default async function Docs({ params }: { params: Promise<{ tab?: string[
         <DocsSearch />
         <nav aria-label="Docs sections">
           <div className="grp">Guide</div>
+          {board?.version && <p className="note" style={{ margin: "0 12px 8px" }}>Current model <b>{board.version}</b>, frozen</p>}
           {DOC_TABS.map((t) => (
             <Link key={t.slug} href={`/docs${t.slug ? "/" + t.slug : ""}`} aria-current={t.slug === slug ? "page" : undefined}>{t.label}</Link>
           ))}
@@ -55,13 +56,14 @@ export default async function Docs({ params }: { params: Promise<{ tab?: string[
       <article className="d-c">
         <p className="eyebrow">Docs · {tab.label}</p>
         <h1>{tab.label}</h1>
-        <p className="sub">{tab.blurb}.</p>
+        <p className="sub">{tab.blurb}.{board?.version ? ` Current model: ${board.version}.` : ""}</p>
         <div className="prose" style={isApi ? { maxWidth: "none" } : undefined}>
           {slug === "" && <Reading board={board} />}
           {slug === "model" && <Model ex={ex} />}
           {slug === "data" && <Data board={board} />}
           {slug === "api" && <Api m={ex} markets={(board?.slats ?? []).map((s) => ({ coin: s.coin, symbol: s.symbol }))} />}
           {slug === "audit" && <Audit />}
+          {slug === "v1-5" && <MdDoc file="MODEL-V1.5.md" when="3 Dec 2026" />}
           {slug === "v1-4" && <MdDoc file="MODEL-V1.4.md" when="3 Dec 2026" />}
           {slug === "v1-3" && <MdDoc file="MODEL-V1.3.md" when="3 Dec 2026" />}
           {slug === "retrospective" && <MdDoc file="RETROSPECTIVE.md" when="3 Dec 2026" />}
@@ -189,6 +191,12 @@ function Model({ ex }: { ex: Market }) {
         </table>
       </div>
       <p className="note">Majors such as SOL use a higher hedged share per token; the market page and the calculator show the set each market actually used.</p>
+      <h2 id="why-worst-of-three">Why the worst of three paths, and why a 300% cap</h2>
+      <div className="panel" style={{ padding: "16px 18px", margin: "12px 0" }}>
+        <p><b>Worst of three.</b> A cascade does not need the market you can see most easily. It follows the cheapest route to the price. We price three routes to a 2% move: the spot books (exchanges plus Solana pools), the perp books themselves, and the venues&apos; index. The rating uses the cheapest, which is the route a real move would take. On a market like FIGHT the routes differ by about 7 times, so showing only one would hide most of the risk or most of the safety.</p>
+        <p><b>Why +300%.</b> With enough leverage in the model the feedback loop never settles, and a number that grows without end says nothing. We stop the cascade at a price move of +300% and report that it was stopped. The cap is an assumption, not an observation, and it is marked wherever it applies.</p>
+        <p><b>Frozen.</b> The model is frozen: the same inputs give the same rating. Changes ship as numbered versions, each with an addendum hashed to a devnet memo, and the record page shows which version rated what.</p>
+      </div>
       <h2 id="prototype">What the first prototype got wrong</h2>
       <p>Version 0.1 ran the full cascade with no hedged share and no brink floor. 20x positions opened near today&apos;s price liquidate at a move of almost zero, so nearly every market rated Extreme and “burned” all of its OI from sparks of a few thousand dollars. That was not credible. It set the brink floor and made Spark@Q, not the cascade, the headline. The cascade stays as a secondary range.</p>
     </>

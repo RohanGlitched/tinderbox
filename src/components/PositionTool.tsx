@@ -112,9 +112,9 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
     setWstate({ s: "busy" });
     let cands = FALLBACK;
     try {
-      const j = await fetch("/api/v1/position").then((r) => r.json());
-      const ex = j?.liveExample?.wallet ?? j?.example?.wallet ?? j?.exampleWallet ?? j?.live?.wallet ?? (typeof j?.example === "string" ? j.example : null);
-      if (typeof ex === "string" && ex.length > 30) cands = [ex, ...FALLBACK];
+      const j = await fetch("/api/v1/position?wallet=example").then((r) => r.json());
+      const ex = j?.liveExample?.wallet;
+      if (typeof ex === "string" && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(ex)) cands = [ex, ...FALLBACK];
     } catch { /* use the fallbacks */ }
     for (const w of cands) {
       setWallet(w);
@@ -142,6 +142,7 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
     <div className="pos">
       <div className="pos-in panel">
         <div className="bar"><div className="bar-t"><span className="dot" /><b>YOUR POSITION</b><span className="muted">read-only, nothing is stored</span></div></div>
+        <p className="pos-badge"><i aria-hidden="true" />Live mainnet read: Jupiter Perps program</p>
         <div className="pos-f">
           <label className="pf-w"><span className="lab">Wallet (optional)</span>
             <span className="pf-row">
