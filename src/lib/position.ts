@@ -47,6 +47,8 @@ export type TinderboxView =
   | { rated: false; reason: string };
 
 export type PositionRow = {
+  /** v1.6: which venue the position is on (the same rows are returned for a Hyperliquid address, see hl-position.ts) */
+  venue: "jupiter-perps";
   address: string;
   market: string;
   side: "long" | "short";
@@ -71,6 +73,7 @@ export type PositionRow = {
 
 export type PositionResponse = {
   wallet: string;
+  chain: "solana";
   at: number;
   slot: number | null;
   program: string;
@@ -97,17 +100,17 @@ export const METHOD = {
 
 const ATTRIBUTION = "Positions read from Solana mainnet (Jupiter Perpetuals program, read-only). Market ratings: Tinderbox, data provided by Coingecko (https://www.coingecko.com/en/api).";
 
-const money = (x: number) => {
+export const money = (x: number) => {
   const a = Math.abs(x);
   if (a >= 1e9) return `$${(x / 1e9).toFixed(a >= 1e10 ? 0 : 1)}B`;
   if (a >= 1e6) return `$${(x / 1e6).toFixed(a >= 1e7 ? 0 : 1)}M`;
   if (a >= 1e3) return `$${Math.round(x / 1e3)}k`;
   return `$${Math.round(x)}`;
 };
-const price = (x: number) => (x >= 1000 ? `$${x.toLocaleString("en-US", { maximumFractionDigits: 0 })}` : `$${x.toFixed(x >= 1 ? 2 : 6)}`);
-const pctTxt = (x: number) => `${(x * 100).toFixed(x < 0.1 ? 2 : 1)}%`;
-const r2 = (x: number) => Math.round(x * 100) / 100;
-const r6 = (x: number) => Math.round(x * 1e6) / 1e6;
+export const price = (x: number) => (x >= 1000 ? `$${x.toLocaleString("en-US", { maximumFractionDigits: 0 })}` : x >= 0.01 ? `$${x.toFixed(x >= 1 ? 2 : 6)}` : x > 0 ? `$${x.toFixed(Math.min(14, Math.ceil(-Math.log10(x)) + 2))}` : "$0");
+export const pctTxt = (x: number) => `${(x * 100).toFixed(x < 0.1 ? 2 : 1)}%`;
+export const r2 = (x: number) => Math.round(x * 100) / 100;
+export const r6 = (x: number) => Math.round(x * 1e6) / 1e6;
 
 /** Spot needed to move a rated market by `move` on the side that hurts the position, on the Central firebreak. */
 export function spotToReach(m: Pick<MarketFile, "inputs" | "params" | "underlying" | "symbol">, side: "up" | "down", move: number): SpotToReach & { fuelBefore: number } {
@@ -147,6 +150,18 @@ export function tinderboxFor(m: MarketFile | null, sym: string, mint: string, si
   };
 }
 
+/** The sentence tail shared by every venue: what it takes to reach the liquidation price on Tinderbox's firebreak. */
+export function reachTail(tb: TinderboxView, direction: "down" | "up", past: boolean): string {
+  if (!tb.rated) return ` ${tb.reason}.`;
+  if (past) return "";
+  const r = tb.spotToReach, act = direction === "down" ? "selling" : "buying";
+  const lead =
+    r.basis === "measured" ? ` Reaching it takes about ${money(r.usd ?? 0)} of spot ${act} on Tinderbox's firebreak.`
+    : r.basis === "extrapolated" ? ` Reaching it is beyond the measured curve (more than ${money(r.measuredUsd)} of spot ${act}); the model's extrapolation puts it at about ${money(r.usd ?? 0)}.`
+    : ` It is beyond the measured curve (more than ${money(r.measuredUsd)} of spot ${act}).`;
+  return `${lead} ${tb.sentence}`;
+}
+
 /** One position, everything computed from decoded accounts (pure; the route and the tests call it). */
 export function viewPosition(
   address: string, p: Position, custody: Custody, collateralCustody: Custody, mark: { usd: number; source: string; timestamp: number } | null,
@@ -168,17 +183,9 @@ export function viewPosition(
   if (past) sentence += `; the oracle price (${price(m!)}) is already past it, so the keeper should close it shortly.`;
   else if (move != null) sentence += `, ${pctTxt(move)} ${side === "long" ? "below" : "above"} the oracle price (${price(m!)}).`;
   else sentence += " (no fresh oracle price to measure the distance).";
-  if (tb.rated && !past) {
-    const r = tb.spotToReach, act = direction === "down" ? "selling" : "buying";
-    sentence +=
-      r.basis === "measured" ? ` Reaching it takes about ${money(r.usd ?? 0)} of spot ${act} on Tinderbox's firebreak.`
-      : r.basis === "extrapolated" ? ` Reaching it is beyond the measured curve (more than ${money(r.measuredUsd)} of spot ${act}); the model's extrapolation puts it at about ${money(r.usd ?? 0)}.`
-      : ` It is beyond the measured curve (more than ${money(r.measuredUsd)} of spot ${act}).`;
-    sentence += ` ${tb.sentence}`;
-  }
-  else if (!tb.rated) sentence += ` ${tb.reason}.`;
+  sentence += reachTail(tb, direction, past);
   return {
-    address, market: sym, side, collateralToken: symbolOf(collateralCustody),
+    venue: "jupiter-perps", address, market: sym, side, collateralToken: symbolOf(collateralCustody),
     sizeUsd: r2(size), collateralUsd: r2(coll), leverage: r2(lev),
     entryPrice: entry, markPrice: m, markSource: mark?.source ?? null, markAt: mark ? mark.timestamp * 1000 : null,
     liquidationPrice: liq, move, direction, pastLiquidation: past, pnlUsd: pnl == null ? null : r2(pnl),
@@ -200,7 +207,7 @@ export const DEMO_HELP = {
   example: "/api/v1/position?wallet=<base58 address>",
 };
 
-async function loadMarket(sym: string): Promise<MarketFile | null> {
+export async function loadMarket(sym: string): Promise<MarketFile | null> {
   try {
     return await getMarket(sym.toLowerCase());
   } catch {
@@ -210,7 +217,7 @@ async function loadMarket(sym: string): Promise<MarketFile | null> {
 
 /** Read a wallet's open positions and compute every field. Throws PositionError (400 bad wallet, 502 RPC failure). */
 export async function positionsFor(wallet: string, opts: { now?: number; state?: PerpsState } = {}): Promise<PositionResponse> {
-  const base = { wallet, program: PERPS_PROGRAM, pool: JLP_POOL, method: METHOD, attribution: ATTRIBUTION };
+  const base = { wallet, chain: "solana" as const, program: PERPS_PROGRAM, pool: JLP_POOL, method: METHOD, attribution: ATTRIBUTION };
   if (!isAddress(wallet)) throw new PositionError(400, "That is not a Solana address (base58, 32 bytes).", { usage: "/api/v1/position?wallet=<base58 address>", demo: "/api/v1/position?wallet=demo explains how to find a wallet with an open position" });
   const rpcOpts = { retries: 1, timeoutMs: 15_000 };
   let rows: Awaited<ReturnType<typeof walletPositions>>;

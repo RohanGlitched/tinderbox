@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getBoard } from "@/lib/data";
 import { getStore } from "@/lib/store";
 import { apiHeaders } from "@/lib/http";
+import { softLimit } from "@/lib/ratelimit";
 import { mergeTicks, selectMarkets, type TickInputs, type TickMarket } from "@/lib/tick";
 import type { MarketFile } from "@/lib/types";
 
@@ -53,13 +54,16 @@ const stored = (coin: string) => cached(`stored:${coin}`, 60_000, async () => {
 });
 
 export async function GET(req: Request) {
+  const lim = softLimit(req);
+  if (lim.blocked) return lim.blocked;
+  const H2 = { ...H, ...lim.rl };
   const board = await getBoard();
   const uni = (await universe()) ?? [];
   const rated = new Set(board?.slats.filter((s) => !s.cannotRate).map((s) => s.coin) ?? uni.map((m) => m.coin));
   const all = uni.filter((m) => rated.has(m.coin));
   const sel = selectMarkets(all, new URL(req.url).searchParams.get("coin"));
-  if (sel.tooMany) return NextResponse.json({ error: "At most 8 coins per request: ?coin=SOL,FIGHT, or no coin for every rated market." }, { status: 400, headers: apiHeaders(H) });
-  if (!sel.markets.length) return NextResponse.json({ error: `No rated market for ${sel.unknown.join(", ") || "that request"}.`, markets: all.map((m) => m.symbol) }, { status: 404, headers: apiHeaders(H) });
+  if (sel.tooMany) return NextResponse.json({ error: "At most 8 coins per request: ?coin=SOL,FIGHT, or no coin for every rated market." }, { status: 400, headers: apiHeaders(H2) });
+  if (!sel.markets.length) return NextResponse.json({ error: `No rated market for ${sel.unknown.join(", ") || "that request"}.`, markets: all.map((m) => m.symbol) }, { status: 404, headers: apiHeaders(H2) });
   const [jup, hl] = await Promise.all([jupiter(all.map((m) => m.mint)), hyperliquid()]);
   const inp: TickInputs = { jupiter: jup, hyperliquid: hl, stored: {} };
   const now = Date.now();
@@ -72,6 +76,6 @@ export async function GET(req: Request) {
   return NextResponse.json(
     { at: now, count: r.prices.length, prices: r.prices, ...(r.missing.length ? { missing: r.missing } : {}), ...(sel.unknown.length ? { unknown: sel.unknown } : {}), sources: { jupiter: Boolean(jup), hyperliquid: Boolean(hl) },
       note: "Prices are indicative, from free public sources (Jupiter price API, Hyperliquid mids), cached about 10 to 20 s; each row says its source and age. Ratings are not recomputed here: /api/v1/board has them. No Coingecko call is made by this endpoint." },
-    { headers: apiHeaders(H) },
+    { headers: apiHeaders(H2) },
   );
 }

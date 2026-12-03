@@ -8,6 +8,7 @@ import { syncLedger } from "./ledger";
 import { flushLedger, fetchJSON, Gate } from "../src/lib/sources/http";
 import { getStore } from "../src/lib/store";
 import { pickExampleWallet } from "./example-wallet";
+import { pickHyperliquidExample } from "./example-hl";
 import { readPerpsState, scanPositions, summarise, type JupPerpsSnapshot, type PerpsState } from "../src/lib/sources/jupperps";
 
 export const JUPPERPS_KEY = "solana/jupperps.json";
@@ -71,6 +72,7 @@ export async function runJupiterPerps(o: { scan?: boolean } = {}): Promise<JupPe
   if (o.scan !== false) {
     try {
       await pickExampleWallet();
+      await pickHyperliquidExample();
     } catch (e) {
       log(`example wallet step failed: ${(e as Error).message.slice(0, 160)}`);
     }

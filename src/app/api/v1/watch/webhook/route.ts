@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getStore } from "@/lib/store";
+import { RATE_HEADERS, softLimit } from "@/lib/ratelimit";
 import { registerWebhook, webhookMessage, WEBHOOK_MESSAGE_TTL_MS } from "@/lib/webhook";
 
 export const dynamic = "force-dynamic";
@@ -12,7 +13,9 @@ export async function OPTIONS() {
 }
 
 // GET /api/v1/watch/webhook -> how to attach a webhook, and the exact message to sign
-export async function GET() {
+export async function GET(req: Request) {
+  const lim = softLimit(req);
+  if (lim.blocked) return lim.blocked;
   const ts = Date.now();
   return NextResponse.json(
     {
@@ -23,7 +26,7 @@ export async function GET() {
       ttlMs: WEBHOOK_MESSAGE_TTL_MS,
       note: "A test message is sent to the webhook first; it is stored only if the webhook accepts it. One webhook per subscription. The token is never shown again.",
     },
-    { headers: { ...CORS, "cache-control": "public, s-maxage=300" } },
+    { headers: { ...CORS, ...RATE_HEADERS, ...lim.rl, "cache-control": "public, s-maxage=300" } },
   );
 }
 

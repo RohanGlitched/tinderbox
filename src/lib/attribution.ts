@@ -6,4 +6,5 @@ export const DATA_TERMS = {
   attribution: "Show \"Data provided by Coingecko\" with a link to https://www.coingecko.com/en/api wherever you display these figures.",
   caching: "Responses are CDN-cached for about a minute; there is no key and no per-address quota, please be kind.",
   quota: "Responses are cached at the edge; there is no per-key quota and no key. Be reasonable: cache on your side for at least the s-maxage.",
+  rateLimit: "Soft limit, advisory: every response carries RateLimit-Policy 60;w=60 (please stay under 60 requests a minute). The routes that reach origin (position, spark, tick, watch/webhook GET) also keep a best-effort in-memory counter per server instance and per IP and answer 429 with Retry-After above 120 requests a minute. It is per instance, resets on a cold start and never sees edge-cached responses: it is not a global limit and not a guarantee.",
 };
