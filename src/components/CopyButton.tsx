@@ -5,8 +5,7 @@ export function CopyButton({ text, label = "Copy" }: { text: string; label?: str
   const [done, setDone] = useState(false);
   return (
     <button
-      className="btn"
-      style={{ minHeight: 36, padding: "4px 12px", fontSize: 14 }}
+      className="btn sm"
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(text);

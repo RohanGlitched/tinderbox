@@ -33,7 +33,7 @@ export function MarketSearch({ markets }: { markets: M[] }) {
         <datalist id={`${id}-l`}>
           {markets.map((m) => <option key={m.coin} value={m.symbol}>{m.name}</option>)}
         </datalist>
-        <button className="btn btn-primary" type="submit">Check</button>
+        <button className="btn primary" type="submit">Check</button>
       </div>
       {msg && <p className="note" role="status" style={{ marginTop: 8 }}>{msg}</p>}
     </form>

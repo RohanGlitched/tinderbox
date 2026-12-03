@@ -3,134 +3,157 @@ import { notFound } from "next/navigation";
 import { getBoard, getMarket } from "@/lib/data";
 import { CopyButton } from "@/components/CopyButton";
 import { Chip } from "@/components/bits";
+import { ApiExplorer, type Endpoint } from "@/components/ApiExplorer";
+import { DocsSearch } from "@/components/DocsSearch";
 import { CLASSES, SCENARIOS } from "@/lib/model/params";
 import { cascade, rateSide, spend } from "@/lib/model/model";
-import { kfmt, move, pct, usd, utc } from "@/lib/format";
-
-const TABS = [
-  { slug: "", label: "Reading a rating", tint: "#d5ddd2" },
-  { slug: "model", label: "The model", tint: "#d0d9d3" },
-  { slug: "data", label: "Data sources", tint: "#d3d8cf" },
-  { slug: "api", label: "API", tint: "#cfd7d6" },
-  { slug: "limits", label: "Limits and changelog", tint: "#d8dbd0" },
-];
+import { kfmt, move, usd, utc } from "@/lib/format";
+import { DOC_INDEX, DOC_TABS, docHref } from "../_index";
 
 export function generateStaticParams() {
-  return TABS.map((t) => ({ tab: t.slug ? [t.slug] : [] }));
+  return DOC_TABS.map((t) => ({ tab: t.slug ? [t.slug] : [] }));
 }
 export const dynamicParams = false;
 export const revalidate = 60;
 
 export async function generateMetadata({ params }: { params: Promise<{ tab?: string[] }> }) {
   const slug = (await params).tab?.[0] ?? "";
-  const t = TABS.find((x) => x.slug === slug);
-  return { title: t && t.slug ? `${t.label}, field guide` : "Field guide" };
+  const t = DOC_TABS.find((x) => x.slug === slug);
+  return { title: t && t.slug ? `${t.label}, docs` : "Docs", description: t?.blurb };
 }
+
+type Market = Awaited<ReturnType<typeof getMarket>>;
+type BoardT = Awaited<ReturnType<typeof getBoard>>;
 
 export default async function Docs({ params }: { params: Promise<{ tab?: string[] }> }) {
   const slug = (await params).tab?.[0] ?? "";
-  const tab = TABS.find((t) => t.slug === slug);
+  const tab = DOC_TABS.find((t) => t.slug === slug);
   if (!tab) notFound();
   const board = await getBoard();
   const ex = (await getMarket("dogwifcoin")) ?? (board ? await getMarket(board.slats[0].coin) : null);
+  const toc = DOC_INDEX.filter((d) => d.tab === slug);
+  const isApi = slug === "api";
+  const i = DOC_TABS.findIndex((t) => t.slug === slug);
+  const prev = DOC_TABS[i - 1], next = DOC_TABS[i + 1];
   return (
-    <div className="wrap">
-      <section className="section-tight">
-        <h1 className="page-title">Field guide</h1>
-        <p className="lede">A pocket guide to the board: what a rating says, how it is computed, where every number comes from, and what it cannot see.</p>
-      </section>
-      <div className="guide">
-        <nav className="rail" aria-label="Field guide sections">
-          {TABS.map((t) => (
-            <Link key={t.slug} href={`/docs${t.slug ? "/" + t.slug : ""}`} aria-current={t.slug === slug ? "page" : undefined} style={{ ["--tab" as string]: `color-mix(in srgb, ${t.tint} 55%, var(--ash-raised))` }}>{t.label}</Link>
+    <div className={`docs${isApi ? " api" : ""}`}>
+      <aside className="d-l" aria-label="Docs navigation">
+        <DocsSearch />
+        <nav aria-label="Docs sections">
+          <div className="grp">Guide</div>
+          {DOC_TABS.map((t) => (
+            <Link key={t.slug} href={`/docs${t.slug ? "/" + t.slug : ""}`} aria-current={t.slug === slug ? "page" : undefined}>{t.label}</Link>
           ))}
+          <div className="grp">Elsewhere</div>
+          <Link href="/spark">Spark calculator</Link>
+          <Link href="/record">The record</Link>
+          <Link href="/cases">Case files</Link>
         </nav>
-        <article className="prose">
-          {slug === "" && <Reading />}
+      </aside>
+      <article className="d-c">
+        <p className="eyebrow">Docs · {tab.label}</p>
+        <h1>{tab.label}</h1>
+        <p className="sub">{tab.blurb}.</p>
+        <div className="prose" style={isApi ? { maxWidth: "none" } : undefined}>
+          {slug === "" && <Reading board={board} />}
           {slug === "model" && <Model ex={ex} />}
           {slug === "data" && <Data board={board} />}
-          {slug === "api" && <Api m={ex} />}
+          {slug === "api" && <Api m={ex} markets={(board?.slats ?? []).map((s) => ({ coin: s.coin, symbol: s.symbol }))} />}
           {slug === "limits" && <Limits board={board} />}
-        </article>
-      </div>
+        </div>
+        <nav aria-label="Next page" style={{ marginTop: 40, display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+          {prev ? <Link className="btn" href={`/docs${prev.slug ? "/" + prev.slug : ""}`}>← {prev.label}</Link> : <span />}
+          {next ? <Link className="btn" href={`/docs/${next.slug}`}>{next.label} →</Link> : <span />}
+        </nav>
+      </article>
+      {!isApi && (
+        <aside className="d-r" aria-label="On this page">
+          <div className="lab">On this page</div>
+          <div className="toc">{toc.map((d) => <a key={d.anchor} href={docHref(d)}>{d.title}</a>)}</div>
+        </aside>
+      )}
     </div>
   );
 }
 
-function Reading() {
+function Reading({ board }: { board: BoardT }) {
   return (
     <>
-      <h2 style={{ marginTop: 0 }}>Reading a rating</h2>
       <p>A rating answers one question for one perp market: how many dollars of liquidations does one dollar of spot buying (or selling) set off? That number is the ignition, k. The class is a band of k on the worse of the two sides.</p>
-      <table className="tbl" style={{ margin: "12px 0 20px" }}>
-        <thead><tr><th>Class</th><th className="r">k</th><th>Meaning</th></tr></thead>
-        <tbody>{CLASSES.map((c, i) => <tr key={c.id}><td><Chip c={c.id} /></td><td className="r num nw">{i === 4 ? "≥ 10" : `${c.min}–${CLASSES[i + 1].min}`}</td><td>{c.meaning}</td></tr>)}</tbody>
-      </table>
-      <h3>Glossary</h3>
+      <h2 id="classes">The five classes</h2>
+      <div className="tbl-wrap">
+        <table className="tbl">
+          <thead><tr><th>Class</th><th className="r">k</th><th>Meaning</th>{board && <th className="r">Today</th>}</tr></thead>
+          <tbody>{CLASSES.map((c, i) => <tr key={c.id}><td><Chip c={c.id} /></td><td className="r num nw">{i === 4 ? "≥ 10" : `${c.min}–${CLASSES[i + 1].min}`}</td><td>{c.meaning}</td>{board && <td className="r num">{board.counts[c.id]}</td>}</tr>)}</tbody>
+        </table>
+      </div>
+      <p>Class is never shown by colour alone: every rating also carries its name and a row of five rising bars, one more lit for each step up. Extreme tiles on the map are also hatched.</p>
+      <h2 id="glossary">Glossary</h2>
       <dl className="kv">
         <dt>Fuel load</dt><dd>Leveraged open interest a move can force-close, per side.</dd>
         <dt>Firebreak</dt><dd>Spot that must be bought or sold to move the reference price by x: oracle venues plus Solana pools.</dd>
         <dt>Spark</dt><dd>Spark@Q, the firebreak at the move that liquidates Q, which is 10% of leveraged OI.</dd>
-        <dt>Ignition</dt><dd>k = Q ÷ Spark@Q.</dd>
+        <dt>Ignition</dt><dd>k = Q ÷ Spark@Q: dollars of liquidations set off per $1 of spot.</dd>
         <dt>Spread</dt><dd>The cascade: forced flow from each burnt ring pushes price into the next ring.</dd>
         <dt>Wind</dt><dd>Funding and the 1-hour OI change. Shown, never rated.</dd>
         <dt>Range bar</dt><dd>The classes between the Cautious and Hot scenarios, with Central outlined.</dd>
         <dt>▲ / ▼</dt><dd>Short squeeze (spot buying) or long cascade (spot selling).</dd>
       </dl>
-      <h3>Greyed ratings</h3>
-      <p>If any input is older than two hours, or the Jupiter ladder is missing, the slat greys out and says which input. Danger today ignores greyed markets.</p>
-      <h3>Danger today</h3>
+      <h2 id="greyed">Greyed ratings</h2>
+      <p>If any input is older than its limit, or the Jupiter ladder is missing, the rating greys out and says which input. Danger today ignores greyed markets.</p>
+      <h2 id="danger-today">Danger today</h2>
       <p>The worst class among markets with at least $5M of leveraged OI on the worse side, the way a fire district posts its worst zone.</p>
     </>
   );
 }
 
-function Model({ ex }: { ex: Awaited<ReturnType<typeof getMarket>> }) {
+function Model({ ex }: { ex: Market }) {
   const C = SCENARIOS;
   const w = ex?.slat.worst;
   return (
     <>
-      <h2 style={{ marginTop: 0 }}>The model, v1</h2>
       <p>Pure functions in <code>src/lib/model/model.ts</code>, the same code in the scanner, the API and your browser. <code>npm run reproduce</code> recomputes the board from stored inputs.</p>
-      <h3>Fuel, L(x)</h3>
+      <h2 id="fuel">Fuel, L(x)</h2>
       <div className="formula">liquidation move for a short opened at pₕ with leverage L: pₕ(1 + 1/(2L)) ÷ p₀ − 1</div>
       <p>Positions open in proportion to Coingecko&apos;s 24 h volume at each hourly point over the entry window, split by the leverage mix truncated at each venue&apos;s cap (Hyperliquid&apos;s maxLeverage from its meta; 20x assumed elsewhere). Maintenance margin is half the initial margin at max leverage, Hyperliquid&apos;s rule. Positions already crossed are dropped and the rest renormalised to today&apos;s leveraged OI = OI × (1 − h). Positions within 1% are assumed topped up. Longs mirror.</p>
-      <h3>Firebreak, F(x)</h3>
+      <h2 id="firebreak">Firebreak, F(x)</h2>
       <div className="formula">F(x) = Σ D2ᵥ · (x / 2%)ᵉ + J(x)</div>
       <p>D2ᵥ is Coingecko&apos;s cost to move ±2% on each Hyperliquid oracle venue. J(x) is the Solana leg: between Jupiter rungs Sᵢ₋₁ → Sᵢ the marginal price is (Qᵢ − Qᵢ₋₁) ÷ (Sᵢ − Sᵢ₋₁) tokens per dollar, and the move is the $100 reference ÷ that − 1. If a larger rung finds no route, Solana adds nothing beyond the last routed size.</p>
-      <h3>Spark, ignition, spread</h3>
+      <h2 id="spark">Spark, ignition, spread</h2>
       <div className="formula">x_Q = min x with L(x) ≥ Q · Spark@Q = F(x_Q) · k = Q ÷ Spark@Q</div>
       <div className="formula">spread: xₙ₊₁ = F⁻¹(S + α · L(xₙ) ÷ R)</div>
       <p>Because Q and the fuel map scale together, Spark@Q does not depend on how much OI there is, and k rises in proportion to OI. That gives the suggested cap: OI × 1.5 ÷ k.</p>
-      {ex && w && (
+      <h2 id="example">Worked example</h2>
+      {ex && w ? (
         <div className="worked">
-          <h4>Worked example: {ex.symbol}, {w.side === "up" ? "▲ squeeze" : "▼ cascade"} side, Central, rated {utc(ex.at)}</h4>
+          <h4>{ex.symbol}, {w.side === "up" ? "▲ squeeze" : "▼ cascade"} side, Central, rated {utc(ex.at)}</h4>
           <dl className="kv">
             <dt>Aggregate OI</dt><dd className="num">{usd(ex.underlying.oi)} (underlyings, {utc(ex.underlying.at)})</dd>
-            <dt>Leveraged OI</dt><dd className="num">{usd(ex.underlying.oi)} × (1 − {C.central.hedged}) = {usd(w.levOi)}</dd>
+            <dt>Leveraged OI</dt><dd className="num">{usd(ex.underlying.oi)} × (1 − {(ex.params?.central ?? C.central).hedged}) = {usd(w.levOi)}</dd>
             <dt>Q</dt><dd className="num">10% = {usd(w.q)}, reached at {move(w.moveQ, w.side)}</dd>
             <dt>CEX leg</dt><dd className="num">{usd(w.side === "up" ? ex.depth.up : ex.depth.down)} at ±2% → {usd(w.sparkCex)} at {move(w.moveQ, w.side)}</dd>
             <dt>Solana leg</dt><dd className="num">{usd(w.sparkSolana)} from the Jupiter ladder ({utc(ex.ladder?.at)})</dd>
             <dt>Spark@Q</dt><dd className="num">{usd(w.spark)}</dd>
             <dt>k</dt><dd className="num">{usd(w.q)} ÷ {usd(w.spark)} = {kfmt(w.k)}</dd>
           </dl>
-          <p className="note" style={{ marginTop: 8 }}>The calls behind each line are on the Data sources tab.</p>
+          <p className="note" style={{ marginTop: 8 }}>The calls behind each line are on the <Link href="/docs/data">data sources</Link> page.</p>
         </div>
-      )}
-      <h3>Scenarios</h3>
+      ) : <p className="status">The worked example appears once the first board exists.</p>}
+      <h2 id="scenarios">Scenarios</h2>
       <div className="tbl-wrap">
-      <table className="tbl">
-        <thead><tr><th>Assumption</th><th className="r">Cautious</th><th className="r">Central</th><th className="r">Hot</th></tr></thead>
-        <tbody>
-          <tr><td>Hedged share h</td><td className="r">{C.cautious.hedged}</td><td className="r">{C.central.hedged}</td><td className="r">{C.hot.hedged}</td></tr>
-          <tr><td>Leverage mix 2/3/5/10/20x</td>{(["cautious", "central", "hot"] as const).map((s) => <td key={s} className="r num">{Object.values(C[s].levMix).map((v) => Math.round(v * 100)).join("/")}</td>)}</tr>
-          <tr><td>Entry window</td><td className="r">{C.cautious.entryDays} d</td><td className="r">{C.central.entryDays} d</td><td className="r">{C.hot.entryDays} d</td></tr>
-          <tr><td>Depth exponent e</td><td className="r">{C.cautious.depthExp}</td><td className="r">{C.central.depthExp}</td><td className="r">{C.hot.depthExp}</td></tr>
-          <tr><td>Pass-through α</td><td className="r">{C.cautious.alpha}</td><td className="r">{C.central.alpha}</td><td className="r">{C.hot.alpha}</td></tr>
-        </tbody>
-      </table>
+        <table className="tbl">
+          <thead><tr><th>Assumption</th><th className="r">Cautious</th><th className="r">Central</th><th className="r">Hot</th></tr></thead>
+          <tbody>
+            <tr><td>Hedged share h</td><td className="r num">{C.cautious.hedged}</td><td className="r num">{C.central.hedged}</td><td className="r num">{C.hot.hedged}</td></tr>
+            <tr><td>Leverage mix 2/3/5/10/20x</td>{(["cautious", "central", "hot"] as const).map((s) => <td key={s} className="r num">{Object.values(C[s].levMix).map((v) => Math.round(v * 100)).join("/")}</td>)}</tr>
+            <tr><td>Entry window</td><td className="r num">{C.cautious.entryDays} d</td><td className="r num">{C.central.entryDays} d</td><td className="r num">{C.hot.entryDays} d</td></tr>
+            <tr><td>Depth exponent e</td><td className="r num">{C.cautious.depthExp}</td><td className="r num">{C.central.depthExp}</td><td className="r num">{C.hot.depthExp}</td></tr>
+            <tr><td>Pass-through α</td><td className="r num">{C.cautious.alpha}</td><td className="r num">{C.central.alpha}</td><td className="r num">{C.hot.alpha}</td></tr>
+          </tbody>
+        </table>
       </div>
-      <h3>What the first prototype got wrong</h3>
+      <p className="note">Majors such as SOL use a higher hedged share per token; the market page and the calculator show the set each market actually used.</p>
+      <h2 id="prototype">What the first prototype got wrong</h2>
       <p>Version 0.1 ran the full cascade with no hedged share and no brink floor. 20x positions opened near today&apos;s price liquidate at a move of almost zero, so nearly every market rated Extreme and “burned” all of its OI from sparks of a few thousand dollars. That was not credible. It set the brink floor and made Spark@Q, not the cascade, the headline. The cascade stays as a secondary range.</p>
     </>
   );
@@ -138,23 +161,19 @@ function Model({ ex }: { ex: Awaited<ReturnType<typeof getMarket>> }) {
 
 function Call({ path, field, note }: { path: string; field: string; note: string }) {
   return (
-    <div style={{ margin: "10px 0 18px" }}>
-      <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-        <code style={{ wordBreak: "break-all", minWidth: 0, flex: "1 1 240px" }}>GET {path}</code>
-        <CopyButton text={`curl -H "x-cg-pro-api-key: $COINGECKO_API_KEY" "https://pro-api.coingecko.com/api/v3${path}"`} label="Copy curl" />
-      </div>
-      <p className="note" style={{ marginTop: 4 }}>Field: <code>{field}</code>. {note}</p>
+    <div style={{ margin: "12px 0 20px" }}>
+      <div className="code-h"><span style={{ wordBreak: "break-all", minWidth: 0 }}>GET {path}</span><CopyButton text={`curl -H "x-cg-pro-api-key: $COINGECKO_API_KEY" "https://pro-api.coingecko.com/api/v3${path}"`} label="Copy curl" /></div>
+      <div className="code" style={{ fontFamily: "var(--sans)", fontSize: 13.5, color: "var(--tx2)" }}>Field: <code>{field}</code>. {note}</div>
     </div>
   );
 }
 
-function Data({ board }: { board: Awaited<ReturnType<typeof getBoard>> }) {
+function Data({ board }: { board: BoardT }) {
   const ledger = board?.callsToday ?? {};
   return (
     <>
-      <h2 style={{ marginTop: 0 }}>Data sources</h2>
       <p>Every number on the board comes from one of these calls, stored with its fetch time. <a href="https://www.coingecko.com/en/api" rel="noopener">Data provided by Coingecko</a>; <a href="https://www.geckoterminal.com" rel="noopener">on-chain data provided by GeckoTerminal</a>.</p>
-      <h3>Coingecko (Analyst plan)</h3>
+      <h2 id="coingecko">Coingecko (Analyst plan)</h2>
       <Call path="/derivatives/underlyings?underlying_type=coin&per_page=250" field="open_interest, open_interest_change_percentage_1h, funding_rate" note="Fuel: aggregate one-sided OI per coin, every 5 minutes. One call covers the universe." />
       <Call path="/derivatives/exchanges/{id}?include_tickers=all" field="tickers[].open_interest_usd, funding_rate, coin_id" note="Fuel by venue for ten venues, every 15 minutes: Binance, Bybit, OKX, Hyperliquid, Bitget, Gate, MEXC, Pacifica, Phoenix, Backpack." />
       <Call path="/coins/{id}/tickers?depth=true&exchange_ids=binance,okex,bybit_spot,kraken,kucoin,gate,mxc,hyperliquid-spot" field="cost_to_move_up_usd, cost_to_move_down_usd" note="Firebreak on the oracle venues, every 2 hours. trust_score is null on every ticker, so venues are filtered by name." />
@@ -164,25 +183,43 @@ function Data({ board }: { board: Awaited<ReturnType<typeof getBoard>> }) {
       <Call path="/coins/{id}" field="asset_platform_id" note="Native or bridged: bridged tokens are not rated, weekly." />
       <Call path="/onchain/networks/solana/pools/{pool}/ohlcv/minute" field="ohlcv_list" note="Case files: Kyle's λ before each event." />
       <Call path="/coins/{id}/market_chart/range" field="prices, total_volumes" note="Case files: hourly aggregate spot around each event." />
-      <h3>Jupiter</h3>
+      <h2 id="jupiter">Jupiter</h2>
       <p>Quote ladders, USDC ↔ token at $100, $1k, $10k, $25k, $50k, $100k, $250k and $1M, both sides: <code>GET /swap/v1/quote?inputMint&amp;outputMint&amp;amount&amp;slippageBps=5000&amp;restrictIntermediateTokens=true</code>. Keyless lite-api at 0.45 requests a second until the key arrives, then 0.9.</p>
-      <h3>Hyperliquid</h3>
+      <h2 id="hyperliquid">Hyperliquid</h2>
       <p><code>POST /info</code> with <code>metaAndAssetCtxs</code> (maxLeverage, openInterest, markPx), <code>l2Book</code> (with and without nSigFigs 3) and <code>candleSnapshot</code> for the case files.</p>
-      <h3>Solana RPC</h3>
+      <h2 id="solana">Solana RPC</h2>
       <p>Mainnet reads: <code>getAccountInfo</code> on each mint (decimals, mint and freeze authority). Devnet writes: the daily memo and Fire Watch payments.</p>
-      <h3>Mapping</h3>
-      <p>Underlyings → coin id, with contract-multiplier tickers folded into their parent (1000BONK and kBONK into BONK). Coin → Solana mint via the platforms list. Native if the coin&apos;s home platform is Solana. Every fold is listed on <Link href="/board">the board page</Link>.</p>
-      <h3>Today&apos;s calls</h3>
+      <h2 id="mapping">Mapping tokens to mints</h2>
+      <p>Underlyings → coin id, with contract-multiplier tickers folded into their parent (1000BONK and kBONK into BONK). Coin → Solana mint via the platforms list. Native if the coin&apos;s home platform is Solana. Every fold is listed on <Link href="/board#excluded">the board page</Link>.</p>
+      <h2 id="calls">Today&apos;s calls</h2>
       <p className="num">{Object.entries(ledger).map(([k, v]) => `${k}: ${v}`).join(", ") || "none yet"}</p>
     </>
   );
 }
 
-function Api({ m }: { m: Awaited<ReturnType<typeof getMarket>> }) {
+function endpoints(ex: string): Endpoint[] {
+  const side = { name: "side", in: "query" as const, label: "side", kind: "select" as const, options: ["up", "down"], def: "up", help: "up is spot buying (short squeeze), down is spot selling (long cascade)." };
+  return [
+    { id: "board", path: "/api/v1/board", title: "Board", desc: "Today's board: danger today, counts per class, every slat with both sides and three scenarios, the excluded list, the calibration summary and the Merkle root.", params: [], notes: ["Cached at the edge for a minute. The same document the site renders from."] },
+    { id: "market", path: "/api/v1/market/{coin}", title: "Market", desc: "One market: inputs, venue tables, the Jupiter ladder, ablations, suggested OI cap, calibration and the timestamp of every input.", params: [{ name: "coin", in: "path", label: "coin", kind: "market", def: ex, required: true, help: "Coingecko coin id, or the symbol." }] },
+    { id: "spark", path: "/api/v1/spark", title: "Spark", desc: "The pure model on stored inputs: Spark@Q, k and class for a side, and, with usd, what a given spend does with the cascade steps.", params: [
+      { name: "coin", in: "query", label: "coin", kind: "market", def: ex, required: true, help: "Coingecko coin id." }, side,
+      { name: "usd", in: "query", label: "usd", kind: "number", def: "100000", help: "Spend in dollars, optional." },
+      { name: "scenario", in: "query", label: "scenario", kind: "select", options: ["central", "cautious", "hot"], def: "central", help: "Assumption set." },
+      { name: "solana_only", in: "query", label: "solana_only", kind: "select", options: ["", "true"], def: "", help: "true ignores the oracle-venue depth." },
+    ] },
+    { id: "jupcheck", path: "/api/jupcheck", title: "Live Jupiter check", live: true, desc: "Asks Jupiter for a fresh quote and compares it with what the stored ladder predicts for the same size. Rate-limited, cached for 60 seconds.", params: [{ name: "coin", in: "query", label: "coin", kind: "market", def: ex, required: true, help: "Coingecko coin id." }, side, { name: "usd", in: "query", label: "usd", kind: "number", def: "25000", help: "Size of the Solana leg to test." }] },
+    { id: "record", path: "/api/v1/record", title: "Record", desc: "Committed roots with their transaction signatures. With archive set, the archived leaves, so a root can be recomputed in the browser.", params: [{ name: "archive", in: "query", label: "archive", kind: "text", def: "", help: "A path such as record/boards/2026-12-02.json, from the commits list." }] },
+    { id: "watch", path: "/api/v1/watch", title: "Fire Watch status", desc: "Public status of the Fire Watch service. With a wallet, that wallet's own subscriptions (finalized payments only). Subscriber lists are never published.", params: [{ name: "wallet", in: "query", label: "wallet", kind: "text", def: "", help: "A Solana address, optional." }] },
+    { id: "actions", path: "/api/actions/watch", title: "Solana Action", desc: "Solana Action (Blink) for Fire Watch. GET returns the card a wallet or an X unfurl renders. POST with {account} returns a devnet transaction (1 USDC, compute budget, ATA-idempotent, memo).", params: [{ name: "token", in: "query", label: "token", kind: "market", def: ex, help: "The market to watch." }], notes: ["The try-it panel sends the GET. Signing needs a Blink client."] },
+  ];
+}
+
+function Api({ m, markets }: { m: Market; markets: { coin: string; symbol: string }[] }) {
   const ex = m?.coin ?? "dogwifcoin";
   let sample = "Run a scan to see a sample.";
   if (m) {
-    const p = SCENARIOS.central;
+    const p = m.params?.central ?? SCENARIOS.central;
     const r = rateSide(m.inputs, "up", p);
     const s = spend(m.inputs, "up", p, 100000, "spot");
     const c = cascade(s.F, s.f, 100000, p, "up");
@@ -191,44 +228,29 @@ function Api({ m }: { m: Awaited<ReturnType<typeof getMarket>> }) {
       coin: m.coin, symbol: m.symbol, side: "up", scenario: "central", ratedAt: m.at, model: m.version,
       q: round(r.q), moveQ: round(r.moveQ), spark: round(r.spark), k: round(r.k), class: r.cls,
       sparkSolana: round(r.sparkSolana), sparkCex: round(r.sparkCex),
-      spend: { usd: 100000, move: round(s.x), liquidated: round(s.burn), ignition: round(s.k), solanaLeg: round(s.solanaLeg), cascade: { finalMove: round(c.finalMove), burn: round(c.burn), steps: c.steps } },
+      spend: { usd: 100000, move: round(s.x), liquidated: round(s.burn), ignition: round(s.k), solanaLeg: round(s.solanaLeg), cascade: { finalMove: round(c.finalMove), burn: round(c.burn), steps: c.steps.length } },
       attribution: "Data provided by Coingecko (https://www.coingecko.com/en/api)",
     }, null, 2);
   }
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3104";
-  const rows = [
-    { p: "/api/v1/board", d: "Today's board: danger today, counts, every slat with both sides and three scenarios, the Merkle root." },
-    { p: `/api/v1/market/${ex}`, d: "One market: inputs, venue tables, ladder, ablations, OI cap, calibration, timestamps." },
-    { p: `/api/v1/spark?coin=${ex}&side=up&usd=100000&scenario=central`, d: "Pure model on stored inputs: Spark@Q, k, class, and what a given spend does, with cascade steps." },
-    { p: `/api/jupcheck?coin=${ex}&side=up&usd=25000`, d: "Live Jupiter check of the Solana leg against the stored ladder. Rate-limited; cached 60 s." },
-    { p: "/api/v1/record", d: "Committed roots with transaction signatures. With ?archive=…, the archived leaves to recompute a root." },
-    { p: `/api/actions/watch?token=${ex}`, d: "Solana Action (Blink) for Fire Watch. GET returns the card; POST with {account} returns a transaction." },
-  ];
   return (
     <>
-      <h2 style={{ marginTop: 0 }}>API</h2>
-      <p>JSON over HTTPS, no key, CORS open. Free tier: 100 calls a day per IP (enforcement ships with the hosted version). Every response carries the Coingecko attribution.</p>
-      {rows.map((r) => (
-        <div key={r.p} style={{ margin: "14px 0 20px" }}>
-          <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}><code style={{ wordBreak: "break-all", minWidth: 0, flex: "1 1 240px" }}>GET {r.p}</code><CopyButton text={`curl "${base}${r.p}"`} label="Copy curl" /></div>
-          <p className="note" style={{ marginTop: 4 }}>{r.d}</p>
-        </div>
-      ))}
-      <h3>Sample: <code>/api/v1/spark?coin={ex}&amp;side=up&amp;usd=100000</code></h3>
-      <pre className="code" style={{ overflowX: "auto" }}>{sample}</pre>
+      <p>JSON over HTTPS, no key, CORS open. Free tier: 100 calls a day per IP (enforcement ships with the hosted version). Every response carries the Coingecko attribution. Pick an endpoint and press <b>Try it</b>: the request goes to the live endpoint on this site.</p>
+      <ApiExplorer endpoints={endpoints(ex)} markets={markets} defaultCoin={ex} />
+      <h2 id="sample" style={{ marginTop: 40 }}>Sample: <code>/api/v1/spark?coin={ex}&amp;side=up&amp;usd=100000</code></h2>
+      <pre className="code" style={{ marginTop: 12 }}>{sample}</pre>
       <p className="note">Computed from the stored inputs when this page was rendered, the same code the endpoint runs.</p>
     </>
   );
 }
 
-function Limits({ board }: { board: Awaited<ReturnType<typeof getBoard>> }) {
+function Limits({ board }: { board: BoardT }) {
   const hl = board?.hlConvention;
   return (
     <>
-      <h2 style={{ marginTop: 0 }}>Limits</h2>
+      <h2 id="limits">Limits</h2>
       <ul>
         <li><b>Fuel is modelled, not read.</b> Leverage mix, hedged share and entry window are assumptions. k moves about ×2 between Cautious and Hot; every rating shows that range.</li>
-        <li><b>Hedged share is the same for every token.</b> Majors such as SOL carry far more basis and market-making OI than the long tail, so their rating is likely overstated.</li>
+        <li><b>Hedged share is a per-token assumption.</b> Majors such as SOL carry far more basis and market-making OI than the long tail, so they use a higher hedged share. It is an assumption, not a measurement.</li>
         <li><b>CEX depth beyond ±2% is extrapolated</b> with (x / 2%)ᵉ. Coingecko reports only ±2%.</li>
         <li><b>The oracle set is Hyperliquid&apos;s.</b> Markets that don&apos;t trade on Hyperliquid use other indices with other constituents, which we don&apos;t model.</li>
         <li><b>Arbitrage lag.</b> We sum depth across linked venues; in fast squeezes arbitrage lags. POPCAT&apos;s perp ran about 20% over spot. The book spark is a second line for Hyperliquid markets only.</li>
@@ -239,7 +261,7 @@ function Limits({ board }: { board: Awaited<ReturnType<typeof getBoard>> }) {
         <li><b>No history of OI or depth</b> exists in Coingecko, so the case files mix measured, cited and estimated inputs, each labelled.</li>
         <li><b>Book-only manipulation on venues other than Hyperliquid</b> is invisible to the spot model.</li>
       </ul>
-      <h2>Changelog</h2>
+      <h2 id="changelog">Changelog</h2>
       <ul>
         <li><b>Dec 2 2026.</b> Model v1 live on the first full scan ({board ? utc(board.at) : "—"}): {board?.slats.length ?? 0} markets, calibration log opened. Extreme override narrowed to Solana-only firebreaks (no oracle-venue depth), because the literal rule would rate every CEX-listed token Extreme. Jupiter “no route” rungs now cap the Solana leg instead of extrapolating.</li>
         <li><b>Dec 2 2026, prototype.</b> v0.1 (full cascade) rejected; v0.2 introduced the hedged share, brink floor and Spark@Q.</li>

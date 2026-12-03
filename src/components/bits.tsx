@@ -1,11 +1,40 @@
 import { CLASSES, CLASS_INDEX, type ClassId } from "@/lib/model/params";
+import Link from "next/link";
 import { label } from "@/lib/format";
 
-export function Chip({ c, children }: { c: ClassId; children?: React.ReactNode }) {
-  return <span className="chip" data-c={c}>{children ?? label(c)}</span>;
+export const level = (c: ClassId) => CLASS_INDEX[c] + 1;
+
+/** Five rising bars: how many are lit is the rating, so the class never depends on colour alone. */
+export function Pips({ c }: { c: ClassId }) {
+  return (
+    <span className="pips" data-n={level(c)} aria-hidden="true">
+      <i /><i /><i /><i /><i />
+    </span>
+  );
 }
 
-/** Cautious ↔ Hot range: classes between the two lit, Central outlined */
+export function Chip({ c, children, line }: { c: ClassId; children?: React.ReactNode; line?: boolean }) {
+  return (
+    <span className={line ? "chip line" : "chip"} data-c={c}>
+      <Pips c={c} />
+      {children ?? label(c)}
+    </span>
+  );
+}
+
+export function Logo({ size = 20 }: { size?: number }) {
+  return (
+    <svg className="mark" width={size} height={size} viewBox="0 0 18 18" aria-hidden="true">
+      <rect x="1" y="1" width="9" height="9" rx="1.5" fill="var(--x)" />
+      <rect x="11" y="1" width="6" height="6" rx="1.5" fill="var(--vh)" />
+      <rect x="11" y="8" width="6" height="9" rx="1.5" fill="var(--h)" />
+      <rect x="1" y="11" width="4" height="6" rx="1.5" fill="var(--m)" />
+      <rect x="6" y="11" width="4" height="6" rx="1.5" fill="var(--l)" />
+    </svg>
+  );
+}
+
+/** Cautious to Hot range: classes between the two lit, Central outlined */
 export function RangeBar({ cautious, central, hot }: { cautious: ClassId; central: ClassId; hot: ClassId }) {
   const lo = Math.min(CLASS_INDEX[cautious], CLASS_INDEX[hot]);
   const hi = Math.max(CLASS_INDEX[cautious], CLASS_INDEX[hot]);
@@ -36,7 +65,59 @@ export function CgCredit({ onchain = false, jup = false, hl = false }: { onchain
   );
 }
 
-export function TokenImg({ src, alt }: { src: string; alt: string }) {
+export function TokenImg({ src, alt = "", size = 36 }: { src?: string; alt?: string; size?: number }) {
   // eslint-disable-next-line @next/next/no-img-element
-  return src ? <img src={src} alt={alt} width={26} height={26} loading="lazy" /> : <span aria-hidden="true" style={{ width: 26, height: 26, borderRadius: "50%", background: "var(--ash-sunk)", display: "inline-block" }} />;
+  return src ? <img className="tok" src={src} alt={alt} width={size} height={size} loading="lazy" /> : <span className="tok" aria-hidden="true" style={{ display: "inline-block", width: size, height: size }} />;
+}
+
+export function PageHead({ crumbs, title, sub, children }: { crumbs?: { href?: string; label: string }[]; title: React.ReactNode; sub?: React.ReactNode; children?: React.ReactNode }) {
+  return (
+    <header className="ph">
+      <div className="ph-in">
+        {crumbs && (
+          <nav className="crumbs" aria-label="Breadcrumb">
+            {crumbs.map((c, i) => (
+              <span key={i} style={{ display: "inline-flex", gap: 8, alignItems: "center" }}>
+                {i > 0 && <span aria-hidden="true">/</span>}
+                {c.href ? <Link href={c.href}>{c.label}</Link> : <span aria-current="page">{c.label}</span>}
+              </span>
+            ))}
+          </nav>
+        )}
+        <h1>{title}</h1>
+        {sub && <p className="sub">{sub}</p>}
+        {children}
+      </div>
+    </header>
+  );
+}
+
+export function Sec({ id, eyebrow, title, sub, alt, first, children }: { id?: string; eyebrow?: string; title?: React.ReactNode; sub?: React.ReactNode; alt?: boolean; first?: boolean; children?: React.ReactNode }) {
+  return (
+    <section className={`sec${alt ? " alt" : ""}${first ? " first" : ""}`} id={id} aria-labelledby={id ? `${id}-h` : undefined}>
+      <div className="sec-in">
+        {(title || eyebrow) && (
+          <header className="sec-h">
+            {eyebrow && <p className="eyebrow">{eyebrow}</p>}
+            {title && <h2 id={id ? `${id}-h` : undefined}>{title}</h2>}
+            {sub && <p className="sub">{sub}</p>}
+          </header>
+        )}
+        {children}
+      </div>
+    </section>
+  );
+}
+
+export function Faq({ items }: { items: { q: string; a: React.ReactNode }[] }) {
+  return (
+    <div className="faq">
+      {items.map((it) => (
+        <details key={it.q}>
+          <summary>{it.q}</summary>
+          <div>{it.a}</div>
+        </details>
+      ))}
+    </div>
+  );
 }

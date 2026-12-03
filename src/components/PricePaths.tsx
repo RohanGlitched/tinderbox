@@ -17,7 +17,7 @@ export function PricePaths({ spot, perp, event, token }: { spot: [number, number
   for (let d = Math.ceil(t0 / 86_400_000) * 86_400_000; d <= t1; d += 86_400_000) days.push(d);
   const fmt = (v: number) => (v >= 1 ? `$${v.toFixed(2)}` : v >= 0.01 ? `$${v.toFixed(3)}` : `$${v.toFixed(5)}`);
   return (
-    <figure style={{ margin: 0 }}>
+    <figure style={{ margin: 0 }} className="chartbox">
       <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${token} price paths: Coingecko aggregate spot hourly${perp ? " and Hyperliquid perp 4 hour candles" : ""}, log scale.`}>
         {ticks.map((v, i) => (
           <g key={i}>
@@ -28,16 +28,16 @@ export function PricePaths({ spot, perp, event, token }: { spot: [number, number
         {days.map((d, i) => (
           <text key={d} x={sx(d)} y={H - M.b + 20} textAnchor={i === days.length - 1 && sx(d) > W - M.r - 30 ? "end" : "middle"}>{new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}</text>
         ))}
-        <line x1={sx(event)} x2={sx(event)} y1={M.t} y2={H - M.b} stroke="var(--c-extreme)" strokeDasharray="4 3" />
-        <text x={sx(event) + 6} y={M.t + 12} style={{ fill: "var(--c-extreme-text)" }}>event</text>
+        <line x1={sx(event)} x2={sx(event)} y1={M.t} y2={H - M.b} stroke="var(--x-t)" strokeDasharray="4 3" />
+        <text x={sx(event) + 6} y={M.t + 12} style={{ fill: "var(--x-t)" }}>event</text>
         {perp?.map((k) => (
-          <line key={k.t} x1={sx(k.t + 2 * 3600_000)} x2={sx(k.t + 2 * 3600_000)} y1={sy(k.h)} y2={sy(k.l)} stroke="var(--fuel)" strokeWidth="5" opacity="0.75" />
+          <line key={k.t} x1={sx(k.t + 2 * 3600_000)} x2={sx(k.t + 2 * 3600_000)} y1={sy(k.h)} y2={sy(k.l)} stroke="var(--h)" strokeWidth="5" opacity="0.8" />
         ))}
-        <path d={line} fill="none" stroke="var(--retardant)" strokeWidth="2.2" />
+        <path d={line} fill="none" stroke="#e8eaee" strokeWidth="2.2" />
       </svg>
-      <div className="legend" style={{ marginTop: 6 }}>
-        <span><i style={{ background: "var(--retardant)" }} />Coingecko aggregate spot, hourly</span>
-        {perp && <span><i style={{ background: "var(--fuel)", height: 8 }} />Hyperliquid perp, 4 h high to low</span>}
+      <div className="legend">
+        <span><i style={{ background: "#e8eaee" }} />Coingecko aggregate spot, hourly</span>
+        {perp && <span><i style={{ background: "var(--h)", height: 8 }} />Hyperliquid perp, 4 h high to low</span>}
       </div>
     </figure>
   );

@@ -1,0 +1,65 @@
+import Link from "next/link";
+import { CLASSES, CLASS_INDEX } from "@/lib/model/params";
+import { kfmt, label, pct, usd } from "@/lib/format";
+import { Chip, TokenImg } from "@/components/bits";
+import type { TermRow } from "@/app/_lib/terminal";
+import { LadderChart } from "./LadderChart";
+
+const EDGES = [0.3, 0.5, 1.5, 4, 10, 200];
+const lk = (k: number) => (Math.log(Math.min(Math.max(k, 0.3), 200) / 0.3) / Math.log(200 / 0.3)) * 100;
+
+export function Inspector({ r }: { r: TermRow }) {
+  const up = r.side === "up";
+  const lo = Math.min(CLASS_INDEX[r.range.cautious], CLASS_INDEX[r.range.hot]);
+  const hi = Math.max(CLASS_INDEX[r.range.cautious], CLASS_INDEX[r.range.hot]);
+  const kv = Number.isFinite(r.k) ? kfmt(r.k) : "∞";
+  return (
+    <div className="insp-in" data-c={r.cls}>
+      <div className="i-h">
+        <TokenImg src={r.image} />
+        <div>
+          <h3>{r.symbol}</h3>
+          <div className="sub2">{up ? "▲ short squeeze" : "▼ long flush"}</div>
+        </div>
+        <Chip c={r.cls} />
+      </div>
+      <p className="i-sent">
+        <b>{r.symbol}</b> on {r.venues.slice(0, 3).join(", ")}: <span className="n">{usd(r.spark)}</span> of {up ? "spot buying" : "spot selling"} would trigger <span className="n">{usd(r.q)}</span> of {up ? "short" : "long"} liquidations.
+      </p>
+      <div className="i-3">
+        <div><div className="lab">Fuel</div><div className="val">{usd(r.levOi)}<small>{up ? "shorts" : "longs"} that can be force-closed</small></div></div>
+        <div><div className="lab">Firebreak</div><div className="val">{usd(r.firebreak2)}<small>spot depth within 2%</small></div></div>
+        <div><div className="lab">Spark</div><div className="val">{usd(r.spark)}<small>{kv}× ignition</small></div></div>
+      </div>
+      <div className="ladder">
+        <div className="lab"><span>Liquidation ladder</span><span>spot {up ? "bought" : "sold"} →</span></div>
+        <LadderChart curve={r.curve} q={r.q} spark={r.spark} side={r.side} cls={r.cls} />
+      </div>
+      <div>
+        <div className="kscale"><span>k {kv}</span><span>ignition scale, log</span></div>
+        <div className="kbar" style={{ gridTemplateColumns: EDGES.slice(1).map((e, i) => `${(lk(e) - lk(EDGES[i])).toFixed(2)}fr`).join(" ") }}>
+          {CLASSES.map((c) => (
+            <i key={c.id} data-c={c.id} className={c.id === r.cls ? "on" : ""} />
+          ))}
+          <span className="kmark" style={{ left: `calc(${lk(r.k).toFixed(1)}% - 1px)` }} />
+        </div>
+      </div>
+      <p className="i-what">
+        <b>k is ignition</b>: dollars of liquidations set off per $1 of spot. Here $1 sets off ${kv}.
+      </p>
+      <dl className="i-rows">
+        <dt>Move to reach it</dt><dd>{up ? "+" : "−"}{(r.moveQ * 100).toFixed(1)}%</dd>
+        <dt>Solana share of spark</dt><dd>{pct(r.solanaShare)} ({usd(r.sparkSolana)})</dd>
+        <dt>Could be</dt>
+        <dd><span className="rng">{CLASSES.slice(lo, hi + 1).map((c) => <Chip key={c.id} c={c.id} line>{label(c.id)}</Chip>)}</span></dd>
+        <dt>Suggested OI cap</dt><dd>{r.oiCap != null ? usd(r.oiCap) : "—"}</dd>
+        <dt>Open interest</dt><dd>{usd(r.oi)}</dd>
+        <dt>Venues</dt><dd><span className="venues">{r.venues.slice(0, 5).map((v) => <span key={v}>{v}</span>)}</span></dd>
+      </dl>
+      <div className="i-links">
+        <Link className="btn primary" href={`/m/${r.coin}`}>Open {r.symbol}</Link>
+        <Link className="btn" href={`/spark/${r.coin}`}>Calculator</Link>
+      </div>
+    </div>
+  );
+}

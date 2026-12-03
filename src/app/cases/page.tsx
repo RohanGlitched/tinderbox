@@ -1,41 +1,63 @@
 import Link from "next/link";
 import { CASES } from "@/lib/cases";
+import { usd } from "@/lib/format";
+import { getCaseStored } from "@/app/_lib/cases";
+import { CaseChart } from "@/components/CaseChart";
+import { PageHead, Sec } from "@/components/bits";
 
+export const revalidate = 300;
 export const metadata = { title: "Case files", description: "Four fires on Solana tokens: JELLYJELLY, POPCAT, FARTCOIN and Mango Markets, with every figure cited." };
 
-export default function CasesPage() {
+export default async function CasesPage() {
+  const data = await Promise.all(CASES.map(async (c) => ({ c, s: await getCaseStored(c.slug) })));
   return (
-    <div className="wrap">
-      <section className="section-tight">
-        <h1 className="page-title">Case files</h1>
-        <p className="lede" style={{ maxWidth: "64ch" }}>
-          Four times a thin firebreak met a lot of fuel. Each file lists what happened with a source for every figure, shows the spot and perp price paths from Coingecko and Hyperliquid, and runs the model on what could be known a day before.
-        </p>
-      </section>
-      <div className="stamps">
-        {CASES.map((c) => (
-          <Link key={c.slug} href={`/cases/${c.slug}`} className="stamp">
-            <span className="stamp-mark" data-k={c.kind === "book" ? "book" : "spot"}>{c.kindLabel}</span>
-            <h3>{c.token}</h3>
-            <span className="muted" style={{ fontSize: 14 }}>{c.venue}, {new Date(c.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
-            <span style={{ fontSize: 15 }}>{c.headline}</span>
-            <span className="note">{c.loss}</span>
-          </Link>
-        ))}
-      </div>
-
-      <section className="section cols" aria-labelledby="how-h">
-        <div className="span-5"><h2 id="how-h">How a case is scored</h2></div>
-        <div className="span-7 measure">
-          <ol style={{ margin: 0, paddingLeft: 20 }}>
-            <li><b>Solana firebreak then.</b> Kyle&apos;s λ from Coingecko&apos;s minute bars for the main pools, over the 24 hours that ended a day before the event: the median price change per dollar traded.</li>
-            <li><b>CEX firebreak then.</b> Listing status from the sources. Coingecko keeps no history of ±2% depth, so today&apos;s depth per dollar of volume, scaled by the volume then, stands in. It is labelled as an estimate.</li>
-            <li><b>Fuel then.</b> The positions the reports cite. Coingecko keeps no open interest history, so where sources disagree we run each figure.</li>
-            <li><b>Outcome.</b> Coingecko&apos;s hourly aggregate spot against Hyperliquid&apos;s 4-hour perp candles. When the perp ran far past spot, the fire went through the book, and the case counts as outside the spot model.</li>
-          </ol>
-          <p className="note" style={{ marginTop: 12 }}>The model&apos;s thresholds were set before these runs and are not tuned on them. These are four cases, not a validation set; the forward record is the evidence.</p>
+    <>
+      <PageHead
+        crumbs={[{ href: "/", label: "Home" }, { label: "Case files" }]}
+        title="Four times a thin firebreak met a lot of fuel"
+        sub="Each file lists what happened with a source for every figure, shows the spot and perp price paths from Coingecko and Hyperliquid, and runs the model on what could be known a day before."
+      />
+      <section className="body-sec">
+        <div className="body-in">
+          <div className="cols2" style={{ gap: 16 }}>
+            {data.map(({ c, s }) => {
+              const rl = s?.realised;
+              const sp = s?.sparks ?? [];
+              return (
+                <Link key={c.slug} href={`/cases/${c.slug}`} className="card" style={{ padding: 22, gap: 12 }}>
+                  <div className="row" style={{ alignItems: "center" }}><span className="tag">{c.kindLabel}</span><span className="tag">{c.venue}, {new Date(c.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span></div>
+                  <h3 style={{ fontSize: 28 }}>{c.token}</h3>
+                  <p style={{ color: "var(--tx)", fontSize: 15.5 }}>{c.headline}.</p>
+                  {s?.spot && rl && <div className="chart" style={{ margin: "4px 0" }}><CaseChart spot={s.spot} before={rl.spotBefore} name={c.token} /></div>}
+                  <div className="row" style={{ gap: 24 }}>
+                    {rl && <div><div className="lab">Spot peak vs before</div><div className="num" style={{ fontSize: 20 }}>+{((rl.spotMax / rl.spotBefore - 1) * 100).toFixed(rl.spotMax / rl.spotBefore > 2 ? 0 : 1)}%</div></div>}
+                    {sp.length > 0 && <div><div className="lab">Spot the model needed</div><div className="num" style={{ fontSize: 20 }}>{usd(Math.min(...sp.map((x) => x.total)))}–{usd(Math.max(...sp.map((x) => x.total)))}</div></div>}
+                  </div>
+                  <p className="note">{c.loss}</p>
+                  <span className="btn sm" style={{ alignSelf: "flex-start", marginTop: "auto" }}>Open the case file</span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
-    </div>
+
+      <Sec id="how" eyebrow="Method" title="How a case is scored" alt>
+        <div className="split even">
+          <ol className="how">
+            <li><span className="n">01</span><div><h3>Solana firebreak then</h3><p>Kyle&apos;s λ from Coingecko&apos;s minute bars for the main pools, over the 24 hours that ended a day before the event: the median price change per dollar traded.</p></div></li>
+            <li><span className="n">02</span><div><h3>CEX firebreak then</h3><p>Listing status from the sources. Coingecko keeps no history of ±2% depth, so today&apos;s depth per dollar of volume, scaled by the volume then, stands in. It is labelled as an estimate.</p></div></li>
+            <li><span className="n">03</span><div><h3>Fuel then</h3><p>The positions the reports cite. Coingecko keeps no open-interest history, so where sources disagree we run each figure.</p></div></li>
+            <li><span className="n">04</span><div><h3>Outcome</h3><p>Coingecko&apos;s hourly aggregate spot against Hyperliquid&apos;s 4-hour perp candles. When the perp ran far past spot, the fire went through the book, and the case counts as outside the spot model.</p></div></li>
+          </ol>
+          <div className="panel" style={{ padding: 22 }}>
+            <h3 style={{ margin: "0 0 8px", font: "600 22px var(--cond)" }}>What these four cases are not</h3>
+            <p style={{ color: "var(--tx2)", fontSize: 14.5, margin: "0 0 12px" }}>The model&apos;s thresholds were set before these runs and are not tuned on them. These are four cases, not a validation set. The forward record is the evidence, and it starts on Dec 5.</p>
+            <p style={{ color: "var(--tx2)", fontSize: 14.5, margin: "0 0 16px" }}>Mango Markets is the odd one out: it was an oracle attack on one venue, not a squeeze on Solana spot, so it is listed as not rated.</p>
+            <Link className="btn" href="/record">Open the record</Link>
+          </div>
+        </div>
+      </Sec>
+    </>
   );
 }

@@ -20,7 +20,7 @@ export function VerifyRoot({ archive, root }: { archive: string; root: string })
   };
   return (
     <div>
-      <button className="btn" onClick={run} disabled={st.k === "busy"}>{st.k === "busy" ? "Hashing…" : "Verify in this browser"}</button>
+      <button className="btn sm" onClick={run} disabled={st.k === "busy"}>{st.k === "busy" ? "Hashing…" : "Verify in this browser"}</button>
       {st.text && <p className="status" data-k={st.k} role="status" style={{ marginTop: 8 }}>{st.text}</p>}
     </div>
   );

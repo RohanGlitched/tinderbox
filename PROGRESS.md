@@ -166,3 +166,19 @@ Coingecko budget: the daily cap is in code (`CG_DAILY_CAP=2600`, `BudgetExceeded
 ## Main session Q
 
 Backend agent: I created only `src/app/api/v1/watch/route.ts` (plus src/lib, worker, scripts, data, docs); I did not create or change boardData.ts, fmt.ts, ui.tsx, bits.tsx, any other component or globals.css, and I have staged nothing. Pages and components are left alone from now on.
+
+## UI rebuild (terminal)
+
+UI agent. Design "Pro risk terminal" (dark graphite, colour only from the rating ramp, IBM Plex Sans Condensed / Mono / Sans, squarified treemap hero with inspector, keyboard control, mobile bottom sheet, command palette).
+
+Pages: `/` (hero, ticker, method lab, proof, who it is for, Fire Watch, API teaser, pricing, FAQ, CTA), `/board` (map and sortable table), `/m/[coin]` (static, all markets), `/spark` and `/spark/[coin]`, `/cases` and `/cases/[slug]`, `/record`, `/watch`, `/docs` (five tabs, search, try-it panel), `/pricing`, `/about`, 404. All ISR (`revalidate` 60 or 300); no per-viewer upstream reads.
+
+Rating is never colour alone: five pips, the label, and hatching on Extreme. Tile labels read "$131k sets off $18M" and "137x ignition"; k is explained in the inspector.
+
+Checks: typecheck clean, 22 tests pass, build passes. Horizontal overflow 0 at 360, 390, 768, 1440 on /, /board, /m/fight-2, /spark, /record, /docs, /pricing, /watch. Tap targets at 390 are at least 44 px on /, /board, /docs and /m. Contrast: tile ink on fills 5.1 to 12.9 (all above 4.5), rating text colours on panels 6.2 to 11.9, tertiary text 5.8.
+
+Requests for the backend agent (loaders, none blocking):
+- `getMarketHistory(coin)`: the per-market rating history series. I read `board/history/*.json` leaves myself in `src/app/_lib/history.ts`; a loader in `src/lib/data` would replace it.
+- `getRatingSnapshots()`: list of stored daily board snapshots with timestamps, for a future "rating over time" strip on /board.
+
+Known empty states (designed, honest): forward test has 0 scored windows until the frozen prereg windows close; no devnet commitment yet; per-market history has only a couple of runs; no `record/prereg.json`.

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cascade, firebreak, fuelAt, fuelMap, invert, xMaxFor, type MarketInputs } from "@/lib/model/model";
-import { SCENARIOS, SCENARIO_LABEL, type Params, type ScenarioId, type Side } from "@/lib/model/params";
+import { SCENARIOS, SCENARIO_LABEL, type ClassId, type Params, type ScenarioId, type Side } from "@/lib/model/params";
 import { kfmt, move, usd } from "@/lib/format";
 
 type Props = {
@@ -10,6 +10,9 @@ type Props = {
   coin: string;
   ladderAt: number | null;
   initial?: { side?: Side; scenario?: ScenarioId; spend?: number; solanaOnly?: boolean };
+  /** the scenarios as applied to this market (per-token hedged share); falls back to the published sets */
+  params?: Record<ScenarioId, Params>;
+  cls?: ClassId;
   compact?: boolean;
   syncUrl?: boolean;
 };
@@ -20,13 +23,14 @@ const XMAX = 0.25;
 const toSlider = (v: number) => Math.round(((Math.log10(v) - 3) / 4) * 1000);
 const fromSlider = (s: number) => Math.round(Math.pow(10, 3 + (s / 1000) * 4) / 100) * 100;
 
-export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, compact, syncUrl }: Props) {
+export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, params, cls = "extreme", compact, syncUrl }: Props) {
+  const SC = params ?? SCENARIOS;
   const [side, setSide] = useState<Side>(initial?.side ?? "up");
   const [sc, setSc] = useState<ScenarioId>(initial?.scenario ?? "central");
   const [spend, setSpend] = useState<number>(initial?.spend ?? 100_000);
   const [spendText, setSpendText] = useState<string>((initial?.spend ?? 100_000).toLocaleString("en-US"));
   const [solanaOnly, setSolanaOnly] = useState<boolean>(initial?.solanaOnly ?? false);
-  const [adv, setAdv] = useState<Params>(SCENARIOS[initial?.scenario ?? "central"]);
+  const [adv, setAdv] = useState<Params>(SC[initial?.scenario ?? "central"]);
   const [shown, setShown] = useState(0);
   const [running, setRunning] = useState(false);
   const [check, setCheck] = useState<{ state: "idle" | "busy" | "ok" | "error"; text?: string }>({ state: "idle" });
@@ -43,10 +47,20 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, compact, sy
   }, []);
   const H = W < 560 ? 320 : 380;
 
-  useEffect(() => setAdv(SCENARIOS[sc]), [sc]);
+  // deep links: ?side=down&sc=hot&usd=250000&sol=1 (read after mount, so the page itself stays static)
   useEffect(() => {
     if (!syncUrl) return;
-    const q = new URLSearchParams({ coin, side, sc, usd: String(spend), ...(solanaOnly ? { sol: "1" } : {}) });
+    const q = new URLSearchParams(window.location.search);
+    const sd = q.get("side"), scq = q.get("sc"), u = Number(q.get("usd"));
+    if (sd === "up" || sd === "down") setSide(sd);
+    if (scq === "cautious" || scq === "central" || scq === "hot") setSc(scq);
+    if (u >= 100 && u <= 1e9) { setSpend(Math.round(u)); setSpendText(Math.round(u).toLocaleString("en-US")); }
+    if (q.get("sol") === "1") setSolanaOnly(true);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => setAdv(SC[sc]), [sc]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!syncUrl) return;
+    const q = new URLSearchParams({ side, sc, usd: String(spend), ...(solanaOnly ? { sol: "1" } : {}) });
     window.history.replaceState(null, "", `?${q.toString()}`);
   }, [syncUrl, coin, side, sc, spend, solanaOnly]);
 
@@ -139,16 +153,16 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, compact, sy
   const chartLabel = `Ignition chart for ${symbol}, ${side === "up" ? "short squeeze" : "long cascade"}: firebreak and fuel curves against the price move from 0 to 25 percent.`;
 
   return (
-    <div>
-      <div className="calc">
-        <div style={{ minWidth: 0 }}>
-          <p className="readout" aria-live="polite">
+    <div data-c={cls}>
+      <div className={compact ? "sc compact" : "sc"}>
+        <div className="sc-main">
+          <p className="sc-readout" aria-live="polite">
             <b className="num">{usd(spend, { exact: true })}</b> {act} {where} moves {symbol}{" "}
             <b className="num">{offChart ? `beyond ${move(XMAX, side, 0)}` : move(model.x, side)}</b> and triggers{" "}
             <b className="num">{usd(model.burn, { exact: model.burn < 1e7 })}</b> of {who} liquidations. Each $1 ignites{" "}
             <b className="num">${kfmt(spend > 0 ? model.burn / spend : 0)}</b>.
           </p>
-          <div ref={wrapRef} style={{ marginTop: 12 }}>
+          <div ref={wrapRef} className="chartbox">
           <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={chartLabel}>
             {decades.map((d) => (
               <g key={d}>
@@ -163,32 +177,32 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, compact, sy
             <line className="axis" x1={M.l} x2={M.l} y1={M.t} y2={H - M.b} />
             <text x={W - M.r} y={H - 4} textAnchor="end">price move</text>
             {/* fuel: dim beyond the spend, lit up to it */}
-            <path d={path(model.Lv)} fill="none" stroke="var(--fuel)" strokeWidth="2" opacity="0.4" />
-            <path d={path(model.Lv, model.x)} fill="none" stroke="var(--fuel)" strokeWidth="4" />
-            <path d={path(model.Fv)} fill="none" stroke="var(--retardant)" strokeWidth="3" />
+            <path d={path(model.Lv)} fill="none" stroke="var(--ct)" strokeWidth="2" opacity="0.4" />
+            <path d={path(model.Lv, model.x)} fill="none" stroke="var(--ct)" strokeWidth="4" />
+            <path d={path(model.Fv)} fill="none" stroke="#e8eaee" strokeWidth="2.6" />
             {!offChart && (
               <g>
-                <line x1={sx(model.x)} x2={sx(model.x)} y1={M.t} y2={H - M.b} stroke="var(--pine)" strokeWidth="1.5" strokeDasharray="4 3" />
-                <circle cx={sx(model.x)} cy={sy(spend)} r="6" fill="var(--retardant)" stroke="var(--ash-raised)" strokeWidth="2" />
-                {model.burn >= yMin && <circle cx={sx(model.x)} cy={sy(model.burn)} r="6" fill="var(--fuel)" stroke="var(--ash-raised)" strokeWidth="2" />}
+                <line x1={sx(model.x)} x2={sx(model.x)} y1={M.t} y2={H - M.b} stroke="#fff" strokeWidth="1.5" strokeDasharray="4 3" />
+                <circle cx={sx(model.x)} cy={sy(spend)} r="6" fill="#e8eaee" stroke="var(--panel)" strokeWidth="2" />
+                {model.burn >= yMin && <circle cx={sx(model.x)} cy={sy(model.burn)} r="6" fill="var(--ct)" stroke="var(--panel)" strokeWidth="2" />}
               </g>
             )}
-            {shown > 0 && <path d={stair} fill="none" stroke="var(--pine)" strokeWidth="2" />}
+            {shown > 0 && <path d={stair} fill="none" stroke="#fff" strokeWidth="2" />}
             {steps.slice(0, 6).map((s, i) => (
               s.burn >= yMin && !compact ? (
-                <text key={i} x={sx(s.x) + 6} y={sy(s.burn) - 6} style={{ fill: "var(--pine)", fontWeight: 600 }}>{i + 1}: {usd(s.burn)}</text>
+                <text key={i} x={sx(s.x) + 6} y={sy(s.burn) - 6} style={{ fill: "#fff", fontWeight: 600 }}>{i + 1}: {usd(s.burn)}</text>
               ) : null
             ))}
           </svg>
           </div>
-          <div className="legend" style={{ marginTop: 6 }}>
-            <span><i style={{ background: "var(--retardant)" }} />Firebreak F(x): spot needed to move the price x</span>
-            <span><i style={{ background: "var(--fuel)" }} />Fuel L(x): positions liquidated by a move of x</span>
-            {shown > 0 && <span><i style={{ background: "var(--pine)" }} />Cascade staircase</span>}
+          <div className="legend">
+            <span><i style={{ background: "#e8eaee" }} />Firebreak: spot needed to move the price</span>
+            <span><i style={{ background: "var(--ct)" }} />Fuel: liquidations a move of that size triggers</span>
+            {shown > 0 && <span><i style={{ background: "#fff" }} />Cascade staircase</span>}
           </div>
         </div>
 
-        <div className="controls">
+        <div className="sc-ctrl panel"><div className="panel-b">
           <label className="field">
             Spend in dollars
             <input className="input num" inputMode="numeric" value={spendText}
@@ -229,9 +243,9 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, compact, sy
           </label>
 
           {!compact && (
-            <details>
-              <summary style={{ cursor: "pointer", minHeight: 44, display: "flex", alignItems: "center" }}>Advanced assumptions</summary>
-              <div className="controls" style={{ marginTop: 10 }}>
+            <details className="sc-adv">
+              <summary>Advanced assumptions</summary>
+              <div className="sc-ctrl" style={{ marginTop: 10 }}>
                 <Slider label="Hedged share h" value={adv.hedged} min={0.1} max={0.9} step={0.05} onChange={(v) => setAdv({ ...adv, hedged: v })} fmt={(v) => `${Math.round(v * 100)}%`} />
                 <Slider label="CEX depth exponent e" value={adv.depthExp} min={0.2} max={1} step={0.05} onChange={(v) => setAdv({ ...adv, depthExp: v })} fmt={(v) => v.toFixed(2)} />
                 <Slider label="Pass-through α" value={adv.alpha} min={0.1} max={1} step={0.05} onChange={(v) => setAdv({ ...adv, alpha: v })} fmt={(v) => v.toFixed(2)} />
@@ -241,18 +255,18 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, compact, sy
             </details>
           )}
 
-          <button className="btn btn-primary" onClick={runCascade} disabled={running}>
+          <button className="btn primary" onClick={runCascade} disabled={running}>
             {running ? "Running the cascade…" : "Run the cascade"}
           </button>
           {shown > 0 && (
             <div>
-              <p style={{ fontSize: 15 }}>
+              <p style={{ fontSize: 14, margin: 0 }}>
                 {model.casc.steps.length} rings burn. Final move {model.casc.capped ? "beyond the chart" : move(model.casc.finalMove, side)}, {usd(model.casc.burn)} liquidated in total.
               </p>
               {!compact && (
-                <ol className="steps">
+                <ol className="sc-steps">
                   {steps.map((s, i) => (
-                    <li key={i}><span>Step {i + 1}: price {move(s.x, side)}</span><span className="num">{usd(s.burn)} burned</span></li>
+                    <li key={i}><span>Step {i + 1}: price {move(s.x, side)}</span><span>{usd(s.burn)} burned</span></li>
                   ))}
                 </ol>
               )}
@@ -265,7 +279,7 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, compact, sy
             <p className="status" data-k={check.state} role="status">{check.text}</p>
           )}
           {!ladderAt && <p className="note">No Jupiter ladder for this market yet, so the live check is off.</p>}
-        </div>
+        </div></div>
       </div>
     </div>
   );
@@ -274,7 +288,7 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, compact, sy
 function Slider({ label, value, min, max, step, onChange, fmt }: { label: string; value: number; min: number; max: number; step: number; onChange: (v: number) => void; fmt: (v: number) => string }) {
   return (
     <label className="field">
-      <span style={{ display: "flex", justifyContent: "space-between" }}><span>{label}</span><span className="num" style={{ color: "var(--pine)" }}>{fmt(value)}</span></span>
+      <span style={{ display: "flex", justifyContent: "space-between" }}><span>{label}</span><span className="num" style={{ color: "var(--tx)" }}>{fmt(value)}</span></span>
       <input className="range-input" type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} />
     </label>
   );
