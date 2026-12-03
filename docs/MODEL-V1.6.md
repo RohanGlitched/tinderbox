@@ -17,7 +17,7 @@ $20.5k / $12.7k on Bybit). Binance's index holds Coinbase, so the dropped row le
   BingX, LBank, BitMart). Twins stay for small white-label clones (WEEX and Bitunix, Kraken and Bit2Me). An identical daily volume (to $100) with a depth within 10% still folds two
   listings, whoever they are.
 * **Where an exchange answers a public order-book call, its own book replaces Coingecko's figure** (`src/lib/sources/exch.ts` `spotOwn`, read by `worker/micro.ts` every 2 hours: Gate, KuCoin,
-  Bitget, MEXC, OKX, Coinbase; Binance and Bybit refuse the worker's address and keep Coingecko's figure). The own value is the notional within +-2% of mid on each side. If the read
+  Bitget, MEXC and Coinbase from the VM; Binance and Bybit refuse the VM and are read by the Mumbai job). The own value is the notional within +-2% of mid on each side. If the read
   book reached +-2% the own value stands; if it did not (a short book), the own value is a lower bound and the larger of the two stands. The row keeps Coingecko's figure (`cgUp`,
   `cgDown`) and says which it used (`checked`). This is what found Gate's BAN book: Coingecko $4,121 / $332 against the real $282 / $114.
 
