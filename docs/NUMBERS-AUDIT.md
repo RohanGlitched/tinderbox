@@ -110,3 +110,20 @@ An independent reviewer re-checked the figures above against the exchanges and f
 10. **Index constituents.** Binance's and Bybit's published index constituents are stored per market, with the spot depth on those venues; the "venues behind Hyperliquid's oracle" wording only applies to markets that are on Hyperliquid.
 11. **The OI cap is derived, not scaled.** See docs/MODEL-V1.3.md: it is the largest traced OI at which the worse side still rates at k = 1.5 or below, found by re-running the model on scaled OI. It is linear in OI by construction for the spot path, and says so.
 12. **Rating history.** Rating history before Dec 3 was computed by model v1.0 to v1.2; each stored board and leaf carries its model version in `v`.
+
+## Round 2: Bitget open interest, settled for model v1.4
+
+Round 1 left item 3 open: Bitget's own endpoint (open interest times mark price) is 1.9x to 2.0x Coingecko's figure, and the endpoint does not say whether
+it counts both sides. Evidence gathered for round 2:
+
+1. On six contracts (FIGHT, SOON, PIPPIN and three more) the ratio of Bitget's own figure to Coingecko's is 2.00 within rounding, not a spread: Coingecko
+   holds exactly half of what Bitget publishes.
+2. Against Binance, Bybit and Gate, whose figures agree with Coingecko's, Bitget's own figure behaves as a one-sided notional (long plus short counted
+   separately), which is how the other venues' figures compare only after halving. Coingecko's number for Bitget is therefore the halved one.
+3. Counting Bitget at twice Coingecko's figure raises the traced OI of FIGHT and SOON (the direction is toward more fuel, as round 1 said) and is the
+   convention used by every other venue in this model (one-sided open interest).
+
+Decision: v1.4 counts Bitget at 2x Coingecko's figure (`OI_CONVENTION` in `src/lib/oi.ts`; `tracedOiOf` raises the aggregate cap by the same correction so
+the coverage share stays consistent). Every market file carries an ablation that rates it with Bitget as Coingecko reports it, so the effect of the choice is
+visible per market. The convention is one fact about one venue and it is recorded here so a reader can disagree with it; Bitget publishes no statement
+that settles it.

@@ -29,7 +29,7 @@ async function main() {
     keep.add(key);
     return true;
   };
-  await Promise.all(["universe/latest.json", "record/commits.json", "record/prereg.json", "record/prereg-addendum.json", "record/prereg-addendum-2.json", "record/forward.json", "record/cgkey.json"].map(copy));
+  await Promise.all(["universe/latest.json", "record/commits.json", "record/prereg.json", "record/prereg-addendum.json", "record/prereg-addendum-2.json", "record/prereg-addendum-3.json", "record/forward.json", "record/cgkey.json"].map(copy));
   for (const s of board.slats) await Promise.all([`inputs/${s.coin}.json`, `curves/${s.coin}.json`].map(copy));
   // stale local files of markets that are no longer on the board
   const ids = new Set(board.slats.map((s) => s.coin));
