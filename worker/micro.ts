@@ -25,7 +25,7 @@ const tryOr = async <T>(label: string, f: () => Promise<T>): Promise<T | null> =
 };
 const store = (b: PerpBook): PerpBookStored => ({ venue: b.venue, symbol: b.symbol, mid: b.mid, up: b.up, down: b.down, reachUp: b.reachUp, reachDown: b.reachDown, at: b.at });
 
-type India = { at: number; coins: Record<string, { books: PerpBookStored[]; ls: { topPositionsLong: Record<string, number>; accountsLong: Record<string, number> }; index: { venue: string; constituents: { exchange: string; weight: number }[]; at: number }[]; specs?: Record<string, number> }> };
+type India = { at: number; coins: Record<string, { books: PerpBookStored[]; spot?: Record<string, { up: number; down: number; reachedUp: boolean; reachedDown: boolean; at: number }>; ls: { topPositionsLong: Record<string, number>; accountsLong: Record<string, number> }; index: { venue: string; constituents: { exchange: string; weight: number }[]; at: number }[]; specs?: Record<string, number> }> };
 
 export async function refreshMicro() {
   const st = getStore();
@@ -37,7 +37,9 @@ export async function refreshMicro() {
     const s0 = await st.getJSON<StoredInputs>(`inputs/${m.id}.json`);
     if (!s0) continue;
     const sy = (id: string) => linear(s0.venues.find((v) => v.id === id)?.symbols ?? []);
-    tg.push({ id: m.id, binance: sy("binance_futures"), bybit: sy("bybit") });
+    const spot: Record<string, [string, string]> = {};
+    for (const v of s0.depth?.venues ?? []) if ((v.id === "binance" || v.id === "bybit_spot") && v.pair.includes("/")) spot[v.id] = v.pair.split("/") as [string, string];
+    tg.push({ id: m.id, binance: sy("binance_futures"), bybit: sy("bybit"), spot });
   }
   await st.putJSON("micro/targets.json", { at: Date.now(), coins: tg });
   const india = await st.getJSON<India>("micro/india.json");
@@ -118,6 +120,13 @@ export async function refreshMicro() {
     // v1.6: each exchange's own public spot book replaces Coingecko's +-2% figure where the exchange answers (Binance and Bybit refuse the VM)
     let ownN = 0;
     for (const v of s.depth.venues ?? []) {
+      // Binance and Bybit refuse the VM: their spot books come from the India job (ind.spot), others are read here
+      if (v.id === "binance" || v.id === "bybit_spot") {
+        const o = ind?.spot?.[v.id];
+        if (o) (v.own = o, ownN++);
+        else if (v.own && Date.now() - v.own.at > OWN_MAX_AGE_MS) v.own = null;
+        continue;
+      }
       const f = spotOwn[v.id];
       if (!f) continue;
       const [base, target] = v.pair.split("/");

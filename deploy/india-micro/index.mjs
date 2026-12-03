@@ -45,9 +45,20 @@ function book(venue, symbol, asks, bids) {
   return { venue, symbol, mid, up: u.pts.filter(([, s]) => s > 0), down: d.pts.filter(([, s]) => s > 0), reachUp: u.reach, reachDown: d.reach, at: Date.now() };
 }
 const num = (r) => r.map((x) => [Number(x[0]), Number(x[1])]);
+// v1.6: notional within +-2% of mid on each side of a spot book, and whether the read book reached +-2% (same maths as src/lib/sources/exch.ts ownFromLevels)
+function own(asks, bids) {
+  const a = asks.filter(([p, q]) => p > 0 && q > 0).sort((x, y) => x[0] - y[0]);
+  const b = bids.filter(([p, q]) => p > 0 && q > 0).sort((x, y) => y[0] - x[0]);
+  if (!a.length || !b.length) return null;
+  const mid = (a[0][0] + b[0][0]) / 2;
+  let up = 0, down = 0;
+  for (const [p, q] of a) if (p <= mid * 1.02) up += p * q;
+  for (const [p, q] of b) if (p >= mid * 0.98) down += p * q;
+  return { up, down, reachedUp: a[a.length - 1][0] > mid * 1.02, reachedDown: b[b.length - 1][0] < mid * 0.98, at: Date.now() };
+}
 
 async function one(t, errors) {
-  const out = { books: [], ls: { topPositionsLong: {}, accountsLong: {} }, index: [], specs: {} };
+  const out = { books: [], ls: { topPositionsLong: {}, accountsLong: {} }, index: [], specs: {}, spot: {} };
   const attempt = async (label, f) => { try { await f(); } catch (e) { errors.push(`${t.id} ${label}: ${e.message}`); } };
   if (t.binance) {
     const s = t.binance;
@@ -68,6 +79,17 @@ async function one(t, errors) {
     await attempt("bybit book", async () => { const b = await j(`https://api.bybit.com/v5/market/orderbook?category=linear&symbol=${s}&limit=500`); const k = book("bybit", s, num(b.result.a), num(b.result.b)); if (k) out.books.push(k); });
     await attempt("bybit ls", async () => { const r = await j(`https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=${s}&period=1h&limit=1`); const v = Number(r.result.list[0]?.buyRatio); if (Number.isFinite(v)) out.ls.accountsLong.bybit = v; });
     await attempt("bybit index", async () => { const r = await j(`https://api.bybit.com/v5/market/index-price-components?indexName=${s}`); out.index.push({ venue: "Bybit", constituents: r.result.components.map((c) => ({ exchange: c.exchange, weight: Number(c.weight) })), at: Date.now() }); });
+  }
+  // v1.6: the Binance and Bybit spot books behind the depth rows (the VM cannot read them): t.spot = { binance: [base, quote], bybit_spot: [base, quote] }
+  for (const [id, pair] of Object.entries(t.spot ?? {})) {
+    await attempt(`${id} spot book`, async () => {
+      const [b, q] = pair;
+      let asks, bids;
+      if (id === "binance") { const d = await j(`https://api.binance.com/api/v3/depth?symbol=${b}${q}&limit=1000`); asks = num(d.asks); bids = num(d.bids); }
+      else { const d = (await j(`https://api.bybit.com/v5/market/orderbook?category=spot&symbol=${b}${q}&limit=200`)).result; asks = num(d.a); bids = num(d.b); }
+      const o = own(asks, bids);
+      if (o) out.spot[id] = o;
+    });
   }
   return out;
 }
