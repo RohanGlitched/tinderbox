@@ -286,3 +286,5 @@ Docs: `docs/MODEL-V1.6.md`, `docs/PREREGISTRATION-ADDENDUM-5.md`, `docs/LIQ-CHEC
 - `Board.baselineCheck`: `{n, baseline, spearman, doors {spot, perp, index}, lowCount, rows[{coin, symbol, k, kRank, baseline, baselineRank, rankGap, door}], reading, anchors: null, anchorsNote}`. `reading` answers "0 Low: real or bias?" in a paragraph. Also returned by `GET /api/v1/record` beside `commits` and `liqCheck`.
 - `Board.liqCheck`: `{at, venue, windowHours, minMovePct, marketsWithData, hours, events, medianRatio, pooledRatio, buckets[], verdict: "far-from-1"|"near-1", wording, doc}` (null until `scripts/liq-check.ts` has run).
 - Twin-book rule: Coinbase (gdax) is no longer folded into Bybit on FIGHT. Two own-engine exchanges (OWN_ENGINE in `src/lib/depth.ts`) are never one book on a depth match alone.
+
+UI round 8 part 3 (b17a7b9): model v1.6 wired: inside-the-liquidation-range wording everywhere, classStability cues (tiles, inspector, hero, market), setBy and data ages, cap band vs liquid depth, Solana floor, footnotes and convention note, own-book marks, baseline and liq-check cards on /record, v1.6 and liq-check docs tabs.
