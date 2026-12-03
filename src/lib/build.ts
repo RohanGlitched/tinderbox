@@ -30,6 +30,8 @@ export type StoredInputs = {
   /** v1.4: circulating market cap, FDV, circulating supply and 24 h volume (Coingecko /coins/{id}, read by the depth job) */
   /** v1.4: Jupiter Perps (on-chain, mainnet read) long and short OI for this market, when the pool lists it */
   jupiterPerps?: { longOi: number; shortOi: number; at: number } | null;
+  /** v1.8: the Drift PerpMarket read on-chain (base units), whether or not it is counted in the venue rows */
+  drift?: { name: string; long: number; short: number; mult: number; maxLev: number; verified: boolean; at: number; slot: number } | null;
   float?: { marketCap: number | null; fdv: number | null; circulating: number | null; volume24h: number | null; at: number } | null;
   index?: { venue: string; constituents: { exchange: string; weight: number }[]; at: number }[] | null;
   /** v1.5: off-Solana DEX constituents of the venue indexes, priced from Coingecko onchain pools (worker/pipeline.ts) */
@@ -208,7 +210,7 @@ export function sentenceFor(symbol: string, venues: string[], s: SideSummary) {
   return `${symbol}${where}: about ${usd(s.spark)}${band} of spot ${act} puts ${usd(s.q)} of leveraged ${who}s inside the liquidation range.`;
 }
 
-const SOLANA_PERP_IDS = new Set(["pacifica", "phoenix", "backpack-futures", "jupiter_perps"]);
+const SOLANA_PERP_IDS = new Set(["pacifica", "phoenix", "backpack-futures", "jupiter_perps", "drift"]);
 /** OI on the Solana perp venues (Pacifica, Phoenix, Backpack) and their share of the traced OI. */
 export function solanaPerp(s: StoredInputs, traced: number) {
   const v = s.venues.filter((x) => SOLANA_PERP_IDS.has(x.id) && x.oi > 0);
@@ -458,7 +460,7 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
       hero: heroFor(s.symbol, w, usd, PS.central.hedged, slat.skew, isetOi, am),
       classStability: classStability(w.side, w.cls, w.k, sens, w.kBand ?? null),
       capView: capView(w, inp.oi, isets, cap?.band ?? null, cap?.cap ?? null, { up: cd.liquidUp, down: cd.liquidDown }),
-      solanaFuel: solanaFuel(slat.solanaPerp?.venues ?? [], inp.oi, s.jupiterPerps ?? null, w.side, w.k),
+      solanaFuel: solanaFuel(slat.solanaPerp?.venues ?? [], inp.oi, s.jupiterPerps ?? null, w.side, w.k, s.drift ?? null, s.underlying.price),
       footnotes: footnotes(s.symbol, s.underlying.oi, inp.oi, convExtra, slat.mergeNote ?? null),
       conventionNote: CONVENTION_NOTE,
     };

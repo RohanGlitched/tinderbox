@@ -21,14 +21,25 @@ describe("holdClass", () => {
 });
 
 describe("smoothHeadline", () => {
-  it("rates the median k of the last 3 hours, not the latest read", () => {
+  it("rates the true median k of the last 3 hours (mean of the two middle reads when the count is even), not the latest read", () => {
     const now = 10 * H;
     const hist = [pt(now - 150 * 60_000, 1.6, "high"), pt(now - 120 * 60_000, 1.2), pt(now - 90 * 60_000, 1.1), pt(now - 60 * 60_000, 1.0), pt(now - 30 * 60_000, 1.05)];
     const s = smoothHeadline(now, hist, { up: sp(0.2, "low"), down: sp(0.97) });
     expect(s.side).toBe("down");
-    expect(s.k).toBeCloseTo(1.05, 5);
+    expect(s.k).toBeCloseTo(1.075, 5);
+    expect(s.smoothing.method).toBe("median");
     expect(s.smoothing.rawK).toBe(0.97);
     expect(s.smoothing.from).toBe(now - 30 * 60_000);
+  });
+  it("takes the middle read for an odd count and explains a held class", () => {
+    const now = 10 * H;
+    const hist = [pt(now - 60 * 60_000, 9.9, "extreme"), pt(now - 30 * 60_000, 9.95, "extreme")];
+    const s = smoothHeadline(now, hist, { up: sp(0.2, "low"), down: sp(9.91, "veryhigh") });
+    expect(s.k).toBeCloseTo(9.91, 5);
+    expect(s.cls).toBe("extreme");
+    expect(s.smoothing.medianCls).toBe("veryhigh");
+    expect(s.smoothing.held).toBe(true);
+    expect(s.smoothing.heldReason).toMatch(/stays Extreme until k falls 10% below the Extreme edge of 10 \(to 9\.00\)/);
   });
   it("ignores history older than the window and in the future", () => {
     const now = 10 * H;

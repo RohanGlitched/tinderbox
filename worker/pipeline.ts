@@ -6,7 +6,8 @@
 //   (ladders.ts)        every 2 h     0 Coingecko calls  Jupiter quote ladders
 // Each job patches data/store (or the GCS bucket) in place; worker/rate.ts turns the stored inputs
 // into the board and makes no network calls.
-import { OI_OWN_MAX_AGE_MS } from "../src/lib/model/params";
+import { OI_OWN_MAX_AGE_MS, DRIFT_IN_RATING, DRIFT_MIN_OI } from "../src/lib/model/params";
+import { driftOiUsd, type DriftSnapshot } from "../src/lib/sources/drift";
 import { log } from "./env";
 import folds from "../data/symbol-folds.json";
 import oracle from "../data/oracle-venues.json";
@@ -275,6 +276,14 @@ export async function refreshVenues() {
       venues.push({ id: "jupiter_perps", name: "Jupiter Perps", oi: (jm.long.oiUsd + jm.short.oiUsd) / 2, maxLev: 500, solana: true, funding: null, symbols: [jm.symbol + "-PERP"] });
       s.jupiterPerps = { longOi: jm.long.oiUsd, shortOi: jm.short.oiUsd, at: jp.at };
     } else s.jupiterPerps = null;
+    // v1.8: Drift (Solana-native, read on-chain): one row when the market is on Drift, its decode verified and the open interest is not dust
+    const dr = await store.getJSON<DriftSnapshot>("solana/drift.json");
+    const dm = dr && Date.now() - dr.at < 6 * 3600_000 ? dr.markets.find((x) => x.symbol === s.symbol.toUpperCase() && x.status === 1) : undefined;
+    s.drift = dm ? { name: dm.name, long: dm.long, short: dm.short, mult: dm.mult, maxLev: dm.maxLev, verified: dm.verified, at: dr!.at, slot: dr!.slot } : null;
+    if (dm && dm.verified && DRIFT_IN_RATING) {
+      const oi = driftOiUsd(dm, s.underlying.price);
+      if (oi >= DRIFT_MIN_OI) venues.push({ id: "drift", name: "Drift", oi, maxLev: dm.maxLev || 20, solana: true, funding: null, symbols: [dm.name] });
+    }
     s.venues = venues;
     s.venuesAt = failed.length ? Math.min(s.venuesAt, ...Object.values(venueAt)) : Math.min(...Object.values(venueAt));
     s.hl = h ? { coin: h.name, maxLev: h.maxLev, oiApiUsd: h.oiApiUsd, oiCgUsd: hlRow?.oi ?? null, markPx: h.markPx, oraclePx: h.oraclePx, funding: h.funding, impactPxs: h.impactPxs, dayNtlVlm: h.dayNtlVlm, at: hl.at } : null;

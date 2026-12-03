@@ -16,6 +16,7 @@ import { log } from "./env";
 import { refreshDepth, refreshUnderlyings, refreshVenues } from "./pipeline";
 import { refreshMicro } from "./micro";
 import { refreshFast } from "./fast";
+import { runDrift } from "./drift";
 import { runJupiterPerps } from "./jupperps";
 import { runLadders } from "./ladders";
 import { rateAll } from "./rate";
@@ -42,6 +43,7 @@ const jobs: Job[] = [
   { name: "ladders", every: 120 * MIN, run: () => runLadders({ between: runFastJobs }), rate: true },
   { name: "jupperps", every: 120 * MIN, run: () => runJupiterPerps(), rate: true },
   { name: "venues", every: 15 * MIN, run: refreshVenues, rate: true, fast: true },
+  { name: "drift", every: 30 * MIN, run: () => runDrift(), fast: true },
   { name: "fast", every: 15 * MIN, run: refreshFast, rate: true, fast: true },
   { name: "underlyings", every: 5 * MIN, run: refreshUnderlyings, rate: true, fast: true },
   {

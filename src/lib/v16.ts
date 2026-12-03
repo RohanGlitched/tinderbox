@@ -120,24 +120,56 @@ export function footnotes(symbol: string, aggregateOi: number, tracedOi: number,
   return out;
 }
 
-export type SolanaFuel = {
-  /** Solana-native perp venues counted in traced OI (Pacifica, Phoenix, Backpack, Jupiter Perps) */
-  counted: { id: string; name: string; oi: number }[]; countedOi: number; countedShare: number;
-  /** Jupiter Perps, read from the pool's custody accounts on mainnet: counted in traced OI as (long + short) / 2; the rated side's own figure is shown beside it */
-  jupiter: { longOi: number; shortOi: number; countedOi: number; ratedSideOi: number; ratedSide: "long" | "short"; kIfRatedSideCounted: number } | null;
-  drift: { status: "unavailable"; reason: string };
-  /** Solana-native perp OI over traced OI: a floor, because Drift is not read */
-  solanaShare: number;
+export type DriftFuel = {
+  /** counted: in traced OI as a venue row; verified: decoded and checked but not counted (DRIFT_IN_RATING off or dust); unverified: decode failed its checks, kept out; not-listed: no Drift perp for this token */
+  status: "counted" | "verified" | "unverified" | "not-listed";
+  market: string | null;
+  /** users' long and short base amounts as read, in tokens (times the market's unit) */
+  longTokens: number; shortTokens: number;
+  /** one-sided open interest counted: the mean of the long and short sides at Coingecko's price; the rated side's own figure beside it */
+  oiUsd: number; longUsd: number; shortUsd: number; ratedSideUsd: number; ratedSide: "long" | "short";
+  maxLev: number; at: number; slot: number;
+  /** how the decode was checked */
+  check: string;
 };
-export function solanaFuel(counted: { id: string; name: string; oi: number }[], traced: number, jup: { longOi: number; shortOi: number } | null, side: Side, k: number): SolanaFuel {
+export type SolanaFuel = {
+  /** Solana-native perp venues counted in traced OI (Pacifica, Phoenix, Backpack, Jupiter Perps, Drift) */
+  counted: { id: string; name: string; oi: number }[]; countedOi: number; countedShare: number;
+  /** Jupiter Perps, read from the pool's custody accounts on mainnet. Convention: counted in traced OI as (long + short) / 2, the same one-sided figure as an exchange row; the rated side's own on-chain figure is shown beside it */
+  jupiter: { longOi: number; shortOi: number; countedOi: number; ratedSideOi: number; ratedSide: "long" | "short"; kIfRatedSideCounted: number; convention: string } | null;
+  /** v1.8: Drift, read on-chain from the PerpMarket accounts (worker/drift.ts) */
+  drift: DriftFuel;
+  /** Solana-native perp OI over traced OI */
+  solanaShare: number;
+  /** v1.8: the traced OI split into Solana-native venues and centralised or off-Solana venues */
+  split: { solanaNative: { oi: number; share: number; venues: { id: string; name: string; oi: number }[] }; cex: { oi: number; share: number }; text: string };
+};
+export const JUPITER_CONVENTION = "Jupiter Perps open interest is counted as (long + short) / 2, the one-sided figure every exchange row uses (Coingecko and Binance report one side of the book). The pool's two sides differ (SOL: longs about 5.7 times the shorts), so the rated side's own on-chain figure is shown beside the counted one: a drop liquidates the long side, a rise the short side. Both are exact custody aggregates (locked tokens at the oracle price; globalShortSizes), checked against Jupiter's own API.";
+export const DRIFT_CHECK = "Decoded from the PerpMarket account of the Drift program on Solana mainnet. Drift's data API is unreachable from the worker and Coingecko has no Drift tickers, so no published figure exists to compare with; the decode is verified by Drift's own accounting identity (long + short = with-AMM + with-LP, exact) and by the market name and index agreeing with the account address.";
+export function solanaFuel(
+  counted: { id: string; name: string; oi: number }[], traced: number, jup: { longOi: number; shortOi: number } | null, side: Side, k: number,
+  drift: { name: string; long: number; short: number; mult: number; maxLev: number; verified: boolean; at: number; slot: number } | null = null, price = 0,
+): SolanaFuel {
   const cOi = counted.reduce((a, v) => a + v.oi, 0);
   const jCounted = counted.find((v) => v.id === "jupiter_perps")?.oi ?? (jup ? (jup.longOi + jup.shortOi) / 2 : 0);
   const rated = jup ? (side === "down" ? jup.longOi : jup.shortOi) : 0;
+  const dCounted = counted.find((v) => v.id === "drift");
+  const lu = drift ? drift.long * drift.mult * price : 0, su = drift ? Math.abs(drift.short) * drift.mult * price : 0;
+  const driftOut: DriftFuel = drift
+    ? { status: dCounted ? "counted" : drift.verified ? "verified" : "unverified", market: drift.name, longTokens: r0(drift.long * drift.mult), shortTokens: r0(Math.abs(drift.short) * drift.mult), oiUsd: r0((lu + su) / 2), longUsd: r0(lu), shortUsd: r0(su), ratedSideUsd: r0(side === "down" ? lu : su), ratedSide: side === "down" ? "long" : "short", maxLev: drift.maxLev, at: drift.at, slot: drift.slot, check: DRIFT_CHECK }
+    : { status: "not-listed", market: null, longTokens: 0, shortTokens: 0, oiUsd: 0, longUsd: 0, shortUsd: 0, ratedSideUsd: 0, ratedSide: side === "down" ? "long" : "short", maxLev: 0, at: 0, slot: 0, check: DRIFT_CHECK };
+  const share = traced > 0 ? r4(cOi / traced) : 0;
+  const cex = Math.max(0, traced - cOi);
   return {
-    counted, countedOi: r0(cOi), countedShare: traced > 0 ? r4(cOi / traced) : 0,
-    jupiter: jup ? { longOi: r0(jup.longOi), shortOi: r0(jup.shortOi), countedOi: r0(jCounted), ratedSideOi: r0(rated), ratedSide: side === "down" ? "long" : "short", kIfRatedSideCounted: r4(traced > 0 ? (k * (traced - jCounted + rated)) / traced : k) } : null,
-    drift: { status: "unavailable", reason: "Drift's public data API does not resolve from the worker network (data.api.drift.trade), and Coingecko lists the exchange but returns no tickers for it, so Drift open interest is not read. The Solana share is a floor." },
-    solanaShare: traced > 0 ? r4(cOi / traced) : 0,
+    counted, countedOi: r0(cOi), countedShare: share,
+    jupiter: jup ? { longOi: r0(jup.longOi), shortOi: r0(jup.shortOi), countedOi: r0(jCounted), ratedSideOi: r0(rated), ratedSide: side === "down" ? "long" : "short", kIfRatedSideCounted: r4(traced > 0 ? (k * (traced - jCounted + rated)) / traced : k), convention: JUPITER_CONVENTION } : null,
+    drift: driftOut,
+    solanaShare: share,
+    split: {
+      solanaNative: { oi: r0(cOi), share, venues: counted },
+      cex: { oi: r0(cex), share: traced > 0 ? r4(cex / traced) : 0 },
+      text: cOi > 0 ? `${(share * 100).toFixed(share < 0.1 ? 1 : 0)}% of the traced open interest sits on Solana-native perps (${counted.map((v) => v.name).join(", ")}); the rest is on centralised or off-Solana venues.` : "None of the traced open interest sits on a Solana-native perp: the leverage behind this token is offshore.",
+    },
   };
 }
 

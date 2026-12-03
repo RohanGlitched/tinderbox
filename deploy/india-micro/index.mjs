@@ -66,7 +66,7 @@ async function one(t, errors) {
   if (FAST) {
     // the exchange's own open interest in dollars (tokens x mark price), fresher than the aggregator's 15-minute figure
     if (t.binance) await attempt("binance oi", async () => { const [o, p] = await Promise.all([j(`https://fapi.binance.com/fapi/v1/openInterest?symbol=${t.binance}`), j(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${t.binance}`)]); const usd = Number(o.openInterest) * Number(p.markPrice); if (usd > 0) out.oi.binance_futures = { usd, at: Date.now() }; });
-    if (t.bybit) await attempt("bybit oi", async () => { const r = await j(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${t.bybit}`); const usd = Number(r.result.list[0]?.openInterestValue); if (usd > 0) out.oi.bybit = { usd, at: Date.now() }; });
+    if (t.bybit) await attempt("bybit oi", async () => { const r = await j(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${t.bybit}`); const row = r.result.list[0]; /* v1.8: singleOpenInterestValue is the one-sided figure (the aggregator convention); openInterestValue is the two-sided sum */ const usd = Number(row?.singleOpenInterestValue) || Number(row?.openInterestValue) / 2; if (usd > 0) out.oi.bybit = { usd, at: Date.now() }; });
   }
   if (t.binance) {
     const s = t.binance;
