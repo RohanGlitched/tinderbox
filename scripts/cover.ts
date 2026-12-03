@@ -18,9 +18,10 @@ async function main() {
   await ctx.addInitScript(() => {
     try { localStorage.setItem("tbx-theme", "light"); sessionStorage.setItem("tbx-dial", "1"); } catch {}
   });
+  await ctx.route("**/api/v1/tick**", (r) => r.abort());
   const page = await ctx.newPage();
-  await page.goto(BASE + "/", { waitUntil: "networkidle" });
-  const crop = await page.locator(".board").first().screenshot();
+  await page.goto(BASE + "/", { waitUntil: "networkidle", timeout: 90_000 });
+  const crop = await page.locator(".board-wrap").first().screenshot();
   const d = board.danger!;
   const day = new Date(board.at).toISOString().slice(0, 16).replace("T", " ") + " UTC";
   const html = `<!doctype html><html><head><meta charset="utf-8">

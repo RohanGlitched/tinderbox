@@ -27,6 +27,8 @@ Live: **https://tinderbox-six.vercel.app** · numbers refresh every few minutes,
 | ![Record](docs/img/record.png) | ![Fire Watch](docs/img/watch.png) |
 | The record: daily Merkle roots in devnet memos, the pre-registered forward test and its addenda. | Fire Watch: a Solana Action that takes 1 USDC and a memo, verified from finalized payments. |
 
+_The cover and these four screenshots show the sealed snapshot in this repository: the board of 3 Dec 2026, 18:17 UTC, model v1.7, root `c20ef1e2…` (27 rated: 6 Extreme, 3 Very High, 4 High, 13 Moderate, 1 Low). The live site moves with the market._
+
 ## Try it (no keys needed)
 
 ```
@@ -60,7 +62,7 @@ Public exchange APIs (no keys) add what Coingecko does not: the perp order books
 
 ## How Solana is used
 
-- **The firebreak is measured on Solana.** Jupiter quote ladders from $100 to $1M in both directions give the cost of moving each token on Solana DEXs. Reserve math is the fallback, and it is calibrated against the quotes on every sweep: over 4 sweep hours (119 token-hour entries, Dec 3): about 1.5 pp mean error on constant-product pools (n 696) and 13 to 14 pp on concentrated and bin pools (n 399 and 232); per sweep hour the mean error up to $250k is 5.9, 7.8, 6.5 and 8.0 pp (7.1 pp overall, 25.6 pp when the $1M rung is included). The numbers are published, not tuned; `calibration.byHour` has the table.
+- **The firebreak is measured on Solana.** Jupiter quote ladders from $100 to $1M in both directions give the cost of moving each token on Solana DEXs. Reserve math is the fallback, and it is calibrated against the quotes on every sweep: in the sealed snapshot, over 6 sweeps (148 token-hour entries), the mean error against Jupiter quotes up to $250k is 6.6 pp (22.0 pp when the $1M rung is included). The live figures are on `/record#calibration` and in `calibration.summary`, and move with every sweep; the README does not copy them by hand. The numbers are published, not tuned; `calibration.byHour` has the table.
 - **Solana perp venues** (Pacifica, Phoenix, Backpack) are counted in the fuel and shown as their own column (`slat.solanaPerp`).
 - **Jupiter Perps** (program `PERPHjGBq…`, mainnet, read-only RPC) is a fuel source for SOL and the basis of `/api/v1/position`; nothing is ever signed or sent on mainnet. **Fire Watch is a Solana Action.** `/api/actions/watch` returns a rating card; signing it pays 1 USDC with a memo naming the market. One real devnet payment with a test mint has been verified end to end from finalized transactions (see `/watch` and `scripts/watch-e2e.ts`). Alerts go to Discord and Slack webhooks (validated, rate-limited) and to an Atom/RSS feed per market; Telegram is off until a bot token is set. Devnet during the build.
 - **Daily commitment.** Each board is hashed into a Merkle root and written in an SPL Memo, so a rating can't be changed after the fact. The pre-registration and its addenda are hashed into memos the same way. The record page recomputes the root in your browser. Devnet during the build.

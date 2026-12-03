@@ -23,6 +23,8 @@ async function main() {
       sessionStorage.setItem("tbx-dial", "1");
     } catch {}
   });
+  // the screenshots show the sealed snapshot the README describes, so the live price poll (which would add a drift note) is blocked
+  await ctx.route("**/api/v1/tick**", (r) => r.abort());
   const page = await ctx.newPage();
   for (const [p, name, h] of SHOTS) {
     await page.goto(BASE + p, { waitUntil: "networkidle", timeout: 60_000 });
