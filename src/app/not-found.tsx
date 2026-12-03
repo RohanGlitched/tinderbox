@@ -2,6 +2,8 @@ import Link from "next/link";
 import { MarketSearch } from "@/components/MarketSearch";
 import { getBoard } from "@/lib/data";
 
+export const metadata = { title: "Not found", robots: { index: false } };
+
 export default async function NotFound() {
   const board = await getBoard();
   const items = (board?.slats ?? []).map((s) => ({ coin: s.coin, symbol: s.symbol, name: s.name, mint: "" }));

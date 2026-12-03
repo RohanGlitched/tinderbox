@@ -9,7 +9,7 @@ export function Ticker({ rows, counts, calls, cannot = 0 }: { rows: SlimRow[]; c
   const cg = calls.coingecko ?? 0, jup = calls.jupiter ?? 0;
   return (
     <div className="ticker" role="region" aria-label="Market summary">
-      <div className="ticker-in">
+      <div className="ticker-in" tabIndex={0} role="group" aria-label="Market counts, scrollable">
         {CLASS_ORDER.map((c) => (
           <span key={c} className="tk" data-c={c}><i className="sw" /><span className="a">{label(c)}</span><span className="b">{counts[c]}</span></span>
         ))}

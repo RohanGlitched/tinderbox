@@ -47,7 +47,16 @@ export function Palette({ markets, open, onClose }: { markets: PalMarket[]; open
       .map((v) => v!.x);
   }, [q, items]);
 
-  useEffect(() => { if (open) { setQ(""); setI(0); setTimeout(() => input.current?.focus(), 20); } }, [open]);
+  const opener = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    if (open) {
+      opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setQ(""); setI(0); setTimeout(() => input.current?.focus(), 20);
+    } else if (opener.current) {
+      const el = opener.current; opener.current = null;
+      setTimeout(() => { if (document.activeElement === document.body || !document.activeElement) el.focus?.(); }, 30);
+    }
+  }, [open]);
   useEffect(() => setI(0), [q]);
   useEffect(() => {
     if (!open) return;
@@ -65,7 +74,7 @@ export function Palette({ markets, open, onClose }: { markets: PalMarket[]; open
           placeholder="Search a market, a page or the docs"
           aria-label="Search"
           role="combobox"
-          aria-expanded="true"
+          aria-expanded={list.length > 0}
           aria-controls="pal-list"
           aria-activedescendant={list[i] ? `pi-${i}` : undefined}
           onKeyDown={(e) => {
@@ -77,7 +86,7 @@ export function Palette({ markets, open, onClose }: { markets: PalMarket[]; open
           }}
         />
         {list.length ? (
-          <ul id="pal-list" role="listbox">
+          <ul id="pal-list" role="listbox" aria-label="Results">
             {list.map((x, n) => (
               <li key={x.id} role="presentation">
                 <button type="button" role="option" id={`pi-${n}`} data-pi={n} aria-selected={n === i} onMouseMove={() => setI(n)} onClick={() => go(x.href)}>

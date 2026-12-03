@@ -21,7 +21,7 @@ export function Inspector({ r }: { r: TermRow }) {
         <div className="i-h">
           <TokenImg src={r.image} />
           <div>
-            <h3>{r.symbol}</h3>
+            <h2>{r.symbol}</h2>
             <div className="sub2">no class given</div>
           </div>
           <CannotChip />
@@ -47,7 +47,7 @@ export function Inspector({ r }: { r: TermRow }) {
       <div className="i-h">
         <TokenImg src={r.image} />
         <div>
-          <h3>{r.symbol}</h3>
+          <h2>{r.symbol}</h2>
           <div className="sub2">{up ? "▲ short squeeze" : "▼ long flush"}</div>
         </div>
         <Chip c={r.cls} />

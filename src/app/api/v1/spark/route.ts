@@ -21,6 +21,8 @@ export async function GET(req: Request) {
   const path = pathP === "spot" || pathP === "perp" || pathP === "index" ? (pathP as PathId) : undefined; // no path: the rating path
   const solanaOnly = u.searchParams.get("solana_only") === "true";
   const usdParam = u.searchParams.get("usd");
+  if (sideP && sideP !== "up" && sideP !== "down") return NextResponse.json({ error: "side must be up or down." }, { status: 400, headers: apiHeaders({ "cache-control": "public, s-maxage=15", ...lim.rl }) });
+  if (scP && !["cautious", "central", "hot"].includes(scP)) return NextResponse.json({ error: "scenario must be cautious, central or hot." }, { status: 400, headers: apiHeaders({ "cache-control": "public, s-maxage=15", ...lim.rl }) });
   const dyn = (c = "public, s-maxage=60") => apiHeaders({ "cache-control": c, ...lim.rl });
   if (!coin.trim()) {
     return NextResponse.json(

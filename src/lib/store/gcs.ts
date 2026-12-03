@@ -181,6 +181,9 @@ export class GcsStore implements Store {
 }
 
 /** Reads from GCS and falls back to the committed seed files when GCS can't answer. Writes go to GCS. */
+/** Set when a read had to fall back to the committed files because the bucket threw: the site then says so (SnapshotBanner). Per server instance. */
+export const fallbackState = { usedAt: 0 };
+
 export class FallbackStore implements Store {
   constructor(private primary: GcsStore, private local: Store) {}
   private warned = false;
@@ -189,6 +192,7 @@ export class FallbackStore implements Store {
       const v = await fn(this.primary);
       if (v !== null) return v;
     } catch (e) {
+      fallbackState.usedAt = Date.now();
       if (!this.warned) {
         this.warned = true;
         console.warn("[store] GCS unavailable, reading committed files:", (e as Error).message);

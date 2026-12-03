@@ -5,7 +5,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 
 import type { Store } from "./types";
-import { FallbackStore, GcsStore } from "./gcs";
+import { FallbackStore, GcsStore, fallbackState } from "./gcs";
 export type { Store } from "./types";
 
 class LocalStore implements Store {
@@ -83,6 +83,11 @@ export function getStore(): Store {
     } else store = local;
   }
   return store;
+}
+
+/** True when the bucket failed within the last 10 minutes and reads were served from the committed files. */
+export function usedFallbackRecently() {
+  return Date.now() - fallbackState.usedAt < 10 * 60_000;
 }
 
 /** True when this process reads the local files in data/store (the sealed snapshot shipped in the repository), not the live bucket. */

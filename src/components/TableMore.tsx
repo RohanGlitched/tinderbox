@@ -7,7 +7,7 @@ export function TableMore({ head, rows, limit = 8, foot, noun = "rows" }: { head
   const hidden = Math.max(0, rows.length - limit);
   return (
     <>
-      <div className="tbl-wrap">
+      <div className="tbl-wrap" tabIndex={0} role="group" aria-label="Table, scrollable">
         <table className="tbl">
           <thead>{head}</thead>
           <tbody>{all ? rows : rows.slice(0, limit)}{foot}</tbody>

@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 import { CLASSES, type ClassId } from "@/lib/model/params";
 import { kfmt, label, usd } from "@/lib/format";
 import type { TermRow } from "@/app/_lib/terminal";
@@ -51,9 +52,11 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "k", dir: -1 });
   const [sheet, setSheet] = useState(false);
   const [narrow, setNarrow] = useState(false);
+  const [measured, setMeasured] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [dim, setDim] = useState({ w: 760, h: 640 });
   const tmRef = useRef<HTMLDivElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
   const tiles = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const nCannot = useMemo(() => rows.filter((r) => r.cannot).length, [rows]);
@@ -68,13 +71,14 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
     if (full && window.matchMedia("(max-width:480px)").matches) { setView("table"); setNarrow(true); }
   }, [full]);
 
-  // measure the map; SSR uses a plausible size and percentages, so there is no blank frame
-  useEffect(() => {
+  // measure the map before the first paint of the hydrated page; tiles stay invisible until then, so they never visibly jump (no layout shift)
+  useIso(() => {
     const el = tmRef.current;
     if (!el) return;
     const measure = () => {
       const w = el.clientWidth, h = el.clientHeight;
       if (w > 0 && h > 0) setDim((d) => (Math.abs(d.w - w) > 0.5 || Math.abs(d.h - h) > 0.5 ? { w, h } : d));
+      setMeasured(true);
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -93,6 +97,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
   // layout order: most dangerous first (top left), or, in the Solana lens, deepest Solana-routed spark first; area stays proportional to open interest
   const rank = useCallback((x: TermRow) => (lens === "solana" ? (x.cannot ? -1 : x.sparkSolana) : x.cannot ? -1 : clsRank[x.cls] * 1e6 + Math.min(x.k, 9e5)), [lens]);
   const placed = useMemo(() => squarify(weights(main, rank), 0, 0, dim.w, dim.h), [main, dim, rank]);
+  const tabCoin = (placed.find((p) => p.r.coin === pin && inFilter(p.r, filter)) ?? placed.find((p) => inFilter(p.r, filter)))?.r.coin;
   const capped = useMemo(() => cappedCoins(main), [main]);
   const order = useMemo(() => [...rows].sort((a, b) => b.k - a.k).map((r, i) => [r.coin, i] as const), [rows]);
   const delay = useMemo(() => Object.fromEntries(order), [order]);
@@ -113,6 +118,9 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
       if (tg === "SELECT" || tg === "INPUT" || tg === "TEXTAREA" || e.metaKey || e.ctrlKey || e.altKey) return;
       if (document.querySelector(".pal-scrim")) return;
       if (e.key === "Escape") { setSheet(false); return; }
+      // shortcuts only work while focus is inside the board panel, so the arrow keys and digits keep their normal page behaviour everywhere else
+      const act = document.activeElement;
+      if (!(act && act !== document.body && boardRef.current?.contains(act))) return;
       if (e.key === "0") { setFilter(null); return; }
       if (/^[1-5]$/.test(e.key)) { toggleFilter(ORDER[Number(e.key) - 1]); return; }
       if (e.key === "6" && nCannot) { toggleFilter("cannot"); return; }
@@ -177,7 +185,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
   );
 
   const map = (
-    <div className="tm" ref={tmRef} role="group" aria-label="Rated markets, area by open interest">
+    <div className="tm" data-ready={measured ? "1" : "0"} ref={tmRef} role="group" aria-label="Rated markets, area by open interest">
       {placed.map((p) => {
         const x = p.r;
         const big = p.w > 230 && p.h > 150, mid = p.w >= 100 && p.h >= 74, sm = p.w >= 64 && p.h >= 48;
@@ -187,13 +195,14 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
         return (
           <button
             key={x.coin}
+            tabIndex={x.coin === tabCoin ? 0 : -1}
             ref={(el) => { tiles.current[x.coin] = el; }}
             type="button"
             className={cls}
             data-c={rowClass(x)}
             data-w={nw > 0 && !x.cannot ? nw : undefined}
             aria-pressed={pin === x.coin}
-            aria-label={x.cannot ? `${x.symbol}, cannot rate. ${x.flags.find((f) => f.severity === "block")?.message ?? ""}` : `${x.symbol}, ${x.v16 ? x.v16.stab : label(x.cls)}. ${usd(x.spark)} of ${x.side === "up" ? "buying" : "selling"} sets off ${usd(x.q)}. ${kv} times ignition.${nw ? ` ${nw} warning${nw === 1 ? "" : "s"}.` : ""}`}
+            aria-description={x.cannot ? `${x.symbol}, cannot rate. ${x.flags.find((f) => f.severity === "block")?.message ?? ""}` : `${x.symbol}, ${x.v16 ? x.v16.stab : label(x.cls)}. ${usd(x.spark)} of ${x.side === "up" ? "buying" : "selling"} sets off ${usd(x.q)}. ${kv} times ignition.${nw ? ` ${nw} warning${nw === 1 ? "" : "s"}.` : ""}`}
             title={((capped.has(x.coin) ? `Tile area capped so danger leads the map; open interest is ${usd(x.oi)}. ` : "") + (nw && !x.cannot ? `${nw} warning${nw === 1 ? "" : "s"}: ${x.flags.filter((f) => f.severity === "warn").map((f) => f.message).join(" ")}` : "")) || undefined}
             style={{ left: `${pc(p.x / dim.w)}%`, top: `${pc(p.y / dim.h)}%`, width: `${pc(p.w / dim.w)}%`, height: `${pc(p.h / dim.h)}%`, ["--d" as string]: `${120 + (delay[x.coin] ?? 0) * 17}ms` }}
             onClick={() => choose(x.coin, true)}
@@ -238,7 +247,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
 
   const otherRow = rest.length > 0 && (
     <div className="other">
-      <h4>Other markets · {rest.length}</h4>
+      <h2>Other markets · {rest.length}</h2>
       <div className="oc">
         {rest.map((x) => (
           <button key={x.coin} type="button" data-c={rowClass(x)} aria-pressed={pin === x.coin} className={!inFilter(x, filter) ? "dim" : undefined} onClick={() => choose(x.coin, true)} aria-label={x.cannot ? `${x.symbol}, cannot rate` : `${x.symbol}, ${label(x.cls)}`}>
@@ -318,17 +327,17 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
   );
 
   const inspector = (
-    <aside className={`panel insp${sheet ? " open" : ""}`} id="insp" data-c={r ? rowClass(r) : undefined} aria-label="Market inspector">
+    <section className={`panel insp${sheet ? " open" : ""}`} id="insp" data-c={r ? rowClass(r) : undefined} aria-label="Market inspector">
       <button className="insp-x" type="button" onClick={() => setSheet(false)} aria-label="Close inspector">Close</button>
       {r && <Inspector r={r} />}
-    </aside>
+    </section>
   );
   const scrim = <div className={`scrim${sheet ? " on" : ""}`} onClick={() => setSheet(false)} aria-hidden="true" />;
 
   if (full) {
     return (
       <div className="bp">
-        <div className="panel board-wrap" id="board">
+        <div className="panel board-wrap" id="board" ref={boardRef}>
           <div className="bar">
             <div className="bar-t"><span className="dot" /><b>BOARD</b><span className="muted">{nRated} rated{boardNote} · {usd(totalOi)} open interest</span></div>
             <div className="seg" role="group" aria-label="Lens">
@@ -369,7 +378,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
         </div>
       </div>
 
-      <div className="panel board-wrap" id="board">
+      <div className="panel board-wrap" id="board" ref={boardRef}>
         <div className="bar">
           <div className="bar-t"><span className="dot" /><b>BOARD</b><span className="muted">{nRated} rated{boardNote} · {usd(totalOi)} open interest</span></div>
           {meta.jup && <a className="jup-pill" href="/position" title="Read from the Jupiter Perps program accounts on Solana mainnet, right now"><i aria-hidden="true" />Live mainnet read · Jupiter Perps SOL: {usd(meta.jup.long)} long / {usd(meta.jup.short)} short</a>}

@@ -3,6 +3,10 @@ import { getMarket } from "@/lib/data";
 import { jupQuote, USDC_MINT } from "@/lib/sources/jup";
 import { flushLedger } from "@/lib/sources/http";
 import { getStore } from "@/lib/store";
+import { softLimit } from "@/lib/ratelimit";
+
+/** Round a spend to two significant figures, so the 60 s edge cache collapses nearby values instead of every integer being its own key. */
+const bucket = (n: number) => { const e = Math.pow(10, Math.floor(Math.log10(n)) - 1); return Math.round(n / e) * e; };
 
 export const dynamic = "force-dynamic";
 
@@ -21,11 +25,14 @@ function interp(rows: { usd: number; impact: number }[], usd: number) {
 // Live check of the Solana leg: one $100 reference quote plus one quote at the size, from Jupiter
 // now, against what the stored ladder predicts. Cached 60 s per (mint, side, size).
 export async function GET(req: Request) {
+  const lim = softLimit(req);
+  if (lim.blocked) return lim.blocked;
   const u = new URL(req.url);
   const coin = u.searchParams.get("coin") ?? "";
   const side = u.searchParams.get("side") === "down" ? "down" : "up";
-  const size = Math.round(Number(u.searchParams.get("usd")));
-  if (!(size >= 1000 && size <= 2_000_000)) return NextResponse.json({ error: "Pick a Solana leg between $1,000 and $2,000,000 for the live check." }, { status: 400 });
+  const asked = Math.round(Number(u.searchParams.get("usd")));
+  if (!(asked >= 1000 && asked <= 2_000_000)) return NextResponse.json({ error: "Pick a Solana leg between $1,000 and $2,000,000 for the live check." }, { status: 400 });
+  const size = bucket(asked);
   const m = await getMarket(coin);
   if (!m || !m.ladder) return NextResponse.json({ error: "This market has no stored Jupiter ladder to compare with." }, { status: 404 });
   const rows = side === "up" ? m.ladder.buy : m.ladder.sell;
@@ -55,8 +62,8 @@ export async function GET(req: Request) {
     return NextResponse.json({ coin: m.coin, side, usd: size, model, jupiter, err, ladderAt: m.ladder.at, logged }, { headers: { "cache-control": "public, s-maxage=60, stale-while-revalidate=120" } });
   } catch (e) {
     const msg = String((e as Error).message);
-    if (/ 400 /.test(msg)) return NextResponse.json({ error: `Jupiter found no route for ${size.toLocaleString("en-US")} dollars of ${m.symbol} right now: Solana liquidity is exhausted at this size.` }, { status: 422 });
-    if (/ 429/.test(msg)) return NextResponse.json({ error: "Jupiter's rate limit is reached. Try again in a minute." }, { status: 429 });
-    return NextResponse.json({ error: "Jupiter did not answer in time. Try again in a minute." }, { status: 502 });
+    if (/ 400 /.test(msg)) return NextResponse.json({ error: `Jupiter found no route for ${size.toLocaleString("en-US")} dollars of ${m.symbol} right now: Solana liquidity is exhausted at this size.` }, { status: 422, headers: { "cache-control": "public, s-maxage=15" } });
+    if (/ 429/.test(msg)) return NextResponse.json({ error: "Jupiter's rate limit is reached. Try again in a minute." }, { status: 429, headers: { "cache-control": "public, s-maxage=15" } });
+    return NextResponse.json({ error: "Jupiter did not answer in time. Try again in a minute." }, { status: 502, headers: { "cache-control": "public, s-maxage=15" } });
   }
 }

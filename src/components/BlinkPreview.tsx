@@ -5,7 +5,7 @@ import { Chip } from "@/components/bits";
 /** A compact preview of the card as it unfurls on X: the class, one sentence, one button. */
 export function BlinkPreview({ symbol, cls, sentence }: { symbol: string; cls: ClassId; sentence: string }) {
   return (
-    <div className="blink compact" data-c={cls} aria-label="Preview of the Fire Watch card as it unfurls on X">
+    <div className="blink compact" role="group" data-c={cls} aria-label="Preview of the Fire Watch card as it unfurls on X">
       <div className="blink-top">
         <div className="blink-k"><span>{symbol} fire danger</span><Chip c={cls} /></div>
         <div className="big">{label(cls)}</div>

@@ -19,7 +19,7 @@ export function HealthBadge({ stamp, className }: { stamp: string; className?: s
   const bad = Object.entries(h.sources).filter(([, v]) => !v.ok).map(([k]) => k);
   const tip = Object.entries(h.sources).map(([k, v]) => `${k} ${v.ageMin} of ${v.limitMin} min`).join(" · ");
   return (
-    <a className={`${className ?? "stamp"} hb`} data-ok={h.ok ? "1" : "0"} href="/api/v1/health" title={tip} aria-label={h.ok ? `Board is fresh, rated ${ago(h.boardAgeMin)}` : `Some inputs are stale: ${bad.join(", ") || "board age"}`}>
+    <a className={`${className ?? "stamp"} hb`} data-ok={h.ok ? "1" : "0"} href="/api/v1/health" title={tip} aria-label={h.ok ? `Fresh · rated ${ago(h.boardAgeMin)} · ${h.version}. Open the health report` : `Stale: ${bad[0] ?? "board"}${bad.length > 1 ? ` +${bad.length - 1}` : ""} · ${h.version}. Some inputs are stale: ${bad.join(", ") || "board age"}`}>
       <i aria-hidden="true" />
       {h.ok ? `Fresh · rated ${ago(h.boardAgeMin)}` : `Stale: ${bad[0] ?? "board"}${bad.length > 1 ? ` +${bad.length - 1}` : ""}`}
       <span className="hb-v"> · {h.version}</span>

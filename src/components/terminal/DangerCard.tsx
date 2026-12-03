@@ -37,8 +37,8 @@ export function DangerCard({ row, onOpen, solana }: { row: TermRow; onOpen: () =
   const [spend, setSpend] = useState(presets[0]);
   const ks = [row.kSpot, row.kPerp, row.kIndex].filter((v): v is number => v != null && Number.isFinite(v) && v > 0);
   const spread = ks.length > 1 ? Math.max(...ks) / Math.min(...ks) : 1;
-  const [narrow, setNarrow] = useState(false);
-  useEffect(() => { setNarrow(window.matchMedia("(max-width:820px)").matches); }, []);
+  const [wide, setWide] = useState(false);
+  useEffect(() => { setWide(!window.matchMedia("(max-width:820px)").matches); }, []);
   const atHead = spend === presets[0];
   const liq = atHead ? row.q : liqAt(row.curve, spend);
   const below = spend < row.spark * 0.98;
@@ -51,7 +51,7 @@ export function DangerCard({ row, onOpen, solana }: { row: TermRow; onOpen: () =
       <p className="dc-why1">Why this market: the highest class on the board among markets with at least $5M of leveraged open interest.</p>
       <p className="dc-big"><b>{usd(row.spark)}</b> of {act === "buying" ? "buying" : "selling"} puts <b>{usd(row.q)}</b> of leveraged {out === "short" ? "shorts" : "longs"} inside the liquidation range</p>
       {row.v16 && !row.v16.firm && <p className="dc-stab"><b>{row.v16.stab}</b>: {row.v16.flipCount} of {row.v16.stabRows} sensitivity checks move it.</p>}
-      <details className="dc-more" open={!narrow} key={narrow ? "n" : "w"}>
+      <details className="dc-more" open={wide}>
         <summary>What this number is</summary>
       <p className="dc-lb">A modelled minimum, not a forecast: the first figure is the least spot that could start the cascade. The second is leveraged positions inside the move, not liquidations that will happen: realised liquidations were a small fraction of it in our check. <Link href="/docs/liq-check">Read the check</Link></p>
       <p className="dc-sub">{row.symbol} perps on {row.venues.slice(0, 3).join(", ")}. That is {kfmt(row.k)} dollars of forced {out === "short" ? "buying" : "selling"} for every $1 of spot{row.kBand ? <> <span className="kband" title={row.kBand.source === "scenarios" ? "Range of k across the Cautious, Central and Hot scenarios" : "The model's own band for k"}>(k {kfmt(row.k)}, band {kfmt(row.kBand.low)} to {kfmt(row.kBand.high)})</span></> : null}.</p>

@@ -34,7 +34,10 @@ export async function generateMetadata({ params }: { params: Promise<{ coin: str
   const { coin } = await params;
   const m = await getMarket(coin);
   if (!m) return { title: "Market not found" };
-  return { title: m.slat.cannotRate ? `${m.symbol}: cannot rate` : `${m.symbol} fire danger: ${label(m.slat.worst.cls)}`, description: m.slat.cannotRate ? ((m.slat.flags ?? []).find((f) => f.severity === "block")?.message ?? `${m.symbol} stays on the board but is not rated.`) : m.slat.sentence };
+  const title = m.slat.cannotRate ? `${m.symbol}: cannot rate` : `${m.symbol} fire danger: ${label(m.slat.worst.cls)}`;
+  const description = m.slat.cannotRate ? ((m.slat.flags ?? []).find((f) => f.severity === "block")?.message ?? `${m.symbol} stays on the board but is not rated.`) : m.slat.sentence;
+  const img = `/api/og/${m.coin}`;
+  return { title, description, alternates: { canonical: `/m/${m.coin}` }, openGraph: { type: "website", siteName: "Tinderbox", title, description, url: `/m/${m.coin}`, images: [{ url: img, width: 1200, height: 630, alt: title }] }, twitter: { card: "summary_large_image", title, description, images: [img] } };
 }
 
 export default async function MarketPage({ params }: { params: Promise<{ coin: string }> }) {

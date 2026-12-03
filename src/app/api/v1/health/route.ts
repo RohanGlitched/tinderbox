@@ -54,9 +54,9 @@ export async function GET() {
       now, boardAt: board.at, boardAgeMin: Math.round((now - board.at) / 60_000), version: board.version,
       sources, jobs,
       callsToday: calls,
-      coingecko: { callsToday: cg, dailyCap: CG_DAILY_CAP, shareOfCap: Number((cg / CG_DAILY_CAP).toFixed(3)), key: key ?? null },
+      coingecko: { callsToday: cg, dailyCap: CG_DAILY_CAP, shareOfCap: Number((cg / CG_DAILY_CAP).toFixed(3)) },
       markets: { rated: board.slats.filter((s) => !s.cannotRate).length, cannotRate: (board.unrated ?? []).length },
     },
-    { headers: apiHeaders({ "cache-control": "public, s-maxage=30, stale-while-revalidate=120" }) },
+    { status: !ok && !sealed ? 503 : 200, headers: apiHeaders({ "cache-control": "public, s-maxage=30, stale-while-revalidate=120" }) },
   );
 }

@@ -42,7 +42,10 @@ img { max-width: 100%; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: -999px; top: 8px; background: #fff; color: #000; padding: 10px 14px; z-index: 99; border-radius: 6px; }
 .skip:focus { left: 8px; }
-:focus-visible { outline: 2px solid #9db8ff; outline-offset: 2px; }
+:root { --focus: #9db8ff; }
+:root[data-theme="light"] { --focus: #1b4fd6; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --focus: #1b4fd6; } }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 button { font: inherit; color: inherit; }
 kbd { font: 500 11px/1 var(--mono); color: var(--tx2); background: var(--panel2); border: 1px solid var(--line2); border-bottom-width: 2px; border-radius: 5px; padding: 3px 5px; margin: 0 2px; display: inline-block; min-width: 20px; text-align: center; }
 code { font: 500 0.88em var(--mono); color: var(--tx); background: var(--panel2); padding: 1px 6px; border-radius: 5px; border: 1px solid var(--line); overflow-wrap: anywhere; }
@@ -188,7 +191,7 @@ h1.hero-h { margin: 0; font: 600 34px/1.08 var(--cond); letter-spacing: -0.01em;
 .insp-in { position: relative; padding: 16px; display: flex; flex-direction: column; gap: 14px; height: 100%; }
 .i-h { display: flex; align-items: center; gap: 12px; }
 .i-h img, .tok { width: 36px; height: 36px; border-radius: 50%; background: var(--panel2); border: 1px solid var(--line2); object-fit: cover; flex: none; }
-.i-h h3 { margin: 0; font: 600 24px/1 var(--cond); }
+.i-h h2, .i-h h3 { margin: 0; font: 600 24px/1 var(--cond); }
 .i-h .sub2 { font: 400 12px var(--mono); color: var(--tx3); margin-top: 3px; }
 .i-h .chip { margin-left: auto; }
 .i-sent { margin: 0; font-size: 14px; line-height: 1.55; color: var(--tx); }
@@ -251,7 +254,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tbl tbody tr.sel td { background: rgb(var(--fg) / 0.06); box-shadow: inset 0 0 0 0 transparent; }
 .tbl tbody tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--c); }
 .tbl .sortb { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
-.tbl .sortb:focus-visible { outline: 2px solid #9db8ff; outline-offset: 2px; }
+.tbl .sortb:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .tbl th[aria-sort] .sortb { color: var(--tx); }
 .mk { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-family: var(--cond); font-size: 17px; }
 .mk img, .mk .tok { width: 24px; height: 24px; }
@@ -791,7 +794,7 @@ svg .axis { stroke: rgb(var(--fg) / 0.22); }
   .sortb { min-height: 44px; }
 }
 .other { margin: 0 10px 10px; padding: 10px 0 0; border-top: 1px solid var(--line); }
-.other h4 { margin: 0 0 8px; font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx3); }
+.other h2 { margin: 0 0 8px; font: 500 11px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--tx3); }
 .other .oc { display: flex; flex-wrap: wrap; gap: 6px; }
 .other button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 8px; background: var(--c); color: var(--ink); font: 600 13px var(--cond); cursor: pointer; }
 .other button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ring-out), 0 0 0 4px var(--ring-in); }
@@ -1114,3 +1117,6 @@ tr.vmark td { background: var(--panel2); font: 500 11px var(--mono); letter-spac
 @media (max-width: 820px) { .ppeek { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 1560px) { .top .top-cta { display: none; } }
 .top .btn, .nav a { white-space: nowrap; }
+.tm[data-ready="0"] .t { visibility: hidden; }
+/* the "how it works" details is closed in the server markup on every width; on desktop its content is forced visible so nothing shifts after hydration */
+@media (min-width: 821px) { .dc-more::details-content { content-visibility: visible; display: block; } }

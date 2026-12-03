@@ -26,7 +26,7 @@ export default async function BoardPage() {
 
       {(board.unrated ?? []).length > 0 && (
         <Sec id="cannot-rate" eyebrow="Sanity gate" title="On the board, but not rated" sub="These markets pass the listing rules, but their inputs fail our sanity checks, so we give them no class. They are left out of the counts and the daily seal, and are never scored.">
-          <div className="tbl-wrap">
+          <div className="tbl-wrap" tabIndex={0} role="group" aria-label="Markets we cannot rate, scrollable table">
             <table className="tbl stack">
               <thead><tr><th>Market</th><th>Why</th></tr></thead>
               <tbody>
@@ -41,7 +41,7 @@ export default async function BoardPage() {
       )}
 
       <Sec id="excluded" eyebrow="Coverage" title="Not rated, and why" sub="Tokens with a Solana mint and enough open interest that we leave out. Bridged tokens trade mostly on their home chain, so Solana spot is not their firebreak." alt>
-        <div className="tbl-wrap">
+        <div className="tbl-wrap" tabIndex={0} role="group" aria-label="Table, scrollable">
           <table className="tbl">
             <thead><tr><th>Token</th><th className="r">Open interest</th><th>Reason</th></tr></thead>
             <tbody>

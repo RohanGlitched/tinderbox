@@ -1,3 +1,4 @@
+import { softLimit } from "@/lib/ratelimit";
 import { NextResponse } from "next/server";
 import { PublicKey } from "@solana/web3.js";
 import { getBoard, getMarket } from "@/lib/data";
@@ -55,6 +56,8 @@ export async function GET(req: Request) {
 }
 
 export async function POST(req: Request) {
+  const lim = softLimit(req);
+  if (lim.blocked) return lim.blocked;
   const u = new URL(req.url);
   const m = await resolve(u.searchParams.get("token"));
   if (!m) return NextResponse.json({ message: "No rated perp market matches that token." }, { status: 404, headers: headers() });

@@ -49,7 +49,7 @@ export function HeaderBar({ markets, stamp }: { markets: PalMarket[]; stamp: str
           </nav>
           <div className="top-r">
             <HealthBadge stamp={stamp} />
-            <button type="button" className="kbtn" onClick={() => setPal(true)} aria-label="Search markets, pages and docs">
+            <button type="button" className="kbtn" onClick={() => setPal(true)} aria-label="Search, Command K">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="M11 11l3.5 3.5" /></svg>
               <span className="kt">Search</span><kbd>⌘K</kbd>
             </button>
