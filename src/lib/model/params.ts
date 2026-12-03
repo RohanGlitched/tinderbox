@@ -86,6 +86,8 @@ export const EXTREME_SOLANA_ONLY = { maxSpark: 100_000, minQ: 1_000_000, minCexD
 
 /** "Danger today" counts markets with at least this much leveraged OI per side (Central) */
 export const DANGER_TODAY_MIN_LEV_OI = 5_000_000;
+/** v1.7: the hero market must also put at least this much leveraged OI inside the move (a market whose Q is a few hundred thousand dollars is not the day's headline) */
+export const DANGER_TODAY_MIN_Q = 1_000_000;
 
 /** A rating input older than this greys the market out */
 export const STALE_MS = 2 * 3600_000;
@@ -96,4 +98,4 @@ export const STALE_BY_SOURCE: Record<string, number> = {
   depth: 3 * 3600_000, pools: 3 * 3600_000, jupiter: 3 * 3600_000, prices: 3 * 3600_000,
 };
 
-export const MODEL_VERSION = "v1.6";
+export const MODEL_VERSION = "v1.7";

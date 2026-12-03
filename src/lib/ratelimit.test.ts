@@ -33,6 +33,6 @@ describe("soft rate limit", () => {
   });
   it("carries the advisory policy headers", () => {
     expect(RATE_HEADERS["ratelimit-policy"]).toBe("60;w=60");
-    expect(RATE_HEADERS["x-ratelimit-note"]).toMatch(/advisory; responses are edge-cached/);
+    expect(RATE_HEADERS["x-ratelimit-note"]).toMatch(/Advisory limit 60 requests a minute.*120 requests a minute/);
   });
 });

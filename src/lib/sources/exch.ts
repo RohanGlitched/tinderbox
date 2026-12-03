@@ -81,6 +81,12 @@ export const exch = {
     return r.data.map((x) => ({ t: x.time * 1000, longLiqUsd: Number(x.long_liq_usd) || 0, shortLiqUsd: Number(x.short_liq_usd) || 0, mark: Number(x.mark_price) || 0, oiUsd: Number(x.open_interest_usd) || 0 }));
   },
 
+  /** Binance's hourly open interest in tokens (futures data, public, no key): the independent check on deleveraging (scripts/liq-check.ts) */
+  async binanceOiHist(symbol: string, limit = 500) {
+    const r = await get<{ sumOpenInterest: string; timestamp: number }[]>("binance", `https://fapi.binance.com/futures/data/openInterestHist?symbol=${symbol}&period=1h&limit=${limit}`, 30 * 60_000);
+    return r.data.map((x) => ({ t: x.timestamp, tokens: Number(x.sumOpenInterest) })).filter((x) => x.tokens > 0);
+  },
+
   /** Binance's index constituents (exchange name and weight) */
   async binanceIndex(symbol: string) {
     const r = await get<{ constituents: { exchange: string; weight: string }[] }>("binance", `https://fapi.binance.com/fapi/v1/constituents?symbol=${symbol}`, 6 * 3600_000);

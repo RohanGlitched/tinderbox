@@ -2,7 +2,7 @@
 // Used by worker/rate.ts and scripts/reproduce-board.ts, so the board is recomputable offline.
 import { PERP_STEPS, bookAt, bookSpark, dexCurve, fuelBands, fuelMap, ladderImpacts, rateSide, worse, type Ladder, type MarketInputs, type SideResult, firebreak, fuelAt } from "./model/model";
 import { classOf } from "./model/model";
-import { STALE_BY_SOURCE, STALE_MS, paramsFor, floatHedgeCap, type ScenarioId, type Side, CLASS_INDEX, type Params } from "./model/params";
+import { STALE_BY_SOURCE, STALE_MS, paramsFor, floatHedgeCap, type ScenarioId, type Side, CLASS_INDEX, type Params, type ClassId, CLASSES } from "./model/params";
 import { MODEL_VERSION } from "./model/params";
 import { cannotRate, gateMarket } from "./gate";
 import { cleanDepth, trustWeight, type DepthOut } from "./depth";
@@ -12,6 +12,7 @@ import { cpmmImpact, reserveSummary } from "./model/poolmath";
 import { referencePrice } from "./refprice";
 import { dexFamily, perpVenueOf, perSideReserve, type DexLeg } from "./dexlegs";
 import { agesMinutes, capView, classStability, CONVENTION_NOTE, footnotes, heroFor, solanaFuel } from "./v16";
+import { smoothHeadline, type HistPoint } from "./smooth";
 import type { BookSummary, CalEntry, FloatInfo, MarketFile, SensitivityRow, SideSummary, Slat, StoredLs } from "./types";
 
 export type StoredInputs = {
@@ -322,7 +323,7 @@ export function floatInfo(s: StoredInputs, traced: number): FloatInfo | null {
   };
 }
 
-export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number, folds: string[]): MarketFile {
+export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number, folds: string[], hist: HistPoint[] = []): MarketFile {
   const inp = toMarketInputs(s, c);
   const ref = referencePrice(s);
   const cd = cleanedDepth(s);
@@ -333,7 +334,11 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
     up: { cautious: run("up", "cautious"), central: run("up", "central"), hot: run("up", "hot") },
     down: { cautious: run("down", "cautious"), central: run("down", "central"), hot: run("down", "hot") },
   };
-  const worstCentral = worse(res.up.central, res.down.central);
+  const rawWorst = worse(res.up.central, res.down.central);
+  // v1.7: the headline is the smoothed snapshot (median k of the last 3 hours of rating passes) with hysteresis at class edges (smooth.ts)
+  const pt = (r: SideResult) => ({ k: r4(r.k), spark: r0(r.spark), q: r0(r.q), moveQ: r4(r.moveQ), cls: r.cls });
+  const sm = smoothHeadline(now, hist, { up: pt(res.up.central), down: pt(res.down.central) });
+  const worstCentral = res[sm.side].central;
   const ws = worstCentral.side;
   const pick = (sc: ScenarioId) => worse(res.up[sc], res.down[sc]).cls;
   const range = { cautious: pick("cautious"), central: pick("central"), hot: pick("hot") };
@@ -353,6 +358,9 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
 
   const venuesSorted = [...s.venues].sort((a, b) => b.oi - a.oi).filter((v) => v.oi > 0).map((v) => v.name);
   const worstSum = summarise(worstCentral);
+  worstSum.cls = sm.cls; worstSum.k = r4(sm.k); worstSum.q = r0(sm.q); worstSum.spark = r0(sm.spark); worstSum.moveQ = r4(sm.moveQ);
+  worstSum.smoothing = { ...sm.smoothing, rawSide: rawWorst.side, rawK: r4(sm.smoothing.rawK), pub: sm.pub };
+  worstSum.range24h = sm.range24h;
   const slat: Slat = {
     coin: s.coin, symbol: s.symbol, name: s.name, image: s.image, oi: r0(s.underlying.oi),
     worst: worstSum,
@@ -361,7 +369,7 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
     range, book: { up: bs("up"), down: bs("down") }, venues: venuesSorted, stale, ages,
     sentence: sentenceFor(s.symbol, venuesSorted, worstSum),
     unscannedShare: r4(unscannedShare(s)),
-    tracedOi: r0(inp.oi), aggregateOi: r0(s.underlying.oi), tracedShare: s.underlying.oi > 0 ? r4(inp.oi / s.underlying.oi) : 0,
+    tracedOi: r0(inp.oi), aggregateOi: r0(s.underlying.oi), tracedShare: s.underlying.oi > 0 ? r4(Math.min(1, inp.oi / (s.underlying.oi + s.venues.reduce((a, v) => a + (OI_CONVENTION[v.id] ? v.oi * (OI_CONVENTION[v.id] - 1) : 0), 0)))) : 0,
     solanaPerp: solanaPerp(s, inp.oi),
     skew: { measured: Boolean(inp.skew), longShare: inp.skew ? r4(inp.skew.longShare) : null, source: inp.skew?.source ?? null },
   };
@@ -369,6 +377,12 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
   slat.cannotRate = cannotRate(slat.flags);
   slat.float = floatInfo(s, inp.oi);
   slat.mergeNote = mergeNote(s);
+  {
+    const sc = (x: ScenarioId) => ({ k: r4(res[ws][x].k), cls: res[ws][x].cls });
+    const spread = { side: ws, cautious: sc("cautious"), central: sc("central"), hot: sc("hot") };
+    const lab = (x: { k: number; cls: ClassId }) => `${CLASSES.find((c) => c.id === x.cls)?.label} (k ${x.k < 10 ? x.k.toFixed(2) : x.k.toFixed(1)})`;
+    slat.scenarioSpread = { ...spread, text: `Cautious ${lab(spread.cautious)}, Central ${lab(spread.central)}, Hot ${lab(spread.hot)}`, wide: CLASS_INDEX[spread.hot.cls] - CLASS_INDEX[spread.cautious.cls] >= 2 };
+  }
   slat.coverage = { tracedShare: slat.tracedShare ?? 0, floor: COVERAGE_FLOOR, rated: (slat.tracedShare ?? 0) >= COVERAGE_FLOOR };
   {
     const li = { ...inp, cex: { up: cd.liquidUp, down: cd.liquidDown } };

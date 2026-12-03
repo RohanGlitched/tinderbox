@@ -234,11 +234,27 @@ export function baselineCheck(items: { coin: string; symbol: string; k: number; 
 }
 
 /** The published summary of scripts/liq-check.ts (record/liq-check.json); the full event list stays in data/evidence/liq-check.json */
+export type LiqBucket = {
+  range: string; events: number; zeroLiqShare: number | null; medianRealisedShare: number | null; meanRealisedShare: number | null; meanImpliedShare: number | null;
+  ratioOfMeans: number | null; medianRatio: number | null;
+  /** within the bucket: Spearman correlation of the fuel map's implied share with the realised share (rank skill at equal move size) */
+  spearman: number | null;
+  /** Binance open interest in tokens across the same windows (the deleveraging test) */
+  binance: { events: number; medianTokenOiChange: number | null; medianRealisedDrop: number | null; meanImpliedShare: number | null; ratioOfMeans: number | null };
+};
 export type LiqCheckSummary = {
   at: number; venue: string; windowHours: number; minMovePct: number; marketsWithData: number; hours: number; events: number;
-  medianRatio: number | null; pooledRatio: number | null;
-  buckets: { range: string; events: number; medianRatio: number | null; meanRealisedShare: number | null; meanImpliedShare: number | null }[];
+  medianRatio: number | null; pooledRatio: number | null; hardMoveEvents: number; hardMoveRatioOfMeans: number | null; spearmanPooled: number | null;
+  buckets: LiqBucket[];
+  binance: {
+    source: string; events: number; hardMoveEvents: number; medianTokenOiChangeHard: number | null; medianTokenOiChangeAll: number | null; medianImpliedShareHard: number | null; fellByHalfOfImplied: number | null;
+    fightFlush: { from: number; move: number; binanceTokenOiChange: number | null; impliedShare: number; gateRealisedShare: number } | null;
+  };
   verdict: "far-from-1" | "near-1";
+  /** one plain sentence for the page and the film */
+  headline: string;
+  /** what k is for: a rank and review trigger, not a liquidation estimate */
+  whatKIsFor: string;
   wording: { verb: string; text: string };
   doc: string;
 };

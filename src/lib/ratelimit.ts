@@ -2,11 +2,12 @@
 // It is an in-memory counter per server instance: serverless instances do not share it, a cold start resets it, and responses served
 // from the CDN never reach it. It stops one client hammering one instance; it is not a global or guaranteed limit.
 export const RATE_LIMIT = { advisory: 60, hard: 120, windowSec: 60 } as const;
-export const RATE_NOTE = "advisory; responses are edge-cached. Best-effort in-memory limit per server instance and per IP: above 120 requests a minute that instance answers 429 with Retry-After. Not a global limit.";
+export const RATE_NOTE = "Advisory limit 60 requests a minute (the RateLimit-Policy header); responses are edge-cached. Over 120 requests a minute (twice the advisory figure, the x-ratelimit-hard header) a best-effort in-memory limit per server instance and per IP answers 429 with Retry-After. Not a global limit.";
 
 /** headers every API response carries: the advisory policy (60 a minute) and the note */
 export const RATE_HEADERS = {
   "ratelimit-policy": `${RATE_LIMIT.advisory};w=${RATE_LIMIT.windowSec}`,
+  "x-ratelimit-hard": `${RATE_LIMIT.hard};w=${RATE_LIMIT.windowSec}`,
   "x-ratelimit-note": RATE_NOTE,
 } as const;
 

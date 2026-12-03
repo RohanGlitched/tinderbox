@@ -11,6 +11,7 @@ import { merkleRoot } from "../src/lib/model/merkle";
 import { SCENARIOS, type ScenarioId, type Side } from "../src/lib/model/params";
 import { leafFor } from "../src/lib/leaf";
 import { buildMarket, type StoredCurves, type StoredInputs } from "../src/lib/build";
+import type { HistPoint } from "../src/lib/smooth";
 import type { Board, MarketFile } from "../src/lib/types";
 
 const nodeHash = async (d: Uint8Array) => new Uint8Array(createHash("sha256").update(d).digest());
@@ -36,7 +37,8 @@ async function main() {
     const raw = await store.getJSON<StoredInputs>(`inputs/${slat.coin}.json`);
     const cur = await store.getJSON<StoredCurves>(`curves/${slat.coin}.json`);
     if (raw) {
-      const re = buildMarket(raw, cur, m.at, uni?.folds ?? []);
+      const hist = (await store.getJSON<HistPoint[]>(`rating/hist/${slat.coin}.json`)) ?? [];
+      const re = buildMarket(raw, cur, m.at, uni?.folds ?? [], hist);
       rebuilt++;
       if (re.slat.worst.cls !== slat.worst.cls || !close(re.slat.worst.k, slat.worst.k) || !!re.slat.cannotRate !== !!slat.cannotRate) bad.push(`${slat.symbol}: rebuilt from raw inputs ${re.slat.worst.cls} k=${re.slat.worst.k}, stored ${slat.worst.cls} k=${slat.worst.k}`);
     }

@@ -8,10 +8,11 @@ import { buildMarket, classRank, type StoredCurves, type StoredInputs } from "..
 import { callsOn, syncLedger } from "./ledger";
 import { merkleRoot } from "../src/lib/model/merkle";
 import { leafFor } from "../src/lib/leaf";
-import { CLASSES, CLASS_INDEX, DANGER_TODAY_MIN_LEV_OI, MODEL_VERSION, type ClassId } from "../src/lib/model/params";
+import { CLASSES, CLASS_INDEX, DANGER_TODAY_MIN_LEV_OI, DANGER_TODAY_MIN_Q, MODEL_VERSION, type ClassId } from "../src/lib/model/params";
+import { appendPoint, type HistPoint } from "../src/lib/smooth";
 import { baselineCheck, type LiqCheckSummary } from "../src/lib/v16";
 import { impactRows, summariseDrift, type DriftEntry } from "../src/lib/drift";
-import type { Board, CalEntry, CalibrationSummary, MarketFile } from "../src/lib/types";
+import type { Board, CalEntry, CalibrationSummary, MarketFile, SideSummary } from "../src/lib/types";
 
 const nodeHash = async (d: Uint8Array) => new Uint8Array(createHash("sha256").update(d).digest());
 
@@ -76,8 +77,14 @@ export async function rateAll(opts: { now?: number; quiet?: boolean } = {}) {
       log(`skip ${id}: inputs missing`);
       return null;
     }
-    const m = buildMarket(s, c, now, uni.folds);
+    // v1.7: the headline is smoothed over the stored history of this market's rating passes (src/lib/smooth.ts)
+    const histKey = `rating/hist/${id}.json`;
+    const hist = (await store.getJSON<HistPoint[]>(histKey)) ?? [];
+    const m = buildMarket(s, c, now, uni.folds, hist);
     await store.putJSON(`markets/${id}.json`, m);
+    const pk = (x: SideSummary) => ({ k: x.k, spark: x.spark, q: x.q, moveQ: x.moveQ, cls: x.cls });
+    const next = appendPoint(hist, { t: now, up: pk(m.slat.up.central), down: pk(m.slat.down.central), pub: m.slat.worst.smoothing?.pub ?? { up: m.slat.up.central.cls, down: m.slat.down.central.cls } });
+    if (next.length !== hist.length || next[next.length - 1] !== hist[hist.length - 1]) await store.putJSON(histKey, next);
     return { m, s, c };
   });
   const ok = built.filter((x): x is NonNullable<typeof x> => x !== null);
@@ -122,9 +129,9 @@ export async function rateAll(opts: { now?: number; quiet?: boolean } = {}) {
   const slats = rated.map((m) => m.slat).sort(classRank);
   const counts = Object.fromEntries(CLASSES.map((c) => [c.id, 0])) as Record<ClassId, number>;
   for (const s of slats) counts[s.worst.cls]++;
-  const eligible = slats.filter((s) => s.worst.levOi >= DANGER_TODAY_MIN_LEV_OI && !s.stale.some((x) => x.startsWith("no Jupiter")));
+  const eligible = slats.filter((s) => s.worst.levOi >= DANGER_TODAY_MIN_LEV_OI && s.worst.q >= DANGER_TODAY_MIN_Q && !s.stale.some((x) => x.startsWith("no Jupiter")));
   const top = eligible.sort(classRank)[0];
-  const danger = top ? { cls: top.worst.cls, coin: top.coin, symbol: top.symbol, side: top.worst.side, sentence: top.sentence } : null;
+  const danger = top ? { cls: top.worst.cls, coin: top.coin, symbol: top.symbol, side: top.worst.side, sentence: top.sentence, rule: `Hero candidates need leveraged OI of at least ${DANGER_TODAY_MIN_LEV_OI / 1e6} million dollars and a Q of at least ${DANGER_TODAY_MIN_Q / 1e6} million on the smoothed headline, so a thin market cannot be the day's headline.` } : null;
 
   const leaves = rated.map(leafFor).sort((a, b) => a.coin.localeCompare(b.coin));
   const mk = await merkleRoot(leaves, nodeHash);

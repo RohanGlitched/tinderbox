@@ -37,6 +37,10 @@ export type SideSummary = {
   kRef?: { lo: number; hi: number } | null;
   kBand?: { lo: number; hi: number } | null;
   sparkBand?: { lo: number; hi: number } | null;
+  /** v1.7: the headline is a smoothed snapshot: median k of the last 3 h of rating passes, class held past edges by a 10% margin; the raw reading is kept here */
+  smoothing?: { n: number; windowMin: number; rawK: number; rawCls: ClassId; rawSpark: number; rawQ: number; rawSide: Side; from: number | null; held: boolean; pub?: { up: ClassId; down: ClassId } };
+  /** v1.7: range of the headline side's k, spark and Q over the last 24 h of rating passes (n points over spanH hours) */
+  range24h?: { n: number; spanH: number; k: { lo: number; hi: number }; spark: { lo: number; hi: number }; q: { lo: number; hi: number } };
   kSpot?: number;
   kPerp?: number | null;
   sparkPerp?: number | null;
@@ -60,6 +64,8 @@ export type Slat = {
   ages: Record<string, number>;
   sentence: string;
   /** share of the aggregate OI that sits on venues Tinderbox does not scan (counted in the rating, flagged here) */
+  /** v1.7: k and class per scenario on the headline side (Cautious, Central, Hot), so a stability line cannot hide a Low-to-Extreme spread */
+  scenarioSpread?: { side: Side; cautious: { k: number; cls: ClassId }; central: { k: number; cls: ClassId }; hot: { k: number; cls: ClassId }; text: string; wide: boolean };
   unscannedShare?: number;
   /** v1.3: the rating uses traced OI (the ten venues we read); the aggregate is context. tracedShare = traced / aggregate */
   tracedOi?: number;
@@ -106,7 +112,7 @@ export type Board = {
   at: number;
   scanAt: number;
   ladderAt: { min: number; max: number };
-  danger: { cls: ClassId; coin: string; symbol: string; side: Side; sentence: string } | null;
+  danger: { cls: ClassId; coin: string; symbol: string; side: Side; sentence: string; rule?: string } | null;
   counts: Record<ClassId, number>;
   slats: Slat[];
   excluded: { id: string; symbol: string; oi: number; reason: string }[];

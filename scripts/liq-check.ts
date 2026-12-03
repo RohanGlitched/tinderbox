@@ -14,10 +14,11 @@ import { exch } from "../src/lib/sources/exch";
 import { toMarketInputs, type StoredInputs } from "../src/lib/build";
 import { fuelMap, fuelAt } from "../src/lib/model/model";
 import { paramsFor, floatHedgeCap } from "../src/lib/model/params";
+import { spearman } from "../src/lib/v16";
 import type { Universe } from "../worker/pipeline";
 
 type Row = { t: number; longLiqUsd: number; shortLiqUsd: number; mark: number; oiUsd: number };
-export type Event = { coin: string; symbol: string; side: "down" | "up"; from: number; to: number; move: number; realisedUsd: number; gateOi: number; realisedShare: number; impliedShare: number; impliedUsd: number; ratio: number | null };
+export type Event = { coin: string; symbol: string; side: "down" | "up"; from: number; to: number; move: number; realisedUsd: number; gateOi: number; realisedShare: number; impliedShare: number; impliedUsd: number; binanceOiChange?: number | null; ratio: number | null };
 const W = 4, MIN_MOVE = 0.05;
 
 async function main() {
@@ -36,6 +37,11 @@ async function main() {
     if (gsym) { try { for (const x of await exch.gateLiq(gsym, 500)) byT.set(x.t, x); } catch { /* keep the stored rows */ } }
     const rows = [...byT.values()];
     if (!rows.length) continue;
+    // Binance open interest in tokens, hourly (public, read from the Mumbai region): the independent check on deleveraging
+    const bsym = s.venues.find((v) => v.id === "binance_futures")?.symbols.find((x) => /USDT$/.test(x));
+    let binOi: { t: number; tokens: number }[] = [];
+    if (bsym) { try { binOi = await exch.binanceOiHist(bsym, 500); } catch { /* no Binance read for this market */ } }
+    const oiAt = (t: number) => { let b: { t: number; tokens: number } | null = null; for (const x of binOi) if (Math.abs(x.t - t) <= 45 * 60_000 && (!b || Math.abs(x.t - t) < Math.abs(b.t - t))) b = x; return b?.tokens ?? null; };
     const c = await st.getJSON<never>(`curves/${m.id}.json`);
     marketsWith++; hours += rows.length;
     const inp = toMarketInputs(s, c);
@@ -57,58 +63,102 @@ async function main() {
       const implied = fuelAt(f[side], move);
       const impliedShare = implied / Math.max(inp.oi, 1);
       const realisedShare = oi > 0 ? realised / oi : 0;
-      events.push({ coin: m.id, symbol: m.symbol, side, from: win[0].t, to: win[win.length - 1].t, move, realisedUsd: realised, gateOi: oi, realisedShare, impliedShare, impliedUsd: implied, ratio: impliedShare > 0 ? realisedShare / impliedShare : null });
+      events.push({ coin: m.id, symbol: m.symbol, side, from: win[0].t, to: win[win.length - 1].t, move, realisedUsd: realised, gateOi: oi, realisedShare, impliedShare, impliedUsd: implied, binanceOiChange: (() => { const a = oiAt(win[0].t), z = oiAt(win[0].t + W * 3600_000); return a && z ? z / a - 1 : null; })(), ratio: impliedShare > 0 ? realisedShare / impliedShare : null });
       i += W;
     }
   }
   const med = (a: number[]) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
+  const mean = (a: number[]) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
+  const BUCKETS: [number, number][] = [[0.05, 0.08], [0.08, 0.12], [0.12, 0.2], [0.2, 9]];
+  const label = (lo: number, hi: number) => (hi === 9 ? `${lo * 100}% and above` : `${lo * 100}% to ${hi * 100}%`);
   const bucket = (lo: number, hi: number) => {
     const e = events.filter((x) => x.move >= lo && x.move < hi && x.ratio != null);
-    return { range: `${lo * 100}% to ${hi === 9 ? "above" : hi * 100 + "%"}`, events: e.length, medianRatio: med(e.map((x) => x.ratio!)), meanRealisedShare: e.length ? e.reduce((a, x) => a + x.realisedShare, 0) / e.length : null, meanImpliedShare: e.length ? e.reduce((a, x) => a + x.impliedShare, 0) / e.length : null };
+    const mr = mean(e.map((x) => x.realisedShare)), mi = mean(e.map((x) => x.impliedShare));
+    const bin = e.filter((x) => x.binanceOiChange != null);
+    return {
+      range: label(lo, hi), events: e.length,
+      zeroLiqShare: e.length ? e.filter((x) => x.realisedUsd === 0).length / e.length : null,
+      medianRealisedShare: med(e.map((x) => x.realisedShare)), meanRealisedShare: mr, meanImpliedShare: mi,
+      ratioOfMeans: mr != null && mi ? mr / mi : null, medianRatio: med(e.map((x) => x.ratio!)),
+      // within-bucket rank test: does a bigger modelled fuel share go with a bigger realised share among events of the same size?
+      spearman: spearman(e.map((x) => x.impliedShare), e.map((x) => x.realisedShare)),
+      binance: { events: bin.length, medianTokenOiChange: med(bin.map((x) => x.binanceOiChange!)), medianRealisedDrop: med(bin.map((x) => Math.max(0, -x.binanceOiChange!))), meanImpliedShare: mean(bin.map((x) => x.impliedShare)), ratioOfMeans: (() => { const d = mean(bin.map((x) => Math.max(0, -x.binanceOiChange!))), i = mean(bin.map((x) => x.impliedShare)); return d != null && i ? d / i : null; })() },
+    };
   };
-  const buckets = [bucket(0.05, 0.08), bucket(0.08, 0.12), bucket(0.12, 0.2), bucket(0.2, 9)];
+  const buckets = BUCKETS.map(([lo, hi]) => bucket(lo, hi));
+  const hard = events.filter((x) => x.move >= 0.12 && x.ratio != null);
   const all = events.filter((x) => x.ratio != null);
   const sumReal = all.reduce((a, x) => a + x.realisedShare, 0), sumImp = all.reduce((a, x) => a + x.impliedShare, 0);
-  const overall = { events: all.length, medianRatio: med(all.map((x) => x.ratio!)), pooledRatio: sumImp > 0 ? sumReal / sumImp : null };
+  const hardReal = hard.reduce((a, x) => a + x.realisedShare, 0), hardImp = hard.reduce((a, x) => a + x.impliedShare, 0);
+  const overall = { events: all.length, medianRatio: med(all.map((x) => x.ratio!)), pooledRatio: sumImp > 0 ? sumReal / sumImp : null, hardMoveEvents: hard.length, hardMoveRatioOfMeans: hardImp > 0 ? hardReal / hardImp : null, spearmanPooled: spearman(all.map((x) => x.impliedShare), all.map((x) => x.realisedShare)) };
   const day = (t: number) => new Date(t).toISOString().slice(0, 10);
   const flushes = ["2026-12-02", "2026-12-03"].map((d) => ({ day: d, events: events.filter((x) => day(x.from) === d).sort((a, b) => b.move - a.move).slice(0, 12) }));
-  const out = { at: Date.now(), venue: "Gate (public hourly liquidations, the only reachable public history)", windowHours: W, minMove: MIN_MOVE, marketsWithData: marketsWith, hours, overall, buckets, flushes, topEvents: [...events].sort((a, b) => b.realisedUsd - a.realisedUsd).slice(0, 25), events };
+  const binAll = events.filter((x) => x.binanceOiChange != null);
+  const binHard = binAll.filter((x) => x.move >= 0.12);
+  const fightFlush = events.find((x) => x.coin === "fight-2" && x.side === "down" && x.move >= 0.2 && day(x.from) === "2026-12-03");
+  const binance = {
+    source: "Binance futures openInterestHist, 1 h, open interest in tokens (public, no key; read from the Mumbai region)",
+    events: binAll.length, hardMoveEvents: binHard.length,
+    medianTokenOiChangeHard: med(binHard.map((x) => x.binanceOiChange!)), medianTokenOiChangeAll: med(binAll.map((x) => x.binanceOiChange!)),
+    medianImpliedShareHard: med(binHard.map((x) => x.impliedShare)),
+    // share of hard moves in which Binance's token OI fell by at least half of what the fuel map says Q would remove
+    fellByHalfOfImplied: binHard.length ? binHard.filter((x) => -x.binanceOiChange! >= 0.5 * x.impliedShare).length / binHard.length : null,
+    fightFlush: fightFlush ? { from: fightFlush.from, move: fightFlush.move, binanceTokenOiChange: fightFlush.binanceOiChange, impliedShare: fightFlush.impliedShare, gateRealisedShare: fightFlush.realisedShare } : null,
+  };
+  const out = { at: Date.now(), venue: "Gate (public hourly liquidations) and Binance (token open interest)", windowHours: W, minMove: MIN_MOVE, marketsWithData: marketsWith, hours, overall, buckets, binance, flushes, topEvents: [...events].sort((a, b) => b.realisedUsd - a.realisedUsd).slice(0, 25), events };
   mkdirSync(path.join(process.env.TINDERBOX_ROOT!, "data", "evidence"), { recursive: true });
   writeFileSync(path.join(process.env.TINDERBOX_ROOT!, "data", "evidence", "liq-check.json"), JSON.stringify(out, null, 1));
   const summary = {
-    at: out.at, venue: out.venue, windowHours: W, minMovePct: MIN_MOVE * 100, marketsWithData: marketsWith, hours, events: overall.events, medianRatio: overall.medianRatio, pooledRatio: overall.pooledRatio, buckets,
-    verdict: (overall.medianRatio != null && overall.medianRatio > 0.5 && overall.medianRatio < 2 ? "near-1" : "far-from-1") as "near-1" | "far-from-1",
+    at: out.at, venue: out.venue, windowHours: W, minMovePct: MIN_MOVE * 100, marketsWithData: marketsWith, hours, events: overall.events,
+    medianRatio: overall.medianRatio, pooledRatio: overall.pooledRatio, hardMoveEvents: overall.hardMoveEvents, hardMoveRatioOfMeans: overall.hardMoveRatioOfMeans, spearmanPooled: overall.spearmanPooled,
+    buckets, binance,
+    verdict: (overall.hardMoveRatioOfMeans != null && overall.hardMoveRatioOfMeans > 0.5 && overall.hardMoveRatioOfMeans < 2 ? "near-1" : "far-from-1") as "near-1" | "far-from-1",
+    headline: "",
+    whatKIsFor: "k is a rank and a review trigger, not a liquidation estimate. It ranks markets by how little spot moves the price through a modelled share of their leveraged open interest; the forward test from 5 Dec scores that ranking against hard moves. The liquidation check shows Q overstates what liquidates, and that the fuel map does not rank realised liquidations within a move size.",
     wording: { verb: "puts", text: "puts $Q of leveraged longs inside the liquidation range" },
     doc: "docs/LIQ-CHECK.md",
   };
+  const pct = (x: number | null | undefined, d = 2) => (x == null ? "n/a" : (x * 100).toFixed(d) + "%");
+  const rt = (x: number | null | undefined) => (x == null ? "n/a" : x < 0.01 ? x.toFixed(4) : x.toFixed(2));
+  const rho = (x: number | null | undefined) => (x == null ? "n/a" : x.toFixed(2));
+  const hardB = buckets.filter((b) => b.range.startsWith("12%") || b.range.startsWith("20%"));
+  summary.headline = `On hard moves (12% and above, ${overall.hardMoveEvents} windows) Gate liquidated ${rt(overall.hardMoveRatioOfMeans)} of what the fuel map implies (ratio of means); across all ${overall.events} windows the median ratio is ${rt(overall.medianRatio)}, dominated by small moves. Within a move size the fuel map has no rank skill against realised liquidations (Spearman ${buckets.map((b) => rho(b.spearman)).join(", ")}). Binance token open interest ${binance.medianTokenOiChangeHard == null ? "n/a" : (binance.medianTokenOiChangeHard * 100).toFixed(1) + "%"} (median) across the hard moves: no deleveraging of the size Q implies.`;
+  void hardB;
   await st.putJSON("record/liq-check.json", summary);
-  const pct = (x: number | null, d = 2) => (x == null ? "n/a" : (x * 100).toFixed(d) + "%");
-  const rt = (x: number | null) => (x == null ? "n/a" : x < 0.01 ? x.toFixed(4) : x.toFixed(3));
-  const ev = (e: Event) => `| ${e.symbol} | ${e.side === "down" ? "fall (longs)" : "rise (shorts)"} | ${new Date(e.from).toISOString().slice(0, 13).replace("T", " ")}h | ${(e.move * 100).toFixed(1)}% | $${Math.round(e.realisedUsd).toLocaleString("en-US")} | ${pct(e.realisedShare)} | ${pct(e.impliedShare)} | ${rt(e.ratio)} |`;
-  const head = ["| Market | Move | Window start (UTC) | Size | Gate liquidations | Share of Gate OI | Model's fuel at that move (share of OI) | Realised / implied |", "|---|---|---|---|---|---|---|---|"];
+  const ev = (e: Event) => `| ${e.symbol} | ${e.side === "down" ? "fall (longs)" : "rise (shorts)"} | ${new Date(e.from).toISOString().slice(0, 13).replace("T", " ")}h | ${(e.move * 100).toFixed(1)}% | $${Math.round(e.realisedUsd).toLocaleString("en-US")} | ${pct(e.realisedShare)} | ${pct(e.impliedShare)} | ${rt(e.ratio)} | ${e.binanceOiChange == null ? "n/a" : pct(e.binanceOiChange, 1)} |`;
+  const head = ["| Market | Move | Window start (UTC) | Size | Gate liquidations | Share of Gate OI | Model's fuel at that move (share of OI) | Realised / implied | Binance token OI change |", "|---|---|---|---|---|---|---|---|---|"];
   const md = [
     "# Liquidation check: realised against what the model implies",
     "",
-    `Generated by \`scripts/liq-check.ts\` at ${new Date(out.at).toISOString()}. Data: Gate's public hourly long_liq_usd and short_liq_usd (futures contract_stats), stored by the worker as liq/gate/<coin>.json, for ${marketsWith} markets and ${hours} market-hours. Gate is the only venue whose liquidation history is public and reachable: Binance's forced-order history needs a key, and Bybit and Hyperliquid publish no liquidation history, so this is Gate's ratio, not the whole market's.`,
+    `Generated by \`scripts/liq-check.ts\` at ${new Date(out.at).toISOString()}. Two public tapes: Gate's hourly long_liq_usd and short_liq_usd (futures contract_stats; ${marketsWith} markets, ${hours} market-hours, stored by the worker as liq/gate/<coin>.json and re-read from Gate for the last 500 hours) and Binance's futures openInterestHist (open interest in tokens, 1 h; Binance is 60 to 75% of the traced open interest on most markets). Gate is the only venue with a public liquidation history; Binance's forced-order history needs a key and Bybit and Hyperliquid publish none.`,
+    "",
+    "## What k is for",
+    "",
+    "**k is a rank and a review trigger, not a liquidation estimate.** It orders markets by how little spot moves the price through a modelled share of their leveraged open interest, and it asks a risk desk to look first where that number is small. This page shows that Q overstates what liquidates by a large factor, and that the fuel map does not rank realised liquidations among moves of the same size. The case for k is the forward test, scored from 5 Dec 00:05 UTC against hard moves, with OI over depth beside it as the baseline.",
     "",
     "## Method",
     "",
-    `1. Walk each market's hourly marks in non-overlapping ${W}-hour windows and keep the windows that hold a peak-to-trough fall (or trough-to-peak rise) of ${MIN_MOVE * 100}% or more. ${events.length} windows qualify.`,
-    "2. Realised share = liquidations on the rated side on Gate inside the window / Gate's open interest in the window (long liquidations for a fall, short liquidations for a rise).",
-    "3. Implied share = the model's Central fuel map at the move that actually happened (the leveraged OI it places inside that distance) / the market's traced OI. This uses today's inputs for the leverage mix and entry window, because the inputs at the time of each move are not stored: it is an approximation, stated here, not hidden.",
-    "4. Ratio = realised share / implied share. A ratio near 1 would mean the fuel map predicts what liquidates. Far below 1 means most of the fuel the model places inside the move did not liquidate on Gate.",
+    `1. Walk each market's hourly marks in non-overlapping ${W}-hour windows and keep the windows that hold a peak-to-trough fall (or trough-to-peak rise) of ${MIN_MOVE * 100}% or more: ${events.length} windows.`,
+    "2. Realised share = liquidations on the rated side on Gate inside the window / Gate's open interest in the window.",
+    "3. Implied share = the model's Central fuel map at the move that happened (the leveraged OI it places inside that distance) / the market's traced OI. Today's inputs are used for the leverage mix and entry window, because the inputs at the time of each move are not stored: an approximation, stated here.",
+    "4. Binance test: the change in Binance's open interest in tokens across the same window (tokens, so price does not move it), for the markets with a Binance perp. Forced closes remove open interest; new positions add it, so a fall is a ceiling on net deleveraging and no fall is evidence that nothing like Q left.",
+    "5. Within-bucket rank test: among windows of the same move size, the Spearman correlation between the fuel map's implied share and the realised share. The pooled correlation mostly reflects move size, which both quantities share.",
     "",
-    "## Result",
+    "## Result by move size",
     "",
-    `Over all ${overall.events} qualifying windows the median ratio is ${rt(overall.medianRatio)} and the pooled ratio (sum of realised shares over sum of implied shares) is ${rt(overall.pooledRatio)}. The pooled figure is lifted by a few extreme windows (a SWARMS rally in which Gate open interest collapsed); the median is the honest middle. By size of move:`,
+    "| Move | Windows | With no Gate liquidation | Median realised share of Gate OI | Mean realised | Mean implied | Realised / implied (ratio of means) | Median ratio | Spearman, implied vs realised | Binance median token OI change | Binance realised drop / implied |",
+    "|---|---|---|---|---|---|---|---|---|---|---|",
+    ...buckets.map((b) => `| ${b.range} | ${b.events} | ${pct(b.zeroLiqShare, 0)} | ${pct(b.medianRealisedShare, 3)} | ${pct(b.meanRealisedShare)} | ${pct(b.meanImpliedShare)} | ${rt(b.ratioOfMeans)} | ${rt(b.medianRatio)} | ${rho(b.spearman)} | ${b.binance.medianTokenOiChange == null ? "n/a" : pct(b.binance.medianTokenOiChange, 1)} (n ${b.binance.events}) | ${rt(b.binance.ratioOfMeans)} |`),
     "",
-    "| Move | Windows | Median ratio | Mean realised share of Gate OI | Mean implied share |",
-    "|---|---|---|---|---|",
-    ...buckets.map((b) => `| ${b.range} | ${b.events} | ${rt(b.medianRatio)} | ${pct(b.meanRealisedShare)} | ${pct(b.meanImpliedShare)} |`),
+    `Pooled over all windows the median ratio is ${rt(overall.medianRatio)} and the pooled ratio is ${rt(overall.pooledRatio)}, but those are dominated by the ${buckets[0].events} windows of 5 to 8%, where ${pct(buckets[0].zeroLiqShare, 0)} had no Gate liquidation at all. The figure to read is the hard-move rows: for moves of 12% and above (${overall.hardMoveEvents} windows) Gate liquidated ${rt(overall.hardMoveRatioOfMeans)} of what the fuel map implies, a factor of ${overall.hardMoveRatioOfMeans ? (1 / overall.hardMoveRatioOfMeans).toFixed(1) : "n/a"} below it. Gate is a small retail venue (a few percent of a market's open interest), so its share is a floor for the market, not the market.`,
     "",
-    `**Verdict: ${summary.verdict === "near-1" ? "the ratio is near 1" : "the ratio is far from 1"}.** The model's Q is leveraged open interest sitting inside the liquidation range under its leverage and margin assumptions (positions at the venue's maximum leverage, maintenance at half of initial margin, no top-ups, no stops). Real positions carry lower leverage, post extra margin and close before they are liquidated, so a small fraction of Q liquidates. For that reason v1.6 no longer says Q "would trigger" liquidations. The board says Q is "leveraged longs (shorts) inside the liquidation range", and every payload carries that wording (slat.v16.hero.wording, board.liqCheck.wording).`,
+    `**Rank skill.** Within a move size the Spearman correlation between implied and realised share is ${buckets.map((b) => `${rho(b.spearman)} (${b.range}, n ${b.events})`).join(", ")}: no usable skill. The pooled ${rho(overall.spearmanPooled)} is move size. The fuel map is not a ranking of realised liquidations on this tape, and this page does not claim it is.`,
     "",
-    "What this does not change: k, the classes and the ranking are built on Q and the firebreak exactly as before. The check says Q is an upper bound on what a spark liquidates, not a forecast of it. The scoring in the forward test (hard moves after a rating) is a separate measurement and is not altered.",
+    `**Binance deleveraging.** Across ${binance.events} windows with a Binance perp (${binance.hardMoveEvents} hard moves) Binance's open interest in tokens changed by a median of ${binance.medianTokenOiChangeAll == null ? "n/a" : pct(binance.medianTokenOiChangeAll, 1)} (hard moves: ${binance.medianTokenOiChangeHard == null ? "n/a" : pct(binance.medianTokenOiChangeHard, 1)}), against a median implied share of ${pct(binance.medianImpliedShareHard, 1)} for the hard moves. In ${pct(binance.fellByHalfOfImplied, 0)} of the hard moves did token open interest fall by half of the implied share or more. ${binance.fightFlush ? `FIGHT's 11:00 UTC flush on 3 Dec (${(binance.fightFlush.move * 100).toFixed(1)}% in the window): Binance token open interest changed by ${pct(binance.fightFlush.binanceTokenOiChange, 1)} while the fuel map implied ${pct(binance.fightFlush.impliedShare, 1)} of open interest inside the move.` : ""} This supports one statement: Q is an upper bound on what a spark liquidates, and the position count on the largest venue did not fall by anything like Q.`,
+    "",
+    "## Wording",
+    "",
+    "The sentence says Q \"puts $Q of leveraged longs inside the liquidation range\". Q is 10% of the modelled leveraged open interest and the move is solved for; it is a model quantity, not a count of positions. Use the sentence to compare markets, not to size a loss.",
     "",
     "## The 2 and 3 December flushes",
     "",
@@ -118,11 +168,10 @@ async function main() {
     ...head,
     ...out.topEvents.slice(0, 12).map(ev),
     "",
-    "Full event list: data/evidence/liq-check.json. Re-run: STORE=gcs GCS_BUCKET=tinderbox-board-1948 npx tsx scripts/liq-check.ts",
+    "Full event list: data/evidence/liq-check.json. Re-run (from the Mumbai region, for the Binance reads): STORE=gcs GCS_BUCKET=tinderbox-board-1948 npx tsx scripts/liq-check.ts",
     "",
   ].join("\n");
   writeFileSync(path.join(process.env.TINDERBOX_ROOT!, "docs", "LIQ-CHECK.md"), md);
-  console.log(JSON.stringify({ marketsWith, hours, overall, buckets }, null, 1));
-  for (const f of flushes) { console.log(f.day); for (const e of f.events) console.log(" ", e.symbol, e.side, (e.move * 100).toFixed(1) + "%", "realised", (e.realisedShare * 100).toFixed(2) + "%", "implied", (e.impliedShare * 100).toFixed(2) + "%", "ratio", e.ratio?.toFixed(3)); }
+  console.log(JSON.stringify({ marketsWith, hours, overall, buckets: buckets.map((b) => ({ r: b.range, n: b.events, ratioOfMeans: b.ratioOfMeans, spearman: b.spearman, bin: b.binance })), binance }, null, 1));
 }
 main().catch((e) => { console.error(e); process.exit(1); });
