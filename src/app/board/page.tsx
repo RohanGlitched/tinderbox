@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTerminal } from "@/app/_lib/terminal";
 import { Terminal } from "@/components/terminal/Terminal";
+import { TableMore } from "@/components/TableMore";
 import { CannotChip, CgCredit, Chip, Sec } from "@/components/bits";
 import { kfmt, label, usd, utc } from "@/lib/format";
 
@@ -51,16 +52,9 @@ export default async function BoardPage() {
       )}
 
       <Sec id="excluded" eyebrow="Coverage" title="Not rated, and why" sub="Tokens with a Solana mint and enough open interest that we leave out. Bridged tokens trade mostly on their home chain, so Solana spot is not their firebreak." alt>
-        <div className="tbl-wrap" tabIndex={0} role="group" aria-label="Table, scrollable">
-          <table className="tbl">
-            <thead><tr><th>Token</th><th className="r">Open interest</th><th>Reason</th></tr></thead>
-            <tbody>
-              {board.excluded.map((e) => (
-                <tr key={e.id}><td><b>{e.symbol}</b> <span className="muted num" style={{ fontSize: 12 }}>{e.id}</span></td><td className="r num">{usd(e.oi)}</td><td>{e.reason}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <TableMore noun="tokens" limit={10}
+          head={<tr><th>Token</th><th className="r">Open interest</th><th>Reason</th></tr>}
+          rows={board.excluded.map((e) => <tr key={e.id}><td><b>{e.symbol}</b> <span className="muted num" style={{ fontSize: 12 }}>{e.id}</span></td><td className="r num">{usd(e.oi)}</td><td>{e.reason}</td></tr>)} />
         <div className="cols2" style={{ marginTop: 28 }}>
           <div>
             <h3>Symbol folds</h3>

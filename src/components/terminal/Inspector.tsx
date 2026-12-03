@@ -1,3 +1,4 @@
+import { FillLadder } from "./FillLadder";
 import { V17Lines } from "@/components/V17Lines";
 import { LivePrice } from "@/components/LivePrice";
 import Link from "next/link";
@@ -10,7 +11,7 @@ import { LadderChart } from "./LadderChart";
 const EDGES = [0.3, 0.5, 1.5, 4, 10, 200];
 const lk = (k: number) => (Math.log(Math.min(Math.max(k, 0.3), 200) / 0.3) / Math.log(200 / 0.3)) * 100;
 
-export function Inspector({ r }: { r: TermRow }) {
+export function Inspector({ r, hideV17 }: { r: TermRow; hideV17?: boolean }) {
   const up = r.side === "up";
   const lo = Math.min(CLASS_INDEX[r.range.cautious], CLASS_INDEX[r.range.hot]);
   const hi = Math.max(CLASS_INDEX[r.range.cautious], CLASS_INDEX[r.range.hot]);
@@ -57,17 +58,17 @@ export function Inspector({ r }: { r: TermRow }) {
       <p className="i-sent">
         <b>{r.symbol}</b>{r.v16 ? <> on {r.v16.setBy}</> : <> on {r.venues.slice(0, 3).join(", ")}</>}: <span className="n">{usd(r.spark)}</span> of {up ? "spot buying" : "spot selling"} puts <span className="n">{usd(r.q)}</span> of leveraged {up ? "shorts" : "longs"} inside the liquidation range.
       </p>
-      <V17Lines r24={r.r24} smooth={r.smooth} spread={r.spread} />
+      {!hideV17 && <V17Lines r24={r.r24} smooth={r.smooth} spread={r.spread} />}
       {r.v16 && !r.v16.firm && <p className="i-stab"><b>{r.v16.stab}</b>. {r.v16.flipCount} of {r.v16.stabRows} sensitivity checks move it.</p>}
       {r.v16 && <p className="i-age">Fresh: oldest input {r.v16.oldestMin} min · perp books {r.v16.ages.perpBooks} min · depth {r.v16.ages.depth} min · Jupiter {r.v16.ages.jupiter} min</p>}
       <div className="i-3">
-        <div><div className="lab">Fuel</div><div className="val">{usd(r.levOi)}<small>{up ? "shorts" : "longs"} that can be force-closed</small></div></div>
-        <div><div className="lab">Firebreak</div><div className="val">{usd(r.firebreak2)}<small>{r.path === "index" ? `moves the ${r.indexVenue ?? "exchange"} index 2%` : r.path === "perp" ? "perp books, within 2%" : "spot depth within 2%"}</small></div></div>
-        <div><div className="lab">Spark</div><div className="val">{usd(r.spark)}<small>{kv}× ignition{r.kBand ? ` (band ${kfmt(r.kBand.low)} to ${kfmt(r.kBand.high)})` : ""}</small></div></div>
+        <div><div className="lab" title="Fuel: the leveraged positions a move can force-close">{up ? "Shorts" : "Longs"} at risk</div><div className="val">{usd(r.levOi)}<small>leveraged {up ? "shorts" : "longs"} a move can force-close</small></div></div>
+        <div><div className="lab" title="Firebreak: the spot you would have to trade to move the price 2%">Spot to move 2%</div><div className="val">{usd(r.firebreak2)}<small>{r.path === "index" ? `moves the ${r.indexVenue ?? "exchange"} index 2%` : r.path === "perp" ? "perp books, within 2%" : "spot depth within 2%"}</small></div></div>
+        <div><div className="lab" title="Spark: the spot that starts a cascade. Ignition k: dollars of leveraged positions put inside the range per dollar of spot">Spot needed</div><div className="val">{usd(r.spark)}<small>${kv} of {up ? "shorts" : "longs"} per $1 of spot{r.kBand ? ` (band ${kfmt(r.kBand.low)} to ${kfmt(r.kBand.high)})` : ""}</small></div></div>
       </div>
       <div className="ladder">
         <div className="lab"><span>Liquidation ladder</span><span>spot {up ? "bought" : "sold"} →</span></div>
-        <LadderChart curve={r.curve} q={r.q} spark={r.spark} side={r.side} cls={r.cls} />
+        <FillLadder curve={r.curve} q={r.q} spark={r.spark} side={r.side} cls={r.cls} />
       </div>
       <div>
         <div className="kscale"><span>k {kv}</span><span>ignition scale, log</span></div>

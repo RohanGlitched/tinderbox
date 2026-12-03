@@ -14,7 +14,7 @@ type Props = {
   rows: TermRow[];
   dangerCoin: string | null;
   variant: "hero" | "full";
-  meta: { at: number; calls?: string; solana?: { share: number; median: number; some: number; n: number } | null; jup?: { long: number; short: number } | null; rule?: string };
+  meta: { at: number; calls?: string; solana?: { share: number; median: number; some: number; n: number } | null; jup?: { long: number; short: number } | null; rule?: string; heroNote?: string; liq?: { ratio: number; n: number } | null };
 };
 
 const ORDER: ClassId[] = ["extreme", "veryhigh", "high", "moderate", "low"];
@@ -26,10 +26,10 @@ type SortKey = "sparkSolana" | "symbol" | "cls" | "spark" | "q" | "k" | "levOi" 
 const COLS: { key: SortKey; label: string; r?: boolean; title?: string }[] = [
   { key: "symbol", label: "Market" },
   { key: "cls", label: "Rating" },
-  { key: "spark", label: "Spark", r: true, title: "Spot dollars that start the cascade" },
+  { key: "spark", label: "Spot needed", r: true, title: "Spark: the spot dollars that start the cascade" },
   { key: "q", label: "Sets off", r: true, title: "Liquidations triggered" },
-  { key: "k", label: "Ignition k", r: true, title: "Dollars of leveraged positions inside the range per $1 of spot" },
-  { key: "levOi", label: "Fuel", r: true, title: "Leveraged open interest on the worse side" },
+  { key: "k", label: "Per $1 of spot", r: true, title: "Ignition k: dollars of leveraged positions inside the range per $1 of spot" },
+  { key: "levOi", label: "At risk", r: true, title: "Fuel: leveraged open interest on the worse side, the positions a move can force-close" },
   { key: "oi", label: "Open interest", r: true },
   { key: "moveQ", label: "Move", r: true, title: "Price move that reaches the liquidations" },
   { key: "solanaShare", label: "Solana share", r: true, title: "Share of the spark paid by Solana pools (Jupiter quotes). The rest is exchange spot." },
@@ -309,7 +309,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
     <p className="legend">
       <span><b>Size</b> is open interest (square-root scale).</span>
       <span><b>!</b> means the sanity checks raised a warning; open the market to read it.</span>
-      <span><b>×</b> is dollars of leveraged positions put inside the liquidation range per $1 of spot (ignition k).</span>
+      <span><b>×</b> is dollars of leveraged positions put inside the liquidation range per $1 of spot (ignition k). &ldquo;Spot needed&rdquo; is the spark; &ldquo;at risk&rdquo; is the fuel.</span>
     </p>
   );
 
@@ -329,7 +329,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
   const inspector = (
     <section className={`panel insp${sheet ? " open" : ""}`} id="insp" data-c={r ? rowClass(r) : undefined} aria-label="Market inspector">
       <button className="insp-x" type="button" onClick={() => setSheet(false)} aria-label="Close inspector">Close</button>
-      {r && <Inspector r={r} />}
+      {r && <Inspector r={r} hideV17={variant === "hero" && r.coin === worst?.coin} />}
     </section>
   );
   const scrim = <div className={`scrim${sheet ? " on" : ""}`} onClick={() => setSheet(false)} aria-hidden="true" />;
@@ -370,7 +370,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
         <p className="eyebrow"><span className="live" aria-hidden="true" />Fire-danger ratings · Solana perps</p>
         <h1 id="h1" className="hero-h">How little spot does it take to liquidate a market?</h1>
         <p className="lede">A perp is a leveraged bet. When the price moves far enough, the exchange force-closes it, and that forced trading pushes the price further. Tinderbox finds how little spot buying or selling starts that chain, and rates every Solana-token perp on it.</p>
-        {worst && !worst.cannot && <DangerCard row={worst} solana={meta.solana} rule={meta.rule} onOpen={() => choose(worst.coin, true)} />}
+        {worst && !worst.cannot && <DangerCard row={worst} solana={meta.solana} rule={meta.rule} note={meta.heroNote} liq={meta.liq} onOpen={() => choose(worst.coin, true)} />}
         {filters}
         <div className="cta">
           <Link className="btn primary" href="/board">Open the full board</Link>

@@ -16,3 +16,6 @@ export type CaseStored = {
 };
 
 export const getCaseStored = cache(async (slug: string) => getStore().getJSON<CaseStored>(`cases/${slug}.json`));
+
+/** The fall from the day-before price to the lowest hour, shown beside the peak so a cascade is not read through a pump. */
+export const spotLow = (rl: { spotMin: number; spotBefore: number }) => { const v = (rl.spotMin / rl.spotBefore - 1) * 100; return v <= -5 ? `−${Math.abs(v).toFixed(1)}%` : null; };

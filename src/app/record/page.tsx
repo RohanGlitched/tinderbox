@@ -16,8 +16,7 @@ const TYPE: Record<string, string> = { cpmm: "Constant product", clmm: "Concentr
 
 export default async function RecordPage() {
   const [board, cal, commits, history, ledger, forward, prereg, drift, addenda] = await Promise.all([getBoard(), getCalibration(), getCommits(), getHistory(), getLedgerTotals(), getForward(), getPrereg(), getDrift(), getAddenda()]);
-  const add3 = await getStore().getJSON<import("@/lib/data").Prereg>("record/prereg-addendum-3.json").catch(() => null);
-  const allAdd = add3 ? [...addenda, add3] : addenda;
+  const allAdd = addenda;
   const live = (await getStore().getJSON<{ at: number; coin: string; side: string; usd: number; model: number; jupiter: number; err: number }[]>("calibration/live.jsonl")) ?? [];
   const s = cal.summary;
   const frozen = !!prereg;
@@ -27,6 +26,7 @@ export default async function RecordPage() {
         crumbs={[{ href: "/", label: "Home" }, { label: "Record" }]}
         title="What we committed to, and how it held up"
         aside={
+          <>
           <div className="panel rec-aside">
             <div className="bar"><div className="bar-t"><span className="dot" /><b>AT A GLANCE</b><span className="muted">{frozen ? "pre-registered" : "not frozen"}</span></div></div>
             <div className="commit-b">
@@ -35,23 +35,30 @@ export default async function RecordPage() {
                 <dt>Sealed boards</dt><dd className="num">{commits.length}, each checkable in your browser</dd>
                 <dt>Addenda frozen</dt><dd className="num">{allAdd.length}, each hashed and written to a devnet memo</dd>
                 <dt>Scored windows</dt><dd className="num">{forward ? forward.summaries.reduce((a, sm) => Math.max(a, sm.scored), 0) : 0} so far</dd>
-                {commits.length > 0 && <><dt>Latest root</dt><dd className="num">{commits[commits.length - 1].root.slice(0, 16)}…</dd></>}
               </dl>
               <div className="row" style={{ marginTop: 14 }}><a className="btn primary" href="#roots">Verify a root now</a></div>
             </div>
           </div>
+          {(() => { const lc = commits[commits.length - 1] as ((typeof commits)[number] & { archive?: string }) | undefined; return lc ? (
+            <div className="panel rec-aside" style={{ marginTop: 12 }}>
+              <div className="bar"><div className="bar-t"><span className="dot" /><b>LATEST SEAL</b><span className="muted">{lc.cluster}</span></div></div>
+              <div className="commit-b">
+                <b className="num" style={{ display: "block", fontSize: 18 }}>{lc.root.slice(0, 16)}…</b>
+                <p className="note" style={{ margin: "6px 0 8px" }}>Board of {utc(lc.boardAt)}, {lc.leaves} markets. <a href={`https://explorer.solana.com/tx/${lc.signature}?cluster=${lc.cluster}`} rel="noopener">Memo on the explorer</a></p>
+                {lc.archive ? <VerifyRoot archive={lc.archive} root={lc.root} auto /> : null}
+              </div>
+            </div>
+          ) : null; })()}
+          </>
         }
         sub="A rating is only worth something if it can be checked. This page holds the sealed boards, the pre-registered forward test, and the calibration against live quotes. Misses and null results are published as prominently as hits."
       >
         <div className="row"><a className="btn" href="#roots">Daily roots</a><a className="btn" href="#forward">Forward test</a><a className="btn" href="#retrospective">Retrospective</a><a className="btn" href="#calibration">Calibration</a><a className="btn" href="#ledger">Call ledger</a></div>
         <div className="rec-score" aria-label="How the ratings have held up so far">
-          <div><span className="lab">Back-test, 29 markets</span><b className="num">AUC 0.79</b><p>k ranked the markets with a violent past above the rest (interval 0.61 to 0.94). Realised volatility scored 0.98: we publish that too. <a href="#retrospective">Read it</a></p></div>
-          <div><span className="lab">Baseline to beat</span><b className="num">rank corr. {board?.baselineCheck?.spearman != null ? board.baselineCheck.spearman.toFixed(2) : "n/a"}</b><p>k orders the board almost like open interest over spot depth does{board?.baselineCheck ? `, and the index path sets ${board.baselineCheck.doors.index} of ${board.baselineCheck.n} ratings` : ""}. The forward test asks whether it adds anything. <Link href="/docs/v1-6">What v1.6 checked</Link></p></div>
-          {board?.liqCheck && <div><span className="lab">Liquidation check</span><b className="num">{board.liqCheck.events} hard moves</b><p>Realised liquidations on Gate were a small fraction of the model&apos;s range in every size of move. k is a ranking and a review trigger, not a liquidation estimate. <a href="#liqcheck">The table</a></p></div>}
+          <div><span className="lab">Back-test, model v1.3, 29 markets</span><b className="num">AUC 0.79</b><p>k ranked the markets with a violent past above the rest (interval 0.61 to 0.94). Realised volatility scored 0.98: we publish that too. <a href="#retrospective">Read it</a></p></div>
+          <div><span className="lab">Baseline to beat</span><b className="num">rank corr. {board?.baselineCheck?.spearman != null ? board.baselineCheck.spearman.toFixed(2) : "n/a"}</b><p>k orders the board almost like open interest over spot depth does{board?.baselineCheck ? `, and the index path sets ${board.baselineCheck.doors.index} of ${board.baselineCheck.n} ratings` : ""}. The forward test asks whether it adds anything. <Link href="/docs/v1-7">What v1.6 and v1.7 checked</Link></p></div>
+          {board?.liqCheck && <div><span className="lab">Liquidation check</span><b className="num">{board.liqCheck.hardMoveEvents ?? board.liqCheck.events} moves of 12%+</b><p>On Gate, realised liquidations were {board.liqCheck.hardMoveRatioOfMeans != null ? `${(board.liqCheck.hardMoveRatioOfMeans * 100).toFixed(0)}% of what the model implies on the ${board.liqCheck.hardMoveEvents} hard moves of 12% or more` : "a fraction of what the model implies"}; the {board.liqCheck.events} counts all moves of 5% or more. k is a ranking and a review trigger, not a liquidation estimate. <a href="#liqcheck">The table</a></p></div>}
           <div><span className="lab">Solana leg vs Jupiter</span><b className="num">{s ? `${(s.maeTo250k * 100).toFixed(2)} pp` : "pending"}</b><p>Mean absolute error of the reserve model against live quotes, up to $250k. <a href="#calibration">Calibration</a></p></div>
-          {(() => { const lc = commits[commits.length - 1] as ((typeof commits)[number] & { archive?: string }) | undefined; return lc?.archive ? (
-            <div><span className="lab">Latest seal, checked here</span><b className="num">{lc.root.slice(0, 12)}…</b><VerifyRoot archive={lc.archive} root={lc.root} auto /></div>
-          ) : null; })()}
         </div>
       </PageHead>
 
@@ -81,7 +88,7 @@ export default async function RecordPage() {
       </MFold>
       </Sec>
 
-      <Sec id="forward" eyebrow="02 · Forward test" title="Pre-registration" alt sub={frozen ? `Frozen ${utc(prereg!.frozenAt)}, in the repository and in a devnet memo, before any scoring. We report counts, base rates and what the ratings did, whatever it shows.` : "Frozen in the repository and in a memo before any scoring. We report counts, base rates and what the ratings did, whatever it shows."}>
+      <Sec id="forward" eyebrow="02 · Forward test" title="Pre-registration" alt sub="What was chosen when. The event definitions, thresholds and scoring were written down first. The model that gets scored was chosen after Dec 3's FIGHT flush and the numbers audit, in versions v1.2 to v1.7 the same day, and is frozen for scoring from Dec 5 00:05 UTC. Each step is hashed and written to a devnet memo. We report counts, base rates and what the ratings did, whatever it shows.">
 <MFold label="Show the pre-registration and counts">
         <div className="split even">
           <div className="prose">
@@ -89,7 +96,7 @@ export default async function RecordPage() {
             <p><b>Hypothesis:</b> flare-ups are more frequent for Very High and Extreme than for High, and for High than for Moderate and Low. We report counts, base rates and the Brier score of a logistic map from k. Ten days is short, so the test has little power, and we say so.</p>
 {frozen ? (
               <dl className="kv freeze">
-                <dt>Frozen</dt><dd className="num">{utc(prereg!.frozenAt)}</dd>
+                <dt>Original text written</dt><dd className="num">{utc(prereg!.frozenAt)}</dd>
                 <dt>File</dt><dd><code>{prereg!.file}</code></dd>
                 <dt>sha256</dt><dd className="num" style={{ wordBreak: "break-all" }}>{prereg!.sha256}</dd>
                 <dt>Memo</dt><dd>{prereg!.memoSignature ? <a href={`https://explorer.solana.com/tx/${prereg!.memoSignature}?cluster=${prereg!.cluster}`} rel="noopener">{short(prereg!.memoSignature, 8)} on {prereg!.cluster}, view on the explorer</a> : "pending"}</dd>
@@ -137,9 +144,16 @@ export default async function RecordPage() {
 
       <Sec id="addenda" eyebrow="02b · Addenda" title="Changes we froze after the pre-registration" sub="The first pre-registration stays as written. Anything added later is a numbered addendum, hashed and written to a devnet memo before the first board it applies to is scored.">
 <MFold label="Show the addenda">
-        <div className={allAdd.length > 2 ? "grid3" : "cols2"}>
-          {[{ n: 1, what: "Model v1.2: the sanity gate and the Cannot rate class. Nothing about events, horizons or scoring changes.", doc: "docs/PREREGISTRATION-ADDENDUM-1.md" }, { n: 2, what: "Model v1.3 and scoring additions: k is scored against two simple baselines (open interest over 2% depth, 24 h realised volatility), with intervals that resample whole days, and a directional primary event (a hard move in the rated direction). The original events are unchanged.", doc: "docs/PREREGISTRATION-ADDENDUM-2.md" }, ...(add3 ? [{ n: 3, what: "Model v1.4 and the scoring additions frozen with it. The earlier events, horizons and baselines are unchanged; the file lists exactly what is added.", doc: "docs/PREREGISTRATION-ADDENDUM-3.md" }] : [])].map((a) => {
-            const f = allAdd.find((x) => x.version === `addendum-${a.n}` || x.file?.includes(`ADDENDUM-${a.n}`)) ?? allAdd[a.n - 1];
+        <div className="grid3">
+          {[
+            "Model v1.2: the sanity gate and the Cannot rate class. Nothing about events, horizons or scoring changes.",
+            "Model v1.3 and scoring additions: k is scored against two simple baselines (open interest over 2% depth, 24 h realised volatility), with intervals that resample whole days, and a directional primary event (a hard move in the rated direction). The original events are unchanged.",
+            "Model v1.4 and the scoring additions frozen with it: the float baselines and the Gate liquidation ground truth. The earlier events, horizons and baselines are unchanged.",
+            "Model v1.5: priced index legs, a reference-price window and k with an interval. No event, horizon, threshold, baseline or scoring rule changes.",
+            "Model v1.6: the wording of Q, class stability, the cap as a band, own-book depth and Solana fuel. No scoring rule changes.",
+            "Model v1.7, the model for the whole scored period: a smoothed headline with hysteresis, a minimum size for the hero market, the scenario spread, and reference anchors. No scoring rule changes.",
+          ].map((what, ix) => ({ n: ix + 1, what, doc: `docs/PREREGISTRATION-ADDENDUM-${ix + 1}.md` })).map((a) => {
+            const f = allAdd.find((x) => x.file?.includes(`ADDENDUM-${a.n}.`)) ?? allAdd[a.n - 1];
             return (
               <div className="panel" key={a.n}>
                 <div className="bar"><div className="bar-t"><span className="dot" /><b>ADDENDUM {a.n}</b><span className="muted">{f ? utc(f.frozenAt) : "not frozen"}</span></div></div>
@@ -184,12 +198,12 @@ export default async function RecordPage() {
               <tbody>{board.liqCheck.buckets.map((b) => <tr key={b.range}><td>{b.range}</td><td className="r num">{b.events}</td><td className="r num">{b.ratioOfMeans != null ? pct(b.ratioOfMeans, 1) : "n/a"}</td><td className="r num">{b.spearman != null ? b.spearman.toFixed(2) : "n/a"}</td><td className="r num">{b.binance?.medianTokenOiChange != null ? pct(b.binance.medianTokenOiChange, 1) : "n/a"}</td><td className="r num">{b.meanImpliedShare != null ? pct(b.meanImpliedShare, 1) : "n/a"}</td></tr>)}</tbody>
               <tfoot><tr><td><b>All</b></td><td className="r num"><b>{board.liqCheck.events}</b></td><td className="r muted">pooled {board.liqCheck.pooledRatio != null ? pct(board.liqCheck.pooledRatio, 1) : "n/a"}</td><td className="r num">{board.liqCheck.spearmanPooled != null ? board.liqCheck.spearmanPooled.toFixed(2) : "n/a"}</td><td className="r num">{board.liqCheck.binance?.medianTokenOiChangeHard != null ? pct(board.liqCheck.binance.medianTokenOiChangeHard, 1) : "n/a"}</td><td /></tr></tfoot>
             </table></div>
-            <p className="note" style={{ marginTop: 8 }}><b>Two results that do not flatter k.</b> Within a move size, the fuel map has no rank skill against realised liquidations (the rank correlation column sits near zero for every bucket). And Binance open interest did not delever by the size Q implies: on hard moves its token OI fell by a median of {board.liqCheck.binance?.medianTokenOiChangeHard != null ? pct(board.liqCheck.binance.medianTokenOiChangeHard, 1) : "n/a"} against an implied {board.liqCheck.binance?.medianImpliedShareHard != null ? pct(board.liqCheck.binance.medianImpliedShareHard, 1) : "n/a"}. {board.liqCheck.binance?.fightFlush && <>FIGHT&apos;s own {pct(board.liqCheck.binance.fightFlush.move, 0)} move is the clearest case: the model implied {pct(board.liqCheck.binance.fightFlush.impliedShare, 0)} of its open interest, Binance token OI changed {pct(board.liqCheck.binance.fightFlush.binanceTokenOiChange, 1)} and Gate realised {pct(board.liqCheck.binance.fightFlush.gateRealisedShare, 1)}. </>}Q is therefore an upper bound on what the range holds, not what will liquidate. <b>What k is for:</b> {board.liqCheck.whatKIsFor ?? "a ranking of which markets are most fragile and a trigger for review, not an estimate of dollars that will liquidate."} <Link href="/docs/liq-check">Read the full check</Link></p>
+            <p className="note" style={{ marginTop: 8 }}><b>Two results that do not flatter k.</b> Within a move size, the fuel map is a weak ranker of realised liquidations: the rank correlation is {Math.min(...board.liqCheck.buckets.map((b) => b.spearman ?? 1)).toFixed(2)} to {Math.max(...board.liqCheck.buckets.map((b) => b.spearman ?? 0)).toFixed(2)} across the four buckets, low and unstable. And Binance open interest did not delever by the size Q implies: on the {board.liqCheck.hardMoveEvents ?? ""} hard moves its token OI {(board.liqCheck.binance?.medianTokenOiChangeHard ?? 0) >= 0 ? "rose" : "fell"} by a median of {board.liqCheck.binance?.medianTokenOiChangeHard != null ? pct(Math.abs(board.liqCheck.binance.medianTokenOiChangeHard), 1) : "n/a"} against an implied {board.liqCheck.binance?.medianImpliedShareHard != null ? pct(board.liqCheck.binance.medianImpliedShareHard, 1) : "n/a"} fall. {board.liqCheck.binance?.fightFlush && <>FIGHT&apos;s own {pct(board.liqCheck.binance.fightFlush.move, 0)} move is the clearest case: the model implied {pct(board.liqCheck.binance.fightFlush.impliedShare, 0)} of its open interest, Binance token OI changed {pct(board.liqCheck.binance.fightFlush.binanceTokenOiChange, 1, true)} and Gate realised {pct(board.liqCheck.binance.fightFlush.gateRealisedShare, 1)}. </>}Q is therefore an upper bound on what the range holds, not what will liquidate. <b>What k is for:</b> {board.liqCheck.whatKIsFor ?? "a ranking of which markets are most fragile and a trigger for review, not an estimate of dollars that will liquidate."} <Link href="/docs/liq-check">Read the full check</Link></p>
           </MFold>
         </Sec>
       )}
 
-      <Sec id="retrospective" eyebrow="03 · Retrospective" title="A first look back, and what it can and cannot show" alt sub="Before any forward data exists, we checked the v1.3 ranking against the last 14 days of hourly prices. It is a descriptive check on 29 markets, not a forecast test, and it is published with the part that does not flatter k.">
+      <Sec id="retrospective" eyebrow="03 · Retrospective" title="A first look back, and what it can and cannot show" alt sub="Before any forward data exists, we checked the model v1.3 ranking (the 29 markets rated that day; the board now has 27 rated and 2 Cannot rate) against the last 14 days of hourly prices. It is a descriptive check on 29 markets, not a forecast test, and it is published with the part that does not flatter k.">
 <MFold label="Show the retrospective">
         <div className="split even">
           <div>

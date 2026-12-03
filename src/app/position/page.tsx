@@ -15,7 +15,7 @@ export default async function Position() {
       <PageHead
         crumbs={[{ href: "/", label: "Home" }, { label: "Your position" }]}
         title="How much spot reaches your liquidation?"
-        sub="Type the liquidation price from your venue, or paste a wallet to load its Jupiter Perps positions. Tinderbox answers in dollars of spot, set beside the spark that starts a cascade."
+        sub="Type your position the way you would say it, like &quot;SOON long 10x entry 0.42&quot;, with no address. Or paste a wallet (Jupiter Perps or Hyperliquid), or the liquidation price from your venue. Tinderbox answers in dollars of spot, set beside the spark that starts a cascade."
       />
       <section className="body-sec">
         <div className="body-in">

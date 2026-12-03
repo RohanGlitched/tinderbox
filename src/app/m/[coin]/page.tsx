@@ -173,7 +173,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
           <h3 style={{ margin: "0 0 6px", font: "600 22px var(--cond)" }}>Try your own spend</h3>
           <MFold label="Show the calculator">
           <p className="note" style={{ marginBottom: 14 }}>Drag the spend or type one. The readout uses the same model as the rating, on the same stored inputs.</p>
-          <SparkCalc inputs={m.inputs} symbol={m.symbol} coin={m.coin} ladderAt={m.ladder?.at ?? null} params={m.params} cls={w.cls} initial={{ side: w.side, spend: Math.round(w.spark) }} compact />
+          <SparkCalc inputs={m.inputs} symbol={m.symbol} coin={m.coin} ladderAt={m.ladder?.at ?? null} params={m.params} cls={w.cls} rated={(w as { pathUsed?: "spot" | "perp" | "index" }).pathUsed ?? w.path ?? "spot"} initial={{ side: w.side, spend: Math.round(w.spark), path: (w as { pathUsed?: "spot" | "perp" | "index" }).pathUsed ?? w.path ?? "spot" }} compact />
           </MFold>
             </div>
           </div>
@@ -183,8 +183,9 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
 
       <section className="body-sec" aria-labelledby="hist">
         <div className="body-in">
-          <h2 id="hist">Rating history</h2>
-          <p className="lede">Each dot is one stored rating run of this market. A market that is calm one hour and Extreme the next is a finding in itself.</p>
+          <h2 id="hist">Rating history, last 24 hours and before</h2>
+          <p className="lede">Each dot is one stored rating read of this market (every 15 minutes since the board started, hourly before). The class and k are for the worse side. A market that is calm one hour and Extreme the next is a finding in itself.</p>
+          {m.wind && <p className="note" style={{ marginTop: 6 }}>Context now: open interest {usd(m.underlying.oi)}{m.wind.oiChange24hPct != null ? `, ${m.wind.oiChange24hPct >= 0 ? "up" : "down"} ${Math.abs(m.wind.oiChange24hPct).toFixed(1)}% in 24 h` : ""}{m.wind.hlFundingHourlyPct != null ? `; Hyperliquid funding ${m.wind.hlFundingHourlyPct.toFixed(4)}% an hour` : ""}. A line of open interest and funding over the day appears here once the backend stores them per read.</p>}
           <MFold label="Show the history">
           {hist.length >= 2 ? (
             <div className="chartbox"><HistoryChart pts={hist} symbol={m.symbol} /></div>

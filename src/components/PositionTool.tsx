@@ -14,6 +14,23 @@ type Pos = {
 
 const fmtPx = (v: number | null | undefined) => (v == null || !Number.isFinite(v) ? "n/a" : v >= 100 ? v.toFixed(2) : v >= 1 ? v.toFixed(3) : v.toPrecision(3));
 const hasLiq = (v: number | null | undefined) => v != null && Number.isFinite(v) && v > 0;
+/** Typical first-tier maintenance margin rates. Venues tier them by position size, so the rate is editable and the result is an estimate. */
+const VENUES: { id: string; name: string; mmr: number; note: string }[] = [
+  { id: "binance", name: "Binance USD-M", mmr: 0.005, note: "0.5% to 1% in the first tier for most altcoins" },
+  { id: "bybit", name: "Bybit", mmr: 0.005, note: "0.5% in the first tier for most altcoins" },
+  { id: "hl", name: "Hyperliquid", mmr: 0.025, note: "half of 1 / the market's max leverage (2.5% at 20x, 5% at 10x)" },
+  { id: "other", name: "Other venue", mmr: 0.01, note: "enter the maintenance margin rate your venue shows" },
+];
+/** "SOON long 10x entry 0.42", "long SOON 10x @ 0.42": symbol, side, leverage and entry price, in either order. */
+function parseQuick(t: string) {
+  const s = t.trim().replace(/[,$]/g, " ");
+  const num = "([0-9]*\\.?[0-9]+)";
+  const a = new RegExp(`^([A-Za-z0-9]+)\\s+(long|short)\\s+${num}\\s*x?\\s*(?:entry|@|at|from)?\\s*${num}\\s*$`, "i").exec(s);
+  if (a) return { sym: a[1], side: a[2].toLowerCase() as "long" | "short", lev: Number(a[3]), entry: Number(a[4]) };
+  const b = new RegExp(`^(long|short)\\s+([A-Za-z0-9]+)\\s+${num}\\s*x?\\s*(?:entry|@|at|from)?\\s*${num}\\s*$`, "i").exec(s);
+  if (b) return { sym: b[2], side: b[1].toLowerCase() as "long" | "short", lev: Number(b[3]), entry: Number(b[4]) };
+  return null;
+}
 const NO_LIQ = "No liquidation price at current margin (the cross-margin account covers it).";
 
 /** Spot spend at which the cascade carries the price a given move, found by bisection on the model itself. */
@@ -56,6 +73,10 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
   const [wstate, setWstate] = useState<{ s: "idle" | "busy" | "none" | "error"; msg?: string; pos?: Pos[] }>({ s: "idle" });
   const [sel, setSel] = useState<Pos | null>(null);
   const [sample, setSample] = useState(false);
+  const [quick, setQuick] = useState("");
+  const [venue, setVenue] = useState("binance");
+  const [mmrText, setMmrText] = useState("0.5");
+  const [qnote, setQnote] = useState<{ ok: boolean; text: string } | null>(null);
   const [m, setM] = useState<Mkt | null>(null);
   const [err, setErr] = useState("");
   useEffect(() => {
@@ -144,6 +165,17 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
     } catch { /* fall through */ }
     setWstate({ s: "none", msg: "No Hyperliquid example address is available right now." });
   }
+  function applyQuick() {
+    const q = parseQuick(quick);
+    if (!q || !(q.lev >= 1) || !(q.entry > 0)) { setQnote({ ok: false, text: 'Try the form "SOON long 10x entry 0.42": a symbol, long or short, the leverage and your entry price.' }); return; }
+    const o = options.find((x) => x.symbol.toLowerCase() === q.sym.toLowerCase());
+    if (!o) { setQnote({ ok: false, text: `${q.sym.toUpperCase()} is not rated here. The markets Tinderbox rates are in the list below.` }); return; }
+    const mmr = Math.max(0, Number(mmrText) / 100);
+    const liqPx = q.side === "long" ? q.entry * (1 - 1 / q.lev + mmr) : q.entry * (1 + 1 / q.lev - mmr);
+    if (!(liqPx > 0)) { setQnote({ ok: false, text: "At that leverage and maintenance margin the position would be liquidated at once; check the numbers." }); return; }
+    setCoin(o.coin); setSide(q.side); setLiqText(fmtPx(liqPx)); setSel(null); setSample(false);
+    setQnote({ ok: true, text: `${o.symbol} ${q.side} ${q.lev}x from ${fmtPx(q.entry)}, ${(mmr * 100).toFixed(2)}% maintenance margin: estimated liquidation at ${fmtPx(liqPx)} (isolated margin, before fees and funding). Your venue's own figure on the position is the one to trust.` });
+  }
   function fillSample() {
     setSel(null); setSample(true);
     setSide("long");
@@ -156,7 +188,26 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
         <div className="bar"><div className="bar-t"><span className="dot" /><b>YOUR POSITION</b><span className="muted">read-only, nothing is stored</span></div></div>
         <p className="pos-badge"><i aria-hidden="true" />Live mainnet read: Jupiter Perps program · Hyperliquid info API</p>
         <div className="pos-f">
-          <label className="pf-w"><span className="lab">Wallet (optional)</span>
+          <div className="pf-w pf-quick">
+            <span className="lab" id="quick-l">Start here: type your position, no address needed</span>
+            <span className="pf-row">
+              <input className="input" aria-labelledby="quick-l" inputMode="text" autoComplete="off" spellCheck={false} placeholder="SOON long 10x entry 0.42" value={quick} onChange={(e) => setQuick(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") applyQuick(); }} />
+              <button type="button" className="btn primary" onClick={applyQuick}>Check it</button>
+            </span>
+            <span className="pf-venue">
+              <label><span className="lab">Venue</span>
+                <select className="input" value={venue} onChange={(e) => { const v = VENUES.find((x) => x.id === e.target.value)!; setVenue(v.id); let r = v.mmr; if (v.id === "hl") { const hv = (m as unknown as { venues?: { name: string; maxLev: number | null }[] } | null)?.venues?.find((x) => /hyperliquid/i.test(x.name)); if (hv?.maxLev) r = 1 / (2 * hv.maxLev); } setMmrText(String(+(r * 100).toFixed(2))); }}>
+                  {VENUES.map((v) => <option key={v.id} value={v.id}>{v.name}</option>)}
+                </select>
+              </label>
+              <label><span className="lab">Maintenance margin %</span>
+                <input className="input" inputMode="decimal" value={mmrText} onChange={(e) => setMmrText(e.target.value)} />
+              </label>
+            </span>
+            <span className="note" style={{ margin: 0 }}>{VENUES.find((v) => v.id === venue)?.note}. Venues tier the rate by position size, so treat the result as an estimate.</span>
+            {qnote && <span className={`note ${qnote.ok ? "" : "bad"}`} role="status" style={{ margin: 0 }}>{qnote.text}</span>}
+          </div>
+          <label className="pf-w"><span className="lab">Or load a wallet (optional)</span>
             <span className="pf-row">
               <input className="input" inputMode="text" autoComplete="off" spellCheck={false} placeholder="Solana address" value={wallet} onChange={(e) => setWallet(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") load(); }} />
               <button type="button" className="btn" onClick={() => void load()} disabled={wstate.s === "busy"}>{wstate.s === "busy" ? "Reading…" : "Load"}</button>
@@ -233,6 +284,7 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
                 ? <>Your liquidation sits <b>inside the cascade zone</b>: the spark is {usd(res.spark)}, so spot that starts the chain also reaches you.</>
                 : <>The spark is <b>{usd(res.spark)}</b> and moves the price {(res.moveQ * 100).toFixed(1)}%. Your liquidation needs {kfmt(res.cascade / res.spark)}× that, so a chain has to run further before it reaches you.</>}
               </li>
+              <li>To hear when this market gets more fragile, <a href="/watch">set a Fire Watch</a>.</li>
               <li>Spark and depth come from the latest rating of {sym}; the model is the same as the <a href={`/spark/${coin}`}>calculator</a>. This is a model of fragility, not a forecast, and not advice.</li>
             </ul>
           </>

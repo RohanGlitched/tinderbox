@@ -316,7 +316,7 @@ function Limits({ board }: { board: BoardT }) {
         <li><b>Dec 2 2026.</b> Model v1 live on the first full scan ({board ? utc(board.at) : "—"}): {board?.slats.length ?? 0} markets, calibration log opened. Extreme override narrowed to Solana-only firebreaks (no oracle-venue depth), because the literal rule would rate every CEX-listed token Extreme. Jupiter “no route” rungs now cap the Solana leg instead of extrapolating.</li>
         <li><b>Dec 2 2026, prototype.</b> v0.1 (full cascade) rejected; v0.2 introduced the hedged share, brink floor and Spark@Q.</li>
       </ul>
-      <p className="note">Thresholds freeze on Dec 5 with the pre-registration; any later change ships as v2 beside v1.</p>
+      <p className="note">The class thresholds were fixed before scoring and the model is frozen for scoring from Dec 5 (it was chosen after Dec 3&apos;s flush); any later change ships as v2 beside v1.</p>
     </>
   );
 }

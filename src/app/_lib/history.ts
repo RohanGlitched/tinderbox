@@ -14,7 +14,28 @@ const load = cache(async () => {
   return snaps.filter((s): s is Snap => !!s && Array.isArray(s.leaves));
 });
 
+type Fine = { t: number; up: { k: number; spark: number; q: number; cls: ClassId }; down: { k: number; spark: number; q: number; cls: ClassId }; pub?: { up: ClassId; down: ClassId } };
+
+/** The raw 15-minute reads of the last 26 hours (rating/hist/<coin>.json): the worse side at each read. */
+async function fine(coin: string): Promise<HistPoint[]> {
+  const rows = (await getStore().getJSON<Fine[]>(`rating/hist/${coin}.json`).catch(() => null)) ?? [];
+  return rows.filter((r) => r?.up && r?.down).map((r) => {
+    const side: Side = r.down.k >= r.up.k ? "down" : "up";
+    const x = r[side];
+    return { at: r.t, cls: (r.pub?.[side] ?? x.cls) as ClassId, k: x.k, spark: x.spark, q: x.q, side };
+  });
+}
+
 export async function getRatingHistory(coin: string): Promise<HistPoint[]> {
+  const f = await fine(coin);
+  const coarse = await getCoarse(coin);
+  // the finer series where it has more points than the hourly snapshots; the older snapshots before it are kept
+  if (f.length < 3) return coarse.length >= f.length ? coarse : f;
+  const first = f[0].at;
+  return [...coarse.filter((p) => p.at < first - 15 * 60_000), ...f];
+}
+
+async function getCoarse(coin: string): Promise<HistPoint[]> {
   const snaps = await load();
   const out: HistPoint[] = [];
   for (const s of snaps) {

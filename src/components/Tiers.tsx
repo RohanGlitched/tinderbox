@@ -13,20 +13,20 @@ export const TIERS = [
   {
     name: "Fire Watch", price: "1 USDC", per: "per market, 30 days", hl: true,
     who: "Active traders on a thin market who want to hear when it gets more fragile.",
-    gets: ["Message when the class rises", "Message when the spark falls below your line", "Paid through a Solana Action, no account", "List price 5 USDC after the hackathon"],
+    gets: ["Message when the class rises", "Message when the spark falls below your line", "Paid through a Solana Action, no account", "Planned list price: 5 USDC after the hackathon"],
     cta: { href: "/watch", label: "Watch a market" },
   },
   {
-    name: "Vault desk", price: "$299", per: "a month",
+    name: "Vault desk", price: "Planned", per: "not built yet", planned: true,
     who: "Depositors in market-making vaults such as HLP, and the people running them.",
-    gets: ["Your vault's public positions mapped to ratings", "Daily report of the markets it is long or short into", "Webhooks on class changes", "90 days of rating history"],
-    cta: { href: mail("Tinderbox vault desk"), label: "Ask about the vault desk" },
+    gets: ["Planned: a vault's public positions mapped to ratings", "Planned: a daily report of the markets it is long or short into", "Exists today: webhooks and a feed on class changes, through Fire Watch"],
+    cta: { href: mail("Tinderbox vault desk"), label: "Tell us you want it" },
   },
   {
-    name: "Venue desk", price: "$1,500–3,000", per: "a month",
+    name: "Venue desk", price: "Planned", per: "not built yet", planned: true,
     who: "Risk leads at perp venues, and builders deploying their own perp markets.",
-    gets: ["Pre-listing spark report for any Solana mint", "Suggested open-interest cap per market", "Your own assumptions: leverage caps, hedged share", "99.5% API uptime commitment"],
-    cta: { href: mail("Tinderbox venue desk"), label: "Ask about the venue desk" },
+    gets: ["Exists today: a suggested open-interest cap per market, on every market page", "Planned: a pre-listing spark report for any Solana mint", "Planned: your own assumptions (leverage caps, hedged share) beside the published ones"],
+    cta: { href: mail("Tinderbox venue desk"), label: "Tell us you want it" },
   },
 ];
 
@@ -35,7 +35,7 @@ export function Tiers() {
     <div className="tiers">
       {TIERS.map((t) => (
         <div className={`tier${t.hl ? " hl" : ""}`} key={t.name}>
-          {t.hl && <span className="tag">Live on devnet</span>}
+          {t.hl && <span className="tag">Live on devnet</span>}{"planned" in t && t.planned && <span className="tag">Planned</span>}
           <h3>{t.name}</h3>
           <p style={{ margin: 0 }}><span className="price">{t.price}</span><span className="per">{t.per}</span></p>
           <p className="who">{t.who}</p>

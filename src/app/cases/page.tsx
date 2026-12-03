@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CASES } from "@/lib/cases";
 import { usd } from "@/lib/format";
-import { getCaseStored } from "@/app/_lib/cases";
+import { getCaseStored, spotLow } from "@/app/_lib/cases";
 import { getFight } from "@/app/_lib/fight";
 import { CaseChart } from "@/components/CaseChart";
 import { PageHead, Sec } from "@/components/bits";
@@ -41,10 +41,11 @@ export default async function CasesPage() {
                   <p style={{ color: "var(--tx)", fontSize: 15.5 }}>{c.headline}.</p>
                   {s?.spot && rl && <div className="chart" style={{ margin: "4px 0" }}><CaseChart spot={s.spot} before={rl.spotBefore} name={c.token} /></div>}
                   <div className="row" style={{ gap: 24 }}>
-                    {rl && <div><div className="lab">Spot peak vs before</div><div className="num" style={{ fontSize: 20 }}>+{((rl.spotMax / rl.spotBefore - 1) * 100).toFixed(rl.spotMax / rl.spotBefore > 2 ? 0 : 1)}%</div></div>}
+                    {rl && <div><div className="lab">Spot peak / low vs before</div><div className="num" style={{ fontSize: 20 }}>+{((rl.spotMax / rl.spotBefore - 1) * 100).toFixed(rl.spotMax / rl.spotBefore > 2 ? 0 : 1)}%{spotLow(rl) ? ` / ${spotLow(rl)}` : ""}</div></div>}
                     {sp.length > 0 && <div><div className="lab">Spot the model needed</div><div className="num" style={{ fontSize: 20 }}>{usd(Math.min(...sp.map((x) => x.total)))}–{usd(Math.max(...sp.map((x) => x.total)))}</div></div>}
                   </div>
                   <p className="note">{c.loss}</p>
+                  <p className="note" style={{ fontSize: 12 }}>Estimate: exchange depth uses today&apos;s depth-to-volume ratio, so it is not a point-in-time back-test.</p>
                   <span className="btn sm" style={{ alignSelf: "flex-start", marginTop: "auto" }}>Open the case file</span>
                 </Link>
               );

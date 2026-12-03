@@ -5,7 +5,7 @@ import { Faq, PageHead, Sec } from "@/components/bits";
 import { Tiers } from "@/components/Tiers";
 
 export const revalidate = 60;
-export const metadata = { title: "Pricing", description: "Free board and API, Fire Watch for traders, and risk desks for vault depositors and perp venues." };
+export const metadata = { title: "Pricing", description: "Free board and API, Fire Watch for traders (live on devnet), and two planned desks for vault depositors and perp venues." };
 
 const CONTACT = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
 
@@ -40,7 +40,7 @@ export default async function Pricing() {
         </div>
         {ex && m?.oiCap.cap && (
           <div className="panel" style={{ padding: 22, marginTop: 20 }}>
-            <p className="lab" style={{ margin: "0 0 8px" }}>What the venue desk adds, on today&apos;s data</p>
+            <p className="lab" style={{ margin: "0 0 8px" }}>The open-interest cap exists today on every market page; a venue desk would add more to it</p>
             <p style={{ margin: 0, color: "var(--tx2)", maxWidth: "70ch" }}>{ex.symbol} has <b className="num" style={{ color: "var(--tx)" }}>{usd(m.oiCap.current)}</b> of open interest and rates k = {kfmt(ex.worst.k)}. Keeping k under 1.5, which is Moderate, would mean capping open interest near <b className="num" style={{ color: "var(--tx)" }}>{usd(m.oiCap.cap)}</b> across all venues. <Link href={`/m/${ex.coin}#cap`}>See the market page</Link>.</p>
           </div>
         )}
@@ -58,7 +58,7 @@ export default async function Pricing() {
         <Faq items={[
           { q: "Is the free tier going away?", a: <p>No. The board, market pages, calculator and record stay free. Ratings that can&apos;t be checked aren&apos;t worth paying for.</p> },
           { q: "Can I use the API in a bot?", a: <p>Yes. There is no key and no per-address limit, responses are cached at the edge, so please be kind. Every response carries the Coingecko attribution; keep it when you show the numbers.</p> },
-          { q: "Do the desks get different ratings?", a: <p>Same model, same frozen thresholds. Desks can run their own assumptions next to the published ones, and both are shown side by side.</p> },
+          { q: "Do the planned desks get different ratings?", a: <p>The desks are planned and not built. When they exist they will use the same model and the same frozen thresholds, with your own assumptions shown beside the published ones.</p> },
           { q: "Is any of this financial advice?", a: <p>No. A rating measures how fragile a market is under stated assumptions. It does not say which way a price will go or what to trade.</p> },
           { q: "How do I reach you?", a: <p>{CONTACT ? <>Email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. Nothing you send is stored by the site.</> : "A contact address goes up with the hosted version. Until then the API and the docs are the way in."}</p> },
         ]} />

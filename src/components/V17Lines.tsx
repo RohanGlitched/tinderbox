@@ -6,7 +6,7 @@ type Spread = { text: string; wide: boolean } | null;
 
 /** The 24 h range, said honestly: while the history is short it says how many reads and how many hours it covers. */
 export function range24Text(r: R24): string | null {
-  if (!r) return null;
+  if (!r || r.spanH < 12) return null;
   const span = r.spanH < 24 ? `${r.n} read${r.n === 1 ? "" : "s"} in ${r.spanH < 1 ? "under an hour" : `${Math.round(r.spanH)} h`}, since the board started` : `${r.n} reads over 24 h`;
   if (r.n < 2) return `24 h range: one read so far, history starts at deploy`;
   return `24 h range: ${usd(r.spark.lo)} to ${usd(r.spark.hi)} of spot (k ${kfmt(r.k.lo)} to ${kfmt(r.k.hi)}), from ${span}`;

@@ -7,7 +7,7 @@ import { SCORING_STARTS } from "@/app/_lib/prereg";
 import { CASES } from "@/lib/cases";
 import { kfmt, label, pct, usd, utc } from "@/lib/format";
 import { getTerminal, slim } from "@/app/_lib/terminal";
-import { getCaseStored } from "@/app/_lib/cases";
+import { getCaseStored, spotLow } from "@/app/_lib/cases";
 import { getFight } from "@/app/_lib/fight";
 import { Terminal } from "@/components/terminal/Terminal";
 import { Ticker } from "@/components/Ticker";
@@ -43,6 +43,10 @@ export default async function Home() {
   const hotShare = sl.filter((r) => r.cls === "extreme" || r.cls === "veryhigh").reduce((s, r) => s + r.oi, 0) / total;
   const venueEx = [...sl].filter((r) => r.oiCap != null && r.oiCap < r.oi && (r.cls === "extreme" || r.cls === "veryhigh")).sort((a, b) => b.oi - a.oi)[0];
   const cheapest = [...sl].sort((a, b) => a.spark - b.spark)[0];
+  const topK = [...rated].sort((x, y) => y.k - x.k)[0];
+  const heroNote = topK && dangerRow && topK.coin !== dangerRow.coin
+    ? `Why ${dangerRow.symbol} and not ${topK.symbol} (${kfmt(topK.k)}× on the board)? ${topK.symbol} is rated, but ${[topK.levOi < 5e6 ? `only ${usd(topK.levOi)} of leveraged ${topK.side === "up" ? "shorts" : "longs"} (headline minimum $5M)` : "", topK.q < 1e6 ? `a Q of only ${usd(topK.q)} (minimum $1M)` : ""].filter(Boolean).join(" and ") || "it did not clear the smoothed headline minimum"}, so it cannot be the day's headline.`
+    : undefined;
   const fight = await getFight();
   const exW = await getStore().getJSON<{ wallet: string; positions: never[] }>(EXAMPLE_WALLET_KEY).catch(() => null) as import("@/components/PositionPeek").PeekEx;
   const exH = await getStore().getJSON<{ wallet: string; positions: never[] }>(EXAMPLE_HL_KEY).catch(() => null) as import("@/components/PositionPeek").PeekEx;
@@ -58,7 +62,7 @@ export default async function Home() {
   return (
     <>
       {process.env.NEXT_PUBLIC_DEMO_URL ? <p className="demo-strip"><a className="btn" href={process.env.NEXT_PUBLIC_DEMO_URL} target="_blank" rel="noopener">Watch the 3-min demo</a></p> : null}
-      <Terminal rows={rows} dangerCoin={danger?.coin ?? null} variant="hero" meta={{ at: board.at, rule: board.danger?.rule, solana: t.solana, jup: (() => { const j = board.slats.find((x) => x.v16?.solanaFuel.jupiter)?.v16?.solanaFuel.jupiter; return j ? { long: j.longOi, short: j.shortOi } : null; })() }} />
+      <Terminal rows={rows} dangerCoin={danger?.coin ?? null} variant="hero" meta={{ at: board.at, rule: board.danger?.rule, heroNote, liq: board.liqCheck?.hardMoveRatioOfMeans != null ? { ratio: board.liqCheck.hardMoveRatioOfMeans, n: board.liqCheck.hardMoveEvents } : null, solana: t.solana, jup: (() => { const j = board.slats.find((x) => x.v16?.solanaFuel.jupiter)?.v16?.solanaFuel.jupiter; return j ? { long: j.longOi, short: j.shortOi } : null; })() }} />
       <section className="fwd-strip" aria-label="Forward test"><div className="fwd-in">
         <span className="lab">Forward test</span>
         {sb.state === "waiting"
@@ -95,7 +99,7 @@ export default async function Home() {
                   <span className="cc-d">{c.token} · {new Date(c.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}</span>
                   <b>{c.headline}</b>
                   <span className="cc-s">
-                    {rl ? <span>Spot peaked <b>+{((rl.spotMax / rl.spotBefore - 1) * 100).toFixed(rl.spotMax / rl.spotBefore > 2 ? 0 : 1)}%</b></span> : <span>No Solana spot involved</span>}
+                    {rl ? <span>Spot peaked <b>+{((rl.spotMax / rl.spotBefore - 1) * 100).toFixed(rl.spotMax / rl.spotBefore > 2 ? 0 : 1)}%</b>{spotLow(rl) ? <>, low <b>{spotLow(rl)}</b></> : null}</span> : <span>No Solana spot involved</span>}
                     {lo != null && hi != null && <span>Model needed <b>{usd(lo)}–{usd(hi)}</b></span>}
                     <span>Loss <b>{c.loss.split(";")[0].split("(")[0].trim()}</b></span>
                   </span>
@@ -117,7 +121,7 @@ export default async function Home() {
 
       {/* ---------------- how a rating is made ---------------- */}
       <Sec id="differs" eyebrow="What this is, and is not" title="A rating, not a liquidation map">
-        <Differs short />
+        <MFold label="Show how this differs"><Differs short /></MFold>
       </Sec>
       <Sec id="method" eyebrow="01 · How a rating is made" title="Fuel against firebreak, in dollars" sub="Four steps, all from public data. Pick any market and the numbers below recompute from its real inputs." alt>
         <MFold label="Show the four steps and the lab">
@@ -126,7 +130,7 @@ export default async function Home() {
             <li><span className="n">01</span><div><h3>Measure the fuel</h3><p>Open interest per coin from Coingecko&apos;s derivatives data, venue by venue. Part of it is hedged and will not liquidate; the rest is leveraged enough to be force-closed if the price moves.</p></div></li>
             <li><span className="n">02</span><div><h3>Measure the firebreak</h3><p>The spot you would have to trade to move the price: live Jupiter quote ladders on Solana, plus the de-duplicated, trust-weighted order-book depth of the exchange spot markets, and the perp books themselves.</p></div></li>
             <li><span className="n">03</span><div><h3>Find the spark</h3><p>The dollars of spot that move the price far enough to liquidate Q, set at 10% of the leveraged open interest. Ignition k is Q divided by that spark.</p></div></li>
-            <li><span className="n">04</span><div><h3>Publish the rating</h3><p>Five classes on k, with a cautious-to-hot range so the assumption is visible on every market. Thresholds freeze on Dec 5.</p></div></li>
+            <li><span className="n">04</span><div><h3>Publish the rating</h3><p>Five classes on k, with a cautious-to-hot range so the assumption is visible on every market. The model was chosen after Dec 3's flush and is frozen for scoring from Dec 5.</p></div></li>
           </ol>
           <MethodLab rows={sl} dangerCoin={danger?.coin ?? null} />
         </div>
@@ -167,11 +171,11 @@ export default async function Home() {
                     </div>
                     <dl className="stats">
                       {rl ? (
-                        <div><dt>Spot, peak vs the day before</dt><dd>+{((rl.spotMax / rl.spotBefore - 1) * 100).toFixed(rl.spotMax / rl.spotBefore > 2 ? 0 : 1)}%<small>${rl.spotBefore.toPrecision(3)} → ${rl.spotMax.toPrecision(3)}</small></dd></div>
+                        <div><dt>Spot, peak / low vs the day before</dt><dd>+{((rl.spotMax / rl.spotBefore - 1) * 100).toFixed(rl.spotMax / rl.spotBefore > 2 ? 0 : 1)}%{spotLow(rl) ? <> / {spotLow(rl)}</> : null}<small>${rl.spotBefore.toPrecision(3)} → peak ${rl.spotMax.toPrecision(3)}{spotLow(rl) ? `, low $${rl.spotMin.toPrecision(3)}` : ""}</small></dd></div>
                       ) : (
                         <div><dt>Not rated</dt><dd>No Solana spot<small>an oracle attack on one venue</small></dd></div>
                       )}
-                      {lo != null && hi != null && <div><dt>Spot the model needed, a day before</dt><dd>{usd(lo)}–{usd(hi)}<small>across 3x to 20x positions</small></dd></div>}
+                      {lo != null && hi != null && <div><dt>Spot the model needed, a day before</dt><dd>{usd(lo)}–{usd(hi)}<small>across 3x to 20x positions; exchange depth uses today&apos;s depth-to-volume ratio</small></dd></div>}
                       <div><dt>Reported loss</dt><dd style={{ fontSize: 14, fontFamily: "var(--sans)" }}>{c.loss}</dd></div>
                     </dl>
                   </article>
@@ -204,15 +208,16 @@ export default async function Home() {
             <div className="panel" id="seal">
               <div className="bar"><div className="bar-t"><span className="dot" /><b>BOARD SEAL</b><span className="muted">Solana devnet</span></div></div>
               <div className="commit-b">
-                <p>Each day&apos;s board is hashed into one Merkle root and written to Solana in a memo, so no rating can be changed after the fact. Today&apos;s board has <b>{board.merkle.leaves.length}</b> leaves.</p>
-                <div className="hash" tabIndex={0} aria-label="Merkle root of today's board">{board.merkle.root.match(/.{1,8}/g)?.map((p, i) => <span key={i}>{p}</span>)}</div>
+                <p>Each day&apos;s board is hashed into one Merkle root and written to Solana in a memo, so no rating can be changed after the fact. The root below is the last one <b>committed</b>: it covers {last?.leaves ?? board.merkle.leaves.length} leaves, and a hash is never shown here before it is on chain.</p>
                 {last ? (
                   <>
-                    <p className="note">Committed {utc(last.at)} on {last.cluster}: <a href={`https://explorer.solana.com/tx/${last.signature}?cluster=${last.cluster}`} rel="noopener">view the transaction</a>.</p>
+                    <div className="hash" tabIndex={0} aria-label="Last committed Merkle root">{last.root.match(/.{1,8}/g)?.map((p, i) => <span key={i}>{p}</span>)}</div>
+                    <p className="note">Committed {utc(last.at)} on {last.cluster} (board of {utc(last.boardAt)}): <a href={`https://explorer.solana.com/tx/${last.signature}?cluster=${last.cluster}`} rel="noopener">view the transaction</a>.</p>
                     {last.archive && <VerifyRoot archive={last.archive} root={last.root} />}
+                    <p className="note live-root">Live board, <b>not yet sealed</b>: root <code>{board.merkle.root.slice(0, 10)}…</code> ({utc(board.at)}). It changes with every rating pass and is sealed at the next commit.</p>
                   </>
                 ) : (
-                  <p className="note">The first devnet commitment is pending. The root above is computed and archived now; anyone can recompute it from the stored board.</p>
+                  <p className="note">The first devnet commitment is pending. The live board root is computed and archived now; anyone can recompute it from the stored board.</p>
                 )}
               </div>
             </div>
@@ -251,6 +256,7 @@ export default async function Home() {
 
       {/* ---------------- fire watch ---------------- */}
       <Sec id="watch" eyebrow="04 · Fire Watch" title="A message when a market gets more fragile" sub="Pay 1 USDC from any Solana wallet, or straight from a post on X, and watch a market for 30 days.">
+        <MFold label="Show how Fire Watch works">
         <div className="split even" style={{ alignItems: "center" }}>
           <div>
             <ul className="tl" style={{ marginBottom: 22 }}>
@@ -261,8 +267,9 @@ export default async function Home() {
             <div className="row"><Link className="btn primary" href="/watch">Watch a market</Link><Link className="btn" href="/docs/api#actions">How the Action works</Link></div>
             <p className="chips" style={{ marginTop: 12 }}><span className="schip warn"><i />Devnet · no real money</span><span className="schip on"><i />Payment checker live</span></p>
           </div>
-          <BlinkPreview symbol={dangerRow.symbol} cls={dangerRow.cls} sentence={`${usd(dangerRow.spark)} of ${dangerRow.side === "up" ? "spot buying puts" : "spot selling puts"} ${usd(dangerRow.q)} of leveraged ${dangerRow.side === "up" ? "shorts" : "longs"} inside the liquidation range.`} />
+          <BlinkPreview symbol={dangerRow.symbol} cls={dangerRow.cls} sentence={`${usd(dangerRow.spark)} of spot ${dangerRow.side === "up" ? "buying moves" : "selling moves"} ${dangerRow.symbol} ${dangerRow.side === "up" ? "+" : "−"}${(dangerRow.moveQ * 100).toFixed(1)}%. Modelled: that puts ${usd(dangerRow.q)} of leveraged ${dangerRow.side === "up" ? "shorts" : "longs"} inside the range, not what will liquidate.`} />
         </div>
+        </MFold>
       </Sec>
 
       {/* ---------------- api ---------------- */}
