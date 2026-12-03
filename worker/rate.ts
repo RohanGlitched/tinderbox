@@ -8,6 +8,7 @@ import { buildMarket, classRank, type StoredCurves, type StoredInputs } from "..
 import { merkleRoot } from "../src/lib/model/merkle";
 import { leafFor } from "../src/lib/leaf";
 import { CLASSES, CLASS_INDEX, DANGER_TODAY_MIN_LEV_OI, MODEL_VERSION, type ClassId } from "../src/lib/model/params";
+import { impactRows, summariseDrift, type DriftEntry } from "../src/lib/drift";
 import type { Board, CalEntry, CalibrationSummary, MarketFile } from "../src/lib/types";
 
 const nodeHash = async (d: Uint8Array) => new Uint8Array(createHash("sha256").update(d).digest());
@@ -41,34 +42,69 @@ function summariseCal(entries: CalEntry[]): CalibrationSummary {
   };
 }
 
-async function main() {
+/** Run fn over items with at most n in flight, keeping order. */
+async function pmap<T, R>(items: T[], n: number, fn: (x: T) => Promise<R>): Promise<R[]> {
+  const out: R[] = new Array(items.length);
+  let i = 0;
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, async () => {
+    while (i < items.length) {
+      const k = i++;
+      out[k] = await fn(items[k]);
+    }
+  }));
+  return out;
+}
+
+export async function rateAll(opts: { now?: number; quiet?: boolean } = {}) {
   const store = getStore();
-  const now = Number(process.env.PIN_NOW) || Date.now();
+  const now = opts.now ?? (Number(process.env.PIN_NOW) || Date.now());
   const uni = await store.getJSON<{ at: number; markets: { id: string }[]; excluded: Board["excluded"]; folds: string[]; hlConvention: Board["hlConvention"] }>("universe/latest.json");
   if (!uni) throw new Error("run worker/scan.ts first");
 
-  const markets: MarketFile[] = [];
-  for (const { id } of uni.markets) {
-    const s = await store.getJSON<StoredInputs>(`inputs/${id}.json`);
+  const built = await pmap(uni.markets, 8, async ({ id }) => {
+    const [s, c] = await Promise.all([store.getJSON<StoredInputs>(`inputs/${id}.json`), store.getJSON<StoredCurves>(`curves/${id}.json`)]);
     if (!s || !s.chart) {
       log(`skip ${id}: inputs missing`);
-      continue;
+      return null;
     }
-    const c = await store.getJSON<StoredCurves>(`curves/${id}.json`);
     const m = buildMarket(s, c, now, uni.folds);
-    markets.push(m);
     await store.putJSON(`markets/${id}.json`, m);
-  }
+    return { m, s, c };
+  });
+  const ok = built.filter((x): x is NonNullable<typeof x> => x !== null);
+  const markets: MarketFile[] = ok.map((x) => x.m);
 
-  // calibration log: one entry per (coin, sweep)
+  // calibration log: one entry per (coin, sweep); the worker is the only writer, so one write per pass
   const logRows = (await store.getJSON<CalEntry[]>("calibration/log.jsonl")) ?? [];
   const seen = new Set(logRows.map((e) => `${e.coin}:${e.at}`));
-  for (const m of markets) {
-    if (m.calibration && !seen.has(`${m.coin}:${m.calibration.at}`)) {
-      await store.appendLine("calibration/log.jsonl", m.calibration);
-      logRows.push(m.calibration);
-    }
+  const fresh = markets.filter((m) => m.calibration && !seen.has(`${m.coin}:${m.calibration.at}`)).map((m) => m.calibration!);
+  if (fresh.length) {
+    logRows.push(...fresh);
+    await store.putText("calibration/log.jsonl", logRows.map((e) => JSON.stringify(e)).join("\n") + "\n");
   }
+  // Loop B: when a new sweep landed, compare the previous ladder with it
+  const drift = (await store.getJSON<DriftEntry[]>("calibration/drift.jsonl")) ?? [];
+  const driftSeen = new Set(drift.map((d) => `${d.coin}:${d.at}`));
+  const newDrift = await pmap(ok, 8, async ({ m, s, c: cur }) => {
+    if (!cur || !cur.buy.length || driftSeen.has(`${m.coin}:${cur.at}`)) return null;
+    const hist = (await store.list(`curves/history/${m.coin}`)).filter((k) => k.endsWith(".json"));
+    const prevKey = hist.filter((k) => k < `curves/history/${m.coin}/${new Date(cur.startedAt).toISOString().slice(0, 16).replace(/[-:]/g, "")}.json`).pop();
+    const prev = prevKey ? await store.getJSON<StoredCurves>(prevKey) : null;
+    if (!prev || !prev.buy.length) return null;
+    const mPrev = buildMarket(s, prev, now, uni.folds);
+    const a = mPrev.slat.worst.sparkSolana, b = m.slat.worst.sparkSolana;
+    return {
+      coin: m.coin, symbol: m.symbol, at: cur.at, prevAt: prev.at, gapMin: Math.round((cur.at - prev.at) / 60_000), rows: impactRows(prev, cur),
+      sparkSolana: a > 0 && b > 0 ? { prev: a, now: b, logRatio: Math.log(b / a) } : null,
+      cls: { prev: mPrev.slat.worst.cls, now: m.slat.worst.cls, changed: mPrev.slat.worst.cls !== m.slat.worst.cls },
+    } as DriftEntry;
+  });
+  const addDrift = newDrift.filter((x): x is DriftEntry => x !== null);
+  if (addDrift.length) {
+    drift.push(...addDrift);
+    await store.putText("calibration/drift.jsonl", drift.map((e) => JSON.stringify(e)).join("\n") + "\n");
+  }
+  await store.putJSON("calibration/driftSummary.json", summariseDrift(drift, now));
   const calibration = summariseCal(logRows);
   await store.putJSON("calibration/summary.json", { at: now, ...calibration });
 
@@ -100,17 +136,22 @@ async function main() {
   await store.putJSON("board/latest.json", board);
   await store.putJSON("board/leaves-latest.json", leaves);
   const stamp = new Date(now).toISOString().slice(0, 16).replace(/[-:]/g, "");
-  await store.putJSON(`board/history/${stamp}.json`, { at: now, root: mk.root, danger, counts, leaves });
+  // one history snapshot an hour (the board itself is rewritten on every pass)
+  const hourKey = stamp.slice(0, 11);
+  const haveHour = (await store.list("board/history")).some((k) => k.startsWith(`board/history/${hourKey}`));
+  if (!haveHour) await store.putJSON(`board/history/${stamp}.json`, { at: now, root: mk.root, danger, counts, leaves });
 
   log(`board ${new Date(now).toISOString()}  danger today: ${danger ? `${CLASSES[CLASS_INDEX[danger.cls]].label} (${danger.symbol} ${danger.side})` : "none"}  root ${mk.root.slice(0, 16)}…`);
-  for (const s of board.slats) {
+  for (const s of opts.quiet ? [] : board.slats) {
     const w = s.worst;
     log(`${s.symbol.padEnd(10)} ${w.side === "up" ? "▲" : "▼"} lev.OI $${(w.levOi / 1e6).toFixed(1)}M  Q $${(w.q / 1e6).toFixed(2)}M at ${(w.moveQ * 100).toFixed(1)}%  spark $${(w.spark / 1e3).toFixed(0)}k (Solana ${(w.solanaShare * 100).toFixed(0)}%)  k=${w.k.toFixed(2)}  ${w.cls}  [${s.range.cautious}–${s.range.hot}]${s.stale.length ? "  STALE: " + s.stale.join("; ") : ""}`);
   }
   log(`calibration: ${calibration.entries} entries, MAE ${(calibration.maeTo250k * 100).toFixed(2)} pp (≤ $250k), ${(calibration.maeAll * 100).toFixed(2)} pp (all rungs)`);
 }
 
-main().catch((e) => {
-  console.error(e);
-  process.exit(1);
-});
+if (require.main === module) {
+  rateAll().catch((e) => {
+    console.error(e);
+    process.exit(1);
+  });
+}

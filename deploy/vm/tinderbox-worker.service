@@ -1,0 +1,25 @@
+# Tinderbox's worker on the shared VM (next to sworn-worker): data jobs, re-rate, daily devnet memo,
+# forward-test scoring, Fire Watch payment checker. Installed by deploy/vm/remote-setup.sh.
+[Unit]
+Description=Tinderbox worker (fuel, firebreak, ratings, daily devnet commit, Fire Watch)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__DIR__
+Environment=NODE_ENV=production
+Environment=NODE_OPTIONS=--max-old-space-size=300
+# the VM is shared and has no swap: keep Tinderbox well under 450 MB
+MemoryHigh=380M
+MemoryMax=450M
+ExecStart=/usr/bin/node __DIR__/node_modules/tsx/dist/cli.mjs worker/daemon.ts
+Restart=always
+RestartSec=15
+TimeoutStopSec=20
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

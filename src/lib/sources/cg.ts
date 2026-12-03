@@ -17,8 +17,14 @@ function headers(): Record<string, string> {
 export const MIN = 60_000;
 export const HOUR = 60 * MIN;
 
+/** Daily ceiling on Coingecko calls from this install (UTC day). The hosted worker sets CG_DAILY_CAP=2600. */
+function dailyCap() {
+  const n = Number(process.env.CG_DAILY_CAP);
+  return Number.isFinite(n) && n > 0 ? n : undefined;
+}
+
 export async function cg<T>(pathAndQuery: string, ttlMs: number) {
-  return fetchJSON<T>({ source: "coingecko", gate, url: base() + pathAndQuery, logPath: pathAndQuery, headers: headers(), ttlMs });
+  return fetchJSON<T>({ source: "coingecko", gate, url: base() + pathAndQuery, logPath: pathAndQuery, headers: headers(), ttlMs, dailyCap: dailyCap() });
 }
 
 // ---- typed helpers (only the fields Tinderbox reads) ----
@@ -46,6 +52,8 @@ export type GtPool = {
 export const cgApi = {
   underlyingsTop: () => cg<Underlying[]>(`/derivatives/underlyings?underlying_type=coin&per_page=250`, 4 * MIN),
   underlyings: (ids: string[]) => cg<Underlying[]>(`/derivatives/underlyings?coin_ids=${ids.join(",")}&per_page=250`, 4 * MIN),
+  /** the coins we rate (and their folded parts) in one call: the 5-minute fuel refresh */
+  underlyingsFresh: (ids: string[]) => cg<Underlying[]>(`/derivatives/underlyings?coin_ids=${ids.join(",")}&per_page=250`, 2 * MIN),
   exchangeTickers: (id: string) =>
     cg<{ name: string; tickers: DxTicker[] }>(`/derivatives/exchanges/${id}?include_tickers=all`, 14 * MIN),
   coinsList: () => cg<{ id: string; symbol: string; name: string; platforms: Record<string, string> }[]>(`/coins/list?include_platform=true`, 23 * HOUR),
@@ -55,7 +63,7 @@ export const cgApi = {
   depthTickers: (id: string, exchanges: string[]) =>
     cg<{ tickers: SpotTicker[] }>(`/coins/${id}/tickers?depth=true&order=volume_desc&exchange_ids=${exchanges.join(",")}`, 110 * MIN),
   solanaPools: (mint: string) => cg<{ data: GtPool[] }>(`/onchain/networks/solana/tokens/${mint}/pools?page=1&include=dex`, 110 * MIN),
-  chart7: (id: string) => cg<{ prices: [number, number][]; total_volumes: [number, number][] }>(`/coins/${id}/market_chart?vs_currency=usd&days=7`, 5 * HOUR),
+  chart14: (id: string) => cg<{ prices: [number, number][]; total_volumes: [number, number][] }>(`/coins/${id}/market_chart?vs_currency=usd&days=14`, 4 * HOUR),
   chartRange: (id: string, from: number, to: number) =>
     cg<{ prices: [number, number][]; total_volumes: [number, number][]; market_caps: [number, number][] }>(
       `/coins/${id}/market_chart/range?vs_currency=usd&from=${from}&to=${to}`, 365 * 24 * HOUR),

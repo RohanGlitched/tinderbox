@@ -1,5 +1,5 @@
 // Stored JSON shapes shared by the worker and the web app.
-import type { ClassId, ScenarioId, Side } from "./model/params";
+import type { ClassId, Params, ScenarioId, Side } from "./model/params";
 import type { MarketInputs } from "./model/model";
 
 export type SideSummary = {
@@ -37,6 +37,8 @@ export type Slat = {
   stale: string[];
   ages: Record<string, number>;
   sentence: string;
+  /** share of the aggregate OI that sits on venues Tinderbox does not scan (counted in the rating, flagged here) */
+  unscannedShare?: number;
 };
 
 export type BookSummary = { levOi: number; q: number; moveQ: number; spark: number; k: number; cls: ClassId };
@@ -57,6 +59,16 @@ export type Board = {
   callsToday: Record<string, number>;
 };
 
+export type Wind = {
+  oiChange1hPct: number | null;
+  oiChange24hPct: number | null;
+  /** funding as Coingecko reports it for each venue (percent per that venue's funding interval) */
+  venueFunding: { id: string; name: string; ratePct: number }[];
+  /** Hyperliquid's own funding, per hour, as a percent */
+  hlFundingHourlyPct: number | null;
+  note: string;
+};
+
 export type CalRow = { side: Side; usd: number; model: number; jup: number; err: number };
 export type CalEntry = { coin: string; symbol: string; at: number; dominant: string; cpmmShare: number; perSide: number; rows: CalRow[] };
 export type CalibrationSummary = {
@@ -72,6 +84,8 @@ export type CalibrationSummary = {
 export type MarketFile = {
   version: string;
   at: number;
+  /** the scenarios as applied to this market (per-token hedged share), what the rating used */
+  params?: Record<ScenarioId, Params>;
   coin: string;
   symbol: string;
   name: string;
@@ -89,6 +103,8 @@ export type MarketFile = {
   ablations: { label: string; up: { cls: ClassId; k: number }; down: { cls: ClassId; k: number } }[];
   oiCap: { targetK: number; cap: number | null; current: number };
   fuelBands: { up: number[]; down: number[] };
+  /** Wind: context only, never part of the rating. Funding is per venue, in each venue's own interval, because the aggregate figure from Coingecko mixes intervals. */
+  wind?: Wind;
   calibration: CalEntry | null;
   folds: string[];
   timestamps: Record<string, number>;

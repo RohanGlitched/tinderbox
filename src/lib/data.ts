@@ -26,7 +26,7 @@ export async function getCalibration() {
 
 export async function getHistory() {
   const store = getStore();
-  const keys = (await store.list("board/history")).slice(-200);
+  const keys = (await store.list("board/history")).slice(-72);
   const rows = await Promise.all(keys.map((k) => store.getJSON<{ at: number; root: string; danger: Board["danger"]; counts: Board["counts"] }>(k)));
   return rows.filter(Boolean) as { at: number; root: string; danger: Board["danger"]; counts: Board["counts"] }[];
 }
@@ -48,3 +48,27 @@ export async function getLedgerTotals() {
   }
   return out;
 }
+
+/** Forward test (Loop C): counts, base rates, groups, events. Written by worker/forward.ts. */
+export type { ForwardResult } from "./forward";
+export async function getForward() {
+  return getStore().getJSON<import("./forward").ForwardResult>("record/forward.json");
+}
+
+/** The pre-registration: file hash, the devnet memo that holds it, and when it was frozen. */
+export type Prereg = { version: string; sha256: string; file: string; frozenAt: number; memoSignature: string | null; memo: string; cluster: string; slot?: number };
+export async function getPrereg() {
+  return getStore().getJSON<Prereg>("record/prereg.json");
+}
+
+/** Loop B: how far a stored Jupiter ladder drifts between sweeps. */
+export async function getDrift() {
+  return getStore().getJSON<import("./drift").DriftSummary>("calibration/driftSummary.json");
+}
+
+/** Coingecko spend meter, as last read from /key by the worker. */
+export async function getCgKey() {
+  return getStore().getJSON<Record<string, number>>("record/cgkey.json");
+}
+
+export { getWatchStatus, subscriptionsFor } from "./watch";

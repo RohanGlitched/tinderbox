@@ -33,6 +33,27 @@ export const SCENARIOS: Record<ScenarioId, Params> = {
   hot: { ...base, hedged: 0.3, levMix: { 2: 0.2, 3: 0.2, 5: 0.25, 10: 0.2, 20: 0.15 }, entryDays: 3, depthExp: 0.3, alpha: 0.9 },
 };
 
+/**
+ * Per-token hedged share (v1.1). The three scenarios assume one hedged share for every token. That is
+ * wrong for the deepest markets, where cash-and-carry, funding farming and market-maker hedges hold a far
+ * larger share of open interest than they do in a long-tail memecoin. A market is a "major" when its
+ * aggregate OI is at least $1B or its oracle-venue +-2% depth is at least $10M (today only SOL). Majors
+ * use a higher hedged share. This is an assumption, not a measurement: the field guide says so, and the
+ * Hot scenario still lets 55% of a major's OI be directional.
+ */
+export const MAJOR_RULE = { minOi: 1_000_000_000, minDepth2: 10_000_000 };
+export const MAJOR_HEDGED: Record<ScenarioId, number> = { cautious: 0.85, central: 0.75, hot: 0.55 };
+export function isMajor(oi: number, depth2: number) {
+  return oi >= MAJOR_RULE.minOi || depth2 >= MAJOR_RULE.minDepth2;
+}
+/** The scenarios as they apply to one market. */
+export function paramsFor(oi: number, depth2: number): Record<ScenarioId, Params> {
+  const major = isMajor(oi, depth2);
+  const out = {} as Record<ScenarioId, Params>;
+  for (const sc of Object.keys(SCENARIOS) as ScenarioId[]) out[sc] = major ? { ...SCENARIOS[sc], hedged: MAJOR_HEDGED[sc] } : SCENARIOS[sc];
+  return out;
+}
+
 export const SCENARIO_LABEL: Record<ScenarioId, string> = { cautious: "Cautious", central: "Central", hot: "Hot" };
 
 export type ClassId = "low" | "moderate" | "high" | "veryhigh" | "extreme";
@@ -54,4 +75,10 @@ export const DANGER_TODAY_MIN_LEV_OI = 5_000_000;
 /** A rating input older than this greys the market out */
 export const STALE_MS = 2 * 3600_000;
 
-export const MODEL_VERSION = "v1";
+/** Age limits per input, by how often the worker refreshes it (an input older than its limit greys the rating). */
+export const STALE_BY_SOURCE: Record<string, number> = {
+  underlyings: 30 * 60_000, venues: 60 * 60_000, hyperliquid: 60 * 60_000,
+  depth: 3 * 3600_000, pools: 3 * 3600_000, jupiter: 3 * 3600_000, prices: 8 * 3600_000,
+};
+
+export const MODEL_VERSION = "v1.1";

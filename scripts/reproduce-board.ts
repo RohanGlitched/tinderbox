@@ -30,7 +30,7 @@ async function main() {
     markets.push(m);
     for (const side of ["up", "down"] as Side[]) {
       for (const sc of Object.keys(SCENARIOS) as ScenarioId[]) {
-        const r = rateSide(m.inputs, side, SCENARIOS[sc]);
+        const r = rateSide(m.inputs, side, m.params?.[sc] ?? SCENARIOS[sc]);
         const want = slat[side][sc];
         checks++;
         if (r.cls !== want.cls || !close(r.k, want.k)) bad.push(`${slat.symbol} ${side} ${sc}: stored ${want.cls} k=${want.k}, recomputed ${r.cls} k=${r.k.toFixed(4)}`);

@@ -114,3 +114,7 @@ npm run commit:devnet                              # needs devnet SOL on the loo
 5. Depth for venues beyond the oracle set, and a decision on whether aggregate OI from unscanned venues should count.
 6. A per-token hedged share (at least for majors), and per-venue market pages (`/m/[coin]/[venue]`).
 7. The judge-agent loop on the live site. Then README screens, the demo video, and mainnet (with an estimate and the user's OK first).
+
+## Main session Q
+
+Backend agent: I created only `src/app/api/v1/watch/route.ts` (plus src/lib, worker, scripts, data, docs); I did not create or change boardData.ts, fmt.ts, ui.tsx, bits.tsx, any other component or globals.css, and I have staged nothing. Pages and components are left alone from now on.

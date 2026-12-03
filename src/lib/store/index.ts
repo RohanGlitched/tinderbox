@@ -4,12 +4,9 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 
-export interface Store {
-  getJSON<T>(key: string): Promise<T | null>;
-  putJSON(key: string, value: unknown): Promise<void>;
-  list(prefix: string): Promise<string[]>;
-  appendLine(key: string, value: unknown): Promise<void>;
-}
+import type { Store } from "./types";
+import { FallbackStore, GcsStore } from "./gcs";
+export type { Store } from "./types";
 
 class LocalStore implements Store {
   constructor(private root: string) {}
@@ -32,6 +29,18 @@ class LocalStore implements Store {
     const tmp = f + ".tmp";
     await fs.writeFile(tmp, JSON.stringify(value, null, key.includes("history/") ? 0 : 1));
     await fs.rename(tmp, f);
+  }
+  async getText(key: string) {
+    try {
+      return await fs.readFile(this.p(key), "utf8");
+    } catch {
+      return null;
+    }
+  }
+  async putText(key: string, value: string) {
+    const f = this.p(key);
+    await fs.mkdir(path.dirname(f), { recursive: true });
+    await fs.writeFile(f, value);
   }
   async appendLine(key: string, value: unknown) {
     const f = this.p(key);
@@ -56,23 +65,22 @@ class LocalStore implements Store {
   }
 }
 
-class GcsStore implements Store {
-  // Placeholder wired on deploy day (keyless WIF from Vercel, PLAYBOOK N12). Kept explicit so a
-  // misconfigured deploy fails loudly instead of silently serving nothing.
-  private fail(): never {
-    throw new Error("STORE=gcs is not configured in this build yet; use STORE=local");
-  }
-  getJSON<T>(): Promise<T | null> { return this.fail(); }
-  putJSON(): Promise<void> { return this.fail(); }
-  list(): Promise<string[]> { return this.fail(); }
-  appendLine(): Promise<void> { return this.fail(); }
-}
-
 let store: Store | null = null;
+/**
+ * Local files by default. `STORE=gcs` (the worker VM) or a Vercel deploy with GCS_BUCKET set uses
+ * the bucket; on Vercel reads fall back to the seed files shipped with the build if GCS is down.
+ */
 export function getStore(): Store {
   if (!store) {
     const root = process.env.TINDERBOX_ROOT || process.cwd();
-    store = process.env.STORE === "gcs" ? new GcsStore() : new LocalStore(path.join(root, "data", "store"));
+    const local = new LocalStore(path.join(root, "data", "store"));
+    const bucket = process.env.GCS_BUCKET;
+    const useGcs = process.env.STORE === "gcs" || (process.env.STORE !== "local" && Boolean(process.env.VERCEL) && Boolean(bucket));
+    if (useGcs) {
+      if (!bucket) throw new Error("STORE=gcs needs GCS_BUCKET");
+      const gcs = new GcsStore(bucket, { cacheMs: process.env.VERCEL ? 20_000 : 0 });
+      store = process.env.VERCEL ? new FallbackStore(gcs, local) : gcs;
+    } else store = local;
   }
   return store;
 }

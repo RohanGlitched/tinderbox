@@ -2,7 +2,8 @@
 // Used by worker/rate.ts and scripts/reproduce-board.ts, so the board is recomputable offline.
 import { bookSpark, dexCurve, fuelBands, fuelMap, ladderImpacts, rateSide, suggestedOiCap, worse, type Ladder, type MarketInputs, type SideResult, firebreak, fuelAt } from "./model/model";
 import { classOf } from "./model/model";
-import { SCENARIOS, STALE_MS, type ScenarioId, type Side, CLASS_INDEX, type Params } from "./model/params";
+import { STALE_BY_SOURCE, STALE_MS, paramsFor, type ScenarioId, type Side, CLASS_INDEX, type Params } from "./model/params";
+import { MODEL_VERSION } from "./model/params";
 import { cpmmImpact, reserveSummary } from "./model/poolmath";
 import type { BookSummary, CalEntry, MarketFile, SideSummary, Slat } from "./types";
 
@@ -57,6 +58,12 @@ export function saturation(c: StoredCurves) {
 const r4 = (x: number) => (Number.isFinite(x) ? Math.round(x * 1e4) / 1e4 : x);
 const r0 = (x: number) => (Number.isFinite(x) ? Math.round(x) : x);
 
+/** Aggregate OI (Coingecko, all venues) not accounted for by the ten venues we scan. Counted in the rating; shown beside it. */
+export function unscannedShare(s: StoredInputs) {
+  const scanned = s.venues.reduce((a, v) => a + v.oi, 0);
+  return s.underlying.oi > 0 ? Math.max(0, 1 - scanned / s.underlying.oi) : 0;
+}
+
 export function summarise(r: SideResult): SideSummary {
   return {
     side: r.side, cls: r.cls, k: r4(r.k), q: r0(r.q), levOi: r0(r.levOi), moveQ: r4(r.moveQ), spark: r0(r.spark),
@@ -84,7 +91,8 @@ export function sentenceFor(symbol: string, venues: string[], s: SideSummary) {
 
 export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number, folds: string[]): MarketFile {
   const inp = toMarketInputs(s, c);
-  const run = (side: Side, sc: ScenarioId) => rateSide(inp, side, SCENARIOS[sc]);
+  const PS = paramsFor(inp.oi, inp.cex.up);
+  const run = (side: Side, sc: ScenarioId) => rateSide(inp, side, PS[sc]);
   const res = {
     up: { cautious: run("up", "cautious"), central: run("up", "central"), hot: run("up", "hot") },
     down: { cautious: run("down", "cautious"), central: run("down", "central"), hot: run("down", "hot") },
@@ -95,7 +103,7 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
   const range = { cautious: pick("cautious"), central: pick("central"), hot: pick("hot") };
 
   const bs = (side: Side): BookSummary | null => {
-    const b = bookSpark(inp, side, SCENARIOS.central);
+    const b = bookSpark(inp, side, PS.central);
     return b ? { levOi: r0(b.levOi), q: r0(b.q), moveQ: r4(b.moveQ), spark: r0(b.spark), k: r4(b.k), cls: b.cls } : null;
   };
 
@@ -104,7 +112,7 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
     ...(c ? { jupiter: c.at } : {}), ...(s.hl ? { hyperliquid: s.hl.at } : {}),
   };
   const stale: string[] = [];
-  for (const [k, t] of Object.entries(ages)) if (now - t > STALE_MS) stale.push(`${k} ${Math.round((now - t) / 3600_000)} h old`);
+  for (const [k, t] of Object.entries(ages)) if (now - t > (STALE_BY_SOURCE[k] ?? STALE_MS)) stale.push(`${k} ${now - t < 2 * 3600_000 ? Math.round((now - t) / 60_000) + " min" : Math.round((now - t) / 3600_000) + " h"} old`);
   if (!c || !c.buy.length) stale.push("no Jupiter ladder yet: Solana leg missing");
 
   const venuesSorted = [...s.venues].sort((a, b) => b.oi - a.oi).filter((v) => v.oi > 0).map((v) => v.name);
@@ -116,10 +124,11 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
     down: { cautious: summarise(res.down.cautious), central: summarise(res.down.central), hot: summarise(res.down.hot) },
     range, book: { up: bs("up"), down: bs("down") }, venues: venuesSorted, stale, ages,
     sentence: sentenceFor(s.symbol, venuesSorted, worstSum),
+    unscannedShare: r4(unscannedShare(s)),
   };
 
   // "without this source" ablations (PLAYBOOK N1): does each source change the class?
-  const C = SCENARIOS.central;
+  const C = PS.central;
   const ab = (label: string, mod: (i: typeof inp) => typeof inp) => {
     const m = mod(inp);
     const u = rateSide(m, "up", C);
@@ -147,10 +156,16 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
     : null;
 
   return {
-    version: "v1", at: now, coin: s.coin, symbol: s.symbol, name: s.name, image: s.image, mint: s.mint, mintInfo: s.mintInfo,
+    version: MODEL_VERSION, at: now, params: PS, coin: s.coin, symbol: s.symbol, name: s.name, image: s.image, mint: s.mint, mintInfo: s.mintInfo,
     inputs: inp, slat, underlying: s.underlying, venues: s.venues, depth: s.depth, pools: s.pools, ladder,
     hl: s.hl ? { coin: s.hl.coin, maxLev: s.hl.maxLev, oiApiUsd: r0(s.hl.oiApiUsd), oiCgUsd: s.hl.oiCgUsd, markPx: s.hl.markPx, oraclePx: s.hl.oraclePx, funding: s.hl.funding, at: s.hl.at } : null,
     ablations,
+    wind: {
+      oiChange1hPct: s.underlying.oiCh1h, oiChange24hPct: s.underlying.oiCh24h,
+      venueFunding: s.venues.filter((v) => v.funding != null).map((v) => ({ id: v.id, name: v.name, ratePct: v.funding as number })),
+      hlFundingHourlyPct: s.hl ? s.hl.funding * 100 : null,
+      note: "Context only, never rated. The aggregate funding figure from Coingecko mixes venue intervals (it disagreed in sign with the venue figures for FIGHT), so only per-venue funding is shown, each in its own interval.",
+    },
     oiCap: { targetK: 1.5, cap: suggestedOiCap(s.underlying.oi, worstCentral.k, 1.5), current: s.underlying.oi },
     fuelBands: { up: fuelBands(fC.up).map(r0), down: fuelBands(fC.down).map(r0) },
     calibration: c ? calibrate(s, c) : null,

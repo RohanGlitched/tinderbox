@@ -112,7 +112,36 @@ export async function flushLedger() {
     /* ignore on read-only fs */
   }
 }
+// Per-day, per-source count of network calls (every attempt, never cache hits). Primed from today's
+// ledger file on first use so a restarted worker keeps counting where it left off.
+const dayCounts = new Map<string, number>();
+let primed = false;
+async function primeCounts() {
+  if (primed) return;
+  primed = true;
+  try {
+    const day = new Date().toISOString().slice(0, 10);
+    const raw = await fs.readFile(path.join(LEDGER_DIR, `${day}.jsonl`), "utf8");
+    for (const l of raw.split('\n')) {
+      const m = l.match(/"source":"([^"]+)"/);
+      if (m) dayCounts.set(`${day}|${m[1]}`, (dayCounts.get(`${day}|${m[1]}`) ?? 0) + 1);
+    }
+  } catch {
+    /* no ledger yet */
+  }
+}
+/** Network calls made today (UTC) to a source, by this install's ledger. */
+export function callsToday(source: string) {
+  return dayCounts.get(`${new Date().toISOString().slice(0, 10)}|${source}`) ?? 0;
+}
+export class BudgetExceeded extends Error {
+  constructor(readonly source: string, readonly cap: number) {
+    super(`${source}: today's cap of ${cap} calls is used up`);
+  }
+}
 function ledger(source: string, p: string, status: number) {
+  const dk = `${new Date().toISOString().slice(0, 10)}|${source}`;
+  dayCounts.set(dk, (dayCounts.get(dk) ?? 0) + 1);
   ledgerBuf.push({ t: new Date().toISOString(), source, path: p, status });
   if (!ledgerTimer) ledgerTimer = setTimeout(() => { ledgerTimer = null; void flushLedger(); }, 2000);
 }
@@ -135,6 +164,8 @@ export type FetchOpts = {
   ttlMs: number;
   retries?: number;
   timeoutMs?: number;
+  /** refuse to call when this many calls to `source` were already made today (UTC) */
+  dailyCap?: number;
 };
 
 export async function fetchJSON<T>(o: FetchOpts): Promise<{ data: T; fetchedAt: number; cached: boolean }> {
@@ -148,7 +179,9 @@ export async function fetchJSON<T>(o: FetchOpts): Promise<{ data: T; fetchedAt: 
   }
   const retries = o.retries ?? 4;
   let lastErr: unknown;
+  await primeCounts();
   for (let i = 0; i <= retries; i++) {
+    if (o.dailyCap && callsToday(o.source) >= o.dailyCap) throw new BudgetExceeded(o.source, o.dailyCap);
     try {
       const res = await o.gate.run(async () => {
         const ctl = new AbortController();
@@ -177,7 +210,7 @@ export async function fetchJSON<T>(o: FetchOpts): Promise<{ data: T; fetchedAt: 
       if (o.ttlMs > 0) await writeCache(key, { source: o.source, path: o.logPath }, data);
       return { data, fetchedAt: Date.now(), cached: false };
     } catch (e) {
-      if (e instanceof HttpError && e.status < 500 && e.status !== 429) throw e;
+      if (e instanceof BudgetExceeded || (e instanceof HttpError && e.status < 500 && e.status !== 429)) throw e;
       lastErr = e;
       await new Promise((r) => setTimeout(r, 2000 * (i + 1)));
     }

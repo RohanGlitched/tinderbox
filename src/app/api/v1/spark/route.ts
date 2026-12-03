@@ -13,7 +13,7 @@ export async function GET(req: Request) {
   const usdParam = u.searchParams.get("usd");
   const m = await getMarket(coin);
   if (!m) return NextResponse.json({ error: `No rated perp market for “${coin}”.` }, { status: 404 });
-  const p = SCENARIOS[sc];
+  const p = m.params?.[sc] ?? SCENARIOS[sc];
   const rating = rateSide(m.inputs, side, p);
   const body: Record<string, unknown> = {
     coin: m.coin, symbol: m.symbol, side, scenario: sc, ratedAt: m.at, model: m.version,
