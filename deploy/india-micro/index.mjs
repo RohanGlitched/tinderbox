@@ -1,0 +1,81 @@
+// Tinderbox India micro job (Cloud Run Job in asia-south1, Mumbai). Binance and Bybit refuse the US worker VM (HTTP 451 / 403),
+// so this one fetch runs in the operator's own region: perp order books, long/short positioning and index constituents for the
+// Binance and Bybit perps of every rated market. It reads micro/targets.json (written by the VM worker: which symbols to read),
+// and writes micro/india.json to the same bucket, which the VM merges into the stored inputs. No keys: the Cloud Run service
+// account's metadata token is used for Cloud Storage. No dependencies. Same curve maths as src/lib/sources/exch.ts.
+const BUCKET = process.env.BUCKET || "tinderbox-board-1948";
+const STEPS = [0.0025, 0.005, 0.01, 0.02, 0.03, 0.05, 0.1];
+
+async function token() {
+  const r = await fetch("http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/token", { headers: { "Metadata-Flavor": "Google" } });
+  return (await r.json()).access_token;
+}
+let tok;
+async function gcs(method, name, body) {
+  tok ??= await token();
+  const base = "https://storage.googleapis.com";
+  const url = method === "GET" ? `${base}/storage/v1/b/${BUCKET}/o/${encodeURIComponent(name)}?alt=media` : `${base}/upload/storage/v1/b/${BUCKET}/o?uploadType=media&name=${encodeURIComponent(name)}`;
+  const r = await fetch(url, { method, headers: { authorization: `Bearer ${tok}`, ...(body ? { "content-type": "application/json" } : {}) }, body });
+  if (!r.ok) throw new Error(`gcs ${method} ${name} ${r.status}`);
+  return method === "GET" ? r.json() : null;
+}
+const j = async (url) => {
+  const r = await fetch(url, { headers: { "user-agent": "tinderbox-india/1" }, signal: AbortSignal.timeout(15000) });
+  if (!r.ok) throw new Error(`${r.status} ${new URL(url).pathname}`);
+  return r.json();
+};
+
+function curve(levels, mid, side) {
+  const lv = levels.filter(([p, q]) => p > 0 && q > 0).sort((a, b) => (side === "up" ? a[0] - b[0] : b[0] - a[0]));
+  const mv = (p) => (side === "up" ? p / mid - 1 : 1 - p / mid);
+  const reach = lv.length ? mv(lv[lv.length - 1][0]) : 0;
+  const pts = [];
+  for (const step of STEPS) {
+    if (step > reach + 1e-9 && pts.length) break;
+    let c = 0;
+    for (const [p, q] of lv) if (mv(p) <= step) c += p * q;
+    pts.push([step, c]);
+  }
+  return { pts, reach };
+}
+function book(venue, symbol, asks, bids) {
+  if (!asks.length || !bids.length) return null;
+  const mid = (Math.min(...asks.map((a) => a[0])) + Math.max(...bids.map((b) => b[0]))) / 2;
+  const u = curve(asks, mid, "up"), d = curve(bids, mid, "down");
+  return { venue, symbol, mid, up: u.pts.filter(([, s]) => s > 0), down: d.pts.filter(([, s]) => s > 0), reachUp: u.reach, reachDown: d.reach, at: Date.now() };
+}
+const num = (r) => r.map((x) => [Number(x[0]), Number(x[1])]);
+
+async function one(t, errors) {
+  const out = { books: [], ls: { topPositionsLong: {}, accountsLong: {} }, index: [] };
+  const attempt = async (label, f) => { try { await f(); } catch (e) { errors.push(`${t.id} ${label}: ${e.message}`); } };
+  if (t.binance) {
+    const s = t.binance;
+    await attempt("binance book", async () => { const b = await j(`https://fapi.binance.com/fapi/v1/depth?symbol=${s}&limit=1000`); const k = book("binance_futures", s, num(b.asks), num(b.bids)); if (k) out.books.push(k); });
+    await attempt("binance ls", async () => {
+      const [p, a] = await Promise.all([j(`https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=${s}&period=1h&limit=1`), j(`https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=${s}&period=1h&limit=1`)]);
+      const tp = Number(p[0]?.longAccount), ac = Number(a[0]?.longAccount);
+      if (Number.isFinite(tp)) out.ls.topPositionsLong.binance = tp;
+      if (Number.isFinite(ac)) out.ls.accountsLong.binance = ac;
+    });
+    await attempt("binance index", async () => { const r = await j(`https://fapi.binance.com/fapi/v1/constituents?symbol=${s}`); out.index.push({ venue: "Binance", constituents: r.constituents.map((c) => ({ exchange: c.exchange, weight: Number(c.weight) })), at: Date.now() }); });
+  }
+  if (t.bybit) {
+    const s = t.bybit;
+    await attempt("bybit book", async () => { const b = await j(`https://api.bybit.com/v5/market/orderbook?category=linear&symbol=${s}&limit=500`); const k = book("bybit", s, num(b.result.a), num(b.result.b)); if (k) out.books.push(k); });
+    await attempt("bybit ls", async () => { const r = await j(`https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=${s}&period=1h&limit=1`); const v = Number(r.result.list[0]?.buyRatio); if (Number.isFinite(v)) out.ls.accountsLong.bybit = v; });
+    await attempt("bybit index", async () => { const r = await j(`https://api.bybit.com/v5/market/index-price-components?indexName=${s}`); out.index.push({ venue: "Bybit", constituents: r.result.components.map((c) => ({ exchange: c.exchange, weight: Number(c.weight) })), at: Date.now() }); });
+  }
+  return out;
+}
+
+const t0 = Date.now();
+const targets = await gcs("GET", "micro/targets.json");
+const coins = {};
+const errors = [];
+const queue = [...targets.coins];
+await Promise.all(Array.from({ length: 4 }, async () => { for (let t; (t = queue.shift()); ) { coins[t.id] = await one(t, errors); await new Promise((r) => setTimeout(r, 150)); } }));
+const books = Object.values(coins).reduce((a, c) => a + c.books.length, 0);
+await gcs("POST", "micro/india.json", JSON.stringify({ at: Date.now(), region: process.env.CLOUD_RUN_REGION || "asia-south1", seconds: (Date.now() - t0) / 1000, books, errors: errors.slice(0, 40), coins }));
+console.log(`india micro: ${targets.coins.length} markets, ${books} books, ${errors.length} errors, ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+if (!books) process.exit(1);

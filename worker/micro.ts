@@ -1,7 +1,9 @@
 // Venue microstructure, every 2 hours with the depth job (no Coingecko calls): perp order books (Gate, Bitget,
 // Binance), each venue's index constituents (Binance, Bybit) and measured long/short positioning (Binance, Gate, Bybit).
-// Binance and Bybit refuse US cloud addresses, so on the VM those calls fail; a failed call keeps the previous stored value
-// (written from a machine that can reach them) and is never replaced by a guess.
+// Binance and Bybit refuse US cloud addresses, so on the VM those calls fail. They are read instead by a Cloud Run Job in asia-south1
+// (deploy/india-micro, every 2 h), which writes micro/india.json; this job tells it what to read (micro/targets.json) and merges
+// the result into the stored inputs. A fresh india.json (under 3 h) replaces the direct calls. A failed read keeps the previous stored value
+// and is never replaced by a guess.
 import { log } from "./env";
 import { exch, type PerpBook } from "../src/lib/sources/exch";
 import { getStore } from "../src/lib/store";
@@ -22,10 +24,23 @@ const tryOr = async <T>(label: string, f: () => Promise<T>): Promise<T | null> =
 };
 const store = (b: PerpBook): PerpBookStored => ({ venue: b.venue, symbol: b.symbol, mid: b.mid, up: b.up, down: b.down, reachUp: b.reachUp, reachDown: b.reachDown, at: b.at });
 
+type India = { at: number; coins: Record<string, { books: PerpBookStored[]; ls: { topPositionsLong: Record<string, number>; accountsLong: Record<string, number> }; index: { venue: string; constituents: { exchange: string; weight: number }[]; at: number }[] }> };
+
 export async function refreshMicro() {
   const st = getStore();
   const uni = await st.getJSON<Universe>("universe/latest.json");
   if (!uni) throw new Error("no universe yet");
+  // what the India job should read: the Binance and Bybit USDT perps of every rated market
+  const tg = [];
+  for (const m of uni.markets) {
+    const s0 = await st.getJSON<StoredInputs>(`inputs/${m.id}.json`);
+    if (!s0) continue;
+    const sy = (id: string) => linear(s0.venues.find((v) => v.id === id)?.symbols ?? []);
+    tg.push({ id: m.id, binance: sy("binance_futures"), bybit: sy("bybit") });
+  }
+  await st.putJSON("micro/targets.json", { at: Date.now(), coins: tg });
+  const india = await st.getJSON<India>("micro/india.json");
+  const indiaFresh = Boolean(india && Date.now() - india.at < 3 * 3600_000);
   let n = 0, fresh = 0;
   for (const m of uni.markets) {
     const s = await st.getJSON<StoredInputs>(`inputs/${m.id}.json`);
@@ -36,8 +51,8 @@ export async function refreshMicro() {
     const gs = sym("gate_futures"), bg = sym("bitget_futures"), bn = sym("binance_futures"), bb = sym("bybit");
     if (gs) got.push(["gate_futures", tryOr(`gate ${gs}`, () => exch.gateBook(gs))]);
     if (bg) got.push(["bitget_futures", tryOr(`bitget ${bg}`, () => exch.bitgetBook(bitgetSym(bg)))]);
-    if (bn) got.push(["binance_futures", tryOr(`binance ${bn}`, () => exch.binanceBook(bn))]);
-    if (bb) got.push(["bybit", tryOr(`bybit ${bb}`, () => exch.bybitBook(bb))]);
+    if (bn && !indiaFresh) got.push(["binance_futures", tryOr(`binance ${bn}`, () => exch.binanceBook(bn))]);
+    if (bb && !indiaFresh) got.push(["bybit", tryOr(`bybit ${bb}`, () => exch.bybitBook(bb))]);
     for (const [id, p] of got) {
       const b = await p;
       if (b) (books.set(id, store(b)), fresh++);
@@ -45,7 +60,7 @@ export async function refreshMicro() {
     // measured positioning
     const ls: StoredLs = { at: Date.now(), topPositionsLong: { ...(s.ls?.topPositionsLong ?? {}) }, accountsLong: { ...(s.ls?.accountsLong ?? {}) } };
     let any = false;
-    if (bn) {
+    if (bn && !indiaFresh) {
       const r = await tryOr(`binance ls ${bn}`, () => exch.binanceLs(bn));
       if (r && Number.isFinite(r.topPositionsLong)) (ls.topPositionsLong.binance = r.topPositionsLong, ls.accountsLong.binance = r.accountsLong, any = true);
     }
@@ -53,19 +68,27 @@ export async function refreshMicro() {
       const r = await tryOr(`gate ls ${gs}`, () => exch.gateLs(gs));
       if (r && Number.isFinite(r.topPositionsLong)) (ls.topPositionsLong.gate = r.topPositionsLong, ls.accountsLong.gate = r.accountsLong, any = true);
     }
-    if (bb) {
+    if (bb && !indiaFresh) {
       const r = await tryOr(`bybit ls ${bb}`, () => exch.bybitLs(bb));
       if (r && Number.isFinite(r.accountsLong)) (ls.accountsLong.bybit = r.accountsLong, any = true);
     }
     // index constituents
     const idx = new Map((s.index ?? []).map((x) => [x.venue, x]));
-    if (bn) {
+    if (bn && !indiaFresh) {
       const c = await tryOr(`binance index ${bn}`, () => exch.binanceIndex(bn));
       if (c?.length) idx.set("Binance", { venue: "Binance", constituents: c, at: Date.now() });
     }
-    if (bb) {
+    if (bb && !indiaFresh) {
       const c = await tryOr(`bybit index ${bb}`, () => exch.bybitIndex(bb));
       if (c?.length) idx.set("Bybit", { venue: "Bybit", constituents: c, at: Date.now() });
+    }
+    const ind = indiaFresh ? india!.coins[m.id] : undefined;
+    if (ind) {
+      for (const b of ind.books) (books.set(b.venue, b), fresh++);
+      Object.assign(ls.topPositionsLong, ind.ls.topPositionsLong);
+      Object.assign(ls.accountsLong, ind.ls.accountsLong);
+      for (const x of ind.index) idx.set(x.venue, x);
+      if (Object.keys(ind.ls.topPositionsLong).length || Object.keys(ind.ls.accountsLong).length) any = true;
     }
     s.perp = { books: [...books.values()], at: Date.now() };
     s.ls = any || s.ls ? ls : null;
