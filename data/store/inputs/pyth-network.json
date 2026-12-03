@@ -13,156 +13,167 @@
   "program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
  },
  "underlying": {
-  "oi": 28035975.21,
-  "oiCh1h": 0.6029814846237311,
-  "oiCh24h": -9.437170464301841,
-  "funding": 0.007918726005233558,
-  "volume": 371123797.52,
-  "price": 0.04373289228420186,
+  "oi": 28843257.05,
+  "oiCh1h": 3.341470451784117,
+  "oiCh24h": -5.342249807149039,
+  "funding": 0.008108236948391228,
+  "volume": 80123175.49,
+  "price": 0.04543572479326145,
   "parts": [
    {
     "id": "pyth-network",
-    "oi": 28035975.21,
+    "oi": 28843257.05,
     "multiplier": 1
    }
   ],
-  "at": 1796301768306
+  "at": 1796305954727
  },
  "venues": [
   {
    "id": "binance_futures",
    "name": "Binance",
-   "oi": 5471746.09100262,
-   "maxLev": null,
+   "oi": 5646412.8029612,
+   "maxLev": 20,
    "solana": false,
    "funding": 0.001,
    "symbols": [
     "PYTHUSDT"
-   ]
+   ],
+   "idx": 0.04442204
   },
   {
    "id": "okex_swap",
    "name": "OKX",
-   "oi": 2037079.0688999998,
+   "oi": 2111983.0549999997,
    "maxLev": null,
    "solana": false,
    "funding": 0.005,
    "symbols": [
     "PYTH-USDT-SWAP"
-   ]
+   ],
+   "idx": 0.04442
   },
   {
    "id": "bybit",
    "name": "Bybit",
-   "oi": 1844483.4841600002,
-   "maxLev": null,
+   "oi": 1932276.28176,
+   "maxLev": 75,
    "solana": false,
    "funding": 0.005,
    "symbols": [
     "PYTHUSDT"
-   ]
+   ],
+   "idx": 0.04441
   },
   {
    "id": "gate_futures",
    "name": "Gate",
-   "oi": 1125314.2296000002,
+   "oi": 1197591.6288,
    "maxLev": 75,
    "solana": false,
-   "funding": 0.002,
+   "funding": 0.005,
    "symbols": [
     "PYTH_USDT"
-   ]
+   ],
+   "idx": 0.04446
   },
   {
    "id": "bitget_futures",
    "name": "Bitget",
-   "oi": 935736.442325,
+   "oi": 953708.29267,
    "maxLev": 75,
    "solana": false,
    "funding": 0.005,
    "symbols": [
     "PYTHUSDT_UMCBL"
-   ]
+   ],
+   "idx": 0.0444519565217391
   },
   {
    "id": "hyperliquid",
    "name": "Hyperliquid",
-   "oi": 803197.7233,
+   "oi": 815114.59582,
    "maxLev": 5,
    "solana": false,
    "funding": 0.001,
    "symbols": [
     "PYTH-USD"
-   ]
+   ],
+   "idx": 0.04458
   },
   {
    "id": "mxc_futures",
    "name": "MEXC",
-   "oi": 645245.9158,
+   "oi": 698660.2105,
    "maxLev": 125,
    "solana": false,
-   "funding": 0.002,
+   "funding": 0.001,
    "symbols": [
     "PYTH_USDT"
-   ]
+   ],
+   "idx": 0.04445
   },
   {
    "id": "kumex",
    "name": "KuCoin Futures",
-   "oi": 561726.375,
+   "oi": 574465.464,
    "maxLev": 30,
    "solana": false,
-   "funding": -0.022,
+   "funding": -0.019,
    "symbols": [
     "PYTHUSDTM"
-   ]
+   ],
+   "idx": 0.04443
   },
   {
    "id": "bitunix_futures",
    "name": "Bitunix",
-   "oi": 70500.22069999999,
+   "oi": 76552.37478,
    "maxLev": null,
    "solana": false,
    "funding": 0.001,
    "symbols": [
     "PYTH_USDT"
-   ]
+   ],
+   "idx": 0.04445
   },
   {
    "id": "aster",
    "name": "Aster",
-   "oi": 41325.552668879995,
+   "oi": 42356.77033669,
    "maxLev": null,
    "solana": false,
    "funding": 0.005,
    "symbols": [
     "PYTH-USDT"
-   ]
+   ],
+   "idx": 0.04452229
   },
   {
    "id": "backpack-futures",
    "name": "Backpack",
-   "oi": 8417.92362554,
+   "oi": 11935.24692354,
    "maxLev": null,
    "solana": true,
-   "funding": 0.003,
+   "funding": 0.005,
    "symbols": [
     "PYTH_USDC_PERP"
-   ]
+   ],
+   "idx": 0.04435639
   }
  ],
- "venuesAt": 1796301508862,
+ "venuesAt": 1796305397553,
  "depth": {
   "venues": [
    {
     "id": "binance",
     "name": "Binance",
     "pair": "PYTH/USDT",
-    "up": 45044.57986516518,
-    "down": 64186.88741140347,
-    "volumeUsd": 1848488,
-    "spreadPct": 0.045861,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 37119.827322609766,
+    "down": 53173.46498616484,
+    "volumeUsd": 2522966,
+    "spreadPct": 0.112309,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": true,
     "trust": 10,
     "weight": 1,
@@ -172,11 +183,11 @@
     "id": "hotcoin_global",
     "name": "Hotcoin",
     "pair": "PYTH/USDT",
-    "up": 1822083.1151476025,
-    "down": 2058839.8047148536,
-    "volumeUsd": 1759170,
-    "spreadPct": 0.638978,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 1616758.933979593,
+    "down": 1565715.1903296555,
+    "volumeUsd": 2318724,
+    "spreadPct": 0.626538,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 7,
     "weight": 0.6,
@@ -186,25 +197,25 @@
     "id": "btcc",
     "name": "BTCC",
     "pair": "PYTH/USDT",
-    "up": 2040951.8604943499,
-    "down": 2992000.637760764,
-    "volumeUsd": 931997,
-    "spreadPct": 0.022915,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 1907670.9290439899,
+    "down": 1168997.2453349372,
+    "volumeUsd": 1260416,
+    "spreadPct": 0.067476,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 3,
     "weight": 0.1,
     "dupOf": null
    },
    {
-    "id": "cointr",
-    "name": "CoinTR",
+    "id": "aivora-exchange",
+    "name": "Aivora Exchange",
     "pair": "PYTH/USDT",
-    "up": 4549.598744901476,
-    "down": 4647.523337088403,
-    "volumeUsd": 913638,
-    "spreadPct": 1.138952,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 301710.3269441026,
+    "down": 317863.0472068755,
+    "volumeUsd": 1110189,
+    "spreadPct": 0.089746,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 7,
     "weight": 0.6,
@@ -214,27 +225,13 @@
     "id": "bybit_spot",
     "name": "Bybit",
     "pair": "PYTH/USDT",
-    "up": 10438.820996195343,
-    "down": 10848.157511862428,
-    "volumeUsd": 902264,
-    "spreadPct": 0.09168,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 10340.975257549153,
+    "down": 9647.23870463017,
+    "volumeUsd": 1100447,
+    "spreadPct": 0.067416,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": true,
     "trust": 8,
-    "weight": 0.6,
-    "dupOf": null
-   },
-   {
-    "id": "aivora-exchange",
-    "name": "Aivora Exchange",
-    "pair": "PYTH/USDT",
-    "up": 418863.51684121403,
-    "down": 399888.53062786395,
-    "volumeUsd": 886131,
-    "spreadPct": 0.068666,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
-    "oracleSet": false,
-    "trust": 7,
     "weight": 0.6,
     "dupOf": null
    },
@@ -242,39 +239,39 @@
     "id": "mxc",
     "name": "MEXC",
     "pair": "PYTH/USDT",
-    "up": 13836.94602118581,
-    "down": 15728.710013267146,
-    "volumeUsd": 730349,
-    "spreadPct": 0.159055,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 8774.057547520792,
+    "down": 13642.17820321938,
+    "volumeUsd": 992035,
+    "spreadPct": 0.093633,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": true,
     "trust": 9,
     "weight": 1,
     "dupOf": null
    },
    {
-    "id": "biconomy",
-    "name": "Biconomy.com",
+    "id": "cointr",
+    "name": "CoinTR",
     "pair": "PYTH/USDT",
-    "up": 1054.2077476800246,
-    "down": 1054.2077476795662,
-    "volumeUsd": 651613,
-    "spreadPct": 0.045809,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 3693.2190754821204,
+    "down": 7193.844696577967,
+    "volumeUsd": 917982,
+    "spreadPct": 1.116071,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
-    "trust": 8,
+    "trust": 7,
     "weight": 0.6,
     "dupOf": null
    },
    {
-    "id": "whitebit",
-    "name": "WhiteBIT",
+    "id": "biconomy",
+    "name": "Biconomy.com",
     "pair": "PYTH/USDT",
-    "up": 30159.3868629867,
-    "down": 68124.53932273085,
-    "volumeUsd": 541121,
-    "spreadPct": 0.13752,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 1109.2418024324227,
+    "down": 1109.241802431935,
+    "volumeUsd": 812940,
+    "spreadPct": 0.089526,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 8,
     "weight": 0.6,
@@ -284,25 +281,39 @@
     "id": "okex",
     "name": "OKX",
     "pair": "PYTH/USDT",
-    "up": 24983.575575552724,
-    "down": 38133.36007831125,
-    "volumeUsd": 491892,
-    "spreadPct": 0.112689,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 24512.485373009305,
+    "down": 18043.58625160687,
+    "volumeUsd": 629011,
+    "spreadPct": 0.089566,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": true,
     "trust": 10,
     "weight": 1,
     "dupOf": null
    },
    {
+    "id": "whitebit",
+    "name": "WhiteBIT",
+    "pair": "PYTH/USDT",
+    "up": 40023.81035517257,
+    "down": 57818.6744439523,
+    "volumeUsd": 601377,
+    "spreadPct": 0.134801,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
     "id": "phemex",
     "name": "Phemex",
     "pair": "PYTH/USDT",
-    "up": 28777.910955727,
-    "down": 20442.829295242467,
-    "volumeUsd": 487137,
-    "spreadPct": 1.363636,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 25823.31520464151,
+    "down": 25100.718012806763,
+    "volumeUsd": 599661,
+    "spreadPct": 0.224215,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 7,
     "weight": 0.6,
@@ -312,11 +323,11 @@
     "id": "orangex",
     "name": "OrangeX",
     "pair": "PYTH/USDT",
-    "up": 17628.69240679743,
-    "down": 23993.34955033485,
-    "volumeUsd": 445192,
-    "spreadPct": 0.022889,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 18838.997500263107,
+    "down": 21251.900346421084,
+    "volumeUsd": 577735,
+    "spreadPct": 0.022457,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 4,
     "weight": 0.1,
@@ -326,25 +337,53 @@
     "id": "lbank",
     "name": "LBank",
     "pair": "PYTH/USDT",
-    "up": 51547.83838364373,
-    "down": 61027.37051705349,
-    "volumeUsd": 422101,
-    "spreadPct": 0.411899,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 35140.534792999264,
+    "down": 49899.143133177975,
+    "volumeUsd": 570880,
+    "spreadPct": 1.138901,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 9,
     "weight": 1,
     "dupOf": null
    },
    {
+    "id": "bydfi",
+    "name": "BYDFi",
+    "pair": "PYTH/USDT",
+    "up": 5462.090779950663,
+    "down": 11195.434760777223,
+    "volumeUsd": 497480,
+    "spreadPct": 0.246637,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": false,
+    "trust": 5,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "fameex",
+    "name": "FameEX",
+    "pair": "PYTH/USDT",
+    "up": 46016.118798173695,
+    "down": 58085.91132306327,
+    "volumeUsd": 490763,
+    "spreadPct": 0.06734,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": false,
+    "trust": 3,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
     "id": "bitvenus_spot",
     "name": "BVOX",
     "pair": "PYTH/USDT",
-    "up": 32506.47435394398,
-    "down": 15578.587065218744,
-    "volumeUsd": 372645,
-    "spreadPct": 0.183024,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 7753.104658306951,
+    "down": 7026.743843034612,
+    "volumeUsd": 458510,
+    "spreadPct": 0.18014,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 5,
     "weight": 0.3,
@@ -354,82 +393,68 @@
     "id": "deepcoin",
     "name": "Deepcoin",
     "pair": "PYTH/USDT",
-    "up": 36642.871395975846,
-    "down": 42626.28733094814,
-    "volumeUsd": 371944,
-    "spreadPct": 0.022894,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 13755.44729857932,
+    "down": 14429.49329361859,
+    "volumeUsd": 456825,
+    "spreadPct": 0.022447,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 7,
     "weight": 0.6,
     "dupOf": null
    },
    {
-    "id": "fameex",
-    "name": "FameEX",
-    "pair": "PYTH/USDT",
-    "up": 49405.07219255099,
-    "down": 58884.78545947442,
-    "volumeUsd": 364953,
-    "spreadPct": 0.068744,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
-    "oracleSet": false,
-    "trust": 3,
-    "weight": 0.1,
-    "dupOf": null
-   },
-   {
-    "id": "bitget",
-    "name": "Bitget",
-    "pair": "PYTH/USDT",
-    "up": 28882.269087592256,
-    "down": 65105.711983657064,
-    "volumeUsd": 345339,
-    "spreadPct": 0.160293,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "id": "gdax",
+    "name": "Coinbase Exchange",
+    "pair": "PYTH/USD",
+    "up": 42044.674749,
+    "down": 53207.104652999995,
+    "volumeUsd": 415774,
+    "spreadPct": 0.18018,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 10,
     "weight": 1,
     "dupOf": null
    },
    {
-    "id": "bydfi",
-    "name": "BYDFi",
-    "pair": "PYTH/USDT",
-    "up": 8605.781278396644,
-    "down": 9450.920637234396,
-    "volumeUsd": 325536,
-    "spreadPct": 0.319854,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
-    "oracleSet": false,
-    "trust": 5,
-    "weight": 0.3,
-    "dupOf": null
-   },
-   {
     "id": "hibt",
     "name": "Hibt",
     "pair": "PYTH/USDT",
-    "up": 38531.46695734313,
-    "down": 50556.40577181348,
-    "volumeUsd": 277125,
-    "spreadPct": 0.091596,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 51978.571296435824,
+    "down": 59354.942154384014,
+    "volumeUsd": 378615,
+    "spreadPct": 0.134771,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 6,
     "weight": 0.3,
     "dupOf": null
    },
    {
-    "id": "gdax",
-    "name": "Coinbase Exchange",
-    "pair": "PYTH/USD",
-    "up": 34886.490158,
-    "down": 66074.659744,
-    "volumeUsd": 259109,
-    "spreadPct": 0.114784,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "id": "bitget",
+    "name": "Bitget",
+    "pair": "PYTH/USDT",
+    "up": 20315.44630483143,
+    "down": 38814.12398412192,
+    "volumeUsd": 362452,
+    "spreadPct": 0.179654,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "kraken",
+    "name": "Kraken",
+    "pair": "PYTH/USD",
+    "up": 14535.57746303,
+    "down": 28767.22001522,
+    "volumeUsd": 337559,
+    "spreadPct": 0.112486,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": true,
     "trust": 10,
     "weight": 1,
     "dupOf": null
@@ -438,53 +463,25 @@
     "id": "toobit",
     "name": "Toobit",
     "pair": "PYTH/USDT",
-    "up": 41694.64537881346,
-    "down": 62864.000265429124,
-    "volumeUsd": 245635,
-    "spreadPct": 0.045851,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 33214.74956481326,
+    "down": 28080.056937927606,
+    "volumeUsd": 307861,
+    "spreadPct": 0.157303,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 9,
     "weight": 1,
     "dupOf": null
    },
    {
-    "id": "kraken",
-    "name": "Kraken",
-    "pair": "PYTH/USD",
-    "up": 15959.39793663,
-    "down": 19741.29572092,
-    "volumeUsd": 234430,
-    "spreadPct": 0.114916,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
-    "oracleSet": true,
-    "trust": 10,
-    "weight": 1,
-    "dupOf": null
-   },
-   {
-    "id": "whitebit",
-    "name": "WhiteBIT",
-    "pair": "PYTH/USDC",
-    "up": 16380.564385819016,
-    "down": 23031.302310456307,
-    "volumeUsd": 220321,
-    "spreadPct": 0.389908,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
-    "oracleSet": false,
-    "trust": 8,
-    "weight": 0.6,
-    "dupOf": null
-   },
-   {
     "id": "coinstore",
     "name": "Coinstore",
     "pair": "PYTH/USDT",
-    "up": 40079.70383233918,
-    "down": 35775.250916525125,
-    "volumeUsd": 217919,
-    "spreadPct": 0.297415,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 52187.83873367919,
+    "down": 53035.43055165376,
+    "volumeUsd": 295337,
+    "spreadPct": 0.359147,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 8,
     "weight": 0.6,
@@ -494,13 +491,27 @@
     "id": "blofin_spot",
     "name": "BloFin",
     "pair": "PYTH/USDT",
-    "up": 64649.227712101885,
-    "down": 73597.90691747794,
-    "volumeUsd": 199534,
-    "spreadPct": 0.205245,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 49012.71697085753,
+    "down": 133793.63670031403,
+    "volumeUsd": 270580,
+    "spreadPct": 0.114103,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "whitebit",
+    "name": "WhiteBIT",
+    "pair": "PYTH/USDC",
+    "up": 16365.01093900976,
+    "down": 25381.987311597088,
+    "volumeUsd": 249829,
+    "spreadPct": 0.359551,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
     "weight": 0.6,
     "dupOf": null
    },
@@ -508,109 +519,81 @@
     "id": "xt",
     "name": "XT.COM",
     "pair": "PYTH/USDT",
-    "up": 46388.23890543023,
-    "down": 70230.04289521737,
-    "volumeUsd": 181649,
-    "spreadPct": 0.045798,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 51754.482085487136,
+    "down": 60651.273014763945,
+    "volumeUsd": 232444,
+    "spreadPct": 0.089626,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 7,
     "weight": 0.6,
     "dupOf": null
    },
    {
-    "id": "gate",
-    "name": "Gate",
-    "pair": "PYTH/USDT",
-    "up": 45577.4342651242,
-    "down": 46617.07020504631,
-    "volumeUsd": 181367,
-    "spreadPct": 0.13752,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
-    "oracleSet": true,
-    "trust": 10,
-    "weight": 1,
-    "dupOf": null
-   },
-   {
     "id": "binance",
     "name": "Binance",
     "pair": "PYTH/USDC",
-    "up": 11362.91749430493,
-    "down": 12278.337666696709,
-    "volumeUsd": 155541,
-    "spreadPct": 0.09187,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 12012.579158415685,
+    "down": 7090.285578563719,
+    "volumeUsd": 174974,
+    "spreadPct": 0.134983,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": true,
     "trust": 10,
     "weight": 1,
     "dupOf": null
    },
    {
-    "id": "bitcastle",
-    "name": "bitcastle",
+    "id": "gate",
+    "name": "Gate",
     "pair": "PYTH/USDT",
-    "up": 4030.0579131692934,
-    "down": 5514.6128449519865,
-    "volumeUsd": 116455,
-    "spreadPct": 0.456621,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
-    "oracleSet": false,
-    "trust": 3,
-    "weight": 0.1,
+    "up": 41939.882942473894,
+    "down": 50145.24685280085,
+    "volumeUsd": 158611,
+    "spreadPct": 0.089827,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
     "dupOf": null
    },
    {
     "id": "ourbit",
     "name": "Ourbit",
     "pair": "PYTH/USDT",
-    "up": 45011.06031263698,
-    "down": 69568.46339779267,
-    "volumeUsd": 115156,
-    "spreadPct": 0.045851,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 36928.0634802778,
+    "down": 51869.45771038929,
+    "volumeUsd": 156082,
+    "spreadPct": 0.089888,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 8,
     "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bitcastle",
+    "name": "bitcastle",
+    "pair": "PYTH/USDT",
+    "up": 4043.534247127503,
+    "down": 4577.345415954195,
+    "volumeUsd": 153730,
+    "spreadPct": 0.224215,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": false,
+    "trust": 3,
+    "weight": 0.1,
     "dupOf": null
    },
    {
     "id": "bitunix",
     "name": "Bitunix",
     "pair": "PYTH/USDT",
-    "up": 28644.773148279986,
-    "down": 50134.24367126486,
-    "volumeUsd": 112029,
-    "spreadPct": 0.022904,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
-    "oracleSet": false,
-    "trust": 8,
-    "weight": 0.6,
-    "dupOf": null
-   },
-   {
-    "id": "pointpay",
-    "name": "PointPay",
-    "pair": "PYTH/USDT",
-    "up": 2927.9802725166696,
-    "down": 2049.87593637126,
-    "volumeUsd": 89253,
-    "spreadPct": 0.297007,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
-    "oracleSet": false,
-    "trust": 4,
-    "weight": 0.1,
-    "dupOf": null
-   },
-   {
-    "id": "pionex",
-    "name": "Pionex",
-    "pair": "PYTH/USDT",
-    "up": 44531.323407525364,
-    "down": 94151.30791411387,
-    "volumeUsd": 79987,
-    "spreadPct": 0.228833,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 43817.53231896167,
+    "down": 44568.98953220556,
+    "volumeUsd": 132703,
+    "spreadPct": 0.022462,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 8,
     "weight": 0.6,
@@ -620,53 +603,95 @@
     "id": "kucoin",
     "name": "KuCoin",
     "pair": "PYTH/USDT",
-    "up": 23678.83566494785,
-    "down": 22604.10319348712,
-    "volumeUsd": 76851,
-    "spreadPct": 0.206327,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 25036.556888177154,
+    "down": 21478.178211434508,
+    "volumeUsd": 123662,
+    "spreadPct": 0.247135,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": true,
     "trust": 9,
     "weight": 1,
     "dupOf": null
    },
    {
-    "id": "bingx",
-    "name": "BingX",
+    "id": "paribu",
+    "name": "Paribu",
     "pair": "PYTH/USDT",
-    "up": 41441.884856486155,
-    "down": 50843.74411907982,
-    "volumeUsd": 69062,
-    "spreadPct": 0.16044,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 5596.773755267527,
+    "down": 5391.163217688712,
+    "volumeUsd": 116764,
+    "spreadPct": 0.941915,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
-    "trust": 9,
-    "weight": 1,
+    "trust": 7,
+    "weight": 0.6,
     "dupOf": null
    },
    {
-    "id": "bitrue",
-    "name": "Bitrue",
+    "id": "pointpay",
+    "name": "PointPay",
     "pair": "PYTH/USDT",
-    "up": 454.8895030247948,
-    "down": 316.5859121520577,
-    "volumeUsd": 67797,
-    "spreadPct": 1.141553,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 1760.1544910438483,
+    "down": 2947.459442233796,
+    "volumeUsd": 109607,
+    "spreadPct": 0.336022,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": false,
+    "trust": 4,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "pionex",
+    "name": "Pionex",
+    "pair": "PYTH/USDT",
+    "up": 47171.560791269265,
+    "down": 60235.13369705945,
+    "volumeUsd": 102713,
+    "spreadPct": 0.44843,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 8,
     "weight": 0.6,
     "dupOf": null
    },
    {
+    "id": "bitrue",
+    "name": "Bitrue",
+    "pair": "PYTH/USDT",
+    "up": 169.16970681877564,
+    "down": 183.10002405755048,
+    "volumeUsd": 86066,
+    "spreadPct": 1.342282,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bingx",
+    "name": "BingX",
+    "pair": "PYTH/USDT",
+    "up": 34186.517444518104,
+    "down": 42841.19456604542,
+    "volumeUsd": 79340,
+    "spreadPct": 0.179695,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
     "id": "bitbaby-exchange",
     "name": "Bitbaby",
     "pair": "PYTH/USDT",
-    "up": 117862.62348450714,
-    "down": 165684.53936901124,
-    "volumeUsd": 65472,
-    "spreadPct": 0.456621,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 136231.0127072538,
+    "down": 101777.37868018505,
+    "volumeUsd": 78655,
+    "spreadPct": 0.224215,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 6,
     "weight": 0.3,
@@ -676,81 +701,53 @@
     "id": "kcex",
     "name": "KCEX",
     "pair": "PYTH/USDT",
-    "up": 26320.16985890452,
-    "down": 23612.139795114945,
-    "volumeUsd": 52997,
-    "spreadPct": 0.726185,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 14108.199456721411,
+    "down": 41364.5470635444,
+    "volumeUsd": 65740,
+    "spreadPct": 0.427062,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 6,
     "weight": 0.3,
     "dupOf": null
    },
    {
-    "id": "byte-exchange",
-    "name": "Byte Exchange",
-    "pair": "PYTH/USDT",
-    "up": 14552.578215920112,
-    "down": 16065.562473596921,
-    "volumeUsd": 52145,
-    "spreadPct": 0.068829,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "id": "bitstamp",
+    "name": "Bitstamp by Robinhood",
+    "pair": "PYTH/USD",
+    "up": 9668.7416888,
+    "down": 24210.2440269,
+    "volumeUsd": 55229,
+    "spreadPct": 0.229183,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
-    "trust": 8,
-    "weight": 0.6,
+    "trust": 9,
+    "weight": 1,
     "dupOf": null
    },
    {
     "id": "mxc",
     "name": "MEXC",
     "pair": "PYTH/USDC",
-    "up": 3619.43174417379,
-    "down": 11840.56380685974,
-    "volumeUsd": 49271,
-    "spreadPct": 1.173085,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 10533.360419099668,
+    "down": 6050.818534588177,
+    "volumeUsd": 52025,
+    "spreadPct": 0.530933,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": true,
     "trust": 9,
     "weight": 1,
     "dupOf": null
    },
    {
-    "id": "bitstamp",
-    "name": "Bitstamp by Robinhood",
-    "pair": "PYTH/USD",
-    "up": 10885.2019702,
-    "down": 18253.3182409,
-    "volumeUsd": 48829,
-    "spreadPct": 0.323039,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
-    "oracleSet": false,
-    "trust": 9,
-    "weight": 1,
-    "dupOf": null
-   },
-   {
-    "id": "biconomy",
-    "name": "Biconomy.com",
-    "pair": "PYTH/USDC",
-    "up": 1233.209884952001,
-    "down": 1133.178616313869,
-    "volumeUsd": 42409,
-    "spreadPct": 0.114653,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
-    "oracleSet": false,
-    "trust": 8,
-    "weight": 0.6,
-    "dupOf": null
-   },
-   {
-    "id": "weex",
-    "name": "WEEX",
+    "id": "byte-exchange",
+    "name": "Byte Exchange",
     "pair": "PYTH/USDT",
-    "up": 103125.684636933,
-    "down": 83509.17570828211,
-    "volumeUsd": 39985,
-    "spreadPct": 0.091512,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 11178.258805382868,
+    "down": 8956.741818855358,
+    "volumeUsd": 51843,
+    "spreadPct": 0.148655,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 8,
     "weight": 0.6,
@@ -762,23 +759,51 @@
     "pair": "PYTH/USDT",
     "up": 426.04614658127156,
     "down": 409.4834782663537,
-    "volumeUsd": 37323,
+    "volumeUsd": 50441,
     "spreadPct": 0.633628,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 6,
     "weight": 0.3,
     "dupOf": null
    },
    {
+    "id": "weex",
+    "name": "WEEX",
+    "pair": "PYTH/USDT",
+    "up": 106052.80374616309,
+    "down": 124654.22157708874,
+    "volumeUsd": 44650,
+    "spreadPct": 0.089485,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "biconomy",
+    "name": "Biconomy.com",
+    "pair": "PYTH/USDC",
+    "up": 1265.856633666398,
+    "down": 1174.2284784348565,
+    "volumeUsd": 43832,
+    "spreadPct": 0.201839,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
     "id": "okex",
     "name": "OKX",
     "pair": "PYTH/USDC",
-    "up": 2376.2733910773723,
-    "down": 2624.0644440247893,
-    "volumeUsd": 29210,
-    "spreadPct": 0.302506,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 2935.1491624629134,
+    "down": 2967.1698190640545,
+    "volumeUsd": 41349,
+    "spreadPct": 0.268877,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": true,
     "trust": 10,
     "weight": 1,
@@ -788,11 +813,11 @@
     "id": "btcturk",
     "name": "BtcTurk | Kripto",
     "pair": "PYTH/USDT",
-    "up": 3176.1307920713125,
-    "down": 13976.558167299338,
-    "volumeUsd": 28191,
-    "spreadPct": 0.228833,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 1532.0840991073696,
+    "down": 12637.752713438711,
+    "volumeUsd": 33658,
+    "spreadPct": 0.447427,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 7,
     "weight": 0.6,
@@ -802,11 +827,11 @@
     "id": "bittime",
     "name": "Bittime",
     "pair": "PYTH/USDT",
-    "up": 267.15408132709535,
-    "down": 386.8646602194593,
-    "volumeUsd": 27237,
-    "spreadPct": 1.138952,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 220.2157916216377,
+    "down": 321.9959206737074,
+    "volumeUsd": 28280,
+    "spreadPct": 1.116071,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 7,
     "weight": 0.6,
@@ -816,53 +841,11 @@
     "id": "bitrue",
     "name": "Bitrue",
     "pair": "PYTH/USDC",
-    "up": 112.80126800045201,
-    "down": 83.29019426707515,
-    "volumeUsd": 24099,
-    "spreadPct": 1.138952,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
-    "oracleSet": false,
-    "trust": 8,
-    "weight": 0.6,
-    "dupOf": null
-   },
-   {
-    "id": "koinbazar",
-    "name": "KoinBX",
-    "pair": "PYTH/USDT",
-    "up": 11.096797113999658,
-    "down": 14.987642301008696,
-    "volumeUsd": 23057,
-    "spreadPct": 0.229043,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
-    "oracleSet": false,
-    "trust": 3,
-    "weight": 0.1,
-    "dupOf": null
-   },
-   {
-    "id": "crypto_com",
-    "name": "Crypto.com Exchange",
-    "pair": "PYTH/USD",
-    "up": 10465.104169999999,
-    "down": 18292.75649,
-    "volumeUsd": 22175,
-    "spreadPct": 0.091848,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
-    "oracleSet": false,
-    "trust": 9,
-    "weight": 1,
-    "dupOf": null
-   },
-   {
-    "id": "levex",
-    "name": "LeveX",
-    "pair": "PYTH/USDT",
-    "up": 38472.281855628935,
-    "down": 41065.38176317515,
-    "volumeUsd": 22023,
-    "spreadPct": 0.137237,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 85.59931040792138,
+    "down": 159.93851844794614,
+    "volumeUsd": 25129,
+    "spreadPct": 1.121076,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 8,
     "weight": 0.6,
@@ -872,25 +855,81 @@
     "id": "digifinex",
     "name": "DigiFinex",
     "pair": "PYTH/USDT",
-    "up": 19078.77352605297,
-    "down": 15582.198644352913,
-    "volumeUsd": 19125.05,
-    "spreadPct": 0.457666,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 16171.732665676975,
+    "down": 10026.463396372203,
+    "volumeUsd": 24968,
+    "spreadPct": 0.447427,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 7,
     "weight": 0.6,
     "dupOf": null
    },
    {
+    "id": "levex",
+    "name": "LeveX",
+    "pair": "PYTH/USDT",
+    "up": 43618.97617213269,
+    "down": 41429.86159539492,
+    "volumeUsd": 24752,
+    "spreadPct": 0.112158,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "crypto_com",
+    "name": "Crypto.com Exchange",
+    "pair": "PYTH/USD",
+    "up": 10548.24391,
+    "down": 12078.9472,
+    "volumeUsd": 23869,
+    "spreadPct": 0.112537,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "koinbazar",
+    "name": "KoinBX",
+    "pair": "PYTH/USDT",
+    "up": 27.867575914987864,
+    "down": 25.382498304357732,
+    "volumeUsd": 22949,
+    "spreadPct": 0.269119,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": false,
+    "trust": 3,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "grovex",
+    "name": "GroveX",
+    "pair": "PYTH/USDT",
+    "up": 2545.8738231983284,
+    "down": 3121.863680621931,
+    "volumeUsd": 22184,
+    "spreadPct": 0.089767,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
     "id": "byte-exchange",
     "name": "Byte Exchange",
     "pair": "PYTH/USDC",
-    "up": 12141.707134339884,
-    "down": 13892.417654361341,
-    "volumeUsd": 13172.99,
-    "spreadPct": 0.105791,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 11508.109536715901,
+    "down": 13115.41234716331,
+    "volumeUsd": 14226.65,
+    "spreadPct": 0.094778,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 8,
     "weight": 0.6,
@@ -900,11 +939,11 @@
     "id": "kanga",
     "name": "Kanga Global",
     "pair": "PYTH/USDT",
-    "up": 2137.5762439871355,
-    "down": 1152.3540771099451,
-    "volumeUsd": 11170.48,
-    "spreadPct": 2.448424,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 2232.514885246766,
+    "down": 1879.202955068615,
+    "volumeUsd": 10904.05,
+    "spreadPct": 2.461743,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 4,
     "weight": 0.1,
@@ -914,11 +953,11 @@
     "id": "kanga",
     "name": "Kanga Global",
     "pair": "PYTH/USDC",
-    "up": 445.6932387910236,
-    "down": 438.88341666009444,
-    "volumeUsd": 10185.18,
-    "spreadPct": 3.153153,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 691.979067090467,
+    "down": 560.8713508622699,
+    "volumeUsd": 10680.86,
+    "spreadPct": 2.876106,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 4,
     "weight": 0.1,
@@ -928,42 +967,42 @@
     "id": "crypto_com",
     "name": "Crypto.com Exchange",
     "pair": "PYTH/USDT",
-    "up": 14264.967868981457,
-    "down": 21307.7208633127,
-    "volumeUsd": 8745.97,
-    "spreadPct": 0.1146,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 13352.506000285095,
+    "down": 18036.261042541366,
+    "volumeUsd": 10211.44,
+    "spreadPct": 0.11236,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 9,
     "weight": 1,
     "dupOf": null
    },
    {
-    "id": "backpack_exchange",
-    "name": "Backpack Exchange ",
+    "id": "bybit_spot",
+    "name": "Bybit",
     "pair": "PYTH/USDC",
-    "up": 4452.475019762198,
-    "down": 4505.863788728875,
-    "volumeUsd": 5126.84,
-    "spreadPct": 0.061922,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
-    "oracleSet": false,
-    "trust": 7,
+    "up": 603.1099940887046,
+    "down": 991.0612016254009,
+    "volumeUsd": 5900.16,
+    "spreadPct": 0.292266,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": true,
+    "trust": 8,
     "weight": 0.6,
     "dupOf": null
    }
   ],
-  "up": 2400730.569200368,
-  "down": 2913602.7315635635,
-  "at": 1796296788951,
-  "oracleUp": 196878.21295435718,
-  "oracleDown": 244602.550051879,
-  "rawUp": 5597620.391785261,
-  "rawDown": 7160342.713061942,
-  "liquidUp": 420507.793831879,
-  "liquidDown": 597523.674763449,
+  "up": 2144623.669225953,
+  "down": 2250106.052651969,
+  "at": 1796305417940,
+  "oracleUp": 188343.561528437,
+  "oracleDown": 211996.44835891796,
+  "rawUp": 5084113.050663487,
+  "rawDown": 4598556.23414181,
+  "liquidUp": 375870.8907320464,
+  "liquidDown": 468525.22399637656,
   "listed": 72,
-  "usable": 57,
+  "usable": 59,
   "duplicates": 0,
   "binanceSpot": true
  },
@@ -973,55 +1012,55 @@
    "name": "PYTH / SOL 0.25%",
    "dex": "raydium-clmm",
    "type": "clmm",
-   "reserveUsd": 249675.9448,
-   "vol24": 295117.233986783
+   "reserveUsd": 251994.5239,
+   "vol24": 354819.964302993
   },
   {
    "address": "8erNF5u3CHrqZJXtkfY8CjSxFYF1yqHmN8uDbAhk6tWM",
    "name": "PYTH / SOL",
    "dex": "orca",
    "type": "clmm",
-   "reserveUsd": 52862.5748,
-   "vol24": 221263.915643849
+   "reserveUsd": 53111.8844,
+   "vol24": 259884.645780853
   },
   {
    "address": "3v2am7LrJD3Vc3XN6b6gH8whQqXbR3u2La3N4BdCzxu3",
    "name": "JUP / PYTH 1%",
    "dex": "raydium-clmm",
    "type": "clmm",
-   "reserveUsd": 31694.0306,
-   "vol24": 1161.4802358858
+   "reserveUsd": 32064.3599,
+   "vol24": 1084.4759106565
   },
   {
    "address": "Cvg45etASWwM1E5Cy8cQapHcWcYQ2pqF5MJPSRR9nNN7",
    "name": "JTO / PYTH",
    "dex": "orca",
    "type": "clmm",
-   "reserveUsd": 12381.1792,
-   "vol24": 141.5486739184
+   "reserveUsd": 12590.162,
+   "vol24": 132.5084469866
   },
   {
    "address": "CKyPqtvkenW8SRYsK4z5txZzCsCZFS2NTCrzLMmtXTPz",
    "name": "USDC / PYTH",
    "dex": "orca",
    "type": "clmm",
-   "reserveUsd": 11099.716,
-   "vol24": 1857.5247726916
+   "reserveUsd": 11354.2503,
+   "vol24": 2336.2736946426
   },
   {
    "address": "Fra9rBL1F5eAgtoqjXsBzZocD1UKbxXoERKVs6e23ixn",
    "name": "USDC / PYTH",
    "dex": "orca",
    "type": "clmm",
-   "reserveUsd": 9208.8606,
-   "vol24": 2927.8997424955
+   "reserveUsd": 9329.0094,
+   "vol24": 3911.9925800818
   },
   {
    "address": "EAFMNQMH4eV3r1g1PWeAb6vcDZJLaGrFGjnm5uriwR88",
    "name": "PythCat / PYTH",
    "dex": "raydium",
    "type": "cpmm",
-   "reserveUsd": 5973.1405,
+   "reserveUsd": 5862.2348,
    "vol24": 51.4243808599
   },
   {
@@ -1029,46 +1068,30 @@
    "name": "PYTH / bSOL",
    "dex": "meteora",
    "type": "dlmm",
-   "reserveUsd": 5563.1926,
-   "vol24": 314.2428099507
+   "reserveUsd": 5605.5068,
+   "vol24": 398.2126960387
   },
   {
    "address": "6UJJapjaWALGfDckjxPk6SgMtv4fuvPsmx3WPxc9VTEx",
    "name": "PYTH / USDC",
    "dex": "meteora",
    "type": "dlmm",
-   "reserveUsd": 5003.0502,
-   "vol24": 19386.4016192951
+   "reserveUsd": 5031.1345,
+   "vol24": 18380.6788561159
   },
   {
    "address": "D2P4D7xtUAwzd8WRDaNQRcojoKKVyoWVG2PUPYscMT7p",
    "name": "PYTH / SOL",
    "dex": "raydium-clmm",
    "type": "clmm",
-   "reserveUsd": 3958.7628,
-   "vol24": 498.1367733158
+   "reserveUsd": 3945.6134,
+   "vol24": 615.1256641088
   }
  ],
  "poolsDropped": [],
- "poolsAt": 1796301520518,
+ "poolsAt": 1796305418916,
  "chart": {
   "prices": [
-   [
-    1795082400000,
-    0.057259315249522144
-   ],
-   [
-    1795086000000,
-    0.05676291831482331
-   ],
-   [
-    1795089600000,
-    0.05648948509398916
-   ],
-   [
-    1795093200000,
-    0.056617901613537684
-   ],
    [
     1795096800000,
     0.05636840944166564
@@ -2398,27 +2421,27 @@
     0.04653570386686456
    ],
    [
-    1796289440000,
-    0.046426945312138
+    1796292000000,
+    0.044192388227184055
+   ],
+   [
+    1796295600000,
+    0.04382963295187287
+   ],
+   [
+    1796299200000,
+    0.04431218783207773
+   ],
+   [
+    1796302800000,
+    0.0433045098710945
+   ],
+   [
+    1796305310000,
+    0.04446618181169768
    ]
   ],
   "vols": [
-   [
-    1795082400000,
-    26865669.21704656
-   ],
-   [
-    1795086000000,
-    28756898.5574811
-   ],
-   [
-    1795089600000,
-    28852354.2959346
-   ],
-   [
-    1795093200000,
-    29041316.51237007
-   ],
    [
     1795096800000,
     28508218.27362941
@@ -3748,632 +3771,640 @@
     15470317.906470606
    ],
    [
-    1796289440000,
-    15548135.68572201
+    1796292000000,
+    17163504.29197276
+   ],
+   [
+    1796295600000,
+    18521029.551514618
+   ],
+   [
+    1796299200000,
+    19467413.38316216
+   ],
+   [
+    1796302800000,
+    22033422.6128052
+   ],
+   [
+    1796305310000,
+    23143718.44476764
    ]
   ]
  },
- "chartAt": 1796289507530,
+ "chartAt": 1796305418274,
  "hl": {
   "coin": "PYTH",
   "maxLev": 5,
-  "oiApiUsd": 1621348.92075,
-  "oiCgUsd": 803197.7233,
-  "markPx": 0.043693,
-  "oraclePx": 0.043745,
-  "funding": 0.0000094504,
+  "oiApiUsd": 1652775.981802,
+  "oiCgUsd": 815114.59582,
+  "markPx": 0.045041,
+  "oraclePx": 0.04509,
+  "funding": 0.0000125,
   "impactPxs": [
-   "0.043614",
-   "0.043721"
+   "0.044931",
+   "0.045046"
   ],
-  "dayNtlVlm": 825285.8851800001,
-  "at": 1796301608705
+  "dayNtlVlm": 865109.533968,
+  "at": 1796305494216
  },
  "book": {
-  "mid": 0.0435945,
+  "mid": 0.044627,
   "up": [
    [
-    0.0004931814793149858,
-    400.002336
+    0.00038093530822158606,
+    250.0064
    ],
    [
-    0.000516120152771693,
-    663.797952
+    0.0009411342909000364,
+    650.017295
    ],
    [
-    0.0005390588262279561,
-    1063.81863
+    0.0010307661281285796,
+    1383.815993
    ],
    [
-    0.0005619974996844412,
-    1727.612572
+    0.0011203979653573448,
+    1654.022489
    ],
    [
-    0.0006537521935106039,
-    1945.727572
+    0.0015685571515002827,
+    3329.266049
    ],
    [
-    0.0007455068873365445,
-    2375.19176
+    0.0017702287852645604,
+    3438.8851609999997
    ],
    [
-    0.0008831389280756774,
-    2775.175471
+    0.0017926367445715297,
+    3547.8361199999995
    ],
    [
-    0.0009060776015321625,
-    2993.345471
+    0.0018822685818002949,
+    3771.3911199999993
    ],
    [
-    0.0009290162749888697,
-    4588.030181
+    0.0019046765411074862,
+    4179.7905279999995
    ],
    [
-    0.0009519549484453549,
-    4806.210181
+    0.002195980012100307,
+    4307.659302999999
    ],
    [
-    0.00097489362190184,
-    5538.7881370000005
+    0.00228561184932885,
+    5970.370419999999
    ],
    [
-    0.0010437096422712955,
-    5756.988137
+    0.0023752436865576154,
+    6097.859469999999
    ],
    [
-    0.0010666483157277806,
-    10034.198906000001
+    0.0023976516458645847,
+    7097.843306
    ],
    [
-    0.0014336670910322091,
-    10310.460402
+    0.002509691442400319,
+    7915.1353579999995
    ],
    [
-    0.0014566057644886943,
-    14310.45002
+    0.002644139198243245,
+    10415.127998
    ],
    [
-    0.0015942378052278272,
-    14528.77002
+    0.0029130347099288745,
+    16815.110456
    ],
    [
-    0.0016171764786843124,
-    16124.55111
+    0.003092298384386183,
+    19756.394781
    ],
    [
-    0.0016630538255972827,
-    16366.728292
+    0.003988616756671837,
+    29996.353506
    ],
    [
-    0.0018006858663361935,
-    17226.605989
+    0.00432473614627904,
+    30645.257466
    ],
    [
-    0.0023970913762056956,
-    18226.570206
+    0.004369552064893423,
+    31394.591662
    ],
    [
-    0.004713897395313582,
-    38165.585900000005
+    0.006117372890850792,
+    54874.2329
    ],
    [
-    0.0070077647409649835,
-    57428.9498
+    0.008358168821565481,
+    60632.6129
    ],
    [
-    0.009301632086616385,
-    100808.8578
+    0.010598964752279949,
+    104077.26250000001
    ],
    [
-    0.011595499432267786,
-    103492.6074
+    0.012839760682994639,
+    115134.99050000001
    ],
    [
-    0.013889366777919188,
-    162370.4992
+    0.015080556613709106,
+    176626.79600000003
    ],
    [
-    0.01618323412357059,
-    169139.9822
+    0.017321352544423796,
+    199259.60400000002
    ],
    [
-    0.01847710146922199,
-    183523.2734
+    0.019562148475138263,
+    251493.78600000002
    ],
    [
-    0.020770968814873392,
-    233150.2074
+    0.021802944405852953,
+    264029.226
    ],
    [
-    0.023064836160524793,
-    234140.5504
+    0.02404374033656742,
+    278229.7698
    ],
    [
-    0.025358703506176195,
-    236099.7067
+    0.02628453626728211,
+    286122.4838
    ],
    [
-    0.027652570851827596,
-    261348.8523
+    0.0285253321979968,
+    305525.3777
    ],
    [
-    0.0345341728887818,
-    271296.0632
+    0.03300692405942596,
+    322236.9043
    ],
    [
-    0.0368280402344332,
-    273299.7792
+    0.035247719990140425,
+    334184.0395
    ],
    [
-    0.0391219075800846,
-    274276.266
+    0.037488515920855114,
+    359296.18720000004
    ],
    [
-    0.043709642271387406,
-    285916.531
+    0.04197010778228427,
+    369730.97320000007
    ],
    [
-    0.04600350961703881,
-    286580.239
+    0.04421090371299896,
+    374766.4760000001
    ],
    [
-    0.04829737696269021,
-    292637.3627
+    0.04645169964371343,
+    376997.61520000006
    ],
    [
-    0.05059124430834161,
-    299748.6371
-   ],
-   [
-    0.05288511165399301,
-    302598.4763
+    0.04869249557442812,
+    404055.31600000005
    ]
   ],
   "down": [
    [
-    0.0004931814793150968,
-    250.501177
+    0.00038093530822158606,
+    400.01786999999996
    ],
    [
-    0.0007684455607931406,
-    1858.642614
+    0.0004033432675285553,
+    920.248028
    ],
    [
-    0.000814322907706222,
-    2258.6449110000003
+    0.0004257512268357466,
+    1320.247964
    ],
    [
-    0.0010666483157278916,
-    2658.633291
+    0.0004481591861429379,
+    1990.0220689999999
    ],
    [
-    0.001112525662640973,
-    2921.999499
+    0.0005826069419857527,
+    2213.0270689999998
    ],
    [
-    0.0013189737237495613,
-    4529.254928
+    0.000605014901292944,
+    2613.044469
    ],
    [
-    0.0013419123972061575,
-    4929.263696
+    0.0006274228606001353,
+    4282.78643
    ],
    [
-    0.0013648510706626427,
-    5146.938696
+    0.0008963183722857648,
+    4505.7214300000005
    ],
    [
-    0.0013877897441190168,
-    6149.0043080000005
+    0.0009187263315929561,
+    4755.40303
    ],
    [
-    0.001846563213249497,
-    6366.574308
+    0.0012772536805073509,
+    4978.253030000001
    ],
    [
-    0.001869501886705871,
-    7972.9437290000005
+    0.0012996616398145422,
+    6646.871821000001
    ],
    [
-    0.002465907396575373,
-    8190.378729000001
+    0.001366885517735894,
+    7648.760067000001
    ],
    [
-    0.002488846070031858,
-    9818.494569
+    0.0018374526631859123,
+    7871.485067000001
    ],
    [
-    0.002787048824966498,
-    12318.452907
+    0.0018598606224931036,
+    9539.167883000002
    ],
    [
-    0.003062312906444653,
-    12494.60034
+    0.0026665471575504363,
+    10280.804687000002
    ],
    [
-    0.0031540676002705936,
-    12685.941511
+    0.0029354426692360658,
+    12780.767951000002
    ],
    [
-    0.003222883620640271,
-    19085.933539
+    0.0030474824657718003,
+    12997.973013000003
    ],
    [
-    0.0032687609675533524,
-    19285.465123
+    0.0030698904250789916,
+    13195.686573000003
    ],
    [
-    0.003337576987922808,
-    19993.466578000003
+    0.003092298384386072,
+    13396.509919000002
    ],
    [
-    0.003498147702118426,
-    23498.627790000002
+    0.0035180496112218185,
+    14396.506809000002
    ],
    [
-    0.004461571987292023,
-    27300.8642
+    0.005086606762722101,
+    29213.4885
    ],
    [
-    0.006755439332943425,
-    41836.8907
+    0.00732740269343668,
+    46946.5127
    ],
    [
-    0.011343174024246228,
-    74518.8018
+    0.009568198624151258,
+    62873.5407
    ],
    [
-    0.01363704136989774,
-    84627.4568
+    0.011808994554865837,
+    79822.3173
    ],
    [
-    0.01593090871554903,
-    95326.5023
+    0.014049790485580527,
+    112034.5413
    ],
    [
-    0.01822477606120043,
-    138522.0171
+    0.016290586416294994,
+    123602.0596
    ],
    [
-    0.020518643406851722,
-    154722.0128
+    0.018531382347009684,
+    161089.4722
    ],
    [
-    0.022812510752503234,
-    201811.499
+    0.02077217827772415,
+    232246.96879999997
    ],
    [
-    0.025106378098154525,
-    204017.1215
+    0.02525377013915353,
+    252489.69379999998
    ],
    [
-    0.027400245443806037,
-    228099.7279
+    0.027494566069868,
+    268763.8258
    ],
    [
-    0.02969411278945744,
-    228255.4765
+    0.029735362000582688,
+    269751.8019
    ],
    [
-    0.03198798013510873,
-    230650.2421
+    0.034216953862011845,
+    294423.147
    ],
    [
-    0.03428184748076024,
-    237540.03340000001
+    0.038698545723441,
+    319475.8461
    ],
    [
-    0.038869582172063044,
-    262571.5962
+    0.04318013758487016,
+    329583.4485
    ],
    [
-    0.041163449517714445,
-    263669.8912
+    0.04542093351558474,
+    334096.91849999997
    ],
    [
-    0.04345731686336585,
-    268126.3285
+    0.047661729446299206,
+    355216.78349999996
    ],
    [
-    0.04575118420901725,
-    276112.2805
+    0.049902525377013895,
+    365153.22349999996
    ],
    [
-    0.04804505155466854,
-    287867.2385
-   ],
-   [
-    0.05033891890032005,
-    292007.48689999996
+    0.052143321307728585,
+    370246.65109999996
    ]
   ],
-  "at": 1796301519507
+  "at": 1796305417884
  },
  "perp": {
   "books": [
    {
     "venue": "gate_futures",
     "symbol": "PYTH_USDT",
-    "mid": 0.04374,
+    "mid": 0.04499,
     "up": [
      [
       0.0025,
-      4816.8725
+      5385.4833
      ],
      [
       0.005,
-      9450.695600000001
+      8658.6541
      ],
      [
       0.01,
-      16574.702
+      13497.9466
      ],
      [
       0.02,
-      19185.362800000003
+      15014.4722
      ],
      [
       0.03,
-      19185.810100000002
+      15014.9329
      ],
      [
       0.05,
-      34532.9239
+      30604.050300000006
      ],
      [
       0.1,
-      37193.3902
+      33313.21620000001
      ]
     ],
     "down": [
      [
       0.0025,
-      5121.0615
+      4536.647199999999
      ],
      [
       0.005,
-      12793.4717
+      9734.981999999998
      ],
      [
       0.01,
-      24444.488400000006
+      21573.983900000003
      ],
      [
       0.02,
-      26428.0838
+      26618.249400000004
      ],
      [
       0.03,
-      26744.8293
+      27516.238900000004
      ],
      [
       0.05,
-      41179.737700000005
+      42449.054
      ],
      [
       0.1,
-      48839.49720000001
+      48539.69159999999
      ]
     ],
-    "reachUp": 0.22610882487425688,
-    "reachDown": 0.13465935070873336,
-    "at": 1796301562819
+    "reachUp": 0.7859524338741943,
+    "reachDown": 0.13958657479439873,
+    "at": 1796305474201
    },
    {
     "venue": "bitget_futures",
+    "symbol": "PYTHUSDT",
+    "mid": 0.04499,
+    "up": [
+     [
+      0.0025,
+      6182.601209999999
+     ],
+     [
+      0.005,
+      38167.164789999995
+     ],
+     [
+      0.01,
+      53846.35478
+     ],
+     [
+      0.02,
+      123299.33282
+     ],
+     [
+      0.03,
+      161951.0621
+     ],
+     [
+      0.05,
+      213781.08483
+     ],
+     [
+      0.1,
+      297361.8963100001
+     ]
+    ],
+    "down": [
+     [
+      0.0025,
+      7786.18807
+     ],
+     [
+      0.005,
+      12174.427300000001
+     ],
+     [
+      0.01,
+      31869.28639
+     ],
+     [
+      0.02,
+      101404.29469000001
+     ],
+     [
+      0.03,
+      169516.02475000004
+     ],
+     [
+      0.05,
+      217608.60223000002
+     ],
+     [
+      0.1,
+      284638.40570000006
+     ]
+    ],
+    "reachUp": 0.19426539230940199,
+    "reachDown": 0.12024894420982446,
+    "at": 1796305474244
+   },
+   {
+    "venue": "binance_futures",
     "symbol": "PYTHUSDT",
     "mid": 0.043745,
     "up": [
      [
       0.0025,
-      11225.67171
+      51634.350600000005
      ],
      [
       0.005,
-      46351.69497
+      112202.31363
      ],
      [
       0.01,
-      117414.27853000001
+      199149.85277000009
      ],
      [
       0.02,
-      203468.66714000003
+      346565.6429100003
      ],
      [
       0.03,
-      312077.63061
+      476666.7178500005
      ],
      [
       0.05,
-      360541.13076999993
+      617600.4784600004
      ],
      [
       0.1,
-      418704.0149699999
+      1112919.5204100013
      ]
     ],
     "down": [
      [
       0.0025,
-      7409.24179
+      36499.71728
      ],
      [
       0.005,
-      19791.07918
+      102214.27139000002
      ],
      [
       0.01,
-      110126.63471000001
+      213015.05723000003
      ],
      [
       0.02,
-      183953.50565
+      385935.1411099999
      ],
      [
       0.03,
-      289044.54708
+      584446.43273
      ],
      [
       0.05,
-      348118.04811
+      1105406.5984999998
      ],
      [
       0.1,
-      407037.15820999997
+      1362342.9781699998
      ]
     ],
-    "reachUp": 0.2831180706366443,
-    "reachDown": 0.20630929249057028,
-    "at": 1796301562870
-   },
-   {
-    "venue": "binance_futures",
-    "symbol": "PYTHUSDT",
-    "mid": 0.044045,
-    "up": [
-     [
-      0.0025,
-      38424.45258
-     ],
-     [
-      0.005,
-      102618.50516999999
-     ],
-     [
-      0.01,
-      196098.06414000006
-     ],
-     [
-      0.02,
-      347776.1077400001
-     ],
-     [
-      0.03,
-      453003.9297300001
-     ],
-     [
-      0.05,
-      577069.2256500003
-     ],
-     [
-      0.1,
-      1015340.0649000007
-     ]
-    ],
-    "down": [
-     [
-      0.0025,
-      35403.54324
-     ],
-     [
-      0.005,
-      99241.30056999998
-     ],
-     [
-      0.01,
-      225999.4215
-     ],
-     [
-      0.02,
-      421416.16858999996
-     ],
-     [
-      0.03,
-      552541.78195
-     ],
-     [
-      0.05,
-      983073.3232699998
-     ],
-     [
-      0.1,
-      1173473.5893400004
-     ]
-    ],
-    "reachUp": 2.732546259507322,
-    "reachDown": 0.9977295947326598,
-    "at": 1796299634545
+    "reachUp": 2.75814378786147,
+    "reachDown": 0.9977140244599383,
+    "at": 1796301546325
    },
    {
     "venue": "bybit",
     "symbol": "PYTHUSDT",
-    "mid": 0.044020000000000004,
+    "mid": 0.043755,
     "up": [
      [
       0.0025,
-      5578.50507
+      6360.36011
      ],
      [
       0.005,
-      11496.290269999998
+      9762.408300000001
      ],
      [
       0.01,
-      16875.069949999997
+      17056.715299999996
      ],
      [
       0.02,
-      21545.808509999995
+      35220.46415999999
      ],
      [
       0.03,
-      33195.28626000001
+      41858.96431999999
      ],
      [
       0.05,
-      55292.33922000001
+      77807.02702999998
      ],
      [
       0.1,
-      115887.01218999996
+      135952.22528999994
      ]
     ],
     "down": [
      [
       0.0025,
-      8286.03779
+      9286.27931
      ],
      [
       0.005,
-      12595.258899999999
+      15081.767550000002
      ],
      [
       0.01,
-      23150.525849999998
+      21652.934810000002
      ],
      [
       0.02,
-      36312.826529999984
+      34364.93030999999
      ],
      [
       0.03,
-      61118.32056999997
+      42024.42034999998
      ],
      [
       0.05,
-      111145.59283999997
+      92971.91792999997
      ],
      [
       0.1,
-      196254.7093900001
+      184020.81877000007
      ]
     ],
-    "reachUp": 0.20127214902317125,
-    "reachDown": 0.251703771013176,
-    "at": 1796299635047
+    "reachUp": 0.1991772368872129,
+    "reachDown": 0.2458004799451491,
+    "at": 1796301547024
    }
   ],
-  "at": 1796301564228
+  "at": 1796305474401
  },
  "ls": {
-  "at": 1796301562870,
+  "at": 1796305474244,
   "topPositionsLong": {
-   "gate": 0.49499265354099325,
+   "gate": 0.4850922330998867,
    "binance": 0.5884
   },
   "accountsLong": {
-   "gate": 0.628482972136223,
+   "gate": 0.6426332288401254,
    "binance": 0.5216,
    "bybit": 0.7011
   }
@@ -4415,11 +4446,19 @@
      "weight": 0.07228916
     }
    ],
-   "at": 1796299634873
+   "at": 1796301546637
   },
   {
    "venue": "Bybit",
    "constituents": [
+    {
+     "exchange": "CoinBase",
+     "weight": 0.0575
+    },
+    {
+     "exchange": "Binance",
+     "weight": 0.4155
+    },
     {
      "exchange": "Bybit",
      "weight": 0.2001
@@ -4435,25 +4474,18 @@
     {
      "exchange": "OkEx",
      "weight": 0.1094
-    },
-    {
-     "exchange": "CoinBase",
-     "weight": 0.0575
-    },
-    {
-     "exchange": "Binance",
-     "weight": 0.4155
     }
    ],
-   "at": 1796299635351
+   "at": 1796301547265
   }
  ],
+ "dexLegs": null,
  "float": {
   "marketCap": 342195690,
   "fdv": 434536541,
   "circulating": 7874957741.36793,
   "volume24h": 21050268,
-  "at": 1796301497394
+  "at": 1796301497393
  },
  "jupiterPerps": null
 }

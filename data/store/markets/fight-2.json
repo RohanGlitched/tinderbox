@@ -1,14 +1,14 @@
 {
- "version": "v1.4",
- "at": 1796301977200,
+ "version": "v1.5",
+ "at": 1796306153622,
  "params": {
   "cautious": {
    "brink": 0.01,
    "qShare": 0.1,
    "cexCap": 20,
    "resilience": 2,
-   "legCap": 0.03,
-   "hedged": 0.7,
+   "legCap": 0.02,
+   "hedged": 0.6034852963257471,
    "levMix": {
     "2": 0.45,
     "3": 0.25,
@@ -25,7 +25,7 @@
    "qShare": 0.1,
    "cexCap": 20,
    "resilience": 2,
-   "legCap": 0.05,
+   "legCap": 0.03,
    "hedged": 0.5,
    "levMix": {
     "2": 0.35,
@@ -73,109 +73,96 @@
  "inputs": {
   "coin": "fight-2",
   "symbol": "FIGHT",
-  "price": 0.020514062461986733,
-  "oi": 68207065.03408897,
-  "oiAggregate": 214146159.06,
+  "price": 0.021512999999999997,
+  "oi": 70664507.08847302,
+  "oiAggregate": 202999352.26,
   "venues": [
    {
     "id": "binance_futures",
     "name": "Binance",
-    "oi": 46159108.87599936,
-    "maxLev": null,
+    "oi": 45454100.97652749,
+    "maxLev": 20,
     "solana": false,
-    "funding": 0.077,
+    "funding": 0.068,
     "symbols": [
      "FIGHTUSDT"
-    ]
+    ],
+    "idx": 0.02160401
    },
    {
     "id": "bybit",
     "name": "Bybit",
-    "oi": 5773280.43285,
-    "maxLev": null,
+    "oi": 5881329.97686,
+    "maxLev": 20,
     "solana": false,
     "funding": 0.005,
     "symbols": [
      "FIGHTUSDT"
-    ]
+    ],
+    "idx": 0.021522
    },
    {
     "id": "mxc_futures",
     "name": "MEXC",
-    "oi": 5208170.46075,
+    "oi": 5627222.7006,
     "maxLev": 20,
     "solana": false,
-    "funding": 0.079,
+    "funding": 0.066,
     "symbols": [
      "FIGHT_USDT"
-    ]
+    ],
+    "idx": 0.021457
    },
    {
     "id": "bitget_futures",
     "name": "Bitget",
-    "oi": 6907484.306784,
+    "oi": 7271334.612156,
     "maxLev": 10,
     "solana": false,
-    "funding": 0.015,
+    "funding": 0.005,
     "symbols": [
      "FIGHTUSDT_UMCBL"
-    ]
+    ],
+    "idx": 0.0213416833653108
    },
    {
     "id": "kumex",
     "name": "KuCoin Futures",
-    "oi": 2417210.7600000002,
+    "oi": 4683454.200300001,
     "maxLev": 20,
     "solana": false,
     "funding": 0.005,
     "symbols": [
      "FIGHTUSDTM"
-    ]
+    ],
+    "idx": 0.021504
    },
    {
     "id": "gate_futures",
     "name": "Gate",
-    "oi": 1280854.5321000002,
+    "oi": 1277823.6408,
     "maxLev": 20,
     "solana": false,
-    "funding": 0.005,
+    "funding": 0.023,
     "symbols": [
      "FIGHT_USDT"
-    ]
+    ],
+    "idx": 0.021818
    },
    {
     "id": "aster",
     "name": "Aster",
-    "oi": 460955.66560559993,
+    "oi": 469240.98122954,
     "maxLev": null,
     "solana": false,
-    "funding": 0.037,
+    "funding": 0.024,
     "symbols": [
      "FIGHT-USDT"
-    ]
+    ],
+    "idx": 0.02191241
    }
   ],
   "entry": [
-   {
-    "t": 1795082400000,
-    "p": 0.0030014101691895807,
-    "v": 279738.06735008373
-   },
-   {
-    "t": 1795086000000,
-    "p": 0.00298954975344346,
-    "v": 256023.69026782125
-   },
-   {
-    "t": 1795089600000,
-    "p": 0.0029881411869624123,
-    "v": 471773.67661536357
-   },
-   {
-    "t": 1795093200000,
-    "p": 0.002955634425580412,
-    "v": 473971.87769524334
-   },
    {
     "t": 1795096800000,
     "p": 0.0029657088379079367,
@@ -1837,19 +1824,39 @@
     "v": 99059415.65436968
    },
    {
-    "t": 1796289400000,
-    "p": 0.027333409411972962,
-    "v": 104634490.9955262
+    "t": 1796292000000,
+    "p": 0.02511400313598508,
+    "v": 96154109.3304505
    },
    {
-    "t": 1796301768306,
-    "p": 0.020514062461986733,
+    "t": 1796295600000,
+    "p": 0.02481975138092311,
+    "v": 95342409.74987575
+   },
+   {
+    "t": 1796299200000,
+    "p": 0.019925562753469,
+    "v": 76959996.61401635
+   },
+   {
+    "t": 1796302800000,
+    "p": 0.021021877862986253,
+    "v": 83944281.05303134
+   },
+   {
+    "t": 1796305330000,
+    "p": 0.020617623143572923,
+    "v": 80333181.27617124
+   },
+   {
+    "t": 1796305954727,
+    "p": 0.021512999999999997,
     "v": 0
    }
   ],
   "cex": {
-   "up": 82831.6509063358,
-   "down": 70162.91943419947
+   "up": 55672.08012346394,
+   "down": 56632.745015411616
   },
   "dex": {
    "up": [
@@ -1858,20 +1865,16 @@
      0
     ],
     [
-     0.00827736500913967,
+     0.006353269949768148,
      1000
     ],
     [
-     0.08856356446582825,
+     0.08489959893001764,
      10000
     ],
     [
-     0.2883730508770481,
-     25000
-    ],
-    [
      10,
-     25000
+     10000
     ]
    ],
    "down": [
@@ -1880,89 +1883,85 @@
      0
     ],
     [
-     0.007379059736273952,
+     0.00696220238860501,
      1000
     ],
     [
-     0.07730695124075526,
+     0.07681190670512761,
      10000
     ],
     [
-     0.2025496021438441,
+     0.20247286941401643,
      25000
     ],
     [
-     0.9462064457797104,
-     50000
-    ],
-    [
      10,
-     50000
+     25000
     ]
    ]
   },
   "book": null,
   "hl": null,
   "perp": {
-   "oi": 60120728.14773337,
+   "oi": 59884589.20634349,
    "up": [
     [
      0.0025,
-     17776.153789999997
+     18247.024558000005
     ],
     [
      0.005,
-     43372.757623
+     39249.76816700001
     ],
     [
      0.01,
-     135188.00569399996
+     146228.49055500003
     ],
     [
      0.02,
-     372860.83582399995
+     323897.1164810761
     ],
     [
      0.03,
-     524706.1199748993
+     472846.8726835563
     ],
     [
      0.05,
-     860032.5225101331
+     730160.6497836565
     ],
     [
      0.1,
-     1216269.6574157744
+     1032603.0936351987
     ]
    ],
    "down": [
     [
      0.0025,
-     19030.87904
+     16875.485045
     ],
     [
      0.005,
-     41716.45806899999
+     57410.41125499999
     ],
     [
      0.01,
-     115692.64446699998
+     144164.32589399998
     ],
     [
      0.02,
-     383272.813864
+     398925.6143639999
     ],
     [
      0.03,
-     510671.3397360561
+     516423.9418804125
     ],
     [
      0.05,
-     743961.9556451325
+     706588.2245258115
     ],
     [
      0.1,
-     1052121.0875629575
+     999266.6501375283
     ]
    ]
   },
@@ -1973,35 +1972,28 @@
   "index": [
    {
     "venue": "Binance",
-    "oi": 46159108.87599936,
+    "oi": 45454100.97652749,
     "legs": [
-     {
-      "id": "gdax",
-      "w": 0.2,
-      "kind": "cex",
-      "up": 26130.90741,
-      "down": 16829.57404
-     },
      {
       "id": "kucoin",
       "w": 0.1,
       "kind": "cex",
-      "up": 14297.250221214503,
-      "down": 20258.88147217898
+      "up": 13239.847738230328,
+      "down": 11786.839300984782
      },
      {
       "id": "mxc",
       "w": 0.1,
       "kind": "cex",
-      "up": 1734.7382827320525,
-      "down": 728.5754926175694
+      "up": 653.722777133415,
+      "down": 4407.986333493875
      },
      {
       "id": "bybit_spot",
       "w": 0.2,
       "kind": "cex",
-      "up": 15162.036599026915,
-      "down": 12013.303178752207
+      "up": 16606.112226416288,
+      "down": 13539.955282729732
      },
      {
       "id": "binance_alpha",
@@ -2011,25 +2003,18 @@
       "down": 0
      }
     ],
-    "unmeasured": 0
+    "unmeasured": 0.2
    },
    {
     "venue": "Bybit",
-    "oi": 5773280.43285,
+    "oi": 5881329.97686,
     "legs": [
-     {
-      "id": "mxc",
-      "w": 0.0215,
-      "kind": "cex",
-      "up": 1734.7382827320525,
-      "down": 728.5754926175694
-     },
      {
       "id": "kucoin",
       "w": 0.0813,
       "kind": "cex",
-      "up": 14297.250221214503,
-      "down": 20258.88147217898
+      "up": 13239.847738230328,
+      "down": 11786.839300984782
      },
      {
       "id": "binance_alpha",
@@ -2042,18 +2027,18 @@
       "id": "bybit_spot",
       "w": 0.3637,
       "kind": "cex",
-      "up": 15162.036599026915,
-      "down": 12013.303178752207
+      "up": 16606.112226416288,
+      "down": 13539.955282729732
      },
      {
-      "id": "gdax",
-      "w": 0.3433,
+      "id": "mxc",
+      "w": 0.0215,
       "kind": "cex",
-      "up": 26130.90741,
-      "down": 16829.57404
+      "up": 653.722777133415,
+      "down": 4407.986333493875
      }
     ],
-    "unmeasured": 0
+    "unmeasured": 0.3433
    }
   ]
  },
@@ -2062,233 +2047,290 @@
   "symbol": "FIGHT",
   "name": "FIGHT",
   "image": "https://coin-images.coingecko.com/coins/images/70650/small/FIGHT_Token_Icon_200x200.png?1762972217",
-  "oi": 214146159,
+  "oi": 202999352,
   "worst": {
    "side": "down",
    "cls": "extreme",
-   "k": 58.8039,
-   "q": 2774162,
-   "levOi": 27741624,
-   "moveQ": 0.041,
-   "spark": 47176,
-   "sparkSolana": 6485,
-   "sparkCex": 40691,
-   "solanaShare": 0.1375,
-   "firebreak2": 6029,
-   "firebreak5": 85274,
-   "solana2": 2624,
-   "fuelRatio5": 799.8562,
+   "k": 47.4138,
+   "q": 2731791,
+   "levOi": 27317915,
+   "moveQ": 0.0569,
+   "spark": 57616,
+   "sparkSolana": 7441,
+   "sparkCex": 50175,
+   "solanaShare": 0.1291,
+   "firebreak2": 24505,
+   "firebreak5": 53560,
+   "solana2": 2680,
+   "fuelRatio5": 1319.3485,
    "spread": {
     "finalMove": 0.95,
-    "burn": 27182260,
+    "burn": 26843091,
     "steps": 2,
     "capped": true
    },
    "solanaOnlyOverride": false,
-   "kIndex": 58.8039,
-   "sparkIndex": 47176,
+   "kIndex": 47.4138,
+   "sparkIndex": 57616,
    "indexVenue": "Binance",
-   "indexLeg": "mxc + binance_alpha + bybit_spot + gdax",
+   "indexLeg": "all legs",
+   "indexMeasured": 0.8,
+   "pathUsed": "index",
+   "lowerBound": false,
    "path": "index",
-   "kSpot": 38.7702,
-   "kPerp": 7.0755,
-   "sparkPerp": 510671,
-   "perpOi": 60120728
+   "kSpot": 41.2307,
+   "kPerp": 5.0936,
+   "sparkPerp": 706588,
+   "perpOi": 59884589,
+   "kRef": {
+    "lo": 46.9479,
+    "hi": 47.8707
+   },
+   "kBand": {
+    "lo": 14.2241,
+    "hi": 76.906
+   },
+   "sparkBand": {
+    "lo": 48141,
+    "hi": 103004
+   }
   },
   "up": {
    "cautious": {
     "side": "up",
-    "cls": "veryhigh",
-    "k": 4.2221,
-    "q": 1632877,
-    "levOi": 16328771,
-    "moveQ": 0.1314,
-    "spark": 386746,
-    "sparkSolana": 13218,
-    "sparkCex": 373528,
-    "solanaShare": 0.0342,
-    "firebreak2": 85146,
-    "firebreak5": 178081,
-    "solana2": 2314,
-    "fuelRatio5": 383.0105,
-    "spread": {
-     "finalMove": 2.2201,
-     "burn": 16115245,
-     "steps": 4,
-     "capped": false
-    },
-    "solanaOnlyOverride": false,
-    "kIndex": 4.0668,
-    "sparkIndex": 271724,
-    "indexVenue": "Binance",
-    "indexLeg": "all legs",
-    "path": "spot",
-    "kSpot": 4.2221,
-    "kPerp": 1.0322,
-    "sparkPerp": 1394358,
-    "perpOi": 60120728
-   },
-   "central": {
-    "side": "up",
     "cls": "extreme",
-    "k": 12.2185,
-    "q": 2721462,
-    "levOi": 27214619,
-    "moveQ": 0.1283,
-    "spark": 222733,
-    "sparkSolana": 12979,
-    "sparkCex": 209754,
-    "solanaShare": 0.0583,
-    "firebreak2": 85146,
-    "firebreak5": 136645,
-    "solana2": 2314,
-    "fuelRatio5": 499.1537,
+    "k": 13.408,
+    "q": 1438253,
+    "levOi": 14382529,
+    "moveQ": 0.0852,
+    "spark": 107269,
+    "sparkSolana": 10000,
+    "sparkCex": 97269,
+    "solanaShare": 0.0932,
+    "firebreak2": 33063,
+    "firebreak5": 69483,
+    "solana2": 2564,
+    "fuelRatio5": 1017.0093,
     "spread": {
      "finalMove": 3,
-     "burn": 26883772,
+     "burn": 14249870,
      "steps": 3,
      "capped": true
     },
     "solanaOnlyOverride": false,
-    "kIndex": 11.6461,
-    "sparkIndex": 158143,
+    "kIndex": 13.408,
+    "sparkIndex": 107269,
     "indexVenue": "Binance",
     "indexLeg": "all legs",
-    "path": "spot",
-    "kSpot": 12.2185,
-    "kPerp": 1.7416,
-    "sparkPerp": 1377397,
-    "perpOi": 60120728
+    "indexMeasured": 0.8,
+    "pathUsed": "index",
+    "lowerBound": false,
+    "path": "index",
+    "kSpot": 11.9221,
+    "kPerp": 2.5951,
+    "sparkPerp": 730161,
+    "perpOi": 59884589
    },
-   "hot": {
+   "central": {
     "side": "up",
     "cls": "extreme",
-    "k": 25.2806,
-    "q": 3810047,
-    "levOi": 38100467,
-    "moveQ": 0.1121,
-    "spark": 150710,
-    "sparkSolana": 11771,
-    "sparkCex": 138939,
-    "solanaShare": 0.0781,
-    "firebreak2": 85146,
-    "firebreak5": 114715,
-    "solana2": 2314,
-    "fuelRatio5": 594.5775,
+    "k": 25.9508,
+    "q": 1813619,
+    "levOi": 18136186,
+    "moveQ": 0.0789,
+    "spark": 69887,
+    "sparkSolana": 9312,
+    "sparkCex": 60575,
+    "solanaShare": 0.1332,
+    "firebreak2": 23076,
+    "firebreak5": 54225,
+    "solana2": 2564,
+    "fuelRatio5": 1303.1633,
     "spread": {
      "finalMove": 3,
-     "burn": 37668063,
+     "burn": 17986777,
      "steps": 2,
      "capped": true
     },
     "solanaOnlyOverride": false,
-    "kIndex": 23.8909,
-    "sparkIndex": 107926,
+    "kIndex": 25.9508,
+    "sparkIndex": 69887,
     "indexVenue": "Binance",
     "indexLeg": "all legs",
-    "path": "spot",
-    "kSpot": 25.2806,
-    "kPerp": 2.6073,
-    "sparkPerp": 1288033,
-    "perpOi": 60120728
+    "indexMeasured": 0.8,
+    "pathUsed": "index",
+    "lowerBound": false,
+    "path": "index",
+    "kSpot": 23.5192,
+    "kPerp": 3.2724,
+    "sparkPerp": 730161,
+    "perpOi": 59884589,
+    "kRef": {
+     "lo": 25.6274,
+     "hi": 25.9508
+    },
+    "kBand": {
+     "lo": 7.7852,
+     "hi": 43.6481
+    },
+    "sparkBand": {
+     "lo": 55347,
+     "hi": 129620
+    }
+   },
+   "hot": {
+    "side": "up",
+    "cls": "extreme",
+    "k": 46.8679,
+    "q": 2539066,
+    "levOi": 25390661,
+    "moveQ": 0.0749,
+    "spark": 54175,
+    "sparkSolana": 8853,
+    "sparkCex": 45322,
+    "solanaShare": 0.1634,
+    "firebreak2": 4196,
+    "firebreak5": 11059,
+    "solana2": 2564,
+    "fuelRatio5": 6389.5078,
+    "spread": {
+     "finalMove": 3,
+     "burn": 25211312,
+     "steps": 2,
+     "capped": true
+    },
+    "solanaOnlyOverride": false,
+    "kIndex": 46.8679,
+    "sparkIndex": 54175,
+    "indexVenue": "Binance",
+    "indexLeg": "all legs",
+    "indexMeasured": 0.8,
+    "pathUsed": "index",
+    "lowerBound": false,
+    "path": "index",
+    "kSpot": 43.1021,
+    "kPerp": 4.5814,
+    "sparkPerp": 730161,
+    "perpOi": 59884589
    }
   },
   "down": {
    "cautious": {
     "side": "down",
     "cls": "extreme",
-    "k": 18.9452,
-    "q": 2459547,
-    "levOi": 24595468,
-    "moveQ": 0.041,
-    "spark": 129824,
-    "sparkSolana": 5322,
-    "sparkCex": 124502,
-    "solanaShare": 0.041,
-    "firebreak2": 72787,
-    "firebreak5": 152521,
-    "solana2": 2624,
-    "fuelRatio5": 447.1967,
+    "k": 27.8037,
+    "q": 2166391,
+    "levOi": 21663910,
+    "moveQ": 0.0586,
+    "spark": 77917,
+    "sparkSolana": 7653,
+    "sparkCex": 70264,
+    "solanaShare": 0.0982,
+    "firebreak2": 32415,
+    "firebreak5": 68435,
+    "solana2": 2680,
+    "fuelRatio5": 1032.5814,
     "spread": {
      "finalMove": 0.95,
-     "burn": 24090312,
+     "burn": 21370766,
      "steps": 3,
      "capped": true
     },
     "solanaOnlyOverride": false,
-    "kIndex": 17.7556,
-    "sparkIndex": 93745,
+    "kIndex": 27.8037,
+    "sparkIndex": 77917,
     "indexVenue": "Binance",
     "indexLeg": "all legs",
-    "path": "spot",
-    "kSpot": 18.9452,
-    "kPerp": 4.2453,
-    "sparkPerp": 510671,
-    "perpOi": 60120728
+    "indexMeasured": 0.8,
+    "pathUsed": "index",
+    "lowerBound": false,
+    "path": "index",
+    "kSpot": 23.8054,
+    "kPerp": 4.0394,
+    "sparkPerp": 706588,
+    "perpOi": 59884589
    },
    "central": {
     "side": "down",
     "cls": "extreme",
-    "k": 58.8039,
-    "q": 2774162,
-    "levOi": 27741624,
-    "moveQ": 0.041,
-    "spark": 47176,
-    "sparkSolana": 6485,
-    "sparkCex": 40691,
-    "solanaShare": 0.1375,
-    "firebreak2": 6029,
-    "firebreak5": 85274,
-    "solana2": 2624,
-    "fuelRatio5": 799.8562,
+    "k": 47.4138,
+    "q": 2731791,
+    "levOi": 27317915,
+    "moveQ": 0.0569,
+    "spark": 57616,
+    "sparkSolana": 7441,
+    "sparkCex": 50175,
+    "solanaShare": 0.1291,
+    "firebreak2": 24505,
+    "firebreak5": 53560,
+    "solana2": 2680,
+    "fuelRatio5": 1319.3485,
     "spread": {
      "finalMove": 0.95,
-     "burn": 27182260,
+     "burn": 26843091,
      "steps": 2,
      "capped": true
     },
     "solanaOnlyOverride": false,
-    "kIndex": 58.8039,
-    "sparkIndex": 47176,
+    "kIndex": 47.4138,
+    "sparkIndex": 57616,
     "indexVenue": "Binance",
-    "indexLeg": "mxc + binance_alpha + bybit_spot + gdax",
+    "indexLeg": "all legs",
+    "indexMeasured": 0.8,
+    "pathUsed": "index",
+    "lowerBound": false,
     "path": "index",
-    "kSpot": 38.7702,
-    "kPerp": 7.0755,
-    "sparkPerp": 510671,
-    "perpOi": 60120728
+    "kSpot": 41.2307,
+    "kPerp": 5.0936,
+    "sparkPerp": 706588,
+    "perpOi": 59884589,
+    "kRef": {
+     "lo": 46.9479,
+     "hi": 47.8707
+    },
+    "kBand": {
+     "lo": 14.2241,
+     "hi": 76.906
+    },
+    "sparkBand": {
+     "lo": 48141,
+     "hi": 103004
+    }
    },
    "hot": {
     "side": "down",
     "cls": "extreme",
-    "k": 473.5477,
-    "q": 3883827,
-    "levOi": 38838274,
-    "moveQ": 0.0317,
-    "spark": 8202,
-    "sparkSolana": 7021,
-    "sparkCex": 1181,
-    "solanaShare": 0.856,
-    "firebreak2": 4449,
-    "firebreak5": 13899,
-    "solana2": 2624,
-    "fuelRatio5": 4907.456,
+    "k": 332.9193,
+    "q": 3824508,
+    "levOi": 38245081,
+    "moveQ": 0.0357,
+    "spark": 11488,
+    "sparkSolana": 11488,
+    "sparkCex": 0,
+    "solanaShare": 1,
+    "firebreak2": 6545,
+    "firebreak5": 19912,
+    "solana2": 2680,
+    "fuelRatio5": 3548.8817,
     "spread": {
      "finalMove": 0.95,
-     "burn": 37743211,
+     "burn": 36992457,
      "steps": 2,
      "capped": true
     },
     "solanaOnlyOverride": false,
-    "kIndex": 473.5477,
-    "sparkIndex": 8202,
+    "kIndex": 332.9193,
+    "sparkIndex": 11488,
     "indexVenue": "Binance",
-    "indexLeg": "mxc + binance_alpha",
+    "indexLeg": "binance_alpha",
+    "indexMeasured": 0.8,
+    "pathUsed": "index",
+    "lowerBound": false,
     "path": "index",
-    "kSpot": 67.7903,
-    "kPerp": 9.9057,
-    "sparkPerp": 510671,
-    "perpOi": 60120728
+    "kSpot": 82.4713,
+    "kPerp": 9.7569,
+    "sparkPerp": 516424,
+    "perpOi": 59884589
    }
   },
   "range": {
@@ -2311,18 +2353,18 @@
   ],
   "stale": [],
   "ages": {
-   "underlyings": 1796301768306,
-   "venues": 1796301508862,
-   "depth": 1796296779076,
-   "pools": 1796301510967,
-   "prices": 1796289472363,
-   "jupiter": 1796297808991
+   "underlyings": 1796305954727,
+   "venues": 1796305397553,
+   "depth": 1796305403935,
+   "pools": 1796305404347,
+   "prices": 1796305404309,
+   "jupiter": 1796305564119
   },
-  "sentence": "FIGHT on Binance, Bybit and MEXC: $47k of spot selling would trigger $2.8M of long liquidations.",
-  "unscannedShare": 0.6815,
-  "tracedOi": 68207065,
-  "aggregateOi": 214146159,
-  "tracedShare": 0.3185,
+  "sentence": "FIGHT on Binance: about $58k (range $48k to $103k) of spot selling would trigger $2.7M of long liquidations.",
+  "unscannedShare": 0.6519,
+  "tracedOi": 70664507,
+  "aggregateOi": 202999352,
+  "tracedShare": 0.3481,
   "solanaPerp": {
    "oi": 0,
    "share": 0,
@@ -2338,22 +2380,22 @@
    {
     "code": "perp_only_on_binance",
     "severity": "info",
-    "message": "Binance lists the perp ($46.2M OI) but no spot market, so its index is built from other exchanges' spot books and an on-chain leg. v1.4 rates that index path (the cost of moving the constituents, weighted as the venue publishes them) beside the spot and perp paths."
+    "message": "Binance lists the perp ($45.5M OI) but no spot market, so its index is built from other exchanges' spot books and an on-chain leg. v1.4 rates that index path (the cost of moving the constituents, weighted as the venue publishes them) beside the spot and perp paths."
    },
    {
     "code": "depth_thin_vs_oi",
     "severity": "warn",
-    "message": "Depth for a 2% move is $6.0k against $68.2M of OI (0.009%): very thin; check the books before relying on the class."
+    "message": "Depth for a 2% move is $24.5k against $70.7M of OI (0.035%): very thin; check the books before relying on the class."
    },
    {
     "code": "solana_route_exhausted",
     "severity": "info",
-    "message": "Jupiter finds no route above $50.0k on at least one side: Solana liquidity is exhausted at that size."
+    "message": "Jupiter finds no route above $25.0k on at least one side: Solana liquidity is exhausted at that size."
    },
    {
     "code": "oi_mostly_unscanned",
     "severity": "warn",
-    "message": "68% of the aggregate open interest ($214.1M) cannot be traced to a venue Tinderbox reads. The rating uses the $68.2M it can trace; the rest is shown as context, and the true fuel may be larger."
+    "message": "65% of the aggregate open interest ($203.0M) cannot be traced to a venue Tinderbox reads. The rating uses the $70.7M it can trace; the rest is shown as context, and the true fuel may be larger."
    }
   ],
   "cannotRate": false,
@@ -2362,118 +2404,126 @@
    "fdv": 208024346,
    "circulating": 2050000000,
    "volume24h": 82484695,
-   "oiToMcap": 1.5994,
-   "oiToMcapAggregate": 5.0216,
-   "oiToVolume": 0.8269,
-   "at": 1796301489904
+   "oiToMcap": 1.657,
+   "oiToMcapAggregate": 4.7602,
+   "oiToVolume": 0.8567,
+   "hedgeCap": 0.6035,
+   "at": 1796301489903
   },
   "mergeNote": null,
   "coverage": {
-   "tracedShare": 0.3185,
+   "tracedShare": 0.3481,
    "floor": 0.25,
    "rated": true
   },
   "liquid": {
    "cls": "extreme",
-   "k": 58.8039,
-   "up2": 75065,
-   "down2": 71688,
+   "k": 47.4138,
+   "up2": 46934,
+   "down2": 52176,
    "worseThanHeadline": false
   }
  },
  "underlying": {
-  "oi": 214146159.06,
-  "oiCh1h": -5.841621666109504,
-  "oiCh24h": -36.6428386411665,
-  "funding": 0.023222580555074097,
-  "volume": 10389441196.64,
-  "price": 0.020514062461986733,
+  "oi": 202999352.26,
+  "oiCh1h": -3.18814216275083,
+  "oiCh24h": -35.77720434489387,
+  "funding": 0.03463495592650997,
+  "volume": 1975423052.04,
+  "price": 0.02088728639068921,
   "parts": [
    {
     "id": "fight-2",
-    "oi": 214146159.06,
+    "oi": 202999352.26,
     "multiplier": 1
    }
   ],
-  "at": 1796301768306
+  "at": 1796305954727
  },
  "venues": [
   {
    "id": "binance_futures",
    "name": "Binance",
-   "oi": 46159108.87599936,
-   "maxLev": null,
+   "oi": 45454100.97652749,
+   "maxLev": 20,
    "solana": false,
-   "funding": 0.077,
+   "funding": 0.068,
    "symbols": [
     "FIGHTUSDT"
-   ]
+   ],
+   "idx": 0.02160401
   },
   {
    "id": "bybit",
    "name": "Bybit",
-   "oi": 5773280.43285,
-   "maxLev": null,
+   "oi": 5881329.97686,
+   "maxLev": 20,
    "solana": false,
    "funding": 0.005,
    "symbols": [
     "FIGHTUSDT"
-   ]
+   ],
+   "idx": 0.021522
   },
   {
    "id": "mxc_futures",
    "name": "MEXC",
-   "oi": 5208170.46075,
+   "oi": 5627222.7006,
    "maxLev": 20,
    "solana": false,
-   "funding": 0.079,
+   "funding": 0.066,
    "symbols": [
     "FIGHT_USDT"
-   ]
+   ],
+   "idx": 0.021457
   },
   {
    "id": "bitget_futures",
    "name": "Bitget",
-   "oi": 6907484.306784,
+   "oi": 7271334.612156,
    "maxLev": 10,
    "solana": false,
-   "funding": 0.015,
+   "funding": 0.005,
    "symbols": [
     "FIGHTUSDT_UMCBL"
-   ]
+   ],
+   "idx": 0.0213416833653108
   },
   {
    "id": "kumex",
    "name": "KuCoin Futures",
-   "oi": 2417210.7600000002,
+   "oi": 4683454.200300001,
    "maxLev": 20,
    "solana": false,
    "funding": 0.005,
    "symbols": [
     "FIGHTUSDTM"
-   ]
+   ],
+   "idx": 0.021504
   },
   {
    "id": "gate_futures",
    "name": "Gate",
-   "oi": 1280854.5321000002,
+   "oi": 1277823.6408,
    "maxLev": 20,
    "solana": false,
-   "funding": 0.005,
+   "funding": 0.023,
    "symbols": [
     "FIGHT_USDT"
-   ]
+   ],
+   "idx": 0.021818
   },
   {
    "id": "aster",
    "name": "Aster",
-   "oi": 460955.66560559993,
+   "oi": 469240.98122954,
    "maxLev": null,
    "solana": false,
-   "funding": 0.037,
+   "funding": 0.024,
    "symbols": [
     "FIGHT-USDT"
-   ]
+   ],
+   "idx": 0.02191241
   }
  ],
  "depth": {
@@ -2482,11 +2532,11 @@
     "id": "bybit_spot",
     "name": "Bybit",
     "pair": "FIGHT/USDT",
-    "up": 15162.036599026915,
-    "down": 12013.303178752207,
-    "volumeUsd": 8525505,
-    "spreadPct": 0.178822,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 16606.112226416288,
+    "down": 13539.955282729732,
+    "volumeUsd": 7041499,
+    "spreadPct": 0.196938,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": true,
     "trust": 8,
     "weight": 0.6,
@@ -2498,27 +2548,27 @@
     "id": "gdax",
     "name": "Coinbase Exchange",
     "pair": "FIGHT/USD",
-    "up": 26130.90741,
-    "down": 16829.57404,
-    "volumeUsd": 7575653,
-    "spreadPct": 0.555318,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 16634.95697,
+    "down": 13512.7741,
+    "volumeUsd": 6348958,
+    "spreadPct": 0.246914,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 10,
-    "weight": 1,
+    "weight": 0,
     "dupOf": null,
-    "dedup": null,
-    "capped": true
+    "dedup": "same book as bybit_spot",
+    "capped": false
    },
    {
     "id": "kucoin",
     "name": "KuCoin",
     "pair": "FIGHT/USDT",
-    "up": 14297.250221214503,
-    "down": 20258.88147217898,
-    "volumeUsd": 3799112,
-    "spreadPct": 0.242801,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 13239.847738230328,
+    "down": 11786.839300984782,
+    "volumeUsd": 3670728,
+    "spreadPct": 0.245942,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": true,
     "trust": 9,
     "weight": 1,
@@ -2530,27 +2580,27 @@
     "id": "kraken",
     "name": "Kraken",
     "pair": "FIGHT/USD",
-    "up": 11205.452516090001,
-    "down": 10371.44399851,
-    "volumeUsd": 2420152,
-    "spreadPct": 0.732759,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 10140.36553279,
+    "down": 14220.756847409999,
+    "volumeUsd": 2431689,
+    "spreadPct": 0.935961,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": true,
     "trust": 10,
     "weight": 1,
     "dupOf": null,
     "dedup": null,
-    "capped": false
+    "capped": true
    },
    {
     "id": "toobit",
     "name": "Toobit",
     "pair": "FIGHT/USDT",
-    "up": 21696.28762668736,
-    "down": 23499.977754564967,
-    "volumeUsd": 993243,
-    "spreadPct": 0.3148,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 22899.609759784526,
+    "down": 21759.947909882107,
+    "volumeUsd": 841577,
+    "spreadPct": 0.365144,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 9,
     "weight": 1,
@@ -2562,27 +2612,27 @@
     "id": "ourbit",
     "name": "Ourbit",
     "pair": "FIGHT/USDT",
-    "up": 21142.605338619698,
-    "down": 15296.367685104453,
-    "volumeUsd": 843323,
-    "spreadPct": 0.093817,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 22697.218776965095,
+    "down": 14333.368026904085,
+    "volumeUsd": 695087,
+    "spreadPct": 0.197589,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 8,
     "weight": 0.6,
     "dupOf": null,
     "dedup": null,
-    "capped": false
+    "capped": true
    },
    {
     "id": "mxc",
     "name": "MEXC",
     "pair": "FIGHT/USDT",
-    "up": 1734.7382827320525,
-    "down": 728.5754926175694,
-    "volumeUsd": 492433,
-    "spreadPct": 0.297284,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 653.722777133415,
+    "down": 4407.986333493875,
+    "volumeUsd": 464028,
+    "spreadPct": 0.305009,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": true,
     "trust": 9,
     "weight": 1,
@@ -2594,31 +2644,47 @@
     "id": "xt",
     "name": "XT.COM",
     "pair": "FIGHT/USDT",
-    "up": 1131.2737737268026,
-    "down": 965.1621716964033,
-    "volumeUsd": 418881,
-    "spreadPct": 0.343497,
-    "lastFetch": "2026-12-03T11:18:00+00:00",
+    "up": 1201.8523560151486,
+    "down": 837.0136412340955,
+    "volumeUsd": 353288,
+    "spreadPct": 0.749584,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
     "oracleSet": false,
     "trust": 7,
     "weight": 0.6,
     "dupOf": null,
     "dedup": null,
     "capped": false
+   },
+   {
+    "id": "grovex",
+    "name": "GroveX",
+    "pair": "FIGHT/USDT",
+    "up": 2632.577983374277,
+    "down": 3396.003775732101,
+    "volumeUsd": 44101,
+    "spreadPct": 1.649657,
+    "lastFetch": "2026-12-03T13:41:50+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null,
+    "dedup": null,
+    "capped": false
    }
   ],
-  "up": 82832,
-  "down": 70163,
-  "at": 1796296779076,
-  "oracleUp": 42399.47761906347,
-  "oracleDown": 43372.20414205876,
-  "rawUp": 112501,
-  "rawDown": 99963,
-  "liquidUp": 75065,
-  "liquidDown": 71688,
+  "up": 55672,
+  "down": 56633,
+  "at": 1796305403935,
+  "oracleUp": 40640.04827457003,
+  "oracleDown": 43955.53776461839,
+  "rawUp": 106706,
+  "rawDown": 97795,
+  "liquidUp": 46934,
+  "liquidDown": 52176,
   "listed": 9,
-  "usable": 8,
-  "duplicates": 0,
+  "usable": 9,
+  "duplicates": 1,
   "binanceSpot": false
  },
  "pools": [
@@ -2627,8 +2693,8 @@
    "name": "FIGHT / USDC",
    "dex": "meteora",
    "type": "dlmm",
-   "reserveUsd": 113948.3557,
-   "vol24": 946406.686438387
+   "reserveUsd": 112772.0397,
+   "vol24": 998746.155382154
   },
   {
    "address": "3HdNFsi8jr7hbYjYQDpwemrZE9LymPMbbukhpGCNvHZH",
@@ -2643,8 +2709,8 @@
    "name": "FIGHT / USDT",
    "dex": "byreal",
    "type": "other",
-   "reserveUsd": 8638.7917,
-   "vol24": 1.5463899407
+   "reserveUsd": 8155.9673,
+   "vol24": 1.6516404569
   },
   {
    "address": "771SqhTJHTwQHE99sm5KdbkNsjeHijU1AfB8g1Z1wL6M",
@@ -2675,8 +2741,8 @@
    "name": "FIGHT / ISD",
    "dex": "raydium-clmm",
    "type": "clmm",
-   "reserveUsd": 2379.9118,
-   "vol24": 470.9026726014
+   "reserveUsd": 2238.9257,
+   "vol24": 490.2386130426
   },
   {
    "address": "APhEy8VkNYuQcUzaqjB21tRTLP7vV8yes428Q796GHTC",
@@ -2704,35 +2770,30 @@
   }
  ],
  "ladder": {
-  "at": 1796297808991,
+  "at": 1796305564119,
   "source": "api.jup.ag (keyless)",
   "errors": [
+   "buy 25000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU&amount=25000000000&slippageBps=5000&restrictIntermediateTokens=true",
    "buy 50000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU&amount=50000000000&slippageBps=5000&restrictIntermediateTokens=true",
    "buy 100000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU&amount=100000000000&slippageBps=5000&restrictIntermediateTokens=true",
    "buy 250000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU&amount=250000000000&slippageBps=5000&restrictIntermediateTokens=true",
    "buy 1000000: jupiter 400 /swap/v1/quote?inputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&outputMint=8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU&amount=1000000000000&slippageBps=5000&restrictIntermediateTokens=true",
-   "sell 100000: jupiter 400 /swap/v1/quote?inputMint=8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=4571269886139000&slippageBps=5000&restrictIntermediateTokens=true",
-   "sell 250000: jupiter 400 /swap/v1/quote?inputMint=8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=11428174715347500&slippageBps=5000&restrictIntermediateTokens=true",
-   "sell 1000000: jupiter 400 /swap/v1/quote?inputMint=8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=45712698861390000&slippageBps=5000&restrictIntermediateTokens=true"
+   "sell 50000: jupiter 400 /swap/v1/quote?inputMint=8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=2395777674576000&slippageBps=5000&restrictIntermediateTokens=true",
+   "sell 100000: jupiter 400 /swap/v1/quote?inputMint=8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=4791555349152000&slippageBps=5000&restrictIntermediateTokens=true",
+   "sell 250000: jupiter 400 /swap/v1/quote?inputMint=8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=11978888372880000&slippageBps=5000&restrictIntermediateTokens=true",
+   "sell 1000000: jupiter 400 /swap/v1/quote?inputMint=8f62NyJGo7He5uWeveTA2JJQf4xzf8aqxkmzxRQ3mxfU&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=47915553491520000&slippageBps=5000&restrictIntermediateTokens=true"
   ],
   "buy": [
    {
     "usd": 1000,
-    "impact": 0.0074,
+    "impact": 0.0057,
     "route": [
      "Meteora DLMM"
     ]
    },
    {
     "usd": 10000,
-    "impact": 0.0799,
-    "route": [
-     "Meteora DLMM"
-    ]
-   },
-   {
-    "usd": 25000,
-    "impact": 0.196,
+    "impact": 0.0764,
     "route": [
      "Meteora DLMM"
     ]
@@ -2741,31 +2802,22 @@
   "sell": [
    {
     "usd": 1000,
-    "impact": 0.0066,
+    "impact": 0.0063,
     "route": [
      "Meteora DLMM"
     ]
    },
    {
     "usd": 10000,
-    "impact": 0.0702,
+    "impact": 0.0698,
     "route": [
      "Meteora DLMM"
     ]
    },
    {
     "usd": 25000,
-    "impact": 0.1496,
+    "impact": 0.1494,
     "route": [
-     "Meteora DLMM"
-    ]
-   },
-   {
-    "usd": 50000,
-    "impact": 0.5479,
-    "route": [
-     "Raydium CLMM",
-     "Raydium CLMM",
      "Meteora DLMM"
     ]
    }
@@ -2777,165 +2829,176 @@
    "label": "All sources (the rating)",
    "up": {
     "cls": "extreme",
-    "k": 12.2185
+    "k": 25.9508
    },
    "down": {
     "cls": "extreme",
-    "k": 58.8039
+    "k": 47.4138
    }
   },
   {
    "label": "Aggregate OI of all venues (v1.2: the untraced share assumed to look like the traced one)",
    "up": {
     "cls": "extreme",
-    "k": 38.3617
+    "k": 67.564
    },
    "down": {
     "cls": "extreme",
-    "k": 121.7247
+    "k": 118.4442
    }
   },
   {
    "label": "Spot firebreak only (no perp-book path, no index path)",
    "up": {
     "cls": "extreme",
-    "k": 12.2185
+    "k": 23.5192
    },
    "down": {
     "cls": "extreme",
-    "k": 38.7702
+    "k": 41.2307
    }
   },
   {
    "label": "Without the index path (v1.3: spot and perp paths only)",
    "up": {
     "cls": "extreme",
-    "k": 12.2185
+    "k": 23.5192
    },
    "down": {
     "cls": "extreme",
-    "k": 38.7702
+    "k": 41.2307
    }
   },
   {
-   "label": "Bitget open interest as Coingecko reports it (v1.3: half of the exchange's own figure)",
+   "label": "Every venue's open interest as Coingecko reports it (v1.3: Bitget and KuCoin not doubled)",
    "up": {
     "cls": "extreme",
-    "k": 11.6461
+    "k": 25.9508
    },
    "down": {
     "cls": "extreme",
-    "k": 58.8039
+    "k": 47.4138
+   }
+  },
+  {
+   "label": "Bitget, KuCoin and MEXC all counted at the exchanges' own figures (all three doubled)",
+   "up": {
+    "cls": "extreme",
+    "k": 25.9508
+   },
+   "down": {
+    "cls": "extreme",
+    "k": 47.4138
    }
   },
   {
    "label": "Depth as in v1.3 (no same-exchange rule, no twin rule, no venue cap)",
    "up": {
     "cls": "extreme",
-    "k": 11.6461
+    "k": 25.9508
    },
    "down": {
     "cls": "extreme",
-    "k": 58.8039
+    "k": 47.4138
    }
   },
   {
    "label": "Plain sum of every spot book (v1.2: no de-duplication, no venue weights)",
    "up": {
     "cls": "extreme",
-    "k": 11.6461
+    "k": 25.9508
    },
    "down": {
     "cls": "extreme",
-    "k": 58.8039
+    "k": 47.4138
    }
   },
   {
    "label": "Spot books on exchanges with trust score 9 or more only",
    "up": {
     "cls": "extreme",
-    "k": 13.4019
+    "k": 25.9508
    },
    "down": {
     "cls": "extreme",
-    "k": 58.8039
+    "k": 47.4138
    }
   },
   {
    "label": "Oracle-venue spot only (Hyperliquid’s reference set)",
    "up": {
     "cls": "extreme",
-    "k": 22.6134
+    "k": 31.3187
    },
    "down": {
     "cls": "extreme",
-    "k": 60.827
+    "k": 52.0379
    }
   },
   {
    "label": "Without Solana spot (Jupiter)",
    "up": {
     "cls": "extreme",
-    "k": 12.9745
+    "k": 29.9399
    },
    "down": {
     "cls": "extreme",
-    "k": 40.8251
+    "k": 54.4449
    }
   },
   {
    "label": "Solana spot only (no CEX depth)",
    "up": {
     "cls": "extreme",
-    "k": 209.6764
+    "k": 302.7972
    },
    "down": {
     "cls": "extreme",
-    "k": 770.2321
+    "k": 570.7779
    }
   },
   {
    "label": "Long/short assumed even (ignore the measured skew)",
    "up": {
     "cls": "extreme",
-    "k": 15.3114
+    "k": 32.5198
    },
    "down": {
     "cls": "extreme",
-    "k": 48.9218
+    "k": 39.4458
    }
   },
   {
    "label": "Reference price = last hourly chart point (v1.2)",
    "up": {
     "cls": "extreme",
-    "k": 234.7967
+    "k": 21.3348
    },
    "down": {
     "cls": "extreme",
-    "k": 19.6732
+    "k": 54.0447
    }
   },
   {
    "label": "Hyperliquid OI counted two-sided (×2)",
    "up": {
     "cls": "extreme",
-    "k": 12.2185
+    "k": 25.9508
    },
    "down": {
     "cls": "extreme",
-    "k": 58.8039
+    "k": 47.4138
    }
   }
  ],
  "wind": {
-  "oiChange1hPct": -5.841621666109504,
-  "oiChange24hPct": -36.6428386411665,
+  "oiChange1hPct": -3.18814216275083,
+  "oiChange24hPct": -35.77720434489387,
   "venueFunding": [
    {
     "id": "binance_futures",
     "name": "Binance",
-    "ratePct": 0.077
+    "ratePct": 0.068
    },
    {
     "id": "bybit",
@@ -2945,12 +3008,12 @@
    {
     "id": "mxc_futures",
     "name": "MEXC",
-    "ratePct": 0.079
+    "ratePct": 0.066
    },
    {
     "id": "bitget_futures",
     "name": "Bitget",
-    "ratePct": 0.015
+    "ratePct": 0.005
    },
    {
     "id": "kumex",
@@ -2960,12 +3023,12 @@
    {
     "id": "gate_futures",
     "name": "Gate",
-    "ratePct": 0.005
+    "ratePct": 0.023
    },
    {
     "id": "aster",
     "name": "Aster",
-    "ratePct": 0.037
+    "ratePct": 0.024
    }
   ],
   "hlFundingHourlyPct": null,
@@ -2973,67 +3036,67 @@
  },
  "oiCap": {
   "targetK": 1.5,
-  "cap": 1739859,
-  "capCautious": 5400350,
-  "capHot": 216051,
-  "tracedOi": 68207065,
-  "aggregateOi": 214146159,
-  "current": 68207065,
+  "cap": 2235567,
+  "capCautious": 3812321,
+  "capHot": 318386,
+  "tracedOi": 70664507,
+  "aggregateOi": 202999352,
+  "current": 70664507,
   "noCapNeeded": false,
   "perVenue": [
    {
     "id": "binance_futures",
     "name": "Binance",
-    "oi": 46159109,
-    "share": 0.6767,
-    "cap": 1177449
+    "oi": 45454101,
+    "share": 0.6432,
+    "cap": 1438002
    },
    {
     "id": "bitget_futures",
     "name": "Bitget",
-    "oi": 6907484,
-    "share": 0.1013,
-    "cap": 176199
+    "oi": 7271335,
+    "share": 0.1029,
+    "cap": 230038
    },
    {
     "id": "bybit",
     "name": "Bybit",
-    "oi": 5773280,
-    "share": 0.0846,
-    "cap": 147268
+    "oi": 5881330,
+    "share": 0.0832,
+    "cap": 186064
    },
    {
     "id": "mxc_futures",
     "name": "MEXC",
-    "oi": 5208170,
-    "share": 0.0764,
-    "cap": 132853
+    "oi": 5627223,
+    "share": 0.0796,
+    "cap": 178025
    },
    {
     "id": "kumex",
     "name": "KuCoin Futures",
-    "oi": 2417211,
-    "share": 0.0354,
-    "cap": 61659
+    "oi": 4683454,
+    "share": 0.0663,
+    "cap": 148167
    },
    {
     "id": "gate_futures",
     "name": "Gate",
-    "oi": 1280855,
-    "share": 0.0188,
-    "cap": 32673
+    "oi": 1277824,
+    "share": 0.0181,
+    "cap": 40426
    },
    {
     "id": "aster",
     "name": "Aster",
-    "oi": 460956,
-    "share": 0.0068,
-    "cap": 11758
+    "oi": 469241,
+    "share": 0.0066,
+    "cap": 14845
    }
   ],
   "band": {
-   "low": 216051,
-   "high": 5799526,
+   "low": 318386,
+   "high": 7451913,
    "rows": 24,
    "saturated": 0
   },
@@ -3044,48 +3107,91 @@
   "fdv": 208024346,
   "circulating": 2050000000,
   "volume24h": 82484695,
-  "oiToMcap": 1.5994,
-  "oiToMcapAggregate": 5.0216,
-  "oiToVolume": 0.8269,
-  "at": 1796301489904
+  "oiToMcap": 1.657,
+  "oiToMcapAggregate": 4.7602,
+  "oiToVolume": 0.8567,
+  "hedgeCap": 0.6035,
+  "at": 1796301489903
+ },
+ "reference": {
+  "price": 0.021512999999999997,
+  "lo": 0.021457,
+  "hi": 0.02160401,
+  "n": 8,
+  "coingeckoPrice": 0.02088728639068921,
+  "method": "median of 8 prices within 25 min (outliers beyond 8% dropped); window = middle half",
+  "parts": [
+   {
+    "src": "Coingecko underlying",
+    "px": 0.02088728639068921,
+    "at": 1796305954727
+   },
+   {
+    "src": "Binance index",
+    "px": 0.02160401,
+    "at": 1796305397553
+   },
+   {
+    "src": "Bybit index",
+    "px": 0.021522,
+    "at": 1796305397553
+   },
+   {
+    "src": "MEXC index",
+    "px": 0.021457,
+    "at": 1796305397553
+   },
+   {
+    "src": "Bitget index",
+    "px": 0.0213416833653108,
+    "at": 1796305397553
+   },
+   {
+    "src": "KuCoin Futures index",
+    "px": 0.021504,
+    "at": 1796305397553
+   },
+   {
+    "src": "Gate index",
+    "px": 0.021818,
+    "at": 1796305397553
+   },
+   {
+    "src": "Aster index",
+    "px": 0.02191241,
+    "at": 1796305397553
+   }
+  ]
  },
  "indexPath": [
   {
    "venue": "Binance",
-   "oi": 46159109,
-   "unmeasured": 0,
+   "oi": 45454101,
+   "unmeasured": 0.2,
    "legs": [
-    {
-     "id": "gdax",
-     "name": "gdax",
-     "w": 0.2,
-     "kind": "cex",
-     "up2": 26131,
-     "down2": 16830
-    },
     {
      "id": "kucoin",
      "name": "kucoin",
      "w": 0.1,
      "kind": "cex",
-     "up2": 14297,
-     "down2": 20259
+     "up2": 13240,
+     "down2": 11787
     },
     {
      "id": "mxc",
      "name": "mxc",
      "w": 0.1,
      "kind": "cex",
-     "up2": 1735,
-     "down2": 729
+     "up2": 654,
+     "down2": 4408
     },
     {
      "id": "bybit_spot",
      "name": "bybit_spot",
      "w": 0.2,
      "kind": "cex",
-     "up2": 15162,
-     "down2": 12013
+     "up2": 16606,
+     "down2": 13540
     },
     {
      "id": "binance_alpha",
@@ -3096,41 +3202,35 @@
      "down2": null
     }
    ],
+   "measured": 0.8,
+   "lowerBound": false,
    "up": {
-    "spark": 158143,
-    "k": 11.6461,
+    "spark": 69887,
+    "k": 25.9508,
     "door": "all legs",
-    "chainShare": 0.0821,
-    "moveQ": 0.1283
+    "chainShare": 0.1332,
+    "moveQ": 0.0789
    },
    "down": {
-    "spark": 47176,
-    "k": 58.8039,
-    "door": "mxc + binance_alpha + bybit_spot + gdax",
-    "chainShare": 0.1375,
-    "moveQ": 0.041
+    "spark": 57616,
+    "k": 47.4138,
+    "door": "all legs",
+    "chainShare": 0.1291,
+    "moveQ": 0.0569
    }
   },
   {
    "venue": "Bybit",
-   "oi": 5773280,
-   "unmeasured": 0,
+   "oi": 5881330,
+   "unmeasured": 0.3433,
    "legs": [
-    {
-     "id": "mxc",
-     "name": "mxc",
-     "w": 0.0215,
-     "kind": "cex",
-     "up2": 1735,
-     "down2": 729
-    },
     {
      "id": "kucoin",
      "name": "kucoin",
      "w": 0.0813,
      "kind": "cex",
-     "up2": 14297,
-     "down2": 20259
+     "up2": 13240,
+     "down2": 11787
     },
     {
      "id": "binance_alpha",
@@ -3145,96 +3245,98 @@
      "name": "bybit_spot",
      "w": 0.3637,
      "kind": "cex",
-     "up2": 15162,
-     "down2": 12013
+     "up2": 16606,
+     "down2": 13540
     },
     {
-     "id": "gdax",
-     "name": "gdax",
-     "w": 0.3433,
+     "id": "mxc",
+     "name": "mxc",
+     "w": 0.0215,
      "kind": "cex",
-     "up2": 26131,
-     "down2": 16830
+     "up2": 654,
+     "down2": 4408
     }
    ],
+   "measured": 0.6567,
+   "lowerBound": true,
    "up": {
-    "spark": 158143,
-    "k": 1.4566,
+    "spark": 69887,
+    "k": 3.3578,
     "door": "all legs",
-    "chainShare": 0.0821,
-    "moveQ": 0.1283
+    "chainShare": 0.1332,
+    "moveQ": 0.0789
    },
    "down": {
-    "spark": 49057,
-    "k": 7.0728,
-    "door": "binance_alpha + bybit_spot + mxc + gdax",
-    "chainShare": 0.1322,
-    "moveQ": 0.041
+    "spark": 57616,
+    "k": 6.1349,
+    "door": "all legs",
+    "chainShare": 0.1291,
+    "moveQ": 0.0569
    }
   }
  ],
  "hygiene": {
-  "duplicates": 0,
-  "capped": 3,
+  "duplicates": 1,
+  "capped": 4,
   "capShare": 0.2,
   "weakShare": {
-   "up": 0.2303,
-   "down": 0.1914
+   "up": 0.3374,
+   "down": 0.2446
   },
-  "liquidUp": 75065,
-  "liquidDown": 71688
+  "liquidUp": 46934,
+  "liquidDown": 52176
  },
  "perp": {
   "venues": [
    {
     "id": "gate_futures",
     "name": "Gate",
-    "oi": 1280855,
-    "up2": 7217,
-    "down2": 8953,
-    "reach": 0.0249,
-    "at": 1796301543510
+    "oi": 1277824,
+    "up2": 7116,
+    "down2": 8589,
+    "reach": 0.0224,
+    "at": 1796305468545
    },
    {
     "id": "bitget_futures",
     "name": "Bitget",
-    "oi": 3453742,
-    "up2": 132554,
-    "down2": 129217,
-    "reach": 0.0221,
-    "at": 1796301543546
+    "oi": 3635667,
+    "up2": 115648,
+    "down2": 119091,
+    "reach": 0.0191,
+    "at": 1796305468583
    },
    {
     "id": "binance_futures",
     "name": "Binance",
-    "oi": 46159109,
-    "up2": 119554,
-    "down2": 150382,
-    "reach": 0.0665,
-    "at": 1796299631323
+    "oi": 45454101,
+    "up2": 103379,
+    "down2": 163263,
+    "reach": 0.0622,
+    "at": 1796301543160
    },
    {
     "id": "bybit",
     "name": "Bybit",
-    "oi": 5773280,
-    "up2": 113536,
-    "down2": 94721,
-    "reach": 0.0326,
-    "at": 1796299631907
+    "oi": 5881330,
+    "up2": 97754,
+    "down2": 107982,
+    "reach": 0.035,
+    "at": 1796301543725
    }
   ],
-  "oi": 56666986,
-  "up2": 372861,
-  "down2": 383273
+  "oi": 56248922,
+  "up2": 323897,
+  "down2": 398925
  },
  "ls": {
-  "at": 1796301543546,
+  "at": 1796305468583,
   "topPositionsLong": {
-   "gate": 0.5422352428453828,
+   "gate": 0.5562251556496814,
    "binance": 0.601
   },
   "accountsLong": {
-   "gate": 0.30376515634971285,
+   "gate": 0.30383275261324044,
    "binance": 0.2715,
    "bybit": 0.2437
   }
@@ -3264,16 +3366,12 @@
      "weight": 0.4
     }
    ],
-   "depthUp": 57325,
-   "depthDown": 49830
+   "depthUp": 47135,
+   "depthDown": 43248
   },
   {
    "venue": "Bybit",
    "constituents": [
-    {
-     "exchange": "Mexc",
-     "weight": 0.0215
-    },
     {
      "exchange": "KuCoin",
      "weight": 0.0813
@@ -3289,10 +3387,14 @@
     {
      "exchange": "CoinBase",
      "weight": 0.3433
+    },
+    {
+     "exchange": "Mexc",
+     "weight": 0.0215
     }
    ],
-   "depthUp": 57325,
-   "depthDown": 49830
+   "depthUp": 47135,
+   "depthDown": 43248
   }
  ],
  "sensitivity": [
@@ -3301,11 +3403,13 @@
    "label": "Central as rated",
    "up": {
     "cls": "extreme",
-    "k": 12.2185
+    "k": 25.9508,
+    "spark": 69887
    },
    "down": {
     "cls": "extreme",
-    "k": 58.8039
+    "k": 47.4138,
+    "spark": 57616
    },
    "flips": false
   },
@@ -3314,11 +3418,13 @@
    "label": "30% of OI hedged",
    "up": {
     "cls": "extreme",
-    "k": 17.1059
+    "k": 36.3311,
+    "spark": 69887
    },
    "down": {
     "cls": "extreme",
-    "k": 82.3255
+    "k": 66.3794,
+    "spark": 57616
    },
    "flips": false
   },
@@ -3327,11 +3433,13 @@
    "label": "50% of OI hedged",
    "up": {
     "cls": "extreme",
-    "k": 12.2185
+    "k": 25.9508,
+    "spark": 69887
    },
    "down": {
     "cls": "extreme",
-    "k": 58.8039
+    "k": 47.4138,
+    "spark": 57616
    },
    "flips": false
   },
@@ -3339,25 +3447,29 @@
    "group": "Hedged share",
    "label": "70% of OI hedged",
    "up": {
-    "cls": "veryhigh",
-    "k": 7.3311
+    "cls": "extreme",
+    "k": 15.5705,
+    "spark": 69887
    },
    "down": {
     "cls": "extreme",
-    "k": 35.2824
+    "k": 28.4483,
+    "spark": 57616
    },
-   "flips": true
+   "flips": false
   },
   {
    "group": "Hedged share",
    "label": "85% of OI hedged",
    "up": {
-    "cls": "high",
-    "k": 3.6655
+    "cls": "veryhigh",
+    "k": 7.7852,
+    "spark": 69887
    },
    "down": {
     "cls": "extreme",
-    "k": 17.6412
+    "k": 14.2241,
+    "spark": 57616
    },
    "flips": true
   },
@@ -3366,11 +3478,13 @@
    "label": "depth exponent 0.3",
    "up": {
     "cls": "extreme",
-    "k": 17.2654
+    "k": 32.768,
+    "spark": 55347
    },
    "down": {
     "cls": "extreme",
-    "k": 65.6954
+    "k": 56.7455,
+    "spark": 48141
    },
    "flips": false
   },
@@ -3379,11 +3493,13 @@
    "label": "depth exponent 0.5",
    "up": {
     "cls": "extreme",
-    "k": 12.2185
+    "k": 25.9508,
+    "spark": 69887
    },
    "down": {
     "cls": "extreme",
-    "k": 58.8039
+    "k": 47.4138,
+    "spark": 57616
    },
    "flips": false
   },
@@ -3391,38 +3507,44 @@
    "group": "Depth beyond 2%",
    "label": "depth exponent 0.8",
    "up": {
-    "cls": "veryhigh",
-    "k": 7.1756
+    "cls": "extreme",
+    "k": 18.0025,
+    "spark": 100743
    },
    "down": {
     "cls": "extreme",
-    "k": 49.3956
+    "k": 35.888,
+    "spark": 76120
    },
-   "flips": true
+   "flips": false
   },
   {
    "group": "Depth beyond 2%",
    "label": "depth exponent 1",
    "up": {
-    "cls": "veryhigh",
-    "k": 5.0014
+    "cls": "extreme",
+    "k": 13.9919,
+    "spark": 129620
    },
    "down": {
     "cls": "extreme",
-    "k": 43.7433
+    "k": 29.6586,
+    "spark": 92108
    },
-   "flips": true
+   "flips": false
   },
   {
    "group": "Leverage mix",
    "label": "cautious mix",
    "up": {
     "cls": "extreme",
-    "k": 12.0656
+    "k": 24.8563,
+    "spark": 72964
    },
    "down": {
     "cls": "extreme",
-    "k": 58.8039
+    "k": 46.6583,
+    "spark": 58549
    },
    "flips": false
   },
@@ -3431,11 +3553,13 @@
    "label": "central mix",
    "up": {
     "cls": "extreme",
-    "k": 12.2185
+    "k": 25.9508,
+    "spark": 69887
    },
    "down": {
     "cls": "extreme",
-    "k": 58.8039
+    "k": 47.4138,
+    "spark": 57616
    },
    "flips": false
   },
@@ -3444,11 +3568,13 @@
    "label": "hot mix",
    "up": {
     "cls": "extreme",
-    "k": 13.0892
+    "k": 28.1344,
+    "spark": 64463
    },
    "down": {
     "cls": "extreme",
-    "k": 62.5006
+    "k": 52.1444,
+    "spark": 52389
    },
    "flips": false
   },
@@ -3457,11 +3583,13 @@
    "label": "3 days",
    "up": {
     "cls": "extreme",
-    "k": 12.2185
+    "k": 25.6617,
+    "spark": 70674
    },
    "down": {
     "cls": "extreme",
-    "k": 112.9978
+    "k": 53.6012,
+    "spark": 50965
    },
    "flips": false
   },
@@ -3470,11 +3598,13 @@
    "label": "7 days",
    "up": {
     "cls": "extreme",
-    "k": 12.2185
+    "k": 25.9508,
+    "spark": 69887
    },
    "down": {
     "cls": "extreme",
-    "k": 58.8039
+    "k": 47.4138,
+    "spark": 57616
    },
    "flips": false
   },
@@ -3483,11 +3613,13 @@
    "label": "14 days",
    "up": {
     "cls": "extreme",
-    "k": 12.2185
+    "k": 25.9508,
+    "spark": 69887
    },
    "down": {
     "cls": "extreme",
-    "k": 58.8039
+    "k": 46.727,
+    "spark": 58463
    },
    "flips": false
   },
@@ -3496,11 +3628,13 @@
    "label": "price -5%",
    "up": {
     "cls": "extreme",
-    "k": 10.8607
+    "k": 21.2631,
+    "spark": 85294
    },
    "down": {
     "cls": "extreme",
-    "k": 37.7037
+    "k": 56.1028,
+    "spark": 48693
    },
    "flips": false
   },
@@ -3509,11 +3643,13 @@
    "label": "price +5%",
    "up": {
     "cls": "extreme",
-    "k": 15.6669
+    "k": 30.558,
+    "spark": 59350
    },
    "down": {
     "cls": "extreme",
-    "k": 32.2426
+    "k": 44.3778,
+    "spark": 61558
    },
    "flips": false
   },
@@ -3522,11 +3658,13 @@
    "label": "CEX depth ×0.5",
    "up": {
     "cls": "extreme",
-    "k": 23.0913
+    "k": 43.6481,
+    "spark": 64597
    },
    "down": {
     "cls": "extreme",
-    "k": 73.8243
+    "k": 76.906,
+    "spark": 55222
    },
    "flips": false
   },
@@ -3535,11 +3673,13 @@
    "label": "CEX depth ×2",
    "up": {
     "cls": "extreme",
-    "k": 11.6461
+    "k": 25.9508,
+    "spark": 69887
    },
    "down": {
     "cls": "extreme",
-    "k": 58.8039
+    "k": 47.4138,
+    "spark": 57616
    },
    "flips": false
   },
@@ -3548,11 +3688,13 @@
    "label": "assumed even",
    "up": {
     "cls": "extreme",
-    "k": 15.3114
+    "k": 32.5198,
+    "spark": 69887
    },
    "down": {
     "cls": "extreme",
-    "k": 48.9218
+    "k": 39.4458,
+    "spark": 57616
    },
    "flips": false
   },
@@ -3561,11 +3703,13 @@
    "label": "index path switched off",
    "up": {
     "cls": "extreme",
-    "k": 12.2185
+    "k": 23.5192,
+    "spark": 119881
    },
    "down": {
     "cls": "extreme",
-    "k": 38.7702
+    "k": 41.2307,
+    "spark": 103004
    },
    "flips": false
   }
@@ -3573,125 +3717,111 @@
  "fuelBands": {
   "up": [
    0,
-   318638,
-   136915,
-   41822,
-   27041,
-   178109,
-   848103,
-   52327,
-   69703,
-   53976,
-   398157,
-   397131,
-   533921,
-   801343,
-   408931,
-   329478,
-   30215,
-   211150,
-   427031,
-   755412,
-   734756,
-   614027,
-   281342,
-   247283,
-   243926
+   924481,
+   85036,
+   72084,
+   55711,
+   461006,
+   488258,
+   786549,
+   869640,
+   270370,
+   250627,
+   281691,
+   373119,
+   738191,
+   528948,
+   1154473,
+   240939,
+   270626,
+   307967,
+   661441,
+   1066925,
+   721561,
+   614919,
+   117255,
+   226940
   ],
   "down": [
    0,
-   1141112,
-   1382380,
-   1304152,
-   1546512,
-   1077039,
-   746066,
-   263459,
-   1428281,
-   1957686,
-   597999,
-   598625,
-   1380337,
-   399907,
-   433000,
-   136608,
-   94648,
-   610902,
-   2398775,
-   1860532,
-   539497,
-   419299,
-   0,
-   510475,
-   293519
+   1019971,
+   1129580,
+   464259,
+   1021443,
+   955408,
+   1386944,
+   1240443,
+   1101382,
+   1327005,
+   653179,
+   307378,
+   1428432,
+   1851079,
+   1022202,
+   545950,
+   1319450,
+   364717,
+   477127,
+   124621,
+   194064,
+   1229980,
+   2111478,
+   1495674,
+   481520
   ]
  },
  "calibration": {
   "coin": "fight-2",
   "symbol": "FIGHT",
-  "at": 1796297808991,
+  "at": 1796305564119,
   "dominant": "dlmm",
-  "cpmmShare": 0.0863,
-  "perSide": 76959,
+  "cpmmShare": 0.0873,
+  "perSide": 76059,
   "rows": [
    {
     "side": "up",
     "usd": 1000,
-    "model": 0.0117,
-    "jup": 0.0074,
-    "err": 0.0042
+    "model": 0.0118,
+    "jup": 0.0057,
+    "err": 0.0061
    },
    {
     "side": "up",
     "usd": 10000,
-    "model": 0.1282,
-    "jup": 0.0799,
-    "err": 0.0483
-   },
-   {
-    "side": "up",
-    "usd": 25000,
-    "model": 0.3223,
-    "jup": 0.196,
-    "err": 0.1263
+    "model": 0.1297,
+    "jup": 0.0764,
+    "err": 0.0532
    },
    {
     "side": "down",
     "usd": 1000,
-    "model": 0.0115,
-    "jup": 0.0066,
-    "err": 0.0049
+    "model": 0.0117,
+    "jup": 0.0063,
+    "err": 0.0054
    },
    {
     "side": "down",
     "usd": 10000,
-    "model": 0.1136,
-    "jup": 0.0702,
-    "err": 0.0434
+    "model": 0.1148,
+    "jup": 0.0698,
+    "err": 0.045
    },
    {
     "side": "down",
     "usd": 25000,
-    "model": 0.2438,
-    "jup": 0.1496,
-    "err": 0.0941
-   },
-   {
-    "side": "down",
-    "usd": 50000,
-    "model": 0.3924,
-    "jup": 0.5479,
-    "err": -0.1555
+    "model": 0.2459,
+    "jup": 0.1494,
+    "err": 0.0965
    }
   ]
  },
  "folds": [],
  "timestamps": {
-  "underlyings": 1796301768306,
-  "venues": 1796301508862,
-  "depth": 1796296779076,
-  "pools": 1796301510967,
-  "prices": 1796289472363,
-  "jupiter": 1796297808991
+  "underlyings": 1796305954727,
+  "venues": 1796305397553,
+  "depth": 1796305403935,
+  "pools": 1796305404347,
+  "prices": 1796305404309,
+  "jupiter": 1796305564119
  }
 }
