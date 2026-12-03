@@ -9,6 +9,7 @@ import { SectionNav } from "@/components/SectionNav";
 import { SparkCalc } from "@/components/SparkCalc";
 import { FuelMap } from "@/components/FuelMap";
 import { CopyButton } from "@/components/CopyButton";
+import { V17Lines } from "@/components/V17Lines";
 import { CannotChip, FlagList, CgCredit, Chip, PageHead, RangeBar, TokenImg, rangeWords } from "@/components/bits";
 import { LadderChart } from "@/components/terminal/LadderChart";
 import { IndexList, Paths, PerpBooks, Positioning, SensTable, TracedBar } from "@/components/V13";
@@ -86,6 +87,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
             </div>
           )}
           {!s.cannotRate && <p className="bigsent"><b>{usd(w.spark)}</b> of {up ? "spot buying" : "spot selling"} puts <span className="n">{usd(w.q)}</span> of leveraged {up ? "shorts" : "longs"} inside the liquidation range: <span className="n">{kv}×</span> ignition.</p>}
+          {!s.cannotRate && <div style={{ maxWidth: 820 }}><V17Lines r24={w.range24h ?? null} smooth={w.smoothing ? { n: w.smoothing.n, windowMin: w.smoothing.windowMin, rawK: w.smoothing.rawK, rawCls: w.smoothing.rawCls, held: w.smoothing.held } : null} spread={s.scenarioSpread ? { text: s.scenarioSpread.text, wide: s.scenarioSpread.wide } : null} /></div>}
           {!s.cannotRate && s.v16 && <div className="note" style={{ maxWidth: 820, marginTop: 6 }}>
             <p style={{ margin: 0 }}>Set by {s.v16.hero.setBy.text}. {s.v16.hero.qBasis.replace(/\s*\(docs\/LIQ-CHECK\.md\)/g, "")} <Link href="/docs/liq-check">Why we say &ldquo;inside the liquidation range&rdquo;</Link>.</p>
             <p style={{ margin: "4px 0 0" }}>Inputs are at most {s.v16.hero.oldestMin} min old.</p>
@@ -213,7 +215,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
             rows={m.venues.map((v) => (
               <tr key={v.id}>
                 <td><b>{v.name}</b>{v.solana ? <span className="tag" style={{ marginLeft: 8 }}>Solana</span> : null}</td>
-                <td className="r num">{usd(v.oi)}</td>
+                <td className="r num">{usd(v.oi)}{v.oiOwn ? <span className="tag" style={{ marginLeft: 8 }} title={`The exchange's own open interest, read ${utc(v.oiOwn.at)}. Coingecko's aggregate figure was ${v.oiCg != null ? usd(v.oiCg) : "different"}.`}>own OI</span> : null}</td>
                 <td className="r num">{pct(v.oi / aggOi, 0)}</td>
                 <td className="r num">{v.funding != null ? `${v.funding.toFixed(4)}%` : "—"}</td>
                 <td className="r num">{v.maxLev ? `${v.maxLev}x` : "20x assumed"}</td>

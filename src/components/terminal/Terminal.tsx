@@ -14,7 +14,7 @@ type Props = {
   rows: TermRow[];
   dangerCoin: string | null;
   variant: "hero" | "full";
-  meta: { at: number; calls?: string; solana?: { share: number; median: number; some: number; n: number } | null; jup?: { long: number; short: number } | null };
+  meta: { at: number; calls?: string; solana?: { share: number; median: number; some: number; n: number } | null; jup?: { long: number; short: number } | null; rule?: string };
 };
 
 const ORDER: ClassId[] = ["extreme", "veryhigh", "high", "moderate", "low"];
@@ -202,7 +202,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
             data-c={rowClass(x)}
             data-w={nw > 0 && !x.cannot ? nw : undefined}
             aria-pressed={pin === x.coin}
-            aria-description={x.cannot ? `${x.symbol}, cannot rate. ${x.flags.find((f) => f.severity === "block")?.message ?? ""}` : `${x.symbol}, ${x.v16 ? x.v16.stab : label(x.cls)}. ${usd(x.spark)} of ${x.side === "up" ? "buying" : "selling"} sets off ${usd(x.q)}. ${kv} times ignition.${nw ? ` ${nw} warning${nw === 1 ? "" : "s"}.` : ""}`}
+            aria-description={x.cannot ? `${x.symbol}, cannot rate. ${x.flags.find((f) => f.severity === "block")?.message ?? ""}` : `${x.symbol}, ${x.v16 ? x.v16.stab : label(x.cls)}. ${usd(x.spark)} of ${x.side === "up" ? "buying" : "selling"} sets off ${usd(x.q)}. ${kv} times ignition.${x.spread ? ` ${x.spread.text}.` : ""}${nw ? ` ${nw} warning${nw === 1 ? "" : "s"}.` : ""}`}
             title={((capped.has(x.coin) ? `Tile area capped so danger leads the map; open interest is ${usd(x.oi)}. ` : "") + (nw && !x.cannot ? `${nw} warning${nw === 1 ? "" : "s"}: ${x.flags.filter((f) => f.severity === "warn").map((f) => f.message).join(" ")}` : "")) || undefined}
             style={{ left: `${pc(p.x / dim.w)}%`, top: `${pc(p.y / dim.h)}%`, width: `${pc(p.w / dim.w)}%`, height: `${pc(p.h / dim.h)}%`, ["--d" as string]: `${120 + (delay[x.coin] ?? 0) * 17}ms` }}
             onClick={() => choose(x.coin, true)}
@@ -370,7 +370,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
         <p className="eyebrow"><span className="live" aria-hidden="true" />Fire-danger ratings · Solana perps</p>
         <h1 id="h1" className="hero-h">How little spot does it take to liquidate a market?</h1>
         <p className="lede">A perp is a leveraged bet. When the price moves far enough, the exchange force-closes it, and that forced trading pushes the price further. Tinderbox finds how little spot buying or selling starts that chain, and rates every Solana-token perp on it.</p>
-        {worst && !worst.cannot && <DangerCard row={worst} solana={meta.solana} onOpen={() => choose(worst.coin, true)} />}
+        {worst && !worst.cannot && <DangerCard row={worst} solana={meta.solana} rule={meta.rule} onOpen={() => choose(worst.coin, true)} />}
         {filters}
         <div className="cta">
           <Link className="btn primary" href="/board">Open the full board</Link>

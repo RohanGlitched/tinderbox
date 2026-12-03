@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { kfmt, label, usd } from "@/lib/format";
 import { Chip } from "@/components/bits";
+import { V17Lines } from "@/components/V17Lines";
 import type { TermRow } from "@/app/_lib/terminal";
 
 /** Liquidations set off by a spend, read off the stored ladder curve (log-linear between its points). */
@@ -25,7 +26,7 @@ const kk = (v: number | null) => (v == null ? "n/a" : `${kfmt(v)}×`);
 /** The first thing a visitor sees: today's most dangerous market, its one-line claim, and a spend they can try. */
 type Sol = { share: number; median: number; some: number; n: number } | null;
 const PATH_WORD: Record<string, string> = { spot: "the exchange spot books and Solana", perp: "the perp order books", index: "the exchange index" };
-export function DangerCard({ row, onOpen, solana }: { row: TermRow; onOpen: () => void; solana?: Sol }) {
+export function DangerCard({ row, onOpen, solana, rule }: { row: TermRow; onOpen: () => void; solana?: Sol; rule?: string }) {
   const up = row.side === "up";
   const act = up ? "buying" : "selling";
   const out = up ? "short" : "long";
@@ -48,8 +49,9 @@ export function DangerCard({ row, onOpen, solana }: { row: TermRow; onOpen: () =
         <span className="dc-k"><i />Most combustible now</span>
         <Chip c={row.cls} />
       </div>
-      <p className="dc-why1">Why this market: the highest class on the board among markets with at least $5M of leveraged open interest.</p>
+      <p className="dc-why1">Why this market: the highest class on the board among markets big enough to headline it. {rule ?? "Hero candidates need leveraged open interest of at least $5M and a Q of at least $1M."}</p>
       <p className="dc-big"><b>{usd(row.spark)}</b> of {act === "buying" ? "buying" : "selling"} puts <b>{usd(row.q)}</b> of leveraged {out === "short" ? "shorts" : "longs"} inside the liquidation range</p>
+      <V17Lines r24={row.r24} smooth={row.smooth} spread={null} only="range" />
       {row.v16 && !row.v16.firm && <p className="dc-stab"><b>{row.v16.stab}</b>: {row.v16.flipCount} of {row.v16.stabRows} sensitivity checks move it.</p>}
       <details className="dc-more" open={wide}>
         <summary>What this number is</summary>

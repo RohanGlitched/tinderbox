@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Countdown } from "@/components/Countdown";
+import { buildScoreboard } from "@/lib/scoreboard";
 import { getCommits, getForward, getPrereg } from "@/lib/data";
 import { PREREG } from "@/lib/forward";
 import { SCORING_STARTS } from "@/app/_lib/prereg";
@@ -46,6 +47,7 @@ export default async function Home() {
   const exW = await getStore().getJSON<{ wallet: string; positions: never[] }>(EXAMPLE_WALLET_KEY).catch(() => null) as import("@/components/PositionPeek").PeekEx;
   const exH = await getStore().getJSON<{ wallet: string; positions: never[] }>(EXAMPLE_HL_KEY).catch(() => null) as import("@/components/PositionPeek").PeekEx;
   const caseData = await Promise.all(CASES.map(async (c) => ({ c, s: await getCaseStored(c.slug) })));
+  const sb = buildScoreboard(forward ?? null, Date.now());
   const fwd = forward?.summaries.find((s) => s.kind === "flare" && s.horizonH === PREREG.primaryHorizonH);
   const sample = {
     coin: dangerRow.coin, symbol: dangerRow.symbol, side: dangerRow.side, scenario: "central", model: board.version,
@@ -56,11 +58,12 @@ export default async function Home() {
   return (
     <>
       {process.env.NEXT_PUBLIC_DEMO_URL ? <p className="demo-strip"><a className="btn" href={process.env.NEXT_PUBLIC_DEMO_URL} target="_blank" rel="noopener">Watch the 3-min demo</a></p> : null}
-      <Terminal rows={rows} dangerCoin={danger?.coin ?? null} variant="hero" meta={{ at: board.at, solana: t.solana, jup: (() => { const j = board.slats.find((x) => x.v16?.solanaFuel.jupiter)?.v16?.solanaFuel.jupiter; return j ? { long: j.longOi, short: j.shortOi } : null; })() }} />
+      <Terminal rows={rows} dangerCoin={danger?.coin ?? null} variant="hero" meta={{ at: board.at, rule: board.danger?.rule, solana: t.solana, jup: (() => { const j = board.slats.find((x) => x.v16?.solanaFuel.jupiter)?.v16?.solanaFuel.jupiter; return j ? { long: j.longOi, short: j.shortOi } : null; })() }} />
       <section className="fwd-strip" aria-label="Forward test"><div className="fwd-in">
         <span className="lab">Forward test</span>
-        {fwd && fwd.scored > 0 ? <span><b className="num">{fwd.scored}</b> scored windows · <b className="num">{fwd.events}</b> flare-ups · base rate {pct(fwd.baseRate, 1)}</span> : <><span>First board scored in</span><Countdown to={SCORING_STARTS} label="" compact /></>}
-        <span className="muted">{fwd && fwd.scored > 0 ? "Hits and misses, as pre-registered." : "Nothing is scored yet, and nothing will be backfilled."}</span>
+        {sb.state === "waiting"
+          ? <><span>First board scored in</span><Countdown to={SCORING_STARTS} label="" compact /><span className="muted">Nothing is scored yet and nothing will be backfilled. {sb.boards.dryRun} dry-run windows were used only to test the scorer.</span></>
+          : <><span><b className="num">{sb.boards.scored}</b> scored board{sb.boards.scored === 1 ? "" : "s"}{sb.primary ? <> · <b className="num">{sb.primary.scored}</b> windows scored · <b className="num">{sb.primary.events}</b> hard moves</> : null}</span><span className="muted">{sb.headline}</span></>}
         <Link className="btn sm" href="/record#forward">How it is scored</Link>
       </div></section>
       <Sec id="yours" eyebrow="Check your own position" title="How much spot reaches your liquidation price?" sub="Paste a Jupiter Perps wallet or a Hyperliquid address. We read the open positions and say how many dollars of spot would carry the price to each liquidation price.">

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { getTerminal } from "@/app/_lib/terminal";
 import { Terminal } from "@/components/terminal/Terminal";
-import { CannotChip, CgCredit, Sec } from "@/components/bits";
-import { usd, utc } from "@/lib/format";
+import { CannotChip, CgCredit, Chip, Sec } from "@/components/bits";
+import { kfmt, label, usd, utc } from "@/lib/format";
 
 export const revalidate = 60;
 export const metadata = { title: "Board", description: "Every rated perp market on a Solana token, as a map and a sortable table, worst first, with a live inspector." };
@@ -23,6 +23,16 @@ export default async function BoardPage() {
       </header>
       <Terminal rows={rows} dangerCoin={board.danger?.coin ?? null} variant="full" meta={{ at: board.at, calls: `Fuel ${utc(board.scanAt, false)} · ladders ${utc(board.ladderAt.max, false)}`, solana: t.solana }} />
       <div className="wrap-wide" style={{ paddingBottom: 10 }}><CgCredit onchain jup hl /></div>
+
+      {(board.anchors ?? []).length > 0 && (
+        <Sec id="anchors" eyebrow="For scale" title="Reference anchors for scale: BTC, ETH (not ranked)" sub={board.anchors![0].label} alt>
+          <div className="tbl-wrap" tabIndex={0} role="group" aria-label="Reference anchors, scrollable"><table className="tbl">
+            <thead><tr><th>Market</th><th>Class</th><th className="r">k</th><th className="r">Spot to ignite</th><th className="r">Q, inside the range</th><th className="r">Side</th></tr></thead>
+            <tbody>{board.anchors!.map((a) => <tr key={a.coin}><td><b>{a.symbol}</b> <span className="muted">{a.name}</span></td><td>{a.cannotRate ? <CannotChip line /> : <Chip c={a.cls}>{label(a.cls)}</Chip>}</td><td className="r num">{kfmt(a.k)}</td><td className="r num">{usd(a.spark)}</td><td className="r num">{usd(a.q)}</td><td className="r">{a.side === "up" ? "▲ squeeze" : "▼ cascade"}</td></tr>)}</tbody>
+          </table></div>
+          <p className="note" style={{ marginTop: 8 }}>No market rates Low under this scale, not even the deepest in crypto: k is relative to the leveraged open interest each market carries. They are not in the ranking, the counts, the hero or the sealed root. <Link href="/docs/v1-7">How anchors are rated</Link></p>
+        </Sec>
+      )}
 
       {(board.unrated ?? []).length > 0 && (
         <Sec id="cannot-rate" eyebrow="Sanity gate" title="On the board, but not rated" sub="These markets pass the listing rules, but their inputs fail our sanity checks, so we give them no class. They are left out of the counts and the daily seal, and are never scored.">

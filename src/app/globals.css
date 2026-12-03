@@ -1120,3 +1120,6 @@ tr.vmark td { background: var(--panel2); font: 500 11px var(--mono); letter-spac
 .tm[data-ready="0"] .t { visibility: hidden; }
 /* the "how it works" details is closed in the server markup on every width; on desktop its content is forced visible so nothing shifts after hydration */
 @media (min-width: 821px) { .dc-more::details-content { content-visibility: visible; display: block; } }
+.v17-r, .v17-s, .v17-p { margin: 6px 0 0; font: 400 12.5px/1.45 var(--mono); color: var(--tx2); }
+.v17-r { color: var(--tx); }
+.v17-p b, .v17-s b { color: var(--tx); font-weight: 600; }

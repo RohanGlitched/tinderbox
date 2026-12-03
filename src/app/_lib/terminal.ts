@@ -54,6 +54,10 @@ export type TermRow = {
   indexVenue: string | null;
   /** v1.6: the display fields: what sets the rating, how firm the class is, the Q basis and the age of the oldest input */
   v16: { setBy: string; qBasis: string; oldestMin: number; ages: Record<string, number>; stab: string; firm: boolean; flipCount: number; stabRows: number; why: string; foot: string[] } | null;
+  /** v1.7: the range over the last 24 h, the smoothing of the headline and the three-scenario spread */
+  r24: { n: number; spanH: number; k: { lo: number; hi: number }; spark: { lo: number; hi: number }; q: { lo: number; hi: number } } | null;
+  smooth: { n: number; windowMin: number; rawK: number; rawCls: string; held: boolean } | null;
+  spread: { text: string; wide: boolean } | null;
   /** [spot spent in USD, liquidations triggered in USD], log-spaced */
   curve: [number, number][];
 };
@@ -94,6 +98,9 @@ export const getTerminal = cache(async () => {
       kSpot: w.kSpot ?? null, kPerp: w.kPerp ?? null, kIndex: (w as { kIndex?: number | null }).kIndex ?? null, path: ((w as { pathUsed?: string }).pathUsed ?? w.path ?? null) as TermRow["path"],
       cascadeCapped: Boolean(w.spread?.capped), solPerpOi: s.solanaPerp?.oi ?? 0, oiMcap: s.float?.oiToMcap ?? m.float?.oiToMcap ?? null, kBand: kBandOf(s), lowerBound: Boolean((w as { lowerBound?: boolean }).lowerBound), indexMeasured: (w as { indexMeasured?: number | null }).indexMeasured ?? null, price: m.underlying?.price ?? null, ratedAt: m.at, indexVenue: (w as { indexVenue?: string | null }).indexVenue ?? null,
       v16: s.v16 ? { setBy: s.v16.hero.setBy.text, qBasis: s.v16.hero.qBasis, oldestMin: s.v16.hero.oldestMin, ages: s.v16.hero.agesMin as unknown as Record<string, number>, stab: s.v16.classStability.text, firm: s.v16.classStability.firm, flipCount: s.v16.classStability.flipCount, stabRows: s.v16.classStability.rows, why: s.v16.hero.wording.why, foot: s.v16.footnotes.map((f) => f.text) } : null,
+      r24: w.range24h ?? null,
+      smooth: w.smoothing ? { n: w.smoothing.n, windowMin: w.smoothing.windowMin, rawK: w.smoothing.rawK, rawCls: w.smoothing.rawCls, held: w.smoothing.held } : null,
+      spread: s.scenarioSpread ? { text: s.scenarioSpread.text, wide: s.scenarioSpread.wide } : null,
       curve: curveFor(m.inputs, w.side, p, w.spark, w.path ?? "spot"),
     });
   }
