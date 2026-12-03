@@ -14,7 +14,7 @@ npm run reproduce   # recompute today's board and its Merkle root from the store
 npm run build && npm start   # http://localhost:3104, reads the stored snapshot
 ```
 
-A fresh scan needs a Coingecko key in `.env.local` (see `.env.example`): `npm run scan && npm run ladders && npm run rate`.
+A fresh scan needs a Coingecko key in `.env.local` (see `.env.example`): `npm run scan && npm run ladders && npm run rate`. The hosted worker (`worker/daemon.ts`, a systemd unit on a small VM) does this on a schedule and writes to a private Google Cloud Storage bucket that the site reads, with no keys: the VM uses its service account and Vercel uses workload identity federation. The hosted worker (`worker/daemon.ts`, a systemd unit on a small VM) does this on a schedule and writes to a private Google Cloud Storage bucket that the site reads, with no keys: the VM uses its service account and Vercel uses workload identity federation.
 
 ## How Coingecko is used
 
@@ -28,6 +28,10 @@ A fresh scan needs a Coingecko key in `.env.local` (see `.env.example`): `npm ru
 | `/coins/list?include_platform=true`, `/coins/{id}` | Coin → Solana mint, native or bridged | daily, weekly |
 | `/onchain/…/pools/{pool}/ohlcv/minute`, `/market_chart/range` | Case files: Kyle's λ and spot paths around each event | once |
 | `/key` | The spend meter on the record page | hourly |
+
+In steady state the worker uses about 2,250 calls a day, inside a hard cap of 2,600 a day that is enforced in code.
+
+In steady state the worker uses about 2,250 calls a day, inside a hard cap of 2,600 a day that is enforced in code.
 
 The cadences are for the hosted worker; during the build, scans run by hand. All calls are server-side, gated under 100 a minute, cached, and logged per call. A full scan of the universe costs about 250 calls. Every number on the site carries the attribution: Data provided by Coingecko; on-chain data provided by GeckoTerminal.
 
@@ -44,7 +48,10 @@ Leveraged OI = OI × (1 − hedged share). Positions open in proportion to volum
 
 ## Repository
 
-- `worker/`: the scanner, Jupiter ladders, the rater, the case back-tests and the devnet commit.
+- `worker/`: the scheduler (`daemon.ts`), the data jobs (`pipeline.ts`, `ladders.ts`), the rater, the daily devnet commit, forward-test scoring (`forward.ts`), the Fire Watch payment checker (`watch.ts`) and the case back-tests.
+- `deploy/vm/`: the systemd unit and the deploy script for the worker.
+- `docs/PREREGISTRATION.md`: the forward test, frozen before scoring; its SHA-256 is in a devnet memo (see the record page).
+- `docs/HL-OI-CONVENTION.md`: which Hyperliquid open-interest figure is one-sided, with the measurement.
 - `src/lib/model/`: the pure model, shared by the worker, the API and the browser.
 - `src/app/`: the site and the API.
 - `data/store/`: today's stored inputs, curves, ratings, calibration log and case data.

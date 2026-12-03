@@ -1,6 +1,6 @@
 # Tinderbox progress
 
-Last updated: 2026-12-02, end of phase 1 (about 10:40 UTC).
+Last updated: 2026-12-03, phase 2 backend live (see "Phase 2 status" below).
 
 ## Done (phase 1)
 
@@ -105,7 +105,7 @@ npm run commit:devnet                              # needs devnet SOL on the loo
 8. Agree the Coingecko split across the four entries (Tinderbox ≤ 90k a month).
 9. Optionally, a public contact email (`NEXT_PUBLIC_CONTACT_EMAIL`) for the desk tiers.
 
-## Phase 2
+## Phase 2 plan (original)
 
 1. Fill in `GcsStore` and run the worker loop on a VM: underlyings every 5 minutes, tickers every 15, depth and ladders every 2 hours, rate after each, and the daily commit.
 2. Freeze the pre-registration on Dec 5 00:00 UTC (file + memo). Then the flare-up detector and forward-test scoring (counts, base rates, Brier).
@@ -114,6 +114,54 @@ npm run commit:devnet                              # needs devnet SOL on the loo
 5. Depth for venues beyond the oracle set, and a decision on whether aggregate OI from unscanned venues should count.
 6. A per-token hedged share (at least for majors), and per-venue market pages (`/m/[coin]/[venue]`).
 7. The judge-agent loop on the live site. Then README screens, the demo video, and mainnet (with an estimate and the user's OK first).
+
+## Phase 2 status (Dec 3 2026, backend agent)
+
+**Live.** Worker `tinderbox-worker` (systemd) on VM `longtail-workers`, running HEAD of `main`; store is `gs://tinderbox-board-1948` (the same keyless path from the laptop, the VM and Vercel). Site https://tinderbox-six.vercel.app reads the bucket (ISR 60 s, APIs CDN-cached with `s-maxage`, checked: `/api/v1/board` and `/api/v1/forward` PRERENDER, `/api/v1/watch` HIT, `/board` and `/record` PRERENDER).
+
+| Job | Cadence | Coingecko calls | Notes |
+|---|---|---|---|
+| underlyings | 5 min | 1 | aggregate OI, 1 h / 24 h OI change, price; appends a sample line to `samples/<date>.jsonl` (what the forward test is scored on) |
+| venues | 15 min | 10 | per-venue OI, plus Hyperliquid context (free API) |
+| depth | 2 h | about 80 (universe, oracle-venue depth, Solana pools, entry prices every 4 h) | HL book, mint info (public RPC, reads only) |
+| ladders | 2 h | 0 | Jupiter, 1 request a second, about 7.5 min for 30 markets; yields to the 5-minute jobs between markets |
+| key | 1 h | 1 | spend meter into `record/cgkey.json` |
+| commit | daily, checked every 5 min after 00:05 UTC | 0 | devnet SPL Memo with the board Merkle root, once per UTC date |
+| score | 30 min | 0 | forward test into `record/forward.json` |
+| watch | 1 min | 0 | Fire Watch payment checker and Telegram alerts (Telegram off until `TELEGRAM_BOT_TOKEN` is set) |
+
+Coingecko budget: the daily cap is in code (`CG_DAILY_CAP=2600`, `BudgetExceeded` in `src/lib/sources/http.ts`, counted from the ledger so a restart keeps counting). Last-run times are stored in `worker/state.json`, so a restart never re-runs a recent job. Expected steady state about 2,250 calls a day (288 + 960 + 12 x 80 + 24 + misc); measured numbers are in the next section.
+
+**Pre-registration (frozen Dec 3 09:36 UTC, before the Dec 5 00:00 UTC scoring start).** `docs/PREREGISTRATION.md`, SHA-256 `ffccf13e309c09d546418460da18f3ae4668f8b4be52dda9805fa535eb4ca7bd` (LF-normalised, equals `git show HEAD:docs/PREREGISTRATION.md | sha256sum`). Devnet memo `tinderbox:prereg:v1:<sha256>`, signature `2W2e3PBMm5mTncziGvCnMXEn11yEdFQBpNkooc54FaMjRZL5iz7aGicqmvfGi4RKZsHMPWf6hvuNmktTvcyUurmY`. Stored in `record/prereg.json`. Changes from SPEC 2.8, on purpose: primary horizon 24 h (non-overlapping units, more power) with 72 h as secondary; the event is split into hard move (M) and flare-up (F = M plus OI 1 h change <= -8 %); the Brier map is fitted only after 5 flare-ups.
+
+**First devnet memo (dry run of the daily commit, Dec 3 board):** `5LNS9tfrazJqwQsG7HAqvQVznsCkix7XurZiEEmCTjr2Rrd726z5VtkK5Sp8XARXMpf1EsnVyNMaUqsgFGLrDSJX`. The lookout key already held 5.2 devnet SOL; 0.03 SOL was also sent from Sworn's notary key (which only had 0.043, not 0.5). The next daily memo is Dec 4 about 00:05 UTC (first scored board Dec 5).
+
+**Decisions made**
+- **Hyperliquid OI:** the HL API figure is two-sided (twice the contracts outstanding). Four of four isolated FOGO trades moved it by exactly 2.00x the one-sided change (`docs/HL-OI-CONVENTION.md`, `data/evidence/`). Coingecko's figure (half of it) is the one-sided one, and is used everywhere as before. The ratio 1.99 on the board is the convention gap.
+- **Per-token hedged share (model v1.1):** majors (aggregate OI >= $1B or oracle-venue +-2% depth >= $10M; today only SOL) use hedged 0.85 / 0.75 / 0.55 (Cautious / Central / Hot), everyone else keeps 0.7 / 0.5 / 0.3. SOL moved from Very High (k 4.1) to High (k 2.27). Assumption, not a measurement. `paramsFor()` in `src/lib/model/params.ts`; the market file carries the params used.
+- **Pool reserve sanity:** a pool with a reserve >= $20M and a 24 h volume under 0.1 % of it is dropped before the universe filter and the model (STONK stonkfun pools $348M/$116M on $1-8k volume; three phantom MONERO/XRP-SOL pools on SOL). Dropped pools are kept in `inputs/<coin>.json` as `poolsDropped`.
+- **Funding is wind only:** the aggregate Coingecko funding mixes venue intervals and disagreed in sign with the venue figures; each market file now carries `wind` with per-venue funding (each in its own interval), OI change and HL hourly funding. Never rated.
+- **Unscanned venues' OI is counted** (it is the best number available and the ablation "only the ten venues we scan" keeps FIGHT at Extreme), and flagged: `slat.unscannedShare` (FIGHT about 0.78 before, shown as a share). Not discounted, because any discount factor would be invented.
+- **Staleness limits per input** (`STALE_BY_SOURCE`): underlyings 30 min, venues and Hyperliquid 60 min, depth, pools and Jupiter 3 h, prices 8 h. The old single 2 h limit would have greyed ratings in the minutes before each 2-hour refresh. Measured drift (Loop B) will tell whether 3 h is right.
+- **Jupiter:** `api.jup.ag/swap/v1/quote` answers keyless today (and shares its rate limit by IP with lite-api); `x-ratelimit-*` headers show 100 per window. Paced at 1 request a second; falls back to lite-api on 401/403. No key needed yet; with `JUPITER_API_KEY` set it is sent as `x-api-key`.
+- **Mainnet RPC:** public `api.mainnet-beta.solana.com`, reads only, behind the gate and backoff; no Helius key.
+- Model version is now `v1.1` (leaf `v` field). Rating classes (0.5 / 1.5 / 4 / 10) unchanged.
+
+**For the UI agent (stable shapes, all server-side loaders in `src/lib/data.ts`; do not call upstream APIs from pages):**
+- `getBoard(): Board | null`, `getMarket(idOrSymbol): MarketFile | null`, `getCalibration()`, `getHistory()`, `getCommits(): Commit[]`, `getLedgerTotals()` (existing).
+- New: `getForward(): ForwardResult | null` (`src/lib/forward.ts`: `prereg {sha256, memoSignature, scoredFrom}`, `units`, `windows`, `summaries[]` per kind (`flare` | `move`) and horizon (24 | 72) with `groups[]` {n, events, rate, lo, hi}, `orderingHolds`, `auc`, `fit` (null until enough events) and `fitNote`, `events[]`, `samples`). Counts first, say "not enough events" when `fit` is null, show `fitNote`.
+- New: `getPrereg(): Prereg | null` (`sha256`, `memoSignature`, `frozenAt`, `file`); link the signature to `https://explorer.solana.com/tx/<sig>?cluster=devnet`.
+- New: `getDrift(): DriftSummary | null` (Loop B: median and p90 relative impact change per rung, Spark drift, class-change share; appears after the second ladder sweep).
+- New: `getCgKey()` (spend meter) and `getWatchStatus(): WatchStatus | null`, `subscriptionsFor(wallet)`.
+- `MarketFile.params` (the scenarios as used, use it instead of `SCENARIOS` for per-market what-ifs in the spark calculator), `MarketFile.wind`, `Slat.unscannedShare`, `MarketFile.version` is `v1.1`.
+- APIs: `/api/v1/board`, `/api/v1/market/[coin]`, `/api/v1/spark`, `/api/v1/record`, new `/api/v1/forward` (prereg + forward + drift), new `/api/v1/watch` (status) and `/api/v1/watch?wallet=ADDR` (that wallet's subscriptions). All send `s-maxage` cache headers.
+- Page copy to correct: /watch says "the Telegram bot and the payment checker are still being built": the payment checker is live on devnet and verified end to end (finalized only); the bot is disabled until a token is set (status says so: `WatchStatus.telegram.enabled`). A spark line is set with `/line SYMBOL DOLLARS` in the bot, not in the memo. The docs "2 h" staleness text is now per input (above). The Hyperliquid convention paragraph can cite `docs/HL-OI-CONVENTION.md`. The 72 h variant and 24 h primary are in the pre-registration.
+
+**Fire Watch.** `worker/watch.ts` reads `getSignaturesForAddress` on the treasury's USDC token account (finalized only), fetches each transaction, requires success, at least the price in USDC moved into the treasury account and a memo `tbx:watch:<coin>:<code>`, and writes `watch/subscriptions.json` (30 days from block time), `watch/status.json`, `watch/cursor.json`. Verified on devnet with a throwaway test mint (`scripts/watch-selftest.ts`): the subscription is recorded with payer, coin, code, amount, slot. The Telegram bot (`/start` gives a link code, `/line` sets a spark line; alerts when the class rises for 10 minutes or Spark@Q falls under the line) runs when `TELEGRAM_BOT_TOKEN` is set and is switched off cleanly when it is not. The real devnet USDC faucet needs a human, so the Blink itself was not run with Circle's mint.
+
+**Still open (needs the user or later):** Telegram bot token (BotFather) in `.env.local` then redeploy; optional Jupiter key and Helius key; Coingecko share confirmation; Dialect registration; mainnet only with an estimate and the user's OK. Per-venue market pages (`/m/[coin]/[venue]`) and depth for venues beyond the oracle set are not done.
+
+**Operate the worker:** `bash deploy/vm/deploy.sh` (committed and pushed HEAD only; sends env names from `.env.local`, the devnet lookout key, and the warm cache). Logs: `gcloud compute ssh longtail-workers --zone us-central1-a --command "journalctl -u tinderbox-worker -n 50 -o cat"`. Memory about 100-150 MB (systemd `MemoryMax=450M`). Local runs against the bucket: `STORE=gcs GCS_BUCKET=tinderbox-board-1948 npx tsx worker/<job>.ts`.
 
 ## Main session Q
 
