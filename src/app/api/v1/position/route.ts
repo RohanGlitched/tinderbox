@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import { apiHeaders } from "@/lib/http";
+import { getStore } from "@/lib/store";
+import { EXAMPLE_WALLET_KEY, type ExampleWallet } from "@/lib/example-wallet";
 import { DEMO_HELP, PositionError, positionsFor } from "@/lib/position";
 
 // GET /api/v1/position?wallet=<base58>: that wallet's open Jupiter Perpetuals positions, read from Solana mainnet
@@ -7,13 +10,15 @@ import { DEMO_HELP, PositionError, positionsFor } from "@/lib/position";
 // ?wallet=demo explains how to find a wallet with an open position (it never makes one up).
 export const maxDuration = 30;
 
-const ok = { "access-control-allow-origin": "*", "cache-control": "public, s-maxage=15, stale-while-revalidate=30" };
-const brief = { "access-control-allow-origin": "*", "cache-control": "public, s-maxage=5" };
+const ok = apiHeaders({ "cache-control": "public, s-maxage=15, stale-while-revalidate=30" });
+const brief = apiHeaders({ "cache-control": "public, s-maxage=5" });
 
 export async function GET(req: Request) {
   const wallet = (new URL(req.url).searchParams.get("wallet") ?? "").trim();
   if (!wallet || wallet.toLowerCase() === "demo" || wallet.toLowerCase() === "example") {
-    return NextResponse.json({ ...DEMO_HELP, ...(wallet ? {} : { error: "Pass ?wallet=<base58 address>." }) }, { status: wallet ? 200 : 400, headers: ok });
+    const ex = await getStore().getJSON<ExampleWallet>(EXAMPLE_WALLET_KEY).catch(() => null);
+    const liveExample = ex?.wallet ? { wallet: ex.wallet, url: `/api/v1/position?wallet=${ex.wallet}`, picked: ex.picked, checkedAt: ex.checkedAt, summary: ex.positions, message: ex.message } : null;
+    return NextResponse.json({ ...DEMO_HELP, ...(liveExample ? { liveExample } : {}), ...(wallet ? {} : { error: "Pass ?wallet=<base58 address>." }) }, { status: wallet ? 200 : 400, headers: ok });
   }
   try {
     return NextResponse.json(await positionsFor(wallet), { headers: ok });

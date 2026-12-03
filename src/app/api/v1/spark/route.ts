@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { apiHeaders } from "@/lib/http";
 import { getMarket } from "@/lib/data";
 import { ATTRIBUTION } from "@/lib/attribution";
 import { cascade, rateSide, spend } from "@/lib/model/model";
@@ -20,7 +21,7 @@ export async function GET(req: Request) {
         example: "/api/v1/spark?coin=SOL&side=down&usd=150000",
         markets: "List the rated markets at /api/v1/board (slats[].symbol).",
       },
-      { status: 400, headers: { "access-control-allow-origin": "*", "cache-control": "public, s-maxage=60" } },
+      { status: 400, headers: apiHeaders({ "cache-control": "public, s-maxage=60" }) },
     );
   }
   const m = await getMarket(coin);
@@ -39,5 +40,5 @@ export async function GET(req: Request) {
     const c = cascade(r.F, r.f, usd, p, side);
     body.spend = { usd, move: r.x, liquidated: r.burn, ignition: r.k, solanaLeg: r.solanaLeg, cascade: { finalMove: c.finalMove, burn: c.burn, steps: c.steps } };
   }
-  return NextResponse.json({ ...body, attribution: ATTRIBUTION }, { headers: { "access-control-allow-origin": "*", "cache-control": "public, s-maxage=60, stale-while-revalidate=300" } });
+  return NextResponse.json({ ...body, attribution: ATTRIBUTION }, { headers: apiHeaders({ "cache-control": "public, s-maxage=60, stale-while-revalidate=300" }) });
 }

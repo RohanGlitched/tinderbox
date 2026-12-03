@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { apiHeaders } from "@/lib/http";
 import { CG_DAILY_CAP, getBoard, getCallsOn, getCgKey } from "@/lib/data";
 import { getStore } from "@/lib/store";
 import { isSealedSnapshot } from "@/lib/store";
@@ -43,6 +44,6 @@ export async function GET() {
       coingecko: { callsToday: cg, dailyCap: CG_DAILY_CAP, shareOfCap: Number((cg / CG_DAILY_CAP).toFixed(3)), key: key ?? null },
       markets: { rated: board.slats.filter((s) => !s.cannotRate).length, cannotRate: (board.unrated ?? []).length },
     },
-    { headers: { "access-control-allow-origin": "*", "cache-control": "public, s-maxage=30, stale-while-revalidate=120" } },
+    { headers: apiHeaders({ "cache-control": "public, s-maxage=30, stale-while-revalidate=120" }) },
   );
 }

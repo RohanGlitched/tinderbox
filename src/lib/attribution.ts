@@ -5,4 +5,5 @@ export const DATA_TERMS = {
   redistribution: "Tinderbox serves its own ratings and the inputs needed to recompute them, with attribution, and does not mirror Coingecko endpoints. The per-venue open-interest and depth tables in /api/v1/market are inputs to a rating, not a market-data feed: do not resell or re-serve them as one. For raw Coingecko data use the Coingecko API under your own plan.",
   attribution: "Show \"Data provided by Coingecko\" with a link to https://www.coingecko.com/en/api wherever you display these figures.",
   caching: "Responses are CDN-cached for about a minute; there is no key and no per-address quota, please be kind.",
+  quota: "Responses are cached at the edge; there is no per-key quota and no key. Be reasonable: cache on your side for at least the s-maxage.",
 };

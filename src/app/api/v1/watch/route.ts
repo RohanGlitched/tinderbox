@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { apiHeaders } from "@/lib/http";
 import { getStore } from "@/lib/store";
 import { getWatchStatus, subscriptionsFor } from "@/lib/watch";
 import { getDeliveries, deliverySummary } from "@/lib/alerts";
@@ -9,7 +10,7 @@ import { getWebhooks, publicWebhook } from "@/lib/webhook";
 // CDN-cached for 30 s per URL, so a lookup never reaches storage twice in that time.
 export async function GET(req: Request) {
   const wallet = new URL(req.url).searchParams.get("wallet");
-  const headers = { "access-control-allow-origin": "*", "cache-control": "public, s-maxage=30, stale-while-revalidate=300" };
+  const headers = apiHeaders({ "cache-control": "public, s-maxage=30, stale-while-revalidate=300" });
   const [status, deliveries] = await Promise.all([getWatchStatus(), getDeliveries()]);
   const summary = deliverySummary(deliveries);
   if (!wallet) return NextResponse.json({ status, deliveries: summary }, { headers });

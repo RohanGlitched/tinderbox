@@ -1,4 +1,5 @@
 import { getAlerts, buildFeed } from "@/lib/alerts";
+import { apiHeaders } from "@/lib/http";
 
 // GET /api/v1/feed/[coin][?format=rss] -> Atom (default) or RSS 2.0 of one market's alerts. CDN-cached.
 export async function GET(req: Request, ctx: { params: Promise<{ coin: string }> }) {
@@ -10,6 +11,6 @@ export async function GET(req: Request, ctx: { params: Promise<{ coin: string }>
   const { items } = await getAlerts();
   const mine = items.filter((a) => a.coin === coin).slice(0, 50);
   return new Response(buildFeed(mine, { site, coin, symbol: mine[0]?.symbol, format: rss ? "rss" : "atom" }), {
-    headers: { "content-type": `${rss ? "application/rss+xml" : "application/atom+xml"}; charset=utf-8`, "access-control-allow-origin": "*", "cache-control": "public, s-maxage=30, stale-while-revalidate=120" },
+    headers: { "content-type": `${rss ? "application/rss+xml" : "application/atom+xml"}; charset=utf-8`, ...apiHeaders({ "cache-control": "public, s-maxage=30, stale-while-revalidate=120" }) },
   });
 }

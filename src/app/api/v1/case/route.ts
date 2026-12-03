@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getStore } from "@/lib/store";
 import { ATTRIBUTION } from "@/lib/attribution";
+import { apiHeaders } from "@/lib/http";
 
 export const revalidate = 300;
 
@@ -8,7 +9,7 @@ export const revalidate = 300;
 // GET /api/v1/case            -> the list;  GET /api/v1/case?slug=fight-2026-12-03 -> one case file.
 const SLUGS: Record<string, string> = { "fight-2026-12-03": "cases/fight-20261203.json" };
 export async function GET(req: Request) {
-  const h = { "access-control-allow-origin": "*", "cache-control": "public, s-maxage=300, stale-while-revalidate=3600" };
+  const h = apiHeaders({ "cache-control": "public, s-maxage=300, stale-while-revalidate=3600" });
   const slug = new URL(req.url).searchParams.get("slug");
   if (!slug) return NextResponse.json({ cases: Object.keys(SLUGS).map((s) => ({ slug: s, url: `/api/v1/case?slug=${s}` })) }, { headers: h });
   const key = SLUGS[slug];
