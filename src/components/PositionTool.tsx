@@ -50,6 +50,7 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
   const [side, setSide] = useState<"long" | "short">("long");
   const [liqText, setLiqText] = useState("");
   const [wallet, setWallet] = useState("");
+  const [hl, setHl] = useState("");
   const [wstate, setWstate] = useState<{ s: "idle" | "busy" | "none" | "error"; msg?: string; pos?: Pos[] }>({ s: "idle" });
   const [sel, setSel] = useState<Pos | null>(null);
   const [sample, setSample] = useState(false);
@@ -86,7 +87,7 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
 
   async function load(given?: string) {
     const w = (given ?? wallet).trim();
-    if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(w)) { setWstate({ s: "error", msg: "That does not look like a Solana address." }); return; }
+    if (!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(w) && !/^0x[0-9a-fA-F]{40}$/.test(w)) { setWstate({ s: "error", msg: "That is not a Solana address or a Hyperliquid 0x address." }); return; }
     setWstate({ s: "busy" });
     try {
       const r = await fetch(`/api/v1/position?wallet=${w}`);
@@ -132,6 +133,15 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
     }
     setWstate({ s: "none", msg: "None of the example wallets holds an open position right now." });
   }
+  async function loadHlExample() {
+    setWstate({ s: "busy" });
+    try {
+      const j = await fetch("/api/v1/position?wallet=example").then((r) => r.json());
+      const ex = j?.liveExampleHyperliquid?.wallet;
+      if (typeof ex === "string" && /^0x[0-9a-fA-F]{40}$/.test(ex)) { setHl(ex); await load(ex); return; }
+    } catch { /* fall through */ }
+    setWstate({ s: "none", msg: "No Hyperliquid example address is available right now." });
+  }
   function fillSample() {
     setSel(null); setSample(true);
     setSide("long");
@@ -142,7 +152,7 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
     <div className="pos">
       <div className="pos-in panel">
         <div className="bar"><div className="bar-t"><span className="dot" /><b>YOUR POSITION</b><span className="muted">read-only, nothing is stored</span></div></div>
-        <p className="pos-badge"><i aria-hidden="true" />Live mainnet read: Jupiter Perps program</p>
+        <p className="pos-badge"><i aria-hidden="true" />Live mainnet read: Jupiter Perps program · Hyperliquid info API</p>
         <div className="pos-f">
           <label className="pf-w"><span className="lab">Wallet (optional)</span>
             <span className="pf-row">
@@ -150,6 +160,13 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
               <button type="button" className="btn" onClick={() => void load()} disabled={wstate.s === "busy"}>{wstate.s === "busy" ? "Reading…" : "Load"}</button>
             </span>
           </label>
+          <label className="pf-w"><span className="lab">Hyperliquid address (optional)</span>
+            <span className="pf-row">
+              <input className="input" inputMode="text" autoComplete="off" spellCheck={false} placeholder="0x… (40 hex characters)" value={hl} onChange={(e) => setHl(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") void load(hl); }} />
+              <button type="button" className="btn" onClick={() => void load(hl)} disabled={wstate.s === "busy"}>Load</button>
+            </span>
+          </label>
+          <p className="note" style={{ margin: 0 }}>Reads Hyperliquid&apos;s public info API, read-only. <button type="button" className="lnk" onClick={() => void loadHlExample()}>Load a Hyperliquid example</button></p>
           <p className="note" style={{ margin: 0 }}>No wallet to hand? <button type="button" className="lnk" onClick={() => void loadExample()}>Load a live example</button>: a public trader with an open Jupiter Perps position.</p>
           {wstate.msg && <p className="note" role="status">{wstate.msg}</p>}
           {wstate.s === "none" && (
