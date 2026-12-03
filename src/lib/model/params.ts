@@ -99,3 +99,10 @@ export const STALE_BY_SOURCE: Record<string, number> = {
 };
 
 export const MODEL_VERSION = "v1.7";
+
+/** v1.7: an exchange's own open interest (read every 15 minutes for the top markets) replaces the aggregator's figure while it is younger than this */
+export const OI_OWN_MAX_AGE_MS = 20 * 60_000;
+/** v1.7: the own figure is used only when it is within this ratio of the aggregator's (a different contract convention is never silently adopted) */
+export const OI_OWN_SANITY: [number, number] = [0.6, 1.6];
+/** v1.7: how many markets the 15-minute fast refresh covers (the hero first, then the highest classes by Q) */
+export const FAST_TOP_N = 6;

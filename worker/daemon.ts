@@ -1,5 +1,6 @@
 // Tinderbox worker: one process, jobs run one at a time on a schedule, a re-rate after each.
 //   underlyings  5 min    1 Coingecko call
+//   fast        15 min   top 6 markets: own books and exchange OI, no Coingecko calls (worker/fast.ts)
 //   venues      15 min   10 calls + Hyperliquid
 //   depth        2 h     universe, oracle depth, pools, prices (~60 calls) + HL book
 //   ladders      2 h     Jupiter quote ladders (no Coingecko calls)
@@ -14,6 +15,7 @@
 import { log } from "./env";
 import { refreshDepth, refreshUnderlyings, refreshVenues } from "./pipeline";
 import { refreshMicro } from "./micro";
+import { refreshFast } from "./fast";
 import { runJupiterPerps } from "./jupperps";
 import { runLadders } from "./ladders";
 import { rateAll } from "./rate";
@@ -40,6 +42,7 @@ const jobs: Job[] = [
   { name: "ladders", every: 120 * MIN, run: () => runLadders({ between: runFastJobs }), rate: true },
   { name: "jupperps", every: 120 * MIN, run: () => runJupiterPerps(), rate: true },
   { name: "venues", every: 15 * MIN, run: refreshVenues, rate: true, fast: true },
+  { name: "fast", every: 15 * MIN, run: refreshFast, rate: true, fast: true },
   { name: "underlyings", every: 5 * MIN, run: refreshUnderlyings, rate: true, fast: true },
   {
     name: "key", every: 60 * MIN, fast: true,

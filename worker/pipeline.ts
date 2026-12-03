@@ -6,6 +6,7 @@
 //   (ladders.ts)        every 2 h     0 Coingecko calls  Jupiter quote ladders
 // Each job patches data/store (or the GCS bucket) in place; worker/rate.ts turns the stored inputs
 // into the board and makes no network calls.
+import { OI_OWN_MAX_AGE_MS } from "../src/lib/model/params";
 import { log } from "./env";
 import folds from "../data/symbol-folds.json";
 import oracle from "../data/oracle-venues.json";
@@ -257,6 +258,11 @@ export async function refreshVenues() {
     for (const prev of s.venues) if (failed.includes(prev.id) && !venues.some((v) => v.id === prev.id)) venues.push(prev);
     // a published leverage cap read by the micro job survives the 15-minute rebuild of the rows
     for (const v of venues) if (v.maxLev == null) v.maxLev = s.venues.find((p) => p.id === v.id)?.maxLev ?? null;
+    // v1.7: an exchange's own open interest read by the fast job (under 20 minutes old) survives the rebuild and still replaces the aggregator's figure
+    for (const v of venues) {
+      const o = s.venues.find((p) => p.id === v.id)?.oiOwn;
+      if (o && Date.now() - o.at < OI_OWN_MAX_AGE_MS) (v.oiCg = v.oi, v.oiOwn = o, v.oi = o.usd);
+    }
     const { hlRow, sym } = hlSymbolFor(venues, s.symbol);
     const h = hl.byName.get(sym);
     if (hlRow && h) hlRow.maxLev = h.maxLev;
