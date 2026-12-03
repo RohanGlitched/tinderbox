@@ -56,7 +56,7 @@ export function Inspector({ r }: { r: TermRow }) {
       <p className="i-sent">
         <b>{r.symbol}</b>{r.v16 ? <> on {r.v16.setBy}</> : <> on {r.venues.slice(0, 3).join(", ")}</>}: <span className="n">{usd(r.spark)}</span> of {up ? "spot buying" : "spot selling"} puts <span className="n">{usd(r.q)}</span> of leveraged {up ? "shorts" : "longs"} inside the liquidation range.
       </p>
-      {r.v16 && !r.v16.firm && <p className="i-stab"><b>{r.v16.stab}</b>. {r.v16.flipCount} of {r.v16.stabRows} sensitivity rows move the class.</p>}
+      {r.v16 && !r.v16.firm && <p className="i-stab"><b>{r.v16.stab}</b>. {r.v16.flipCount} of {r.v16.stabRows} sensitivity checks move it.</p>}
       {r.v16 && <p className="i-age">Fresh: oldest input {r.v16.oldestMin} min · perp books {r.v16.ages.perpBooks} min · depth {r.v16.ages.depth} min · Jupiter {r.v16.ages.jupiter} min</p>}
       <div className="i-3">
         <div><div className="lab">Fuel</div><div className="val">{usd(r.levOi)}<small>{up ? "shorts" : "longs"} that can be force-closed</small></div></div>

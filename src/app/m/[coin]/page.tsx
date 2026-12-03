@@ -68,8 +68,11 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
             {s.cannotRate ? <span className="note">No class is given to this market.</span> : <>
               <span className="tag">{up ? "▲ short squeeze side" : "▼ long cascade side"}</span>
               <RangeBar {...s.range} />
-              <span className="note">{rangeWords(s.range)}</span>
-              {s.v16 && !s.v16.classStability.firm && <span className="tag" title={`${s.v16.classStability.flipCount} of ${s.v16.classStability.rows} sensitivity rows move the class`}>{s.v16.classStability.text}</span>}
+              <span className="note">{(() => {
+                const st = s.v16?.classStability;
+                const mv = st && !st.firm ? (st.higher && (!st.lower || st.higher.rows >= st.lower.rows) ? st.higher : st.lower) : null;
+                return mv && st ? `${rangeWords(s.range)}; ${mv.rows} of ${st.rows} sensitivity checks move it to ${label(mv.cls)}` : rangeWords(s.range);
+              })()}</span>
             </>}
           </div>
           {s.cannotRate && (
@@ -80,7 +83,10 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
             </div>
           )}
           {!s.cannotRate && <p className="bigsent"><b>{usd(w.spark)}</b> of {up ? "spot buying" : "spot selling"} puts <span className="n">{usd(w.q)}</span> of leveraged {up ? "shorts" : "longs"} inside the liquidation range: <span className="n">{kv}×</span> ignition.</p>}
-          {!s.cannotRate && s.v16 && <p className="note" style={{ maxWidth: 820, marginTop: 6 }}>Set by {s.v16.hero.setBy.text}. {s.v16.hero.qBasis} Inputs are at most {s.v16.hero.oldestMin} min old. {s.v16.classStability.firm ? "" : `${s.v16.classStability.text}: ${s.v16.classStability.flipCount} of ${s.v16.classStability.rows} sensitivity rows put it in another class (see where the class flips below).`} <Link href="/docs/liq-check">Why we say &ldquo;inside the liquidation range&rdquo;</Link>.</p>}
+          {!s.cannotRate && s.v16 && <div className="note" style={{ maxWidth: 820, marginTop: 6 }}>
+            <p style={{ margin: 0 }}>Set by {s.v16.hero.setBy.text}. {s.v16.hero.qBasis.replace(/\s*\(docs\/LIQ-CHECK\.md\)/g, "")} <Link href="/docs/liq-check">Why we say &ldquo;inside the liquidation range&rdquo;</Link>.</p>
+            <p style={{ margin: "4px 0 0" }}>Inputs are at most {s.v16.hero.oldestMin} min old.</p>
+          </div>}
           <div className="metrics" style={s.cannotRate ? { opacity: 0.72 } : undefined}>
             <div className="metric"><div className="lab">Fuel</div><div className="v">{usd(w.levOi)}</div><small>{up ? "Short" : "Long"} positions a move can force-close, of {usd(s.tracedOi ?? m.underlying.oi)} traced open interest{s.aggregateOi && s.aggregateOi > (s.tracedOi ?? 0) * 1.02 ? ` (${usd(s.aggregateOi)} counting venues we do not read)` : ""}.</small></div>
             <div className="metric"><div className="lab">Firebreak</div><div className="v">{usd(w.firebreak2)}</div><small>{w.path === "index" ? <>Moves {pathName} 2%, the path that sets the rating. Moving the spot price 2% on the spot books alone takes {usd(spot2)}.</> : w.path === "perp" ? <>Moves the price 2% through the perp order books we read, the path that sets the rating. The spot books alone would take {usd(spot2)}.</> : <>Moves the spot price 2%, across the exchange spot books we read and Solana.</>}</small></div>
