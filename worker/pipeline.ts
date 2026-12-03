@@ -38,6 +38,8 @@ export const VENUES: { id: string; name: string; solana: boolean }[] = [
   { id: "bitunix_futures", name: "Bitunix", solana: false },
 ];
 // case-file tokens are always checked, even when they fall outside the top 250 by OI
+/** v1.7: reference anchors rated outside the ranking ("what Low looks like"): no Solana pool and no Jupiter ladder, so only the exchange books and the perp books set them */
+export const ANCHORS = ["bitcoin", "ethereum"];
 const ALWAYS = ["popcat", "jelly-my-jelly", "fartcoin", "dogwifcoin", "bonk", "1000bonk"];
 
 const UFOLD = folds.underlyings as Record<string, { parent: string; multiplier: number }>;
@@ -46,7 +48,7 @@ const VFOLD = folds.venueSymbols as Record<string, { parent: string; multiplier:
 export type Part = { id: string; oi: number; multiplier: number };
 export type Universe = {
   at: number; startedAt: number;
-  markets: { id: string; symbol: string; name: string; mint: string; image: string; oi: number }[];
+  markets: { id: string; symbol: string; name: string; mint: string; image: string; oi: number; /** v1.7: a reference anchor (BTC, ETH): rated by the same function, outside the ranking, the counts, the hero and the Merkle root */ anchor?: boolean }[];
   excluded: { id: string; symbol: string; oi: number; reason: string }[];
   folds: string[];
   hlConvention: { n: number; median: number; p10: number; p90: number; at: number };
@@ -292,7 +294,7 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
   const limit = opts.limit ?? 999;
 
   const und = await cgApi.underlyingsTop();
-  const missing = ALWAYS.filter((id) => !und.data.some((u) => u.id === id));
+  const missing = [...ALWAYS, ...ANCHORS].filter((id) => !und.data.some((u) => u.id === id));
   const all = [...und.data];
   if (missing.length) all.push(...(await cgApi.underlyings(missing)).data);
   const list = await cgApi.coinsList();
@@ -345,6 +347,18 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
     const md = coin.data.market_data;
     const float = { marketCap: md?.market_cap?.usd ?? null, fdv: md?.fully_diluted_valuation?.usd ?? null, circulating: md?.circulating_supply ?? null, volume24h: md?.total_volume?.usd ?? null, at: coin.fetchedAt };
     markets.push({ ...c, mint, image: coin.data.image?.small ?? "", pools: sane.pools, dropped: sane.dropped, float });
+  }
+  // v1.7: the reference anchors (no Solana pool needed): one coin-detail call each for the float
+  const anchorIds = new Set<string>();
+  for (const id of ANCHORS) {
+    const g = groups.get(id);
+    const a = g ? aggOf(id, g.parts, byId) : null;
+    if (!a) { log(`anchor ${id}: no underlying row`); continue; }
+    const coin = await cgApi.coinMarket(id);
+    const md = coin.data.market_data;
+    const float = { marketCap: md?.market_cap?.usd ?? null, fdv: md?.fully_diluted_valuation?.usd ?? null, circulating: md?.circulating_supply ?? null, volume24h: md?.total_volume?.usd ?? null, at: coin.fetchedAt } as StoredInputs["float"];
+    markets.push({ ...a, mint: "", image: coin.data.image?.small ?? "", pools: [], dropped: [], float });
+    anchorIds.add(id);
   }
   log(`native Solana markets: ${markets.length}; excluded ${excluded.length}`);
   const ids = new Set(markets.map((m) => m.id));
@@ -402,7 +416,7 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
     }
     let mintInfo = prev?.mintInfo ?? null;
     try {
-      mintInfo = m.id === "solana" ? { decimals: 9, mintAuthority: null, freezeAuthority: null, supply: "0", program: "native" } : (await solanaApi.mintInfo(m.mint)) ?? mintInfo;
+      mintInfo = anchorIds.has(m.id) ? null : m.id === "solana" ? { decimals: 9, mintAuthority: null, freezeAuthority: null, supply: "0", program: "native" } : (await solanaApi.mintInfo(m.mint)) ?? mintInfo;
     } catch (e) {
       log(`mint ${m.symbol} rpc failed (kept the previous value): ${(e as Error).message}`);
     }
@@ -423,7 +437,7 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
 
   const uni: Universe = {
     at: Date.now(), startedAt: t0,
-    markets: markets.map((m) => ({ id: m.id, symbol: m.symbol, name: m.name, mint: m.mint, image: m.image, oi: m.oi })),
+    markets: markets.map((m) => ({ id: m.id, symbol: m.symbol, name: m.name, mint: m.mint, image: m.image, oi: m.oi, ...(anchorIds.has(m.id) ? { anchor: true } : {}) })),
     excluded, folds: foldLog, hlConvention: hl.convention,
     rules: { minOi: MIN_OI, minPoolReserve: MIN_POOL, native: "asset_platform_id == solana (or SOL itself)", poolSanity: "a pool with a reserve of 20M dollars or more and a 24 h volume under 0.1% of it is dropped as a phantom reserve" },
   };

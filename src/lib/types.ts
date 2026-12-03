@@ -125,6 +125,8 @@ export type Board = {
   liqCheck?: import("./v16").LiqCheckSummary | null;
   /** v1.6: the no-model baseline ranking beside k, the door that sets each rating, and why no market rates Low */
   baselineCheck?: import("./v16").BaselineCheck;
+  /** v1.7: BTC and ETH rated by the same function as reference anchors, outside the ranking, the counts, the hero and the sealed root */
+  anchors?: { coin: string; symbol: string; name: string; image: string; cls: ClassId; k: number; q: number; spark: number; moveQ: number; levOi: number; side: Side; oi: number; cannotRate: boolean; reasons: string[]; at: number; label: string }[];
   /** markets the gate refused to rate, with every reason */
   unrated?: { coin: string; symbol: string; reasons: string[] }[];
 };

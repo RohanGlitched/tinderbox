@@ -68,7 +68,7 @@ async function pmap<T, R>(items: T[], n: number, fn: (x: T) => Promise<R>): Prom
 export async function rateAll(opts: { now?: number; quiet?: boolean } = {}) {
   const store = getStore();
   const now = opts.now ?? (Number(process.env.PIN_NOW) || Date.now());
-  const uni = await store.getJSON<{ at: number; markets: { id: string }[]; excluded: Board["excluded"]; folds: string[]; hlConvention: Board["hlConvention"] }>("universe/latest.json");
+  const uni = await store.getJSON<{ at: number; markets: { id: string; anchor?: boolean }[]; excluded: Board["excluded"]; folds: string[]; hlConvention: Board["hlConvention"] }>("universe/latest.json");
   if (!uni) throw new Error("run worker/scan.ts first");
 
   const built = await pmap(uni.markets, 8, async ({ id }) => {
@@ -80,7 +80,14 @@ export async function rateAll(opts: { now?: number; quiet?: boolean } = {}) {
     // v1.7: the headline is smoothed over the stored history of this market's rating passes (src/lib/smooth.ts)
     const histKey = `rating/hist/${id}.json`;
     const hist = (await store.getJSON<HistPoint[]>(histKey)) ?? [];
-    const m = buildMarket(s, c, now, uni.folds, hist);
+    let m: MarketFile;
+    try {
+      m = buildMarket(s, c, now, uni.folds, hist);
+    } catch (e) {
+      // an anchor that cannot be built must never stop the board
+      if (uni.markets.find((x) => x.id === id)?.anchor) { log(`anchor ${id} failed: ${(e as Error).message}`); return null; }
+      throw e;
+    }
     await store.putJSON(`markets/${id}.json`, m);
     const pk = (x: SideSummary) => ({ k: x.k, spark: x.spark, q: x.q, moveQ: x.moveQ, cls: x.cls });
     const next = appendPoint(hist, { t: now, up: pk(m.slat.up.central), down: pk(m.slat.down.central), pub: m.slat.worst.smoothing?.pub ?? { up: m.slat.up.central.cls, down: m.slat.down.central.cls } });
@@ -88,7 +95,17 @@ export async function rateAll(opts: { now?: number; quiet?: boolean } = {}) {
     return { m, s, c };
   });
   const ok = built.filter((x): x is NonNullable<typeof x> => x !== null);
-  const markets: MarketFile[] = ok.map((x) => x.m);
+  // v1.7: reference anchors (BTC, ETH) are rated by the same function but sit outside the ranking, the counts, the hero and the Merkle root
+  const anchorSet = new Set(uni.markets.filter((m) => m.anchor).map((m) => m.id));
+  const markets: MarketFile[] = ok.filter((x) => !anchorSet.has(x.m.coin)).map((x) => x.m);
+  const anchors: NonNullable<Board["anchors"]> = ok.filter((x) => anchorSet.has(x.m.coin)).map(({ m }) => {
+    const w = m.slat.worst;
+    return {
+      coin: m.coin, symbol: m.symbol, name: m.slat.name, image: m.slat.image, cls: w.cls, k: w.k, q: w.q, spark: w.spark, moveQ: w.moveQ, levOi: w.levOi, side: w.side, oi: m.slat.oi,
+      cannotRate: Boolean(m.slat.cannotRate), reasons: (m.slat.flags ?? []).filter((x) => x.severity === "block").map((x) => x.message), at: now,
+      label: "Reference anchor: what Low looks like. Rated by the same function as every market here, from the exchange books alone (no Solana pool), outside the ranking, the counts, the day's hero and the sealed root.",
+    };
+  });
 
   // calibration log: one entry per (coin, sweep); the worker is the only writer, so one write per pass
   const logRows = (await store.getJSON<CalEntry[]>("calibration/log.jsonl")) ?? [];
@@ -145,7 +162,7 @@ export async function rateAll(opts: { now?: number; quiet?: boolean } = {}) {
   const board: Board = {
     version: MODEL_VERSION, at: now, scanAt: uni.at,
     ladderAt: { min: Math.min(...ladderTimes), max: Math.max(...ladderTimes) },
-    danger, counts, slats: markets.map((m) => m.slat).sort(classRank), unrated,
+    danger, counts, slats: markets.map((m) => m.slat).sort(classRank), unrated, anchors,
     excluded: uni.excluded, folds: uni.folds, hlConvention: uni.hlConvention, calibration,
     merkle: { root: mk.root, leaves: leaves.map((l, i) => ({ coin: l.coin, hash: mk.leaves[i] })) },
     callsToday,

@@ -24,6 +24,7 @@ export async function runLadders(opts: { only?: Set<string> | null; between?: ()
   log(`Jupiter ${sourceLabel} at ${mode.rps} req/s; ${uni.markets.length} markets × ${RUNGS.length * 2} quotes`);
   for (const m of uni.markets) {
     if (only && !only.has(m.id)) continue;
+    if ((m as { anchor?: boolean }).anchor) continue; // reference anchors have no Solana pool to quote
     const startedAt = Date.now();
     const buy: { usd: number; out: number; route: string[]; priceImpactPct: number }[] = [];
     const sell: { usd: number; inAmount: number; usdOut: number; route: string[]; priceImpactPct: number }[] = [];
