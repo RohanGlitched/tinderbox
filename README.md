@@ -10,9 +10,10 @@ Live: **https://tinderbox-six.vercel.app** · numbers refresh every few minutes,
 2. **Open the live board** (https://tinderbox-six.vercel.app): the first screen is the most dangerous market today, as one sentence ("$X of spot selling would trigger $Y of long liquidations") with the class, the worse side and which firebreak set it (spot books, perp books, or the index that triggers liquidations).
 3. **Open one market** (try FIGHT or SOON): fuel, firebreak, the Cautious-to-Hot range, the sensitivity table that marks where the class flips, the OI cap with its band, and the caveats the sanity gate raised.
 4. **Check it yourself:** `npm ci && npm run reproduce` recomputes the sealed board from raw inputs: it must end with `0 differences` and `MATCH`. The root is in a devnet memo (the record page shows the signature).
-5. **Read the record:** the forward test is pre-registered and frozen in devnet memos before scoring starts on Dec 5 (the original, and addenda 1 to 3; addendum 3 is model v1.4). Nothing here is a forecast: the result will be published whatever it shows.
+5. **Read the record:** the forward test is pre-registered and frozen in devnet memos before scoring starts on Dec 5 (the original, and addenda 1 to 4; addendum 4 is model v1.5, the model for the whole scored period). Nothing here is a forecast: the result will be published whatever it shows.
 6. **Solana-native:** Jupiter quote ladders measure the firebreak; Jupiter Perps open interest is read on mainnet (read-only) and `/api/v1/position?wallet=…` turns a wallet's open Jupiter Perps positions into "this much spot would reach your liquidation"; Fire Watch is a Solana Action with Discord and Slack webhooks and an Atom feed (`/api/v1/feed`).
-7. **The honest case:** `/api/v1/case?slug=fight-2026-12-03` (also `docs/CASE-FIGHT-2026-12-03.md`): today's FIGHT flush, including that the one board on chain before it rated the wrong side.
+7. **The honest case:** `docs/CASE-FIGHT-2026-12-03.md`, also served by `/api/v1/case?slug=fight-2026-12-03` live and from a fresh clone (the case data ships in `data/store/cases`): today's FIGHT flush, including that the one board on chain before it rated the wrong side.
+8. **Prices and positions:** `/api/v1/tick?coin=SOL` (a fresh price per market, edge-cached 10 s, no Coingecko calls); `/api/v1/position` without a wallet returns a live example wallet with an open Jupiter Perps position.
 
 **The sealed board in this repository (3 Dec 2026, 12:46 UTC, model v1.4): 27 markets rated (6 Extreme, 4 Very High, 6 High, 10 Moderate, 1 Low) and 3 Cannot rate (traced OI under 25% of the total).** Root `1f2ff08b…`, committed on devnet after the fact. The Danger-today market is SOON: $8k of spot selling would trigger $610k of long liquidations. These figures are a snapshot; the live site moves with the market, and `npm run reproduce` recomputes this snapshot, not the live board.
 
@@ -42,10 +43,11 @@ A fresh scan needs a Coingecko key in `.env.local` (names in `.env.example`): `n
 | Endpoint | Drives | Cadence (hosted worker) |
 |---|---|---|
 | `/derivatives/underlyings` | Fuel: aggregate one-sided OI, OI change, funding, and the live price used as the reference | 5 min |
-| `/derivatives/exchanges/{id}?include_tickers=all` | Fuel by venue (Binance, Bybit, OKX, Hyperliquid, Bitget, Gate, MEXC, Pacifica, Phoenix, Backpack); this is the traced OI the rating uses | 15 min |
+| `/derivatives/exchanges/{id}?include_tickers=all` | Fuel by venue (13 venues: Binance, Bybit, OKX, Hyperliquid, Bitget, Gate, MEXC, KuCoin Futures, Aster, Bitunix, Pacifica, Phoenix, Backpack; Jupiter Perps is read on chain); the traced OI the rating uses, and each venue's last and index price for the reference-price median | 15 min |
 | `/coins/{id}/tickers?depth=true` | Spot firebreak: ±2% cost to move on every usable USD-stable book, de-duplicated and weighted by exchange | 2 h |
 | `/exchanges` | Exchange trust scores that weight those books | daily |
 | `/onchain/networks/solana/tokens/{mint}/pools` | Solana pools: universe filter and the reserve-math calibration | 2 h |
+| `/onchain/networks/{network}/tokens/{address}/pools` | Off-Solana DEX constituents of Binance's and Bybit's indexes (PancakeSwap v3 on BSC for SOON), priced as constant-product pools | 2 h, only where an index has a DEX leg |
 | `/coins/{id}/market_chart?days=14` | Entry prices and volume weights for the fuel map | 2 h |
 | `/coins/list?include_platform=true`, `/coins/{id}` | Coin → Solana mint, native or bridged | daily, weekly |
 | `/onchain/…/pools/{pool}/ohlcv/minute`, `/market_chart/range` | Case files: Kyle's λ and spot paths around each event | once |
@@ -76,14 +78,14 @@ To switch: set `SOLANA_CLUSTER=mainnet-beta` and `TREASURY_WALLET=<your mainnet 
 
 ## Method in one paragraph
 
-Leveraged OI = traced OI × (1 − hedged share), skewed by measured long/short positioning where a public source exists. Positions open in proportion to volume over the last week and liquidate at 1/(2L) away from today's live price. Q is 10% of leveraged OI, and Spark@Q is the spot needed to reach the move that liquidates Q. k = Q ÷ Spark@Q, taken on the worst of three firebreaks (spot books plus Jupiter; the perp books of the venues we read; the index that liquidations trigger off, built from the constituent exchanges and, for Binance Alpha, the Solana pools) and on the worse side: Low < 0.5 ≤ Moderate < 1.5 ≤ High < 4 ≤ Very High < 10 ≤ Extreme. Every rating shows the Cautious-to-Hot range, a sensitivity table that marks where the class flips, and the caveats the sanity gate raised. A market whose traced OI is under 25% of the total is Cannot rate. See `docs/MODEL-V1.4.md` for the model (v1.3 is `docs/MODEL-V1.3.md`), `docs/NUMBERS-AUDIT.md` for how the numbers were checked against the exchanges, and `docs/RETROSPECTIVE.md` for the (descriptive, modest) retrospective result.
+Leveraged OI = traced OI × (1 − hedged share), skewed by measured long/short positioning where a public source exists. Positions open in proportion to volume over the last week and liquidate at 1/(2L) away from today's live price. Q is 10% of leveraged OI, and Spark@Q is the spot needed to reach the move that liquidates Q. k = Q ÷ Spark@Q, taken on the worst of three firebreaks (an index measured on under 80% of its weight is a lower bound and never sets the rating; k is printed with an interval over the reference-price window and the sensitivity rows) (spot books plus Jupiter; the perp books of the venues we read; the index that liquidations trigger off, built from the constituent exchanges and, for Binance Alpha, the Solana pools) and on the worse side: Low < 0.5 ≤ Moderate < 1.5 ≤ High < 4 ≤ Very High < 10 ≤ Extreme. Every rating shows the Cautious-to-Hot range, a sensitivity table that marks where the class flips, and the caveats the sanity gate raised. A market whose traced OI is under 25% of the total is Cannot rate. See `docs/MODEL-V1.5.md` for the model (earlier: `MODEL-V1.4.md`, `MODEL-V1.3.md`), `docs/NUMBERS-AUDIT.md` for how the numbers were checked against the exchanges, and `docs/RETROSPECTIVE.md` for the (descriptive, modest) retrospective result.
 
 ## Repository
 
 - `worker/`: the scheduler (`daemon.ts`), the data jobs (`pipeline.ts`, `micro.ts`, `ladders.ts`), the rater, the daily devnet commit, forward-test scoring (`forward.ts`), the Fire Watch payment checker (`watch.ts`) and the case back-tests.
 - `deploy/vm/`: the systemd unit and the deploy script for the worker.
-- `docs/PREREGISTRATION.md` and `PREREGISTRATION-ADDENDUM-1.md`, `-2.md`, `-3.md`: the forward test, frozen before scoring, with the model changes that came after; their SHA-256 hashes are in devnet memos (see the record page).
-- `docs/MODEL-V1.4.md`, `MODEL-V1.3.md`, `CASE-FIGHT-2026-12-03.md`, `NUMBERS-AUDIT.md`, `RETROSPECTIVE.md`, `HL-OI-CONVENTION.md`: the model, its checks and the open questions.
+- `docs/PREREGISTRATION.md` and `PREREGISTRATION-ADDENDUM-1.md`, `-2.md`, `-3.md`, `-4.md`: the forward test, frozen before scoring, with the model changes that came after; their SHA-256 hashes are in devnet memos (see the record page).
+- `docs/MODEL-V1.5.md`, `MODEL-V1.4.md`, `MODEL-V1.3.md`, `CASE-FIGHT-2026-12-03.md`, `NUMBERS-AUDIT.md`, `RETROSPECTIVE.md`, `HL-OI-CONVENTION.md`: the model, its checks and the open questions.
 - `src/lib/model/`: the pure model, shared by the worker, the API and the browser. `src/lib/gate.ts`: the sanity gate.
 - `src/app/`: the site and the API (`/api/v1/board`, `market/[coin]`, `spark`, `record`, `forward`, `watch`, `health`).
 - `data/store/`: the sealed snapshot (raw inputs, Jupiter curves, ratings, leaves, record files) that `npm run reproduce` checks.
@@ -94,3 +96,5 @@ Ratings are a model of fragility, not a forecast or financial advice.
 ## Data terms
 
 Market data is provided by Coingecko and on-chain data by GeckoTerminal. Tinderbox serves computed ratings and the inputs needed to recompute them, with attribution in every API response and page (`terms` in the JSON). It does not mirror or resell Coingecko endpoints; reuse of the ratings must keep the attribution. Exchange and Jupiter data come from public, keyless endpoints.
+
+API: every `/api/v1` response is cached at the edge and sent with `x-tinderbox-quota: edge-cached, no quota`. There is no key and no per-client limit; cache on your side for at least the response's `s-maxage`.
