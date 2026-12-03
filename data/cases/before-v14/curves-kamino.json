@@ -1,0 +1,153 @@
+{
+ "coin": "kamino",
+ "symbol": "KMNO",
+ "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+ "startedAt": 1796289934487,
+ "at": 1796289949700,
+ "source": "api.jup.ag (keyless)",
+ "rungs": [
+  100,
+  1000,
+  10000,
+  25000,
+  50000,
+  100000,
+  250000,
+  1000000
+ ],
+ "buy": [
+  {
+   "usd": 100,
+   "out": 4715029973,
+   "route": [
+    "Whirlpool"
+   ],
+   "priceImpactPct": 0.00009047374459587744
+  },
+  {
+   "usd": 1000,
+   "out": 47129846429,
+   "route": [
+    "Whirlpool"
+   ],
+   "priceImpactPct": 0.0005242239143801997
+  },
+  {
+   "usd": 10000,
+   "out": 469593882622,
+   "route": [
+    "Whirlpool",
+    "BisonFi",
+    "Whirlpool",
+    "Deriverse",
+    "Scorch"
+   ],
+   "priceImpactPct": 0.004093793108657746
+  },
+  {
+   "usd": 25000,
+   "out": 1166568891588,
+   "route": [
+    "BisonFi",
+    "Whirlpool",
+    "Scorch",
+    "Whirlpool"
+   ],
+   "priceImpactPct": 0.010384723572705501
+  },
+  {
+   "usd": 50000,
+   "out": 2296645495734,
+   "route": [
+    "BisonFi",
+    "Whirlpool",
+    "Scorch",
+    "Whirlpool"
+   ],
+   "priceImpactPct": 0.025396498764584625
+  },
+  {
+   "usd": 100000,
+   "out": 4120590682919,
+   "route": [
+    "Whirlpool",
+    "BisonFi",
+    "Whirlpool",
+    "Meteora DLMM",
+    "Whirlpool"
+   ],
+   "priceImpactPct": 0.12556741173889993
+  },
+  {
+   "usd": 250000,
+   "out": 1262916978148,
+   "route": [
+    "Raydium",
+    "Whirlpool",
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.892798305200405
+  },
+  {
+   "usd": 1000000,
+   "out": 1371469152521,
+   "route": [
+    "Raydium",
+    "Whirlpool",
+    "Meteora DLMM"
+   ],
+   "priceImpactPct": 0.970895985235067
+  }
+ ],
+ "sell": [
+  {
+   "usd": 100,
+   "inAmount": 4715029973,
+   "usdOut": 100.045742,
+   "route": [
+    "Whirlpool"
+   ],
+   "priceImpactPct": 0.00012135397501638449
+  },
+  {
+   "usd": 1000,
+   "inAmount": 47150299730,
+   "usdOut": 1000.169675,
+   "route": [
+    "Whirlpool"
+   ],
+   "priceImpactPct": 0.0005820871693141561
+  },
+  {
+   "usd": 10000,
+   "inAmount": 471502997299,
+   "usdOut": 9966.752064,
+   "route": [
+    "Scorch",
+    "Whirlpool",
+    "Manifest",
+    "BisonFi",
+    "Whirlpool"
+   ],
+   "priceImpactPct": 0.004200239110967456
+  },
+  {
+   "usd": 25000,
+   "inAmount": 1178757493250,
+   "usdOut": 24762.503813,
+   "route": [
+    "Whirlpool",
+    "BisonFi",
+    "Whirlpool",
+    "Scorch"
+   ],
+   "priceImpactPct": 0.010523443274216296
+  }
+ ],
+ "errors": [
+  "sell 50000: jupiter 400 /swap/v1/quote?inputMint=KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=2357514986500&slippageBps=5000&restrictIntermediateTokens=true",
+  "sell 100000: jupiter 400 /swap/v1/quote?inputMint=KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=4715029973000&slippageBps=5000&restrictIntermediateTokens=true",
+  "sell 250000: jupiter 400 /swap/v1/quote?inputMint=KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=11787574932500&slippageBps=5000&restrictIntermediateTokens=true",
+  "sell 1000000: jupiter 400 /swap/v1/quote?inputMint=KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS&outputMint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v&amount=47150299730000&slippageBps=5000&restrictIntermediateTokens=true"
+ ]
+}

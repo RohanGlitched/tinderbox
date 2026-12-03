@@ -1,0 +1,182 @@
+{
+ "coin": "solana",
+ "symbol": "SOL",
+ "mint": "So11111111111111111111111111111111111111112",
+ "startedAt": 1796289576737,
+ "at": 1796289591980,
+ "source": "api.jup.ag (keyless)",
+ "rungs": [
+  100,
+  1000,
+  10000,
+  25000,
+  50000,
+  100000,
+  250000,
+  1000000
+ ],
+ "buy": [
+  {
+   "usd": 100,
+   "out": 1506529952,
+   "route": [
+    "BisonFi"
+   ],
+   "priceImpactPct": 0
+  },
+  {
+   "usd": 1000,
+   "out": 15064231228,
+   "route": [
+    "Raydium CLMM"
+   ],
+   "priceImpactPct": 0.00008068742474254532
+  },
+  {
+   "usd": 10000,
+   "out": 150587510661,
+   "route": [
+    "BisonFi",
+    "Deriverse",
+    "Deriverse",
+    "BisonFi"
+   ],
+   "priceImpactPct": 0
+  },
+  {
+   "usd": 25000,
+   "out": 376545241116,
+   "route": [
+    "Deriverse",
+    "BisonFi",
+    "BisonFi"
+   ],
+   "priceImpactPct": 0.00025100707767637025
+  },
+  {
+   "usd": 50000,
+   "out": 753320934539,
+   "route": [
+    "BisonFi"
+   ],
+   "priceImpactPct": 0
+  },
+  {
+   "usd": 100000,
+   "out": 1505946080608,
+   "route": [
+    "Raydium CLMM",
+    "Scorch",
+    "GoonFi V2",
+    "BisonFi"
+   ],
+   "priceImpactPct": 0.00046938095662826985
+  },
+  {
+   "usd": 250000,
+   "out": 3762482578071,
+   "route": [
+    "Raydium CLMM",
+    "Scorch",
+    "BisonFi",
+    "GoonFi V2"
+   ],
+   "priceImpactPct": 0.0013026595337194526
+  },
+  {
+   "usd": 1000000,
+   "out": 14995905582649,
+   "route": [
+    "WhaleStreet",
+    "GoonFi V2",
+    "Scorch"
+   ],
+   "priceImpactPct": 0.004697598062904764
+  }
+ ],
+ "sell": [
+  {
+   "usd": 100,
+   "inAmount": 1506529952,
+   "usdOut": 99.989447,
+   "route": [
+    "BisonFi"
+   ],
+   "priceImpactPct": 0
+  },
+  {
+   "usd": 1000,
+   "inAmount": 15065299520,
+   "usdOut": 999.809263,
+   "route": [
+    "BisonFi"
+   ],
+   "priceImpactPct": 0.0002492208974516459
+  },
+  {
+   "usd": 10000,
+   "inAmount": 150652995200,
+   "usdOut": 10001.468958,
+   "route": [
+    "BisonFi"
+   ],
+   "priceImpactPct": 0
+  },
+  {
+   "usd": 25000,
+   "inAmount": 376632488000,
+   "usdOut": 24996.589736,
+   "route": [
+    "Deriverse",
+    "BisonFi"
+   ],
+   "priceImpactPct": 0.00011510288923819466
+  },
+  {
+   "usd": 50000,
+   "inAmount": 753264976000,
+   "usdOut": 50003.960673,
+   "route": [
+    "Quantum",
+    "BisonFi"
+   ],
+   "priceImpactPct": 0.000312480129411924
+  },
+  {
+   "usd": 100000,
+   "inAmount": 1506529952000,
+   "usdOut": 100009.436995,
+   "route": [
+    "Quantum",
+    "BisonFi",
+    "Deriverse",
+    "BisonFi"
+   ],
+   "priceImpactPct": 0.0000607175009296076
+  },
+  {
+   "usd": 250000,
+   "inAmount": 3766324880000,
+   "usdOut": 249853.329429,
+   "route": [
+    "BisonFi",
+    "Scorch",
+    "BisonFi",
+    "JupLend AMM"
+   ],
+   "priceImpactPct": 0.0007416641222413508
+  },
+  {
+   "usd": 1000000,
+   "inAmount": 15065299520000,
+   "usdOut": 996031.716418,
+   "route": [
+    "BisonFi",
+    "GoonFi V2",
+    "Scorch"
+   ],
+   "priceImpactPct": 0.004169488546672189
+  }
+ ],
+ "errors": []
+}

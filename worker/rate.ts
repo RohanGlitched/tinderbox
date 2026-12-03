@@ -36,6 +36,13 @@ function summariseCal(entries: CalEntry[]): CalibrationSummary {
       const rs = all.filter((r) => r.e.dominant === t && r.usd <= 250_000);
       return { type: t, mae: mae(rs), bias: bias(rs), n: rs.length };
     }),
+    byHour: [...new Set(entries.map((e) => Math.round(e.at / 3600_000)))].sort((a, b) => a - b).map((h) => {
+      const hs = all.filter((r) => Math.round(r.e.at / 3600_000) === h && r.usd <= 250_000);
+      return {
+        hour: h * 3600_000, entries: new Set(hs.map((r) => r.e.coin)).size, mae: mae(hs), bias: bias(hs),
+        byType: types.map((t) => { const rs = hs.filter((r) => r.e.dominant === t); return { type: t, mae: mae(rs), n: rs.length }; }).filter((x) => x.n > 0),
+      };
+    }),
     bySize: sizes.map((u) => {
       const rs = all.filter((r) => r.usd === u);
       return { usd: u, mae: mae(rs), bias: bias(rs), n: rs.length };

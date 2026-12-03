@@ -1,0 +1,4730 @@
+{
+ "coin": "solana",
+ "symbol": "SOL",
+ "name": "Solana",
+ "image": "https://coin-images.coingecko.com/coins/images/4128/small/solana.png?1718769756",
+ "mint": "So11111111111111111111111111111111111111112",
+ "mintInfo": {
+  "decimals": 9,
+  "mintAuthority": null,
+  "freezeAuthority": null,
+  "supply": "0",
+  "program": "native"
+ },
+ "underlying": {
+  "oi": 3767141868.3,
+  "oiCh1h": -1.5847620492644494,
+  "oiCh24h": -4.994311164036381,
+  "funding": -0.009661702758110086,
+  "volume": 21887543602.92,
+  "price": 64.38838744689585,
+  "parts": [
+   {
+    "id": "solana",
+    "oi": 3767141868.3,
+    "multiplier": 1
+   }
+  ],
+  "at": 1796296765351
+ },
+ "venues": [
+  {
+   "id": "binance_futures",
+   "name": "Binance",
+   "oi": 739859958.6044836,
+   "maxLev": null,
+   "solana": false,
+   "funding": -0.007,
+   "symbols": [
+    "SOLUSDC",
+    "SOLUSDT",
+    "SOLUSD_PERP"
+   ]
+  },
+  {
+   "id": "gate_futures",
+   "name": "Gate",
+   "oi": 249599527.48799998,
+   "maxLev": null,
+   "solana": false,
+   "funding": -0.012,
+   "symbols": [
+    "SOL_USDT"
+   ]
+  },
+  {
+   "id": "okex_swap",
+   "name": "OKX",
+   "oi": 242507095.44570008,
+   "maxLev": null,
+   "solana": false,
+   "funding": -0.002,
+   "symbols": [
+    "SOL-USD-SWAP",
+    "SOL-USDT-SWAP"
+   ]
+  },
+  {
+   "id": "bybit",
+   "name": "Bybit",
+   "oi": 192497572.08810002,
+   "maxLev": null,
+   "solana": false,
+   "funding": -0.014,
+   "symbols": [
+    "SOLPERP",
+    "SOLUSD",
+    "SOLUSDT"
+   ]
+  },
+  {
+   "id": "hyperliquid",
+   "name": "Hyperliquid",
+   "oi": 147413219.32799995,
+   "maxLev": 20,
+   "solana": false,
+   "funding": -0.002,
+   "symbols": [
+    "SOL-USD"
+   ]
+  },
+  {
+   "id": "bitget_futures",
+   "name": "Bitget",
+   "oi": 144929122.11829898,
+   "maxLev": null,
+   "solana": false,
+   "funding": 0.006,
+   "symbols": [
+    "SOLPERP_CMCBL",
+    "SOLUSDT_UMCBL",
+    "SOLUSD_CM"
+   ]
+  },
+  {
+   "id": "mxc_futures",
+   "name": "MEXC",
+   "oi": 109832146.428,
+   "maxLev": null,
+   "solana": false,
+   "funding": 0.008,
+   "symbols": [
+    "SOL_USD",
+    "SOL_USD1",
+    "SOL_USDC",
+    "SOL_USDT"
+   ]
+  },
+  {
+   "id": "pacifica",
+   "name": "Pacifica",
+   "oi": 5648914.7808,
+   "maxLev": null,
+   "solana": true,
+   "funding": 0,
+   "symbols": [
+    "SOL-PERP_USDC"
+   ]
+  },
+  {
+   "id": "backpack-futures",
+   "name": "Backpack",
+   "oi": 4231074.899896104,
+   "maxLev": null,
+   "solana": true,
+   "funding": -0.002,
+   "symbols": [
+    "SOL_USDC_PERP"
+   ]
+  },
+  {
+   "id": "phoenix",
+   "name": "Phoenix",
+   "oi": 1759182.0138,
+   "maxLev": null,
+   "solana": true,
+   "funding": -0.002,
+   "symbols": [
+    "SOL"
+   ]
+  }
+ ],
+ "venuesAt": 1796296057526,
+ "depth": {
+  "venues": [
+   {
+    "id": "fameex",
+    "name": "FameEX",
+    "pair": "SOL/USDT",
+    "up": 1739538.3393949615,
+    "down": 1590984.3822972674,
+    "volumeUsd": 392093747,
+    "spreadPct": 0.015518,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 3,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "binance",
+    "name": "Binance",
+    "pair": "SOL/USDC",
+    "up": 554709.5772154966,
+    "down": 1117409.8261392915,
+    "volumeUsd": 338278168,
+    "spreadPct": 0.015526,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "binance",
+    "name": "Binance",
+    "pair": "SOL/USDT",
+    "up": 1627794.5238017377,
+    "down": 4079525.442305267,
+    "volumeUsd": 302466279,
+    "spreadPct": 0.015499,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "deepcoin",
+    "name": "Deepcoin",
+    "pair": "SOL/USDT",
+    "up": 1866808.207752498,
+    "down": 1100491.7777484963,
+    "volumeUsd": 242513345,
+    "spreadPct": 0.015494,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bitvenus_spot",
+    "name": "BVOX",
+    "pair": "SOL/USDT",
+    "up": 1207865.7272073186,
+    "down": 1561341.740567647,
+    "volumeUsd": 241932555,
+    "spreadPct": 0.046504,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 5,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "orangex",
+    "name": "OrangeX",
+    "pair": "SOL/USDT",
+    "up": 2392970.9635907537,
+    "down": 2404849.313777335,
+    "volumeUsd": 191640536,
+    "spreadPct": 0.015489,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 4,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "btcc",
+    "name": "BTCC",
+    "pair": "SOL/USDC",
+    "up": 2915907.1768308445,
+    "down": 1275565.2045095114,
+    "volumeUsd": 169152115,
+    "spreadPct": 0.015555,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 3,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "btcc",
+    "name": "BTCC",
+    "pair": "SOL/USDT",
+    "up": 1286193.4209616699,
+    "down": 1142114.4237163013,
+    "volumeUsd": 151015017,
+    "spreadPct": 0.015533,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 3,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "toobit",
+    "name": "Toobit",
+    "pair": "SOL/USDC",
+    "up": 1620522.886011354,
+    "down": 1328117.812798611,
+    "volumeUsd": 130129681,
+    "spreadPct": 0.015523,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "coinup",
+    "name": "CoinUp.io",
+    "pair": "SOL/USDT",
+    "up": 8456940.050706042,
+    "down": 11488006.30303942,
+    "volumeUsd": 126251889,
+    "spreadPct": 0.030979,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 2,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "gate",
+    "name": "Gate",
+    "pair": "SOL/USDT",
+    "up": 2624123.481114086,
+    "down": 3073646.966393681,
+    "volumeUsd": 125130069,
+    "spreadPct": 0.030998,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "toobit",
+    "name": "Toobit",
+    "pair": "SOL/USDT",
+    "up": 3248117.726675412,
+    "down": 4808825.931036749,
+    "volumeUsd": 124063086,
+    "spreadPct": 0.015499,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "mxc",
+    "name": "MEXC",
+    "pair": "SOL/USDT",
+    "up": 2104561.5305576855,
+    "down": 3182772.2153229117,
+    "volumeUsd": 119859948,
+    "spreadPct": 0.015387,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": true,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "okex",
+    "name": "OKX",
+    "pair": "SOL/USDT",
+    "up": 928933.4908116044,
+    "down": 1988594.3724798933,
+    "volumeUsd": 117739025,
+    "spreadPct": 0.015389,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "weex",
+    "name": "WEEX",
+    "pair": "SOL/USDT",
+    "up": 6295490.163675982,
+    "down": 6315387.593968448,
+    "volumeUsd": 117233393,
+    "spreadPct": 0.030989,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "gdax",
+    "name": "Coinbase Exchange",
+    "pair": "SOL/USD",
+    "up": 3045414.094527873,
+    "down": 3497644.02052591,
+    "volumeUsd": 111993391,
+    "spreadPct": 0.031061,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "deribit_spot",
+    "name": "Deribit Spot",
+    "pair": "SOL/USDC",
+    "up": 1887976.4014051324,
+    "down": 2547050.421079782,
+    "volumeUsd": 110893102,
+    "spreadPct": 0.015538,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "biconomy",
+    "name": "Biconomy.com",
+    "pair": "SOL/USDC",
+    "up": 281881.6360896172,
+    "down": 274339.50131434243,
+    "volumeUsd": 105985618,
+    "spreadPct": 0.020189,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "xt",
+    "name": "XT.COM",
+    "pair": "SOL/USDT",
+    "up": 4213749.170841966,
+    "down": 4311751.370882525,
+    "volumeUsd": 105187138,
+    "spreadPct": 0.015494,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bybit_spot",
+    "name": "Bybit",
+    "pair": "SOL/USDT",
+    "up": 1099349.5710425535,
+    "down": 1872190.905386677,
+    "volumeUsd": 90082174,
+    "spreadPct": 0.015501,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": true,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "tapbit",
+    "name": "Tapbit",
+    "pair": "SOL/USDT",
+    "up": 3198092.0245680003,
+    "down": 2504712.9664474516,
+    "volumeUsd": 82728617,
+    "spreadPct": 0.046483,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "bitget",
+    "name": "Bitget",
+    "pair": "SOL/USDT",
+    "up": 2830528.689509849,
+    "down": 3943314.6441743667,
+    "volumeUsd": 79670126,
+    "spreadPct": 0.015492,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "azbit",
+    "name": "Azbit",
+    "pair": "SOL/USDT",
+    "up": 2196296.485214706,
+    "down": 1199066.8810817627,
+    "volumeUsd": 71989133,
+    "spreadPct": 0.015506,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "bydfi",
+    "name": "BYDFi",
+    "pair": "SOL/USDT",
+    "up": 1052565.8896717704,
+    "down": 1245475.2625787307,
+    "volumeUsd": 71456442,
+    "spreadPct": 0.201114,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 5,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "lbank",
+    "name": "LBank",
+    "pair": "SOL/USDT",
+    "up": 3219415.4860721305,
+    "down": 3888051.1515568825,
+    "volumeUsd": 67003091,
+    "spreadPct": 0.123973,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "xt",
+    "name": "XT.COM",
+    "pair": "SOL/USDC",
+    "up": 201435.15759444502,
+    "down": 194405.22891599464,
+    "volumeUsd": 66904745,
+    "spreadPct": 0.015523,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "biconomy",
+    "name": "Biconomy.com",
+    "pair": "SOL/USDT",
+    "up": 481789.30969106755,
+    "down": 391687.1045938775,
+    "volumeUsd": 64450030,
+    "spreadPct": 0.046512,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "coinw",
+    "name": "CoinW",
+    "pair": "SOL/USDC",
+    "up": 720995.355832898,
+    "down": 624061.9211864586,
+    "volumeUsd": 58516144,
+    "spreadPct": 0.139578,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "lbank",
+    "name": "LBank",
+    "pair": "SOL/USDC",
+    "up": 774036.1112556271,
+    "down": 1501835.4892139954,
+    "volumeUsd": 54995985,
+    "spreadPct": 0.015584,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "bullish_com",
+    "name": "Bullish",
+    "pair": "SOL/USDC",
+    "up": 182447.25612555523,
+    "down": 181999.9440629005,
+    "volumeUsd": 52174682,
+    "spreadPct": 0.013106,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "hotcoin_global",
+    "name": "Hotcoin",
+    "pair": "SOL/USDT",
+    "up": 6806844.480575492,
+    "down": 12108061.84878096,
+    "volumeUsd": 48615017,
+    "spreadPct": 0.046468,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "pionex",
+    "name": "Pionex",
+    "pair": "SOL/USDT",
+    "up": 4560294.166107872,
+    "down": 6453521.756735916,
+    "volumeUsd": 48244863,
+    "spreadPct": 0.015492,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "ourbit",
+    "name": "Ourbit",
+    "pair": "SOL/USDT",
+    "up": 2563658.424557678,
+    "down": 2202188.8866714835,
+    "volumeUsd": 45626819,
+    "spreadPct": 0.015497,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "kraken",
+    "name": "Kraken",
+    "pair": "SOL/USD",
+    "up": 1979825.59017,
+    "down": 2374600.6679000002,
+    "volumeUsd": 39695377,
+    "spreadPct": 0.015542,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "poloniex",
+    "name": "Poloniex",
+    "pair": "SOL/USDT",
+    "up": 191992.12865695177,
+    "down": 293777.57590886805,
+    "volumeUsd": 38000725,
+    "spreadPct": 0.196634,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "kucoin",
+    "name": "KuCoin",
+    "pair": "SOL/USDT",
+    "up": 1153905.9312329942,
+    "down": 1823325.442907084,
+    "volumeUsd": 37601028,
+    "spreadPct": 0.015499,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": true,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "phemex",
+    "name": "Phemex",
+    "pair": "SOL/USDT",
+    "up": 2152524.9655970596,
+    "down": 2808570.0794118363,
+    "volumeUsd": 36707523,
+    "spreadPct": 0.046468,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "websea",
+    "name": "Websea",
+    "pair": "SOL/USDT",
+    "up": 1377905.4984972512,
+    "down": 903366.1412957611,
+    "volumeUsd": 32688557,
+    "spreadPct": 0.031003,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 4,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "bitbaby-exchange",
+    "name": "Bitbaby",
+    "pair": "SOL/USDT",
+    "up": 10960679.107326813,
+    "down": 4705128.221219279,
+    "volumeUsd": 30112425,
+    "spreadPct": 0.030974,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "whitebit",
+    "name": "WhiteBIT",
+    "pair": "SOL/USDT",
+    "up": 1401799.0078395603,
+    "down": 3920365.0914501613,
+    "volumeUsd": 29297386,
+    "spreadPct": 0.012557,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "coinw",
+    "name": "CoinW",
+    "pair": "SOL/USDT",
+    "up": 2016511.2736211696,
+    "down": 2298130.2307798075,
+    "volumeUsd": 27853568,
+    "spreadPct": 0.055481,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "zoomex",
+    "name": "Zoomex",
+    "pair": "SOL/USDT",
+    "up": 881581.9510171766,
+    "down": 1295297.9256458196,
+    "volumeUsd": 27090322,
+    "spreadPct": 0.015492,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "hibt",
+    "name": "Hibt",
+    "pair": "SOL/USDT",
+    "up": 1139256.1500112158,
+    "down": 970146.2815596362,
+    "volumeUsd": 22671937,
+    "spreadPct": 0.030979,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "kcex",
+    "name": "KCEX",
+    "pair": "SOL/USDC",
+    "up": 51284.60604308887,
+    "down": 51731.42223890759,
+    "volumeUsd": 20267945,
+    "spreadPct": 0.155135,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "niza-global",
+    "name": "Niza.io",
+    "pair": "SOL/USD",
+    "up": 1067897.31087,
+    "down": 1057304.90614,
+    "volumeUsd": 19841562,
+    "spreadPct": 0.015523,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "crypto_com",
+    "name": "Crypto.com Exchange",
+    "pair": "SOL/USD",
+    "up": 614821.50889,
+    "down": 1158968.34792,
+    "volumeUsd": 18712753,
+    "spreadPct": 0.015526,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "kcex",
+    "name": "KCEX",
+    "pair": "SOL/USDT",
+    "up": 6251902.745564644,
+    "down": 12993947.170067322,
+    "volumeUsd": 17642309,
+    "spreadPct": 0.015477,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "bitcastle",
+    "name": "bitcastle",
+    "pair": "SOL/USDT",
+    "up": 58285.499778632824,
+    "down": 54190.95925538386,
+    "volumeUsd": 17162596,
+    "spreadPct": 0.030974,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 3,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "huobi",
+    "name": "HTX",
+    "pair": "SOL/USDT",
+    "up": 209009.26147400757,
+    "down": 1230513.2870436274,
+    "volumeUsd": 17116314,
+    "spreadPct": 0.010155,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "aivora-exchange",
+    "name": "Aivora Exchange",
+    "pair": "SOL/USDT",
+    "up": 1741074.6046865555,
+    "down": 1745344.4316779152,
+    "volumeUsd": 16917286,
+    "spreadPct": 0.015497,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bitstamp",
+    "name": "Bitstamp by Robinhood",
+    "pair": "SOL/USD",
+    "up": 663798.12525397,
+    "down": 631116.03887394,
+    "volumeUsd": 16697150,
+    "spreadPct": 0.019315,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "hitbtc",
+    "name": "HitBTC",
+    "pair": "SOL/USDT",
+    "up": 3793422.8024403253,
+    "down": 4319980.915527191,
+    "volumeUsd": 15702839,
+    "spreadPct": 0.368672,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 3,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "bitcoin_com",
+    "name": "FMFW.io",
+    "pair": "SOL/USDT",
+    "up": 3793595.8481314676,
+    "down": 4320021.976767241,
+    "volumeUsd": 15702839,
+    "spreadPct": 0.32145,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 4,
+    "weight": 0,
+    "dupOf": "hitbtc"
+   },
+   {
+    "id": "changelly",
+    "name": "Changelly PRO",
+    "pair": "SOL/USDT",
+    "up": 3795680.58235719,
+    "down": 4318971.80527685,
+    "volumeUsd": 15702839,
+    "spreadPct": 0.368981,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 5,
+    "weight": 0,
+    "dupOf": "hitbtc"
+   },
+   {
+    "id": "cryptology",
+    "name": "Tothemoon",
+    "pair": "SOL/USDT",
+    "up": 248389.3358880095,
+    "down": 226634.47881968773,
+    "volumeUsd": 15109623,
+    "spreadPct": 0.169734,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "digifinex",
+    "name": "DigiFinex",
+    "pair": "SOL/USDT",
+    "up": 2681180.707461207,
+    "down": 4398902.9691981515,
+    "volumeUsd": 14723997,
+    "spreadPct": 0.015337,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "imbx",
+    "name": "IMBX",
+    "pair": "SOL/USDT",
+    "up": 902681.1909062857,
+    "down": 564937.6530074934,
+    "volumeUsd": 14562760,
+    "spreadPct": 0.015504,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 3,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "azbit",
+    "name": "Azbit",
+    "pair": "SOL/USDC",
+    "up": 623230.9010396451,
+    "down": 540652.5741627123,
+    "volumeUsd": 13189376,
+    "spreadPct": 0.015569,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "bitbaby-exchange",
+    "name": "Bitbaby",
+    "pair": "SOL/USDC",
+    "up": 1843258.7595564784,
+    "down": 963368.5058667291,
+    "volumeUsd": 12906945,
+    "spreadPct": 0.031032,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "okex",
+    "name": "OKX",
+    "pair": "SOL/USDC",
+    "up": 70807.62676167954,
+    "down": 256010.62698037567,
+    "volumeUsd": 12027490,
+    "spreadPct": 0.015191,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "bitunix",
+    "name": "Bitunix",
+    "pair": "SOL/USDT",
+    "up": 6402628.017153177,
+    "down": 6355170.311871063,
+    "volumeUsd": 11754975,
+    "spreadPct": 0.015494,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bitdelta",
+    "name": "BitDelta",
+    "pair": "SOL/USDT",
+    "up": 268722.67932737665,
+    "down": 373939.2570945305,
+    "volumeUsd": 11083510,
+    "spreadPct": -11.04228,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 6,
+    "weight": 0.3,
+    "dupOf": null
+   },
+   {
+    "id": "crypto_com",
+    "name": "Crypto.com Exchange",
+    "pair": "SOL/USDT",
+    "up": 796086.5060139785,
+    "down": 1158413.2585958967,
+    "volumeUsd": 10909955,
+    "spreadPct": 0.015501,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "kraken",
+    "name": "Kraken",
+    "pair": "SOL/USDC",
+    "up": 734983.7305610473,
+    "down": 951696.2264694843,
+    "volumeUsd": 10728574,
+    "spreadPct": 0.062083,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "bit2me",
+    "name": "Bit2Me",
+    "pair": "SOL/USDC",
+    "up": 735918.9920825338,
+    "down": 957278.2582549695,
+    "volumeUsd": 10514002,
+    "spreadPct": 0.015513,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bitrue",
+    "name": "Bitrue",
+    "pair": "SOL/USDC",
+    "up": 1397672.7397051188,
+    "down": 1562050.8743040825,
+    "volumeUsd": 7512215,
+    "spreadPct": 0.108611,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "btse",
+    "name": "BTSE",
+    "pair": "SOL/USDT",
+    "up": 580449.076523618,
+    "down": 2095592.244163158,
+    "volumeUsd": 7333728,
+    "spreadPct": 0.015489,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bullish_com",
+    "name": "Bullish",
+    "pair": "SOL/USD",
+    "up": 182100.7062213918,
+    "down": 181420.9296304388,
+    "volumeUsd": 6681969,
+    "spreadPct": 0.011554,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "p2pb2b",
+    "name": "P2B",
+    "pair": "SOL/USDC",
+    "up": 1492821.170282248,
+    "down": 1546567.0907345044,
+    "volumeUsd": 6672234,
+    "spreadPct": 0.155231,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bitrue",
+    "name": "Bitrue",
+    "pair": "SOL/USDT",
+    "up": 1497853.825425833,
+    "down": 1466206.5408202582,
+    "volumeUsd": 6307105,
+    "spreadPct": 0.092951,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bitfinex",
+    "name": "Bitfinex",
+    "pair": "SOL/USDT",
+    "up": 545840.0555498183,
+    "down": 548929.9473787658,
+    "volumeUsd": 5966778,
+    "spreadPct": 0.046447,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bingx",
+    "name": "BingX",
+    "pair": "SOL/USDT",
+    "up": 2319541.060143094,
+    "down": 3173068.8683240158,
+    "volumeUsd": 5946181,
+    "spreadPct": 0.154871,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 9,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "bullish_com",
+    "name": "Bullish",
+    "pair": "SOL/USDT",
+    "up": 181802.99313600984,
+    "down": 181138.13783276224,
+    "volumeUsd": 5877793,
+    "spreadPct": 0.01155,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "coinstore",
+    "name": "Coinstore",
+    "pair": "SOL/USDT",
+    "up": 1008722.890409384,
+    "down": 1484453.2986034625,
+    "volumeUsd": 5724770,
+    "spreadPct": 0.204436,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "bitget",
+    "name": "Bitget",
+    "pair": "SOL/USDC",
+    "up": 598415.6559233626,
+    "down": 566162.0484698177,
+    "volumeUsd": 5172173,
+    "spreadPct": 0.062054,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "binance",
+    "name": "Binance",
+    "pair": "SOL/FDUSD",
+    "up": 70610.61370455497,
+    "down": 163622.20941401337,
+    "volumeUsd": 5168261,
+    "spreadPct": 0.030855,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": true,
+    "trust": 10,
+    "weight": 1,
+    "dupOf": null
+   },
+   {
+    "id": "alphax-spot",
+    "name": "AlphaX",
+    "pair": "SOL/USDT",
+    "up": 1662882.7882653498,
+    "down": 1265046.5580115854,
+    "volumeUsd": 4944029,
+    "spreadPct": 0.077507,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 2,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "phemex",
+    "name": "Phemex",
+    "pair": "SOL/USDC",
+    "up": 232477.1313330544,
+    "down": 210242.35042857542,
+    "volumeUsd": 4747144,
+    "spreadPct": 0.093052,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 7,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "whitebit",
+    "name": "WhiteBIT",
+    "pair": "SOL/USDC",
+    "up": 354434.80840996787,
+    "down": 568263.8341156167,
+    "volumeUsd": 4712567,
+    "spreadPct": 0.07758,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "p2pb2b",
+    "name": "P2B",
+    "pair": "SOL/USDT",
+    "up": 4933166.622053232,
+    "down": 4655535.179526925,
+    "volumeUsd": 4639171,
+    "spreadPct": 0.201363,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "byte-exchange",
+    "name": "Byte Exchange",
+    "pair": "SOL/USDT",
+    "up": 2716864.5239102035,
+    "down": 2462420.218171638,
+    "volumeUsd": 4541206,
+    "spreadPct": 0.112956,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   },
+   {
+    "id": "pointpay",
+    "name": "PointPay",
+    "pair": "SOL/USDT",
+    "up": 355033.643843238,
+    "down": 346151.32574148476,
+    "volumeUsd": 4480725,
+    "spreadPct": 0.324876,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 4,
+    "weight": 0.1,
+    "dupOf": null
+   },
+   {
+    "id": "whitebit",
+    "name": "WhiteBIT",
+    "pair": "SOL/USD",
+    "up": 284151.8587,
+    "down": 199825.05610000002,
+    "volumeUsd": 4274506,
+    "spreadPct": 0.310078,
+    "lastFetch": "2026-12-03T11:16:50+00:00",
+    "oracleSet": false,
+    "trust": 8,
+    "weight": 0.6,
+    "dupOf": null
+   }
+  ],
+  "up": 81795520.4021834,
+  "down": 103811099.37354693,
+  "at": 1796296778202,
+  "oracleUp": 12949605.666973442,
+  "oracleDown": 20883394.90169868,
+  "rawUp": 159206732.08674264,
+  "rawDown": 188097492.36224967,
+  "liquidUp": 31580953.94620754,
+  "liquidDown": 44666721.607802205,
+  "listed": 85,
+  "usable": 81,
+  "duplicates": 2,
+  "binanceSpot": true
+ },
+ "pools": [
+  {
+   "address": "8cMgHPCdGTUxRgxtbBWss47dVK7Qeqi6F6Y4sPmDkatZ",
+   "name": "MONERO / SOL",
+   "dex": "raydium-clmm",
+   "type": "clmm",
+   "reserveUsd": 2038933259.394,
+   "vol24": 2067611.11082631
+  },
+  {
+   "address": "9wMeqFAU2S3ac9qkzgfiVcw2T6d8NsEhpwQWkpwmqh9b",
+   "name": "XRP / SOL",
+   "dex": "raydium-clmm",
+   "type": "clmm",
+   "reserveUsd": 716966025.5086,
+   "vol24": 940777.383247544
+  },
+  {
+   "address": "528RWpJhymsHWNVWiVkckeZVv9595drEJrFUYK7DH6u8",
+   "name": "KAS / SOL",
+   "dex": "raydium-clmm",
+   "type": "clmm",
+   "reserveUsd": 156903101.6519,
+   "vol24": 374692.179561937
+  },
+  {
+   "address": "5gD85Cqv6QMiY9S5JwcRHQb7Eps6LCpzJi9yFiCheSsD",
+   "name": "MOONBOY / SOL",
+   "dex": "raydium-clmm",
+   "type": "clmm",
+   "reserveUsd": 156887321.4841,
+   "vol24": 1055814.26490737
+  },
+  {
+   "address": "J6rGND9Jqm8EnaLfrTAQwTqHVfPK8vjM7bPq3EE2gqAF",
+   "name": "BUFFETT / SOL",
+   "dex": "raydium-clmm",
+   "type": "clmm",
+   "reserveUsd": 156090128.9546,
+   "vol24": 2294690.20928535
+  },
+  {
+   "address": "Fc3L8YVHHTZqDHnxN946h8ifKSNSfekKuGQSrvTab7Nh",
+   "name": "NPR / SOL",
+   "dex": "raydium-clmm",
+   "type": "clmm",
+   "reserveUsd": 132073191.6304,
+   "vol24": 216792.674287158
+  },
+  {
+   "address": "BJbkkbFao2ePCptuoMoRCeqJhLbFxXNF1QsGBQi3eh37",
+   "name": "jimmy / SOL",
+   "dex": "raydium-clmm",
+   "type": "clmm",
+   "reserveUsd": 59950406.5767,
+   "vol24": 792761.044093322
+  }
+ ],
+ "poolsDropped": [
+  {
+   "address": "5ogNiNC1Qv7cDojsGgJnPUBGDfyW1g8n177FGjpi1UQb",
+   "name": "ABR / SOL",
+   "dex": "pumpswap",
+   "type": "cpmm",
+   "reserveUsd": 2929541678.5522,
+   "vol24": 208381.298152594
+  },
+  {
+   "address": "uuWsyu7hG5dxzjtMNeh9U3SCsh2uDLEnprh59DQxwmm",
+   "name": "MONERO / SOL",
+   "dex": "raydium-clmm",
+   "type": "clmm",
+   "reserveUsd": 2072786280.383,
+   "vol24": 311944.416945339
+  },
+  {
+   "address": "8rfmE35o73pUvff7rRKadgmn9stLpFxfKxhZbxzNERfA",
+   "name": "XRP / SOL",
+   "dex": "raydium-clmm",
+   "type": "clmm",
+   "reserveUsd": 807614507.3432,
+   "vol24": 137981.553691765
+  }
+ ],
+ "poolsAt": 1796296778865,
+ "chart": {
+  "prices": [
+   [
+    1795082400000,
+    74.51419124671905
+   ],
+   [
+    1795086000000,
+    74.3998110536425
+   ],
+   [
+    1795089600000,
+    74.787564905998
+   ],
+   [
+    1795093200000,
+    74.80384616209783
+   ],
+   [
+    1795096800000,
+    75.1012078359031
+   ],
+   [
+    1795100400000,
+    74.85745763415977
+   ],
+   [
+    1795104000000,
+    73.54215903944832
+   ],
+   [
+    1795107600000,
+    73.20758734072955
+   ],
+   [
+    1795111200000,
+    73.77724646620682
+   ],
+   [
+    1795114800000,
+    74.00900291309522
+   ],
+   [
+    1795118400000,
+    73.46280718904285
+   ],
+   [
+    1795122000000,
+    73.00609926805298
+   ],
+   [
+    1795125600000,
+    72.17035971983829
+   ],
+   [
+    1795129200000,
+    73.18492812809792
+   ],
+   [
+    1795132800000,
+    73.06839267860859
+   ],
+   [
+    1795136400000,
+    72.91661407311048
+   ],
+   [
+    1795140000000,
+    71.99870518516158
+   ],
+   [
+    1795143600000,
+    72.78730132060683
+   ],
+   [
+    1795147200000,
+    72.8454542375096
+   ],
+   [
+    1795150800000,
+    72.07616134574805
+   ],
+   [
+    1795154400000,
+    72.66554102795276
+   ],
+   [
+    1795158000000,
+    72.82160368937524
+   ],
+   [
+    1795161600000,
+    72.60131524572625
+   ],
+   [
+    1795165200000,
+    72.4729911224485
+   ],
+   [
+    1795168800000,
+    71.98282413913758
+   ],
+   [
+    1795172400000,
+    72.37047337930733
+   ],
+   [
+    1795176000000,
+    71.70269978305019
+   ],
+   [
+    1795179600000,
+    71.09639146777506
+   ],
+   [
+    1795183200000,
+    71.27113145146774
+   ],
+   [
+    1795186800000,
+    70.94819649245159
+   ],
+   [
+    1795190400000,
+    68.28202445553553
+   ],
+   [
+    1795194000000,
+    69.3861986711445
+   ],
+   [
+    1795197600000,
+    69.18845079339367
+   ],
+   [
+    1795201200000,
+    68.87413514164106
+   ],
+   [
+    1795204800000,
+    68.13818718341331
+   ],
+   [
+    1795208400000,
+    67.38007713188284
+   ],
+   [
+    1795212000000,
+    68.95996308070458
+   ],
+   [
+    1795215600000,
+    69.22753189449102
+   ],
+   [
+    1795219200000,
+    68.75713504015319
+   ],
+   [
+    1795222800000,
+    68.8485670459347
+   ],
+   [
+    1795226400000,
+    68.72469933343771
+   ],
+   [
+    1795230000000,
+    68.50185141488683
+   ],
+   [
+    1795233600000,
+    66.20929720468158
+   ],
+   [
+    1795237200000,
+    65.97664099126305
+   ],
+   [
+    1795240800000,
+    65.35385392531192
+   ],
+   [
+    1795244400000,
+    68.16037536332165
+   ],
+   [
+    1795248000000,
+    67.3311078278052
+   ],
+   [
+    1795251600000,
+    67.20436813174976
+   ],
+   [
+    1795255200000,
+    67.98839873705424
+   ],
+   [
+    1795258800000,
+    68.0441548878669
+   ],
+   [
+    1795262400000,
+    68.74547924034249
+   ],
+   [
+    1795266000000,
+    69.13980771795777
+   ],
+   [
+    1795269600000,
+    70.70983674818306
+   ],
+   [
+    1795273200000,
+    70.5335813683262
+   ],
+   [
+    1795276800000,
+    70.31560492947301
+   ],
+   [
+    1795280400000,
+    70.56991834134156
+   ],
+   [
+    1795284000000,
+    70.53185179101509
+   ],
+   [
+    1795287600000,
+    70.67897062861289
+   ],
+   [
+    1795291200000,
+    70.49206468937862
+   ],
+   [
+    1795294800000,
+    70.4196350985512
+   ],
+   [
+    1795298400000,
+    70.32675986974952
+   ],
+   [
+    1795302000000,
+    70.0898913080133
+   ],
+   [
+    1795305600000,
+    70.20337421112539
+   ],
+   [
+    1795309200000,
+    70.21261003022451
+   ],
+   [
+    1795312800000,
+    70.21637413729346
+   ],
+   [
+    1795316400000,
+    69.45826730410725
+   ],
+   [
+    1795320000000,
+    69.38112339787628
+   ],
+   [
+    1795323600000,
+    69.34519304344825
+   ],
+   [
+    1795327200000,
+    68.85175765835905
+   ],
+   [
+    1795330800000,
+    69.06427967294664
+   ],
+   [
+    1795334400000,
+    69.1048441595973
+   ],
+   [
+    1795338000000,
+    69.78691256920146
+   ],
+   [
+    1795341600000,
+    70.66631885411785
+   ],
+   [
+    1795345200000,
+    70.53232057367613
+   ],
+   [
+    1795348800000,
+    70.56539120593422
+   ],
+   [
+    1795352400000,
+    70.15617634724731
+   ],
+   [
+    1795356000000,
+    69.99715443671504
+   ],
+   [
+    1795359600000,
+    70.24600746891925
+   ],
+   [
+    1795363200000,
+    70.2478303668014
+   ],
+   [
+    1795366800000,
+    70.5880974709152
+   ],
+   [
+    1795370400000,
+    70.28596486264503
+   ],
+   [
+    1795374000000,
+    70.3143979064637
+   ],
+   [
+    1795377600000,
+    70.20737364720937
+   ],
+   [
+    1795381200000,
+    70.09712240474812
+   ],
+   [
+    1795384800000,
+    70.36056848607461
+   ],
+   [
+    1795388400000,
+    70.21008677465886
+   ],
+   [
+    1795392000000,
+    70.60673387206066
+   ],
+   [
+    1795395600000,
+    70.65988922914877
+   ],
+   [
+    1795399200000,
+    70.34056634057215
+   ],
+   [
+    1795402800000,
+    70.17191276533735
+   ],
+   [
+    1795406400000,
+    71.31981247967725
+   ],
+   [
+    1795410000000,
+    71.2614061479384
+   ],
+   [
+    1795413600000,
+    71.79312463934897
+   ],
+   [
+    1795417200000,
+    71.94638152649809
+   ],
+   [
+    1795420800000,
+    71.96453528680033
+   ],
+   [
+    1795424400000,
+    72.36460327592253
+   ],
+   [
+    1795428000000,
+    72.35681735973942
+   ],
+   [
+    1795431600000,
+    72.24771127747535
+   ],
+   [
+    1795435200000,
+    72.47991399747
+   ],
+   [
+    1795438800000,
+    72.1449024701338
+   ],
+   [
+    1795442400000,
+    76.3885153934663
+   ],
+   [
+    1795446000000,
+    76.39798519069663
+   ],
+   [
+    1795449600000,
+    75.59129620422168
+   ],
+   [
+    1795453200000,
+    74.50261649860325
+   ],
+   [
+    1795456800000,
+    73.62103647611598
+   ],
+   [
+    1795460400000,
+    73.15282595239388
+   ],
+   [
+    1795464000000,
+    73.0035081615965
+   ],
+   [
+    1795467600000,
+    72.72671618778101
+   ],
+   [
+    1795471200000,
+    72.34434734886713
+   ],
+   [
+    1795474800000,
+    71.81600960197395
+   ],
+   [
+    1795478400000,
+    71.99434285082933
+   ],
+   [
+    1795482000000,
+    72.10957430352383
+   ],
+   [
+    1795485600000,
+    71.79390224392193
+   ],
+   [
+    1795489200000,
+    70.94002726710417
+   ],
+   [
+    1795492800000,
+    71.31237988834471
+   ],
+   [
+    1795496400000,
+    71.4692351053556
+   ],
+   [
+    1795500000000,
+    71.73224832649551
+   ],
+   [
+    1795503600000,
+    71.82119296302473
+   ],
+   [
+    1795507200000,
+    71.45150196312738
+   ],
+   [
+    1795510800000,
+    71.10734842331809
+   ],
+   [
+    1795514400000,
+    70.67946909783986
+   ],
+   [
+    1795518000000,
+    70.36425221201623
+   ],
+   [
+    1795521600000,
+    70.84732901849895
+   ],
+   [
+    1795525200000,
+    70.61583333453639
+   ],
+   [
+    1795528800000,
+    69.71658853932765
+   ],
+   [
+    1795532400000,
+    69.85235665805223
+   ],
+   [
+    1795536000000,
+    68.99898997762492
+   ],
+   [
+    1795539600000,
+    69.01768778618597
+   ],
+   [
+    1795543200000,
+    69.5069552054049
+   ],
+   [
+    1795546800000,
+    69.2869511514461
+   ],
+   [
+    1795550400000,
+    68.94953408062358
+   ],
+   [
+    1795554000000,
+    69.24767260231823
+   ],
+   [
+    1795557600000,
+    69.36336116579407
+   ],
+   [
+    1795561200000,
+    69.90203490042566
+   ],
+   [
+    1795564800000,
+    69.61670486990322
+   ],
+   [
+    1795568400000,
+    69.58402035083499
+   ],
+   [
+    1795572000000,
+    68.98627864810705
+   ],
+   [
+    1795575600000,
+    68.70126742802823
+   ],
+   [
+    1795579200000,
+    69.22475386458831
+   ],
+   [
+    1795582800000,
+    68.67963529225135
+   ],
+   [
+    1795586400000,
+    68.65764892665307
+   ],
+   [
+    1795590000000,
+    68.76796311008407
+   ],
+   [
+    1795593600000,
+    67.75011045745102
+   ],
+   [
+    1795597200000,
+    68.03816096940804
+   ],
+   [
+    1795600800000,
+    67.59011943702995
+   ],
+   [
+    1795604400000,
+    67.73871951610333
+   ],
+   [
+    1795608000000,
+    67.4718831538331
+   ],
+   [
+    1795611600000,
+    67.81306474270103
+   ],
+   [
+    1795615200000,
+    66.785834889503
+   ],
+   [
+    1795618800000,
+    67.28904764329288
+   ],
+   [
+    1795622400000,
+    67.65385738103414
+   ],
+   [
+    1795626000000,
+    67.7591674390288
+   ],
+   [
+    1795629600000,
+    69.36088637197248
+   ],
+   [
+    1795633200000,
+    69.79268548187076
+   ],
+   [
+    1795636800000,
+    70.29037590534229
+   ],
+   [
+    1795640400000,
+    70.54033788268504
+   ],
+   [
+    1795644000000,
+    70.59152066120214
+   ],
+   [
+    1795647600000,
+    70.48326054661115
+   ],
+   [
+    1795651200000,
+    70.38040686158284
+   ],
+   [
+    1795654800000,
+    70.77056622132443
+   ],
+   [
+    1795658400000,
+    71.03280492575631
+   ],
+   [
+    1795662000000,
+    71.09499383728455
+   ],
+   [
+    1795665600000,
+    70.98848815782046
+   ],
+   [
+    1795669200000,
+    71.06294813095808
+   ],
+   [
+    1795672800000,
+    70.88719948394356
+   ],
+   [
+    1795676400000,
+    70.59871501772884
+   ],
+   [
+    1795680000000,
+    70.80800676130819
+   ],
+   [
+    1795683600000,
+    71.04125638465679
+   ],
+   [
+    1795687200000,
+    71.04525111100986
+   ],
+   [
+    1795690800000,
+    70.49253220109554
+   ],
+   [
+    1795694400000,
+    70.81288606613862
+   ],
+   [
+    1795698000000,
+    70.89969868997062
+   ],
+   [
+    1795701600000,
+    71.1615063129186
+   ],
+   [
+    1795705200000,
+    71.02306112159849
+   ],
+   [
+    1795708800000,
+    70.98639608116275
+   ],
+   [
+    1795712400000,
+    70.92154826285164
+   ],
+   [
+    1795716000000,
+    71.01223670773578
+   ],
+   [
+    1795719600000,
+    71.2411325718861
+   ],
+   [
+    1795723200000,
+    71.23251100366787
+   ],
+   [
+    1795726800000,
+    71.23292217037692
+   ],
+   [
+    1795730400000,
+    71.57804777859427
+   ],
+   [
+    1795734000000,
+    70.98847143418085
+   ],
+   [
+    1795737600000,
+    70.97082222170864
+   ],
+   [
+    1795741200000,
+    71.17312622767635
+   ],
+   [
+    1795744800000,
+    71.41342720069512
+   ],
+   [
+    1795748400000,
+    72.31310214307233
+   ],
+   [
+    1795752000000,
+    72.66087618450909
+   ],
+   [
+    1795755600000,
+    72.67878833003445
+   ],
+   [
+    1795759200000,
+    73.0291662481373
+   ],
+   [
+    1795762800000,
+    72.9597820777607
+   ],
+   [
+    1795766400000,
+    73.2608800387268
+   ],
+   [
+    1795770000000,
+    73.29449429152818
+   ],
+   [
+    1795773600000,
+    73.52793704306264
+   ],
+   [
+    1795777200000,
+    73.30931748617054
+   ],
+   [
+    1795780800000,
+    73.08742948353787
+   ],
+   [
+    1795784400000,
+    73.07968992873484
+   ],
+   [
+    1795788000000,
+    73.3553879799269
+   ],
+   [
+    1795791600000,
+    70.85710420216587
+   ],
+   [
+    1795795200000,
+    72.10432572434101
+   ],
+   [
+    1795798800000,
+    72.0522616613005
+   ],
+   [
+    1795802400000,
+    71.94903939303966
+   ],
+   [
+    1795806000000,
+    71.90642811189271
+   ],
+   [
+    1795809600000,
+    71.97398072812778
+   ],
+   [
+    1795813200000,
+    71.93634738596042
+   ],
+   [
+    1795816800000,
+    71.90054692916006
+   ],
+   [
+    1795820400000,
+    71.46842843657369
+   ],
+   [
+    1795824000000,
+    71.58541248249719
+   ],
+   [
+    1795827600000,
+    71.6654482512494
+   ],
+   [
+    1795831200000,
+    72.12109395177053
+   ],
+   [
+    1795834800000,
+    71.66654617807163
+   ],
+   [
+    1795838400000,
+    71.68778278063043
+   ],
+   [
+    1795842000000,
+    71.54701294948039
+   ],
+   [
+    1795845600000,
+    71.16230531321725
+   ],
+   [
+    1795849200000,
+    71.36759319481983
+   ],
+   [
+    1795852800000,
+    71.22615774057736
+   ],
+   [
+    1795856400000,
+    70.95651798982736
+   ],
+   [
+    1795860000000,
+    71.0012988350324
+   ],
+   [
+    1795863600000,
+    70.68582284857239
+   ],
+   [
+    1795867200000,
+    70.88817878657578
+   ],
+   [
+    1795870800000,
+    70.84222090506434
+   ],
+   [
+    1795874400000,
+    70.2241941327976
+   ],
+   [
+    1795878000000,
+    70.52430363869269
+   ],
+   [
+    1795881600000,
+    70.6365861977689
+   ],
+   [
+    1795885200000,
+    70.67506676288488
+   ],
+   [
+    1795888800000,
+    70.25227870600261
+   ],
+   [
+    1795892400000,
+    70.43838921369105
+   ],
+   [
+    1795896000000,
+    70.50385628482564
+   ],
+   [
+    1795899600000,
+    70.38782723425307
+   ],
+   [
+    1795903200000,
+    70.30599097595895
+   ],
+   [
+    1795906800000,
+    70.55096894580126
+   ],
+   [
+    1795910400000,
+    70.45836821316516
+   ],
+   [
+    1795914000000,
+    70.21524403067703
+   ],
+   [
+    1795917600000,
+    70.43042954362517
+   ],
+   [
+    1795921200000,
+    70.43267227118014
+   ],
+   [
+    1795924800000,
+    70.31836454488325
+   ],
+   [
+    1795928400000,
+    70.33244769823752
+   ],
+   [
+    1795932000000,
+    70.85455731894862
+   ],
+   [
+    1795935600000,
+    70.70625360588576
+   ],
+   [
+    1795939200000,
+    70.68121011263034
+   ],
+   [
+    1795942800000,
+    69.7355484973826
+   ],
+   [
+    1795946400000,
+    69.57041222298307
+   ],
+   [
+    1795950000000,
+    69.37459743377563
+   ],
+   [
+    1795953600000,
+    70.44060890320947
+   ],
+   [
+    1795957200000,
+    70.58364333223771
+   ],
+   [
+    1795960800000,
+    71.60228983249087
+   ],
+   [
+    1795964400000,
+    71.88706500729351
+   ],
+   [
+    1795968000000,
+    72.03700935794967
+   ],
+   [
+    1795971600000,
+    72.16288099996187
+   ],
+   [
+    1795975200000,
+    71.9617392371195
+   ],
+   [
+    1795978800000,
+    72.52322432719278
+   ],
+   [
+    1795982400000,
+    72.21741194437901
+   ],
+   [
+    1795986000000,
+    71.90765858492908
+   ],
+   [
+    1795989600000,
+    70.70404665926337
+   ],
+   [
+    1795993200000,
+    70.45691043819929
+   ],
+   [
+    1795996800000,
+    71.32402768537537
+   ],
+   [
+    1796000400000,
+    71.39671450413134
+   ],
+   [
+    1796004000000,
+    71.26555941333687
+   ],
+   [
+    1796007600000,
+    71.84187742379574
+   ],
+   [
+    1796011200000,
+    71.96327401774231
+   ],
+   [
+    1796014800000,
+    71.90368407122652
+   ],
+   [
+    1796018400000,
+    71.77986278575942
+   ],
+   [
+    1796022000000,
+    71.98690097257885
+   ],
+   [
+    1796025600000,
+    71.66894288706301
+   ],
+   [
+    1796029200000,
+    71.54747717892886
+   ],
+   [
+    1796032800000,
+    71.20235023412687
+   ],
+   [
+    1796036400000,
+    71.68332394375352
+   ],
+   [
+    1796040000000,
+    70.98393070895624
+   ],
+   [
+    1796043600000,
+    71.37906591822413
+   ],
+   [
+    1796047200000,
+    70.58389813437778
+   ],
+   [
+    1796050800000,
+    70.75546992559885
+   ],
+   [
+    1796054400000,
+    70.69102961840119
+   ],
+   [
+    1796058000000,
+    70.85580471849059
+   ],
+   [
+    1796061600000,
+    70.94715009851582
+   ],
+   [
+    1796065200000,
+    70.42086650805518
+   ],
+   [
+    1796068800000,
+    70.28111608428671
+   ],
+   [
+    1796072400000,
+    70.6485066730776
+   ],
+   [
+    1796076000000,
+    71.37035811096756
+   ],
+   [
+    1796079600000,
+    71.91979358917834
+   ],
+   [
+    1796083200000,
+    72.47616947817869
+   ],
+   [
+    1796086800000,
+    72.15788653796868
+   ],
+   [
+    1796090400000,
+    72.08474998939211
+   ],
+   [
+    1796094000000,
+    73.55708658357663
+   ],
+   [
+    1796097600000,
+    73.84498870159273
+   ],
+   [
+    1796101200000,
+    73.46191637810944
+   ],
+   [
+    1796104800000,
+    73.3651456969117
+   ],
+   [
+    1796108400000,
+    73.02109238079673
+   ],
+   [
+    1796112000000,
+    73.07893445354276
+   ],
+   [
+    1796115600000,
+    73.22058286670342
+   ],
+   [
+    1796119200000,
+    73.39430195146183
+   ],
+   [
+    1796122800000,
+    73.62146854995822
+   ],
+   [
+    1796126400000,
+    73.59566017073713
+   ],
+   [
+    1796130000000,
+    73.87108239610538
+   ],
+   [
+    1796133600000,
+    73.1774687807592
+   ],
+   [
+    1796137200000,
+    73.53429820148273
+   ],
+   [
+    1796140800000,
+    73.39387142791713
+   ],
+   [
+    1796144400000,
+    73.23365393492601
+   ],
+   [
+    1796148000000,
+    73.05635643071287
+   ],
+   [
+    1796151600000,
+    73.64788638233631
+   ],
+   [
+    1796155200000,
+    73.64272011370603
+   ],
+   [
+    1796158800000,
+    73.52334838214183
+   ],
+   [
+    1796162400000,
+    73.17157995632837
+   ],
+   [
+    1796166000000,
+    72.42286886251914
+   ],
+   [
+    1796169600000,
+    72.41233049724302
+   ],
+   [
+    1796173200000,
+    72.53041280305384
+   ],
+   [
+    1796176800000,
+    72.12937582899973
+   ],
+   [
+    1796180400000,
+    72.25528450365508
+   ],
+   [
+    1796184000000,
+    72.393231801788
+   ],
+   [
+    1796187600000,
+    72.70509435696759
+   ],
+   [
+    1796191200000,
+    72.35924107205496
+   ],
+   [
+    1796194800000,
+    72.37710459110188
+   ],
+   [
+    1796198400000,
+    72.738804211965
+   ],
+   [
+    1796202000000,
+    72.82721813161278
+   ],
+   [
+    1796205600000,
+    72.3143970535778
+   ],
+   [
+    1796209200000,
+    72.23126210504573
+   ],
+   [
+    1796212800000,
+    72.47361079000312
+   ],
+   [
+    1796216400000,
+    72.30709424534746
+   ],
+   [
+    1796220000000,
+    72.38273528773347
+   ],
+   [
+    1796223600000,
+    72.19918693379412
+   ],
+   [
+    1796227200000,
+    72.17108483517322
+   ],
+   [
+    1796230800000,
+    72.42456676419174
+   ],
+   [
+    1796234400000,
+    72.0664616841325
+   ],
+   [
+    1796238000000,
+    71.95282669435532
+   ],
+   [
+    1796241600000,
+    72.66228968251673
+   ],
+   [
+    1796245200000,
+    72.42654399769455
+   ],
+   [
+    1796248800000,
+    71.5450533677437
+   ],
+   [
+    1796252400000,
+    71.24918907990877
+   ],
+   [
+    1796256000000,
+    70.45647147376495
+   ],
+   [
+    1796259600000,
+    70.87590455555878
+   ],
+   [
+    1796263200000,
+    71.25559176542744
+   ],
+   [
+    1796266800000,
+    70.9360801479417
+   ],
+   [
+    1796270400000,
+    71.18802903600628
+   ],
+   [
+    1796274000000,
+    70.54389271536117
+   ],
+   [
+    1796277600000,
+    67.80886388423006
+   ],
+   [
+    1796281200000,
+    67.68767211937856
+   ],
+   [
+    1796284800000,
+    66.95659562729591
+   ],
+   [
+    1796288400000,
+    66.88271430986723
+   ],
+   [
+    1796289390000,
+    66.68519263913856
+   ]
+  ],
+  "vols": [
+   [
+    1795082400000,
+    2122585361.8333395
+   ],
+   [
+    1795086000000,
+    2088235215.7432675
+   ],
+   [
+    1795089600000,
+    2083868196.9165463
+   ],
+   [
+    1795093200000,
+    2122471527.167558
+   ],
+   [
+    1795096800000,
+    2163719648.105749
+   ],
+   [
+    1795100400000,
+    2077553577.593863
+   ],
+   [
+    1795104000000,
+    2073052815.6575785
+   ],
+   [
+    1795107600000,
+    1959236202.171256
+   ],
+   [
+    1795111200000,
+    2072491283.8816066
+   ],
+   [
+    1795114800000,
+    2109769243.9530017
+   ],
+   [
+    1795118400000,
+    2098707741.6432188
+   ],
+   [
+    1795122000000,
+    2048009558.4575756
+   ],
+   [
+    1795125600000,
+    2169215646.1147666
+   ],
+   [
+    1795129200000,
+    2197546456.292098
+   ],
+   [
+    1795132800000,
+    2221054163.030208
+   ],
+   [
+    1795136400000,
+    2202138609.8234973
+   ],
+   [
+    1795140000000,
+    2224211968.8277926
+   ],
+   [
+    1795143600000,
+    2323148609.394998
+   ],
+   [
+    1795147200000,
+    2474016578.0574765
+   ],
+   [
+    1795150800000,
+    2368356457.0146008
+   ],
+   [
+    1795154400000,
+    2432956812.595284
+   ],
+   [
+    1795158000000,
+    2535492209.9443827
+   ],
+   [
+    1795161600000,
+    2544783294.432434
+   ],
+   [
+    1795165200000,
+    2549135860.8085837
+   ],
+   [
+    1795168800000,
+    2533729060.4919524
+   ],
+   [
+    1795172400000,
+    2474758674.05231
+   ],
+   [
+    1795176000000,
+    2521119992.375449
+   ],
+   [
+    1795179600000,
+    2543164522.277602
+   ],
+   [
+    1795183200000,
+    2560612456.738937
+   ],
+   [
+    1795186800000,
+    2674183526.2742453
+   ],
+   [
+    1795190400000,
+    2887823456.833502
+   ],
+   [
+    1795194000000,
+    3094763129.082729
+   ],
+   [
+    1795197600000,
+    3113864407.3789644
+   ],
+   [
+    1795201200000,
+    3185055274.9242215
+   ],
+   [
+    1795204800000,
+    3339945753.09024
+   ],
+   [
+    1795208400000,
+    3376897436.6257386
+   ],
+   [
+    1795212000000,
+    3535702628.735382
+   ],
+   [
+    1795215600000,
+    3567666924.198446
+   ],
+   [
+    1795219200000,
+    3526832677.946852
+   ],
+   [
+    1795222800000,
+    3542979585.8002443
+   ],
+   [
+    1795226400000,
+    3514442738.4160886
+   ],
+   [
+    1795230000000,
+    3384118069.556973
+   ],
+   [
+    1795233600000,
+    3652821265.3896904
+   ],
+   [
+    1795237200000,
+    3935672681.592075
+   ],
+   [
+    1795240800000,
+    3989695044.4793563
+   ],
+   [
+    1795244400000,
+    4502485194.828392
+   ],
+   [
+    1795248000000,
+    4632536306.851735
+   ],
+   [
+    1795251600000,
+    4677651002.915083
+   ],
+   [
+    1795255200000,
+    4771417646.559244
+   ],
+   [
+    1795258800000,
+    4769713341.773936
+   ],
+   [
+    1795262400000,
+    4885760759.5241
+   ],
+   [
+    1795266000000,
+    4912223624.038434
+   ],
+   [
+    1795269600000,
+    4950255474.030045
+   ],
+   [
+    1795273200000,
+    5138742396.332246
+   ],
+   [
+    1795276800000,
+    4786133391.882667
+   ],
+   [
+    1795280400000,
+    4569650425.163582
+   ],
+   [
+    1795284000000,
+    4436744527.280272
+   ],
+   [
+    1795287600000,
+    4330667983.6074705
+   ],
+   [
+    1795291200000,
+    4120220271.686647
+   ],
+   [
+    1795294800000,
+    3950337466.625509
+   ],
+   [
+    1795298400000,
+    3780736332.2882204
+   ],
+   [
+    1795302000000,
+    3728058732.4428554
+   ],
+   [
+    1795305600000,
+    3700755386.6830935
+   ],
+   [
+    1795309200000,
+    3661156273.2378755
+   ],
+   [
+    1795312800000,
+    3593639035.883941
+   ],
+   [
+    1795316400000,
+    3569604548.195685
+   ],
+   [
+    1795320000000,
+    3183469916.159339
+   ],
+   [
+    1795323600000,
+    2860941603.6281295
+   ],
+   [
+    1795327200000,
+    2757269999.526218
+   ],
+   [
+    1795330800000,
+    2434138552.195745
+   ],
+   [
+    1795334400000,
+    2253698363.5791063
+   ],
+   [
+    1795338000000,
+    2327619228.7687144
+   ],
+   [
+    1795341600000,
+    2279865690.175245
+   ],
+   [
+    1795345200000,
+    2398615247.7160254
+   ],
+   [
+    1795348800000,
+    2329212395.1427517
+   ],
+   [
+    1795352400000,
+    2332675948.6616497
+   ],
+   [
+    1795356000000,
+    2107732345.0863233
+   ],
+   [
+    1795359600000,
+    1984454216.4659758
+   ],
+   [
+    1795363200000,
+    1890675896.7639701
+   ],
+   [
+    1795366800000,
+    1875826592.6359096
+   ],
+   [
+    1795370400000,
+    1843539743.9253266
+   ],
+   [
+    1795374000000,
+    1832680501.7926486
+   ],
+   [
+    1795377600000,
+    1801607601.2207513
+   ],
+   [
+    1795381200000,
+    1814558309.5606105
+   ],
+   [
+    1795384800000,
+    1818788938.4158533
+   ],
+   [
+    1795388400000,
+    1836955181.8136382
+   ],
+   [
+    1795392000000,
+    1883366127.2384949
+   ],
+   [
+    1795395600000,
+    1906116575.0690615
+   ],
+   [
+    1795399200000,
+    1902716568.7183294
+   ],
+   [
+    1795402800000,
+    1855736626.7833123
+   ],
+   [
+    1795406400000,
+    1930495292.1077101
+   ],
+   [
+    1795410000000,
+    1907818360.1262898
+   ],
+   [
+    1795413600000,
+    1979788453.1994011
+   ],
+   [
+    1795417200000,
+    1973262663.8115642
+   ],
+   [
+    1795420800000,
+    1991563369.6544185
+   ],
+   [
+    1795424400000,
+    1907838718.6005037
+   ],
+   [
+    1795428000000,
+    1867236539.1132658
+   ],
+   [
+    1795431600000,
+    1850294052.5037193
+   ],
+   [
+    1795435200000,
+    1810486560.735979
+   ],
+   [
+    1795438800000,
+    1794157360.1070857
+   ],
+   [
+    1795442400000,
+    1943153033.3973691
+   ],
+   [
+    1795446000000,
+    2940156990.9402304
+   ],
+   [
+    1795449600000,
+    3178369344.968732
+   ],
+   [
+    1795453200000,
+    3158386785.0701065
+   ],
+   [
+    1795456800000,
+    3419273460.0885687
+   ],
+   [
+    1795460400000,
+    3441712205.2489686
+   ],
+   [
+    1795464000000,
+    3405530481.698364
+   ],
+   [
+    1795467600000,
+    3581858168.826673
+   ],
+   [
+    1795471200000,
+    3644298130.874604
+   ],
+   [
+    1795474800000,
+    3684703622.7059417
+   ],
+   [
+    1795478400000,
+    3698572530.26939
+   ],
+   [
+    1795482000000,
+    3712229981.9044304
+   ],
+   [
+    1795485600000,
+    3727295410.084263
+   ],
+   [
+    1795489200000,
+    3770859333.5954337
+   ],
+   [
+    1795492800000,
+    3621853103.064453
+   ],
+   [
+    1795496400000,
+    3644090981.0468063
+   ],
+   [
+    1795500000000,
+    3722331933.0813355
+   ],
+   [
+    1795503600000,
+    3724849410.483016
+   ],
+   [
+    1795507200000,
+    3689570162.7764673
+   ],
+   [
+    1795510800000,
+    3682493530.8137674
+   ],
+   [
+    1795514400000,
+    3689207704.449909
+   ],
+   [
+    1795518000000,
+    3555797639.8422594
+   ],
+   [
+    1795521600000,
+    3766284529.024691
+   ],
+   [
+    1795525200000,
+    3766917629.47686
+   ],
+   [
+    1795528800000,
+    3694084871.5771914
+   ],
+   [
+    1795532400000,
+    3080256095.631724
+   ],
+   [
+    1795536000000,
+    2960071645.0394263
+   ],
+   [
+    1795539600000,
+    2774541918.064548
+   ],
+   [
+    1795543200000,
+    2790883973.970568
+   ],
+   [
+    1795546800000,
+    2749019873.400882
+   ],
+   [
+    1795550400000,
+    2678190146.848282
+   ],
+   [
+    1795554000000,
+    2631593077.470018
+   ],
+   [
+    1795557600000,
+    2569431399.5365252
+   ],
+   [
+    1795561200000,
+    2431249277.991319
+   ],
+   [
+    1795564800000,
+    2469053714.8846364
+   ],
+   [
+    1795568400000,
+    2467241219.5288944
+   ],
+   [
+    1795572000000,
+    2459329606.7486897
+   ],
+   [
+    1795575600000,
+    2457982694.265993
+   ],
+   [
+    1795579200000,
+    2403822300.2754865
+   ],
+   [
+    1795582800000,
+    2501405427.7011666
+   ],
+   [
+    1795586400000,
+    2555415831.8097916
+   ],
+   [
+    1795590000000,
+    2571200467.9439354
+   ],
+   [
+    1795593600000,
+    2604613385.791146
+   ],
+   [
+    1795597200000,
+    2635148708.831856
+   ],
+   [
+    1795600800000,
+    2614362182.972645
+   ],
+   [
+    1795604400000,
+    2615385440.4445744
+   ],
+   [
+    1795608000000,
+    2568868028.231565
+   ],
+   [
+    1795611600000,
+    2583806122.437972
+   ],
+   [
+    1795615200000,
+    2569686754.9576573
+   ],
+   [
+    1795618800000,
+    2694826857.527029
+   ],
+   [
+    1795622400000,
+    2787038726.133977
+   ],
+   [
+    1795626000000,
+    2836295803.9838176
+   ],
+   [
+    1795629600000,
+    3026287557.5447736
+   ],
+   [
+    1795633200000,
+    3151557084.1617675
+   ],
+   [
+    1795636800000,
+    3264797260.96977
+   ],
+   [
+    1795640400000,
+    3325517664.4909844
+   ],
+   [
+    1795644000000,
+    3368682069.1592216
+   ],
+   [
+    1795647600000,
+    3382410494.4506364
+   ],
+   [
+    1795651200000,
+    3424292600.36158
+   ],
+   [
+    1795654800000,
+    3556315182.317448
+   ],
+   [
+    1795658400000,
+    3570770298.572419
+   ],
+   [
+    1795662000000,
+    3496362288.021524
+   ],
+   [
+    1795665600000,
+    3374838095.7154336
+   ],
+   [
+    1795669200000,
+    3326741773.3696456
+   ],
+   [
+    1795672800000,
+    3243784940.235274
+   ],
+   [
+    1795676400000,
+    3135133005.0318646
+   ],
+   [
+    1795680000000,
+    3158612663.231252
+   ],
+   [
+    1795683600000,
+    3122585170.022876
+   ],
+   [
+    1795687200000,
+    3083343057.8430486
+   ],
+   [
+    1795690800000,
+    2943388311.6312943
+   ],
+   [
+    1795694400000,
+    3027902101.790133
+   ],
+   [
+    1795698000000,
+    3025063726.3414593
+   ],
+   [
+    1795701600000,
+    2853203272.8588448
+   ],
+   [
+    1795705200000,
+    2625128759.02065
+   ],
+   [
+    1795708800000,
+    2457165346.5014105
+   ],
+   [
+    1795712400000,
+    2437161661.688095
+   ],
+   [
+    1795716000000,
+    2258297346.542646
+   ],
+   [
+    1795719600000,
+    2145565809.8766837
+   ],
+   [
+    1795723200000,
+    2021116476.2869987
+   ],
+   [
+    1795726800000,
+    1946305089.0410402
+   ],
+   [
+    1795730400000,
+    1913964214.2774904
+   ],
+   [
+    1795734000000,
+    1882500636.313585
+   ],
+   [
+    1795737600000,
+    1815334142.0103416
+   ],
+   [
+    1795741200000,
+    1693438258.2188175
+   ],
+   [
+    1795744800000,
+    1624610014.5428197
+   ],
+   [
+    1795748400000,
+    1814395250.4538074
+   ],
+   [
+    1795752000000,
+    1899050346.3738222
+   ],
+   [
+    1795755600000,
+    1925679982.0134106
+   ],
+   [
+    1795759200000,
+    2008832549.5629773
+   ],
+   [
+    1795762800000,
+    1998467246.338082
+   ],
+   [
+    1795766400000,
+    2044016212.2531703
+   ],
+   [
+    1795770000000,
+    2100908568.9127805
+   ],
+   [
+    1795773600000,
+    2128306603.4160507
+   ],
+   [
+    1795777200000,
+    2178600798.4634767
+   ],
+   [
+    1795780800000,
+    2189172649.041944
+   ],
+   [
+    1795784400000,
+    2169337312.8633647
+   ],
+   [
+    1795788000000,
+    2190094875.041654
+   ],
+   [
+    1795791600000,
+    2371887647.7963567
+   ],
+   [
+    1795795200000,
+    2615889326.121163
+   ],
+   [
+    1795798800000,
+    2696879441.170452
+   ],
+   [
+    1795802400000,
+    2755872503.0024776
+   ],
+   [
+    1795806000000,
+    2601934381.3072996
+   ],
+   [
+    1795809600000,
+    2626780038.0685153
+   ],
+   [
+    1795813200000,
+    2640853765.5277057
+   ],
+   [
+    1795816800000,
+    2621041671.6952252
+   ],
+   [
+    1795820400000,
+    2613698572.7281675
+   ],
+   [
+    1795824000000,
+    2620744928.20209
+   ],
+   [
+    1795827600000,
+    2618053565.4401693
+   ],
+   [
+    1795831200000,
+    2641720746.6748443
+   ],
+   [
+    1795834800000,
+    2491203536.6404862
+   ],
+   [
+    1795838400000,
+    2441764281.6357026
+   ],
+   [
+    1795842000000,
+    2415566752.675941
+   ],
+   [
+    1795845600000,
+    2384014456.7975593
+   ],
+   [
+    1795849200000,
+    2363717599.514656
+   ],
+   [
+    1795852800000,
+    2354787970.1506953
+   ],
+   [
+    1795856400000,
+    2292974500.0020285
+   ],
+   [
+    1795860000000,
+    2276831145.555152
+   ],
+   [
+    1795863600000,
+    2303556563.9013176
+   ],
+   [
+    1795867200000,
+    2270681569.4451623
+   ],
+   [
+    1795870800000,
+    2256468396.3425994
+   ],
+   [
+    1795874400000,
+    2143887671.975327
+   ],
+   [
+    1795878000000,
+    1937653335.8748963
+   ],
+   [
+    1795881600000,
+    1617660429.8901715
+   ],
+   [
+    1795885200000,
+    1542970692.2826376
+   ],
+   [
+    1795888800000,
+    1487280259.8599594
+   ],
+   [
+    1795892400000,
+    1466070013.9767683
+   ],
+   [
+    1795896000000,
+    1444365460.8159263
+   ],
+   [
+    1795899600000,
+    1440433528.1719763
+   ],
+   [
+    1795903200000,
+    1457158588.2510843
+   ],
+   [
+    1795906800000,
+    1451441198.1782067
+   ],
+   [
+    1795910400000,
+    1451683693.6538932
+   ],
+   [
+    1795914000000,
+    1419469685.142491
+   ],
+   [
+    1795917600000,
+    1402855478.866788
+   ],
+   [
+    1795921200000,
+    1340901666.1300812
+   ],
+   [
+    1795924800000,
+    1353715737.627308
+   ],
+   [
+    1795928400000,
+    1353886699.9736338
+   ],
+   [
+    1795932000000,
+    1318164580.5147564
+   ],
+   [
+    1795935600000,
+    1351792525.592313
+   ],
+   [
+    1795939200000,
+    1279160238.2425525
+   ],
+   [
+    1795942800000,
+    1441565567.2466557
+   ],
+   [
+    1795946400000,
+    1415258489.4183395
+   ],
+   [
+    1795950000000,
+    1409321356.9634776
+   ],
+   [
+    1795953600000,
+    1452991511.1230516
+   ],
+   [
+    1795957200000,
+    1524369550.2012422
+   ],
+   [
+    1795960800000,
+    1661673438.907854
+   ],
+   [
+    1795964400000,
+    1675402728.1178846
+   ],
+   [
+    1795968000000,
+    1785232131.493596
+   ],
+   [
+    1795971600000,
+    1782630068.5115433
+   ],
+   [
+    1795975200000,
+    1774360042.3248608
+   ],
+   [
+    1795978800000,
+    1849520633.659296
+   ],
+   [
+    1795982400000,
+    1924807382.0319345
+   ],
+   [
+    1795986000000,
+    2050083110.7606986
+   ],
+   [
+    1795989600000,
+    2097032408.920335
+   ],
+   [
+    1795993200000,
+    2096127796.5946474
+   ],
+   [
+    1795996800000,
+    2216557208.715636
+   ],
+   [
+    1796000400000,
+    2205465363.92975
+   ],
+   [
+    1796004000000,
+    2251880124.886832
+   ],
+   [
+    1796007600000,
+    2304553521.674294
+   ],
+   [
+    1796011200000,
+    2343064018.3693914
+   ],
+   [
+    1796014800000,
+    2366234436.4410663
+   ],
+   [
+    1796018400000,
+    2366474141.818853
+   ],
+   [
+    1796022000000,
+    2267951621.1290965
+   ],
+   [
+    1796025600000,
+    2312520160.1976595
+   ],
+   [
+    1796029200000,
+    2167498394.8275585
+   ],
+   [
+    1796032800000,
+    2187961333.1762996
+   ],
+   [
+    1796036400000,
+    2196308114.7186985
+   ],
+   [
+    1796040000000,
+    2126322672.156428
+   ],
+   [
+    1796043600000,
+    2198316746.84155
+   ],
+   [
+    1796047200000,
+    2082774743.5386028
+   ],
+   [
+    1796050800000,
+    2149712196.3616114
+   ],
+   [
+    1796054400000,
+    2161751482.3197417
+   ],
+   [
+    1796058000000,
+    2214615999.782127
+   ],
+   [
+    1796061600000,
+    2225955221.213439
+   ],
+   [
+    1796065200000,
+    2117894991.0972679
+   ],
+   [
+    1796068800000,
+    2130703006.8665059
+   ],
+   [
+    1796072400000,
+    2041228786.8497794
+   ],
+   [
+    1796076000000,
+    2049990681.0976462
+   ],
+   [
+    1796079600000,
+    2220119493.7364135
+   ],
+   [
+    1796083200000,
+    2254187012.3812785
+   ],
+   [
+    1796086800000,
+    2273281350.0451307
+   ],
+   [
+    1796090400000,
+    2253071912.91455
+   ],
+   [
+    1796094000000,
+    2434901021.1202917
+   ],
+   [
+    1796097600000,
+    2474416611.584565
+   ],
+   [
+    1796101200000,
+    2495796539.4698954
+   ],
+   [
+    1796104800000,
+    2501943143.06429
+   ],
+   [
+    1796108400000,
+    2483989031.1457334
+   ],
+   [
+    1796112000000,
+    2574183979.8238063
+   ],
+   [
+    1796115600000,
+    2561493970.2971635
+   ],
+   [
+    1796119200000,
+    2553876630.5286846
+   ],
+   [
+    1796122800000,
+    2560343136.280773
+   ],
+   [
+    1796126400000,
+    2565147330.976951
+   ],
+   [
+    1796130000000,
+    2540532660.7168026
+   ],
+   [
+    1796133600000,
+    2550264059.2441173
+   ],
+   [
+    1796137200000,
+    2560341568.2745423
+   ],
+   [
+    1796140800000,
+    2481597034.5674872
+   ],
+   [
+    1796144400000,
+    2540633197.996042
+   ],
+   [
+    1796148000000,
+    2537396696.2854567
+   ],
+   [
+    1796151600000,
+    2539157950.6567364
+   ],
+   [
+    1796155200000,
+    2529304296.0167885
+   ],
+   [
+    1796158800000,
+    2524711305.6144114
+   ],
+   [
+    1796162400000,
+    2592406880.5389667
+   ],
+   [
+    1796166000000,
+    2440631611.607852
+   ],
+   [
+    1796169600000,
+    2327308235.7657986
+   ],
+   [
+    1796173200000,
+    2400810819.680224
+   ],
+   [
+    1796176800000,
+    2368860621.9137383
+   ],
+   [
+    1796180400000,
+    2222496952.7987585
+   ],
+   [
+    1796184000000,
+    2171558119.9006987
+   ],
+   [
+    1796187600000,
+    2111140808.2636287
+   ],
+   [
+    1796191200000,
+    2194592497.064342
+   ],
+   [
+    1796194800000,
+    2146170708.19854
+   ],
+   [
+    1796198400000,
+    2127198185.2449796
+   ],
+   [
+    1796202000000,
+    2209512750.577546
+   ],
+   [
+    1796205600000,
+    2163108174.05561
+   ],
+   [
+    1796209200000,
+    2185709795.4779534
+   ],
+   [
+    1796212800000,
+    2214787086.8609357
+   ],
+   [
+    1796216400000,
+    2213770305.781098
+   ],
+   [
+    1796220000000,
+    2190691701.3756757
+   ],
+   [
+    1796223600000,
+    2218015816.622237
+   ],
+   [
+    1796227200000,
+    2185603660.419145
+   ],
+   [
+    1796230800000,
+    2280550572.97039
+   ],
+   [
+    1796234400000,
+    2269212142.4992237
+   ],
+   [
+    1796238000000,
+    2221379715.445518
+   ],
+   [
+    1796241600000,
+    2246129019.934413
+   ],
+   [
+    1796245200000,
+    2226633172.9512053
+   ],
+   [
+    1796248800000,
+    2289022680.8075147
+   ],
+   [
+    1796252400000,
+    2250659010.672671
+   ],
+   [
+    1796256000000,
+    2346182887.819172
+   ],
+   [
+    1796259600000,
+    2352691943.7938433
+   ],
+   [
+    1796263200000,
+    2450472042.620733
+   ],
+   [
+    1796266800000,
+    2449700145.884193
+   ],
+   [
+    1796270400000,
+    2481211822.337454
+   ],
+   [
+    1796274000000,
+    2420307634.793239
+   ],
+   [
+    1796277600000,
+    2861745030.3650017
+   ],
+   [
+    1796281200000,
+    3293185952.3553734
+   ],
+   [
+    1796284800000,
+    3688459631.010116
+   ],
+   [
+    1796288400000,
+    3888256121.4199
+   ],
+   [
+    1796289390000,
+    3985337245.302314
+   ]
+  ]
+ },
+ "chartAt": 1796289469484,
+ "hl": {
+  "coin": "SOL",
+  "maxLev": 20,
+  "oiApiUsd": 293264963.6527768,
+  "oiCgUsd": 147413219.32799995,
+  "markPx": 64.7599,
+  "oraclePx": 64.79,
+  "funding": 0.0000065445,
+  "impactPxs": [
+   "64.758",
+   "64.764"
+  ],
+  "dayNtlVlm": 502397452.13070905,
+  "at": 1796296777399
+ },
+ "book": {
+  "mid": 64.7685,
+  "up": [
+   [
+    0.00000771980206426548,
+    9009.367900000001
+   ],
+   [
+    0.00006947821857838932,
+    31339.21192
+   ],
+   [
+    0.00008491782270692028,
+    36339.76472
+   ],
+   [
+    0.0001157970309639822,
+    43172.98496
+   ],
+   [
+    0.0001312366350927352,
+    43193.7136
+   ],
+   [
+    0.00016211584334957507,
+    44539.17343
+   ],
+   [
+    0.00019299505160685904,
+    55813.01086
+   ],
+   [
+    0.00020843465573539,
+    62823.07108
+   ],
+   [
+    0.00022387425986392095,
+    68151.47283
+   ],
+   [
+    0.00023931386399267396,
+    87223.88243
+   ],
+   [
+    0.0002547534681209829,
+    89458.96493
+   ],
+   [
+    0.00027019307224951383,
+    94323.74567
+   ],
+   [
+    0.00030107228050657575,
+    105155.65139
+   ],
+   [
+    0.00031651188463532876,
+    201899.23408000002
+   ],
+   [
+    0.0003319514887638597,
+    215571.86778000003
+   ],
+   [
+    0.0003473910928923907,
+    277482.25992000004
+   ],
+   [
+    0.00036283069702092163,
+    384819.92672000005
+   ],
+   [
+    0.0003782703011494526,
+    385440.64366000006
+   ],
+   [
+    0.00039370990527798355,
+    407395.44262000005
+   ],
+   [
+    0.0004245891135352675,
+    470663.5529400001
+   ],
+   [
+    0.0004863475300491693,
+    675033.264
+   ],
+   [
+    0.0020303079429044857,
+    5125396.301999999
+   ],
+   [
+    0.003574268355759358,
+    8794307.651999999
+   ],
+   [
+    0.00511822876861423,
+    11601382.544999998
+   ],
+   [
+    0.006662189181469325,
+    13944683.584999997
+   ],
+   [
+    0.008206149594324419,
+    15837438.040999997
+   ],
+   [
+    0.009750110007179513,
+    21935598.257
+   ],
+   [
+    0.011294070420034386,
+    24411905.667
+   ],
+   [
+    0.012838030832889258,
+    27171223.379
+   ],
+   [
+    0.014381991245744352,
+    30194590.211000003
+   ],
+   [
+    0.015925951658599447,
+    33009735.957000002
+   ],
+   [
+    0.01746991207145454,
+    33073465.211000003
+   ],
+   [
+    0.019013872484309413,
+    33099442.811000004
+   ],
+   [
+    0.020557832897164285,
+    33356134.229000006
+   ],
+   [
+    0.022101793310019602,
+    33379298.933000006
+   ],
+   [
+    0.023645753722874474,
+    36340545.33800001
+   ],
+   [
+    0.02518971413572957,
+    38593006.642000005
+   ],
+   [
+    0.02673367454858444,
+    38614497.447000004
+   ],
+   [
+    0.028277634961439535,
+    38620457.481000006
+   ],
+   [
+    0.02982159537429463,
+    38676600.87200001
+   ]
+  ],
+  "down": [
+   [
+    0.00000771980206426548,
+    32950.72
+   ],
+   [
+    0.00006947821857861136,
+    33350.961520000004
+   ],
+   [
+    0.0000849178227070313,
+    108606.21515
+   ],
+   [
+    0.00011579703096420424,
+    121149.77324000001
+   ],
+   [
+    0.00014667623922126616,
+    139823.03089000002
+   ],
+   [
+    0.00016211584334990814,
+    147682.70935000002
+   ],
+   [
+    0.00017755544747832808,
+    151224.26968000003
+   ],
+   [
+    0.00019299505160697006,
+    170934.70096000002
+   ],
+   [
+    0.00023931386399256294,
+    184694.06593
+   ],
+   [
+    0.0002547534681212049,
+    253223.69761
+   ],
+   [
+    0.00027019307224962485,
+    284334.61058
+   ],
+   [
+    0.00028563267637826684,
+    286238.26058
+   ],
+   [
+    0.0003010722805067978,
+    302255.8682
+   ],
+   [
+    0.00031651188463521773,
+    323677.744
+   ],
+   [
+    0.0003319514887638597,
+    432148.3931
+   ],
+   [
+    0.0003473910928925017,
+    437775.46796
+   ],
+   [
+    0.00036283069702092163,
+    441522.90855999995
+   ],
+   [
+    0.0003782703011495636,
+    441744.33303999994
+   ],
+   [
+    0.0003937099052782056,
+    471746.2392399999
+   ],
+   [
+    0.0004091495094065145,
+    475494.1536199999
+   ],
+   [
+    0.001057612882805703,
+    2667755.043
+   ],
+   [
+    0.0026015732956607973,
+    6451847.977
+   ],
+   [
+    0.004145533708515781,
+    11394877.717
+   ],
+   [
+    0.005689494121370653,
+    13433065.589
+   ],
+   [
+    0.007233454534225858,
+    15471904.135
+   ],
+   [
+    0.00877741494708073,
+    18617293.255
+   ],
+   [
+    0.010321375359935936,
+    20977987.285
+   ],
+   [
+    0.011865335772790808,
+    25835684.565
+   ],
+   [
+    0.013409296185645903,
+    26063740.470000003
+   ],
+   [
+    0.014953256598500886,
+    27903160.184000004
+   ],
+   [
+    0.01649721701135587,
+    33684765.832
+   ],
+   [
+    0.018041177424210852,
+    35369927.968
+   ],
+   [
+    0.019585137837065947,
+    35775244.658
+   ],
+   [
+    0.02112909824992093,
+    35834070.982
+   ],
+   [
+    0.022673058662776024,
+    35936605.588
+   ],
+   [
+    0.024217019075630897,
+    36883582.38
+   ],
+   [
+    0.02576097948848599,
+    36918763.785000004
+   ],
+   [
+    0.027304939901340974,
+    37068710.715
+   ],
+   [
+    0.028848900314195958,
+    38199682.278000005
+   ],
+   [
+    0.030392860727051052,
+    38236039.71
+   ]
+  ],
+  "at": 1796296777654
+ },
+ "perp": {
+  "books": [
+   {
+    "venue": "gate_futures",
+    "symbol": "SOL_USDT",
+    "mid": 64.57499999999999,
+    "up": [
+     [
+      0.0025,
+      5554648.050000001
+     ],
+     [
+      0.005,
+      16640477.56
+     ],
+     [
+      0.01,
+      33378387.820000004
+     ]
+    ],
+    "down": [
+     [
+      0.0025,
+      538464.5599999999
+     ],
+     [
+      0.005,
+      10951755.57
+     ],
+     [
+      0.01,
+      33018966.460000005
+     ]
+    ],
+    "reachUp": 0.01587301587301604,
+    "reachDown": 0.016027874564459754,
+    "at": 1796296704301
+   },
+   {
+    "venue": "bitget_futures",
+    "symbol": "SOLUSDT",
+    "mid": 64.5695,
+    "up": [
+     [
+      0.0025,
+      4823088.751700001
+     ]
+    ],
+    "down": [
+     [
+      0.0025,
+      2610731.320500001
+     ]
+    ],
+    "reachUp": 0.00199010368672492,
+    "reachDown": 0.0018662061809369135,
+    "at": 1796296703439
+   },
+   {
+    "venue": "binance_futures",
+    "symbol": "SOLUSDT",
+    "mid": 64.63499999999999,
+    "up": [
+     [
+      0.0025,
+      3050580.2161000003
+     ],
+     [
+      0.005,
+      7911175.817600001
+     ],
+     [
+      0.01,
+      13303662.219799994
+     ],
+     [
+      0.02,
+      26947000.9269
+     ],
+     [
+      0.03,
+      51077012.424699984
+     ],
+     [
+      0.05,
+      65750393.98149996
+     ],
+     [
+      0.1,
+      68808472.80940002
+     ]
+    ],
+    "down": [
+     [
+      0.0025,
+      3027406.0568
+     ],
+     [
+      0.005,
+      7147183.3708000025
+     ],
+     [
+      0.01,
+      14017104.951299997
+     ],
+     [
+      0.02,
+      30082186.4154
+     ],
+     [
+      0.03,
+      53590593.05150002
+     ],
+     [
+      0.05,
+      73249053.28649999
+     ],
+     [
+      0.1,
+      79361670.79530004
+     ]
+    ],
+    "reachUp": 0.15463758025837393,
+    "reachDown": 0.1566488744488279,
+    "at": 1796295741208
+   },
+   {
+    "venue": "bybit",
+    "symbol": "SOLUSDT",
+    "mid": 64.655,
+    "up": [
+     [
+      0.0025,
+      2754923.5570000005
+     ],
+     [
+      0.005,
+      6917083.914999998
+     ],
+     [
+      0.01,
+      16234106.830999995
+     ],
+     [
+      0.02,
+      25646581.230000008
+     ],
+     [
+      0.03,
+      33539301.35500001
+     ],
+     [
+      0.05,
+      34857041.98100003
+     ]
+    ],
+    "down": [
+     [
+      0.0025,
+      2337856.497
+     ],
+     [
+      0.005,
+      6926327.903999999
+     ],
+     [
+      0.01,
+      18836694.297
+     ],
+     [
+      0.02,
+      24118247.475999985
+     ],
+     [
+      0.03,
+      34790540.70399999
+     ],
+     [
+      0.05,
+      38128617.84300001
+     ]
+    ],
+    "reachUp": 0.07725620601654937,
+    "reachDown": 0.07725620601654948,
+    "at": 1796295741203
+   }
+  ],
+  "at": 1796296704832
+ },
+ "ls": {
+  "at": 1796296704301,
+  "topPositionsLong": {
+   "gate": 0.37624393540246753,
+   "binance": 0.6437
+  },
+  "accountsLong": {
+   "gate": 0.7581917475728155,
+   "binance": 0.8104,
+   "bybit": 0.8118
+  }
+ },
+ "index": [
+  {
+   "venue": "Binance",
+   "constituents": [
+    {
+     "exchange": "binance",
+     "weight": 0.45454545
+    },
+    {
+     "exchange": "okex",
+     "weight": 0.13636364
+    },
+    {
+     "exchange": "coinbase",
+     "weight": 0.13636364
+    },
+    {
+     "exchange": "gateio",
+     "weight": 0.06818182
+    },
+    {
+     "exchange": "kucoin",
+     "weight": 0.06818182
+    },
+    {
+     "exchange": "mexc",
+     "weight": 0.06818182
+    },
+    {
+     "exchange": "bybit",
+     "weight": 0.06818182
+    }
+   ],
+   "at": 1796295741962
+  },
+  {
+   "venue": "Bybit",
+   "constituents": [
+    {
+     "exchange": "Binance",
+     "weight": 0.3893
+    },
+    {
+     "exchange": "CoinBase",
+     "weight": 0.1499
+    },
+    {
+     "exchange": "GateIO",
+     "weight": 0.1591
+    },
+    {
+     "exchange": "Bybit",
+     "weight": 0.1144
+    },
+    {
+     "exchange": "Kraken",
+     "weight": 0.0446
+    },
+    {
+     "exchange": "OkEx",
+     "weight": 0.1427
+    }
+   ],
+   "at": 1796295742115
+  }
+ ]
+}

@@ -123,6 +123,8 @@ export type CalibrationSummary = {
   byToken: { coin: string; symbol: string; dominant: string; cpmmShare: number; mae: number; bias: number; n: number }[];
   byType: { type: string; mae: number; bias: number; n: number }[];
   bySize: { usd: number; mae: number; bias: number; n: number }[];
+  /** v1.4: the same error (rungs up to $250k) for each sweep hour, in total and by pool type, so a reader sees whether the figure is stable across hours */
+  byHour?: { hour: number; entries: number; mae: number; bias: number; byType: { type: string; mae: number; n: number }[] }[];
 };
 
 export type MarketFile = {
