@@ -102,10 +102,11 @@ export function TokenImg({ src, alt = "", size = 36 }: { src?: string; alt?: str
   return src ? <img className="tok" src={src} alt={alt} width={size} height={size} loading="lazy" /> : <span className="tok" aria-hidden="true" style={{ display: "inline-block", width: size, height: size }} />;
 }
 
-export function PageHead({ crumbs, title, sub, children }: { crumbs?: { href?: string; label: string }[]; title: React.ReactNode; sub?: React.ReactNode; children?: React.ReactNode }) {
+export function PageHead({ crumbs, title, sub, children, aside }: { aside?: React.ReactNode; crumbs?: { href?: string; label: string }[]; title: React.ReactNode; sub?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <header className="ph">
-      <div className="ph-in">
+      <div className={`ph-in${aside ? " has-aside" : ""}`}>
+        <div className="ph-main">
         {crumbs && (
           <nav className="crumbs" aria-label="Breadcrumb">
             {crumbs.map((c, i) => (
@@ -119,6 +120,8 @@ export function PageHead({ crumbs, title, sub, children }: { crumbs?: { href?: s
         <h1>{title}</h1>
         {sub && <p className="sub">{sub}</p>}
         {children}
+        </div>
+        {aside && <aside className="ph-aside">{aside}</aside>}
       </div>
     </header>
   );

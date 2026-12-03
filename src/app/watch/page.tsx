@@ -42,6 +42,35 @@ export default async function Watch() {
         </div>
       </PageHead>
 
+      {(alertItems[0] || deliveryItems[0]) && (() => {
+        const la = alertItems[0], ld = deliveryItems[0];
+        const sent = ld ? alertItems.find((a) => a.coin && ld.symbol === a.symbol && Math.abs(a.at - ld.at) < 120_000) ?? null : null;
+        return (
+          <section className="body-sec" style={{ paddingTop: 22, paddingBottom: 6 }} aria-label="Last alert">
+            <div className="body-in lastalert">
+              <div>
+                <h2 style={{ fontSize: 22, margin: "0 0 10px" }}>Last alert sent</h2>
+                {ld ? (
+                  <p style={{ margin: 0 }}><b>{utc(ld.at)}</b>: {ld.symbol} alert to <b>{ld.channel}</b>, {ld.ok ? `delivered (HTTP ${ld.status})` : `failed (${ld.status})`}. {ld.demo ? <span className="tag demo" title={ld.demo}>test delivery, local receiver</span> : <span className="tag">real</span>}</p>
+                ) : <p style={{ margin: 0 }}>No alert has been delivered to a webhook yet.</p>}
+                {la && <p className="note" style={{ marginTop: 8 }}>Last alert fired: <b>{la.symbol}</b> {la.fromLabel} → {la.toLabel}, {utc(la.at)}{la.demo ? " (test)" : " (real, a market moved up a class)"}.</p>}
+                {ld?.demo && <p className="note" style={{ marginTop: 6 }}>The delivery above was an end-to-end test: the real alert path posting to a Discord-shaped receiver running on our own machine, to prove the path works before any user attaches a webhook. It is labelled so it cannot pass for a customer alert.</p>}
+              </div>
+              {(sent ?? alertItems.find((a) => a.demo)) && (() => {
+                const a = (sent ?? alertItems.find((x) => x.demo))!;
+                return (
+                  <div className="dpreview" aria-label="What the Discord message looks like">
+                    <span className="dp-h">{a.symbol} fire danger rose to {a.toLabel}</span>
+                    <p>{a.message}</p>
+                    <span className="dp-f">Tinderbox Fire Watch · {utc(a.at)}</span>
+                  </div>
+                );
+              })()}
+            </div>
+          </section>
+        );
+      })()}
+
       <section className="body-sec">
         <div className="body-in split w">
           <div>
@@ -65,7 +94,7 @@ export default async function Watch() {
                   <tr><td>Compute budget</td><td>A small priority fee so the payment lands in busy blocks.</td></tr>
                   <tr><td>Create the treasury&apos;s USDC account if missing</td><td>Idempotent; does nothing when the account exists.</td></tr>
                   <tr><td>Transfer {usdc} USDC (checked)</td><td>The payment, with the mint and decimals checked by the token program.</td></tr>
-                  <tr><td>Memo <code>tbx:watch:market:code</code></td><td>Which market you watch, and the code that ties it to your Telegram chat.</td></tr>
+                  <tr><td>Memo <code>tbx:watch:market:code</code></td><td>Which market you watch, and a short code that makes the memo unique to your payment.</td></tr>
                 </tbody>
               </table>
             </div>

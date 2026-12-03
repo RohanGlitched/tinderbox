@@ -1,3 +1,4 @@
+import { MFold } from "@/components/MFold";
 import Link from "next/link";
 import { getBoard, getCalibration, getCommits, getDrift, getForward, getHistory, getLedgerTotals, getPrereg, getAddenda } from "@/lib/data";
 import { PREREG } from "@/lib/forward";
@@ -25,6 +26,21 @@ export default async function RecordPage() {
       <PageHead
         crumbs={[{ href: "/", label: "Home" }, { label: "Record" }]}
         title="What we committed to, and how it held up"
+        aside={
+          <div className="panel rec-aside">
+            <div className="bar"><div className="bar-t"><span className="dot" /><b>AT A GLANCE</b><span className="muted">{frozen ? "pre-registered" : "not frozen"}</span></div></div>
+            <div className="commit-b">
+              <Countdown to={SCORING_STARTS} label="First board scored in" />
+              <dl className="kv" style={{ marginTop: 14 }}>
+                <dt>Sealed boards</dt><dd className="num">{commits.length}, each checkable in your browser</dd>
+                <dt>Addenda frozen</dt><dd className="num">{allAdd.length}, each hashed and written to a devnet memo</dd>
+                <dt>Scored windows</dt><dd className="num">{forward ? forward.summaries.reduce((a, sm) => Math.max(a, sm.scored), 0) : 0} so far</dd>
+                {commits.length > 0 && <><dt>Latest root</dt><dd className="num">{commits[commits.length - 1].root.slice(0, 16)}…</dd></>}
+              </dl>
+              <div className="row" style={{ marginTop: 14 }}><a className="btn primary" href="#roots">Verify a root now</a></div>
+            </div>
+          </div>
+        }
         sub="A rating is only worth something if it can be checked. This page holds the sealed boards, the pre-registered forward test, and the calibration against live quotes. Misses and null results are published as prominently as hits."
       >
         <div className="row"><a className="btn" href="#roots">Daily roots</a><a className="btn" href="#forward">Forward test</a><a className="btn" href="#retrospective">Retrospective</a><a className="btn" href="#calibration">Calibration</a><a className="btn" href="#ledger">Call ledger</a></div>
@@ -107,6 +123,7 @@ export default async function RecordPage() {
       </Sec>
 
       <Sec id="addenda" eyebrow="02b · Addenda" title="Changes we froze after the pre-registration" sub="The first pre-registration stays as written. Anything added later is a numbered addendum, hashed and written to a devnet memo before the first board it applies to is scored.">
+<MFold label="Show the addenda">
         <div className={allAdd.length > 2 ? "grid3" : "cols2"}>
           {[{ n: 1, what: "Model v1.2: the sanity gate and the Cannot rate class. Nothing about events, horizons or scoring changes.", doc: "docs/PREREGISTRATION-ADDENDUM-1.md" }, { n: 2, what: "Model v1.3 and scoring additions: k is scored against two simple baselines (open interest over 2% depth, 24 h realised volatility), with intervals that resample whole days, and a directional primary event (a hard move in the rated direction). The original events are unchanged.", doc: "docs/PREREGISTRATION-ADDENDUM-2.md" }, ...(add3 ? [{ n: 3, what: "Model v1.4 and the scoring additions frozen with it. The earlier events, horizons and baselines are unchanged; the file lists exactly what is added.", doc: "docs/PREREGISTRATION-ADDENDUM-3.md" }] : [])].map((a) => {
             const f = allAdd.find((x) => x.version === `addendum-${a.n}` || x.file?.includes(`ADDENDUM-${a.n}`)) ?? allAdd[a.n - 1];
@@ -142,9 +159,11 @@ export default async function RecordPage() {
             <p className="note" style={{ marginTop: 8 }}>Intervals resample whole UTC days, because a market-wide move hits every coin at once. With a few days of data they are wide, and they will say so.</p>
           </div>
         ) : <p className="note" style={{ marginTop: 14 }}>The addendum-2 comparison table appears here once the first windows close. Nothing is back-filled.</p>}
+</MFold>
       </Sec>
 
       <Sec id="retrospective" eyebrow="03 · Retrospective" title="A first look back, and what it can and cannot show" alt sub="Before any forward data exists, we checked the v1.3 ranking against the last 14 days of hourly prices. It is a descriptive check on 29 markets, not a forecast test, and it is published with the part that does not flatter k.">
+<MFold label="Show the retrospective">
         <div className="split even">
           <div>
             <div className="tbl-wrap"><table className="tbl">
@@ -165,9 +184,11 @@ export default async function RecordPage() {
             <p><b>What the forward test will settle.</b> Scoring starts {utc(SCORING_STARTS)}. For each board, it asks whether markets with a high k, at the same volatility, see more flare-ups (a hard move together with an open-interest drop) and more hard moves in the rated direction than markets with a low k. It reports k beside both baselines with day-clustered intervals. A few days of 30 markets will probably not settle it either way, and this page will say so rather than round it up. <Link href="/docs/retrospective">Read the full retrospective</Link>.</p>
           </div>
         </div>
+</MFold>
       </Sec>
 
       <Sec id="calibration" eyebrow="04 · Calibration" title="Reserve maths against live Jupiter quotes" sub="For every ladder sweep we predict each rung's average cost from the pools' reserves, treating all pools as one constant-product pool, and compare it with the Jupiter quote. Jupiter is the measurement; reserves are the fallback when quotes are paused. Errors are percentage points of average cost, rungs up to $250k.">
+<MFold label="Show the calibration">
         {s ? (
           <>
             <div className="kpis">
@@ -201,18 +222,22 @@ export default async function RecordPage() {
           </>
         ) : <p className="status">No sweep has been scored yet.</p>}
         <CgCredit onchain jup />
+</MFold>
       </Sec>
 
       <Sec id="live" eyebrow="05 · Live checks" title="Checks run from the calculator" alt sub="Each “Check with a live Jupiter quote” compares the stored ladder with a fresh quote. The gap is how much the Solana leg moved since the sweep.">
+<MFold label="Show the live checks">
         {live.length ? (
           <div className="tbl-wrap"><table className="tbl">
             <thead><tr><th>When</th><th>Market</th><th className="r">Size</th><th className="r">Stored</th><th className="r">Live</th><th className="r">Gap</th></tr></thead>
             <tbody>{live.slice(-12).reverse().map((r, i) => <tr key={i}><td>{utc(r.at)}</td><td>{r.coin} {r.side === "up" ? "buy" : "sell"}</td><td className="r num">{usd(r.usd)}</td><td className="r num">{pct(r.model, 2)}</td><td className="r num">{pct(r.jupiter, 2)}</td><td className="r num">{pct(r.err, 2, true)}</td></tr>)}</tbody>
           </table></div>
         ) : <p className="status">No live checks yet. Run one from the <Link href="/spark">spark calculator</Link>.</p>}
+</MFold>
       </Sec>
 
       <Sec id="boards" eyebrow="06 · Runs" title="Boards so far" sub="Every rating run, with its worst market. The first run is kept, not replaced.">
+<MFold label="Show every run">
         <div className="tbl-wrap"><table className="tbl">
           <thead><tr><th>Run</th><th>Danger today</th><th>Root</th></tr></thead>
           <tbody>{(() => {
@@ -230,14 +255,17 @@ export default async function RecordPage() {
           })()}</tbody>
         </table></div>
         {history.length > 0 && <p className="note" style={{ marginTop: 8 }}>{history.length} run{history.length === 1 ? "" : "s"} stored. Latest worst class: {history[history.length - 1].danger ? label(history[history.length - 1].danger!.cls) : "none"}.</p>}
+</MFold>
       </Sec>
 
       <Sec id="ledger" eyebrow="07 · Spend" title="Call ledger" alt sub="Every upstream request the scanner and the site made, by day and source. Cache hits are not counted because they cost nothing.">
+<MFold label="Show the call ledger">
         <div className="tbl-wrap"><table className="tbl">
           <thead><tr><th>Day (UTC)</th><th className="r">Coingecko</th><th className="r">Jupiter</th><th className="r">Hyperliquid</th><th className="r">Solana RPC</th></tr></thead>
           <tbody>{ledger.map((d) => <tr key={d.day}><td>{d.day}</td><td className="r num">{d.bySource.coingecko ?? 0}</td><td className="r num">{d.bySource.jupiter ?? 0}</td><td className="r num">{d.bySource.hyperliquid ?? 0}</td><td className="r num">{(d.bySource["solana-mainnet"] ?? 0) + (d.bySource["solana-devnet"] ?? 0)}</td></tr>)}</tbody>
         </table></div>
         <p className="note" style={{ marginTop: 8 }}>Budget: at most 90,000 Coingecko calls a month for Tinderbox, out of the 500,000 the four entries share.</p>
+</MFold>
       </Sec>
     </>
   );

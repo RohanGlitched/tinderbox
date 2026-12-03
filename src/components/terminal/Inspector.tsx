@@ -1,3 +1,4 @@
+import { LivePrice } from "@/components/LivePrice";
 import Link from "next/link";
 import { CLASSES, CLASS_INDEX } from "@/lib/model/params";
 import { kfmt, label, pct, usd } from "@/lib/format";
@@ -25,7 +26,7 @@ export function Inspector({ r }: { r: TermRow }) {
           </div>
           <CannotChip />
         </div>
-        <p className="i-cr"><b>{r.symbol}</b> stays on the board, but we do not give it a rating: the inputs fail our sanity checks. It is left out of the counts and the daily seal, and it is never scored.</p>
+        <p className="i-cr"><b>{r.symbol}</b> stays on the board, but we do not give it a rating: {why.some((f) => f.code === "coverage_below_floor") ? "we read too little of its open interest." : "the inputs fail our sanity checks."} It is left out of the counts and the daily seal, and it is never scored.</p>
         <div className="i-sec">Why</div>
         <FlagList flags={why} />
         {r.flags.some((f) => f.severity !== "block") && (<><div className="i-sec">Also noted</div><FlagList flags={r.flags.filter((f) => f.severity !== "block")} /></>)}
@@ -51,13 +52,14 @@ export function Inspector({ r }: { r: TermRow }) {
         </div>
         <Chip c={r.cls} />
       </div>
+      <p className="i-px"><LivePrice coin={r.coin} symbol={r.symbol} price={r.price} at={r.ratedAt} /></p>
       <p className="i-sent">
         <b>{r.symbol}</b> on {r.venues.slice(0, 3).join(", ")}: <span className="n">{usd(r.spark)}</span> of {up ? "spot buying" : "spot selling"} would trigger <span className="n">{usd(r.q)}</span> of {up ? "short" : "long"} liquidations.
       </p>
       <div className="i-3">
         <div><div className="lab">Fuel</div><div className="val">{usd(r.levOi)}<small>{up ? "shorts" : "longs"} that can be force-closed</small></div></div>
-        <div><div className="lab">Firebreak</div><div className="val">{usd(r.firebreak2)}<small>spot depth within 2%</small></div></div>
-        <div><div className="lab">Spark</div><div className="val">{usd(r.spark)}<small>{kv}× ignition</small></div></div>
+        <div><div className="lab">Firebreak</div><div className="val">{usd(r.firebreak2)}<small>{r.path === "index" ? `moves the ${r.indexVenue ?? "exchange"} index 2%` : r.path === "perp" ? "perp books, within 2%" : "spot depth within 2%"}</small></div></div>
+        <div><div className="lab">Spark</div><div className="val">{usd(r.spark)}<small>{kv}× ignition{r.kBand ? ` (band ${kfmt(r.kBand.low)} to ${kfmt(r.kBand.high)})` : ""}</small></div></div>
       </div>
       <div className="ladder">
         <div className="lab"><span>Liquidation ladder</span><span>spot {up ? "bought" : "sold"} →</span></div>
@@ -89,7 +91,7 @@ export function Inspector({ r }: { r: TermRow }) {
       {notes.length > 0 && (<><div className="i-sec">{notes.some((f) => f.severity === "warn") ? "Read with care" : "Notes"}</div><FlagList flags={notes.slice(0, 2)} />{notes.length > 2 && <p className="note"><Link href={`/m/${r.coin}#flags`}>{notes.length - 2} more on the market page</Link></p>}</>)}
       <div className="i-links">
         <Link className="btn primary" href={`/m/${r.coin}`}>Open {r.symbol}</Link>
-        <Link className="btn" href={`/spark/${r.coin}`}>Calculator</Link>
+        <Link className="btn" href={`/spark/${r.coin}?side=${r.side}&path=${r.path ?? "spot"}&usd=${Math.round(r.spark)}`}>Calculator</Link>
       </div>
     </div>
   );

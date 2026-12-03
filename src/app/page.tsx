@@ -48,7 +48,7 @@ export default async function Home() {
 
   return (
     <>
-      <Terminal rows={rows} dangerCoin={danger?.coin ?? null} variant="hero" meta={{ at: board.at, calls: `${board.callsToday.coingecko ?? 0} Coingecko · ${board.callsToday.jupiter ?? 0} Jupiter · ${board.callsToday.hyperliquid ?? 0} Hyperliquid calls today` }} />
+      <Terminal rows={rows} dangerCoin={danger?.coin ?? null} variant="hero" meta={{ at: board.at, calls: `${board.callsToday.coingecko ?? 0} Coingecko · ${board.callsToday.jupiter ?? 0} Jupiter · ${board.callsToday.hyperliquid ?? 0} Hyperliquid calls today`, solana: t.solana }} />
       <section className="start" aria-labelledby="start-h">
         <div className="start-in">
           <h2 id="start-h" className="start-t">This already happened</h2>
@@ -122,7 +122,7 @@ export default async function Home() {
         <Link className="audit" href="/docs/audit">
           <span className="lab">Numbers audit · 3 Dec</span>
           <b>We re-checked the headline numbers against the exchanges&apos; own books.</b>
-          <span>No number was invented, but the first spark for SOON was understated by a method choice, and it is fixed in model v1.2, and model v1.3 now rates on traced open interest and takes the worse of the spot and perp-book firebreaks. {cannot.length ? `${cannot.map((r) => r.symbol).join(" and ")} ${cannot.length === 1 ? "is" : "are"} now Cannot rate. ` : ""}{warned} rated market{warned === 1 ? "" : "s"} carry a warning.</span>
+          <span>No number was invented, but the first spark for SOON was understated by a method choice, and it is fixed in model v1.2, and from model v1.3 on it rates on traced open interest and takes the worst of the spot, perp-book and index firebreaks (v1.4 added the index path and a coverage floor). {cannot.length ? `${cannot.map((r) => r.symbol).join(" and ")} ${cannot.length === 1 ? "is" : "are"} now Cannot rate. ` : ""}{warned} rated market{warned === 1 ? "" : "s"} carry a warning.</span>
           <span className="go">Read the audit →</span>
         </Link>
 

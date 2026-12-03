@@ -13,7 +13,7 @@ type Props = {
   rows: TermRow[];
   dangerCoin: string | null;
   variant: "hero" | "full";
-  meta: { at: number; calls: string };
+  meta: { at: number; calls: string; solana?: { share: number; median: number; some: number; n: number } | null };
 };
 
 const ORDER: ClassId[] = ["extreme", "veryhigh", "high", "moderate", "low"];
@@ -21,7 +21,7 @@ type Filter = ClassId | "cannot";
 const rowClass = (r: TermRow) => (r.cannot ? "none" : r.cls);
 const inFilter = (r: TermRow, f: Filter | null) => !f || (f === "cannot" ? r.cannot : !r.cannot && r.cls === f);
 const th = (c: ClassId) => (c === "low" ? "k < 0.5" : `k ≥ ${CLASSES.find((x) => x.id === c)!.min}`);
-type SortKey = "symbol" | "cls" | "spark" | "q" | "k" | "levOi" | "oi" | "moveQ" | "solanaShare" | "solPerpOi" | "oiCap";
+type SortKey = "sparkSolana" | "symbol" | "cls" | "spark" | "q" | "k" | "levOi" | "oi" | "moveQ" | "solanaShare" | "solPerpOi" | "oiCap";
 const COLS: { key: SortKey; label: string; r?: boolean; title?: string }[] = [
   { key: "symbol", label: "Market" },
   { key: "cls", label: "Rating" },
@@ -32,6 +32,7 @@ const COLS: { key: SortKey; label: string; r?: boolean; title?: string }[] = [
   { key: "oi", label: "Open interest", r: true },
   { key: "moveQ", label: "Move", r: true, title: "Price move that reaches the liquidations" },
   { key: "solanaShare", label: "Solana share", r: true, title: "Share of the spark paid by Solana pools (Jupiter quotes). The rest is exchange spot." },
+  { key: "sparkSolana", label: "Solana spark", r: true, title: "Dollars of the spark that Solana pools (Jupiter quotes) supply" },
   { key: "solPerpOi", label: "Solana perp OI", r: true, title: "Open interest on Solana perp venues: Pacifica, Phoenix, Backpack" },
   { key: "oiCap", label: "OI cap", r: true, title: "Suggested open-interest cap" },
 ];
@@ -46,6 +47,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
   const [pin, setPin] = useState(start);
   const [filter, setFilter] = useState<Filter | null>(null);
   const [view, setView] = useState<"map" | "table">("map");
+  const [lens, setLens] = useState<"rating" | "solana">("rating");
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "k", dir: -1 });
   const [sheet, setSheet] = useState(false);
   const [dim, setDim] = useState({ w: 760, h: 640 });
@@ -86,7 +88,9 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
     if (!mobile) return { main: full ? rows : ranked, rest: [] as TermRow[] };
     return { main: ranked.slice(0, 12), rest: ranked.slice(12) };
   }, [rows, mobile, full]);
-  const placed = useMemo(() => squarify(weights(main), 0, 0, dim.w, dim.h), [main, dim]);
+  // layout order: most dangerous first (top left), or, in the Solana lens, deepest Solana-routed spark first; area stays proportional to open interest
+  const rank = useCallback((x: TermRow) => (lens === "solana" ? (x.cannot ? -1 : x.sparkSolana) : x.cannot ? -1 : clsRank[x.cls] * 1e6 + Math.min(x.k, 9e5)), [lens]);
+  const placed = useMemo(() => squarify(weights(main, rank), 0, 0, dim.w, dim.h), [main, dim, rank]);
   const order = useMemo(() => [...rows].sort((a, b) => b.k - a.k).map((r, i) => [r.coin, i] as const), [rows]);
   const delay = useMemo(() => Object.fromEntries(order), [order]);
   const pos = useMemo(() => Object.fromEntries(placed.map((p) => [p.r.coin, { cx: p.x + p.w / 2, cy: p.y + p.h / 2 }])), [placed]);
@@ -140,13 +144,13 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
 
   const sorted = useMemo(() => {
     const list = filter ? rows.filter((x) => inFilter(x, filter)) : rows;
-    const { key, dir } = sort;
+    const { key, dir } = lens === "solana" ? { key: "sparkSolana" as SortKey, dir: -1 as const } : sort;
     return [...list].sort((a, b) => {
       const av = key === "cls" ? (a.cannot ? -1 : clsRank[a.cls]) : key === "symbol" ? a.symbol.toLowerCase() : (a[key] ?? -1);
       const bv = key === "cls" ? (b.cannot ? -1 : clsRank[b.cls]) : key === "symbol" ? b.symbol.toLowerCase() : (b[key] ?? -1);
       return (av < bv ? -1 : av > bv ? 1 : 0) * dir;
     });
-  }, [rows, filter, sort]);
+  }, [rows, filter, sort, lens]);
 
   const filters = (
     <div className={full ? "fl" : "filters"} role="group" aria-label="Filter the board by rating">
@@ -209,7 +213,9 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
               ) : mid ? (
                 <span className="meta">
                   <span className="rt"><Pips c={x.cls} />{label(x.cls)}</span>
-                  {big ? (
+                  {lens === "solana" ? (
+                    <span className="kk">{x.sparkSolana >= 1 ? <><b>{usd(x.sparkSolana)}</b> Solana<br />{(x.solanaShare * 100).toFixed(0)}% of spark</> : "No Solana"}</span>
+                  ) : big ? (
                     <span className="kk"><b>{usd(x.spark)}</b> sets off <b>{usd(x.q)}</b><br />{kv}×</span>
                   ) : (
                     <span className="kk">{kv}×</span>
@@ -263,7 +269,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
               {x.cannot ? (
                 <>
                   <td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td>
-                  <td className="num r">{usd(x.oi)}</td><td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td>
+                  <td className="num r">{usd(x.oi)}</td><td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td><td className="num r muted">—</td>
                 </>
               ) : (
                 <>
@@ -274,6 +280,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
                   <td className="num r">{usd(x.oi)}</td>
                   <td className="num r">{x.side === "up" ? "+" : "−"}{(x.moveQ * 100).toFixed(1)}%</td>
                   <td className="num r"><b>{(x.solanaShare * 100).toFixed(0)}%</b></td>
+                  <td className="num r">{x.sparkSolana >= 1 ? usd(x.sparkSolana) : "—"}</td>
                   <td className="num r">{x.solPerpOi > 0 ? usd(x.solPerpOi) : "—"}</td>
                   <td className="num r">{x.oiCap != null ? usd(x.oiCap) : "—"}</td>
                 </>
@@ -320,12 +327,19 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
         <div className="panel board-wrap" id="board">
           <div className="bar">
             <div className="bar-t"><span className="dot" /><b>BOARD</b><span className="muted">{nRated} rated{boardNote} · {usd(totalOi)} open interest</span></div>
+            <div className="seg" role="group" aria-label="Lens">
+              <button type="button" aria-pressed={lens === "rating"} onClick={() => setLens("rating")} title="Most dangerous first">Danger</button>
+              <button type="button" aria-pressed={lens === "solana"} onClick={() => setLens("solana")} title="Ranked by the dollars of the spark that Solana pools supply">Solana lens</button>
+            </div>
             <div className="seg" role="group" aria-label="View">
               <button type="button" aria-pressed={view === "map"} onClick={() => setView("map")}>Map</button>
               <button type="button" aria-pressed={view === "table"} onClick={() => setView("table")}>Table</button>
             </div>
           </div>
           <div className="tools">{filters}</div>
+          {lens === "solana" && (
+            <p className="lens-note">Ranked by Solana-routed depth: the dollars of each market&apos;s spark that Solana pools supply, from Jupiter quotes. {meta.solana ? <>Across the board Solana carries <b>{(meta.solana.share * 100).toFixed(0)}%</b> of the spark, and {meta.solana.some} of {meta.solana.n} markets have any. </> : null}Area is still open interest.</p>
+          )}
           {view === "map" ? <><div style={{ margin: 10 }}>{map}</div>{otherRow}</> : table}
           {legend}
           {keys}
@@ -343,7 +357,7 @@ export function Terminal({ rows, dangerCoin, variant, meta }: Props) {
         <p className="eyebrow"><span className="live" aria-hidden="true" />Fire-danger ratings · Solana perps</p>
         <h1 id="h1" className="hero-h">How little spot does it take to liquidate a market?</h1>
         <p className="lede">A perp is a leveraged bet. When the price moves far enough, the exchange force-closes it, and that forced trading pushes the price further. Tinderbox finds how little spot buying or selling starts that chain, and rates every Solana-token perp on it.</p>
-        {worst && !worst.cannot && <DangerCard row={worst} onOpen={() => choose(worst.coin, true)} />}
+        {worst && !worst.cannot && <DangerCard row={worst} solana={meta.solana} onOpen={() => choose(worst.coin, true)} />}
         {filters}
         <div className="cta">
           <Link className="btn primary" href="/board">Open the full board</Link>

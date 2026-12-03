@@ -16,8 +16,12 @@ import { IndexList, Paths, PerpBooks, Positioning, SensTable, TracedBar } from "
 import { HistoryChart } from "@/components/HistoryChart";
 import { age, kfmt, label, move, pct, short, usd, utc } from "@/lib/format";
 import { CASES } from "@/lib/cases";
+import { LivePrice } from "@/components/LivePrice";
+import { solanaOverall } from "@/app/_lib/solana";
+import { firebreak } from "@/lib/model/model";
 import { SCENARIOS } from "@/lib/model/params";
 import { curveFor } from "@/app/_lib/terminal";
+import { kBandOf, kBandText } from "@/app/_lib/kband";
 import { getRatingHistory } from "@/app/_lib/history";
 import type { SideSummary } from "@/lib/types";
 
@@ -31,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ coin: str
   const { coin } = await params;
   const m = await getMarket(coin);
   if (!m) return { title: "Market not found" };
-  return { title: m.slat.cannotRate ? `${m.symbol}: cannot rate` : `${m.symbol} fire danger: ${label(m.slat.worst.cls)}`, description: m.slat.sentence };
+  return { title: m.slat.cannotRate ? `${m.symbol}: cannot rate` : `${m.symbol} fire danger: ${label(m.slat.worst.cls)}`, description: m.slat.cannotRate ? ((m.slat.flags ?? []).find((f) => f.severity === "block")?.message ?? `${m.symbol} stays on the board but is not rated.`) : m.slat.sentence };
 }
 
 export default async function MarketPage({ params }: { params: Promise<{ coin: string }> }) {
@@ -45,9 +49,13 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
   const up = w.side === "up";
   const caseFile = CASES.find((c) => c.coin === m.coin);
   const hlVenue = m.venues.find((v) => v.id === "hyperliquid");
-  const curve = curveFor(m.inputs, w.side, m.params?.central ?? SCENARIOS.central, w.spark);
+  const curve = curveFor(m.inputs, w.side, m.params?.central ?? SCENARIOS.central, w.spark, w.path ?? "spot");
   const totalVenueOi = m.venues.reduce((a, v) => a + v.oi, 0) || 1;
   const kv = kfmt(w.k);
+  const kb = kBandOf(s);
+  const spot2 = firebreak(m.inputs, w.side, m.params?.central ?? SCENARIOS.central, "spot")(0.02);
+  const pathName = w.path === "index" ? `the ${w.indexVenue ?? "exchange"} index` : w.path === "perp" ? "the perp books" : "the spot books";
+  const solOverall = solanaOverall(board);
   const aggOi = s.aggregateOi ?? totalVenueOi;
   const fl = m.float ?? s.float ?? null;
   const untraced = Math.max(0, aggOi - totalVenueOi);
@@ -74,16 +82,18 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
           {!s.cannotRate && <p className="bigsent"><b>{usd(w.spark)}</b> of {up ? "spot buying would trigger" : "spot selling would trigger"} <span className="n">{usd(w.q)}</span> of {up ? "short" : "long"} liquidations: <span className="n">{kv}×</span> ignition.</p>}
           <div className="metrics" style={s.cannotRate ? { opacity: 0.72 } : undefined}>
             <div className="metric"><div className="lab">Fuel</div><div className="v">{usd(w.levOi)}</div><small>{up ? "Short" : "Long"} positions a move can force-close, of {usd(s.tracedOi ?? m.underlying.oi)} traced open interest{s.aggregateOi && s.aggregateOi > (s.tracedOi ?? 0) * 1.02 ? ` (${usd(s.aggregateOi)} counting venues we do not read)` : ""}.</small></div>
-            <div className="metric"><div className="lab">Firebreak</div><div className="v">{usd(w.firebreak2)}</div><small>Spot it takes to move the price 2%, across the exchange spot books we read and Solana.</small></div>
-            <div className="metric"><div className="lab">Spark</div><div className="v">{usd(w.spark)}</div><small>Spot that moves the price {(w.moveQ * 100).toFixed(1)}% and triggers Q. {pct(w.solanaShare, 0)} comes from Solana.</small></div>
-            <div className="metric"><div className="lab">Ignition k</div><div className="v">{kv}×</div><small>Each $1 of spot sets off ${kv} of liquidations. Low is under 0.5, Extreme is 10 or more.</small></div>
+            <div className="metric"><div className="lab">Firebreak</div><div className="v">{usd(w.firebreak2)}</div><small>{w.path === "index" ? <>Moves {pathName} 2%, the path that sets the rating. Moving the spot price 2% on the spot books alone takes {usd(spot2)}.</> : w.path === "perp" ? <>Moves the price 2% through the perp order books we read, the path that sets the rating. The spot books alone would take {usd(spot2)}.</> : <>Moves the spot price 2%, across the exchange spot books we read and Solana.</>}</small></div>
+            <div className="metric"><div className="lab">Spark</div><div className="v">{usd(w.spark)}</div><small>Moves {pathName} {(w.moveQ * 100).toFixed(1)}% and triggers {usd(w.q)} of liquidations.</small></div>
+            <div className="metric"><div className="lab">Ignition k</div><div className="v">{kv}×</div><small>Each $1 of spot sets off ${kv} of liquidations{kb ? <> ({kBandText(kb, kfmt)}{kb.source === "scenarios" ? ", across the three scenarios" : ""})</> : null}. Low is under 0.5, Extreme is 10 or more.</small></div>
+            <div className="metric sol"><div className="lab">Solana share</div><div className="v">{pct(w.solanaShare, 0)}</div><small>{w.solanaShare >= 0.005 ? <>of the spark ({usd(w.sparkSolana)}) is Solana liquidity. </> : <>{m.symbol}&apos;s spot and index trade on exchanges, so Solana carries none of this spark. </>}Across the whole board Solana carries {solOverall ? pct(solOverall.share, 0) : "…"} of the spark.</small></div>
           </div>
           <div className="row" style={{ marginTop: 22 }}>
             {!s.cannotRate && <Link className="btn primary" href={`/watch?coin=${m.coin}`}>Watch {m.symbol} for 30 days</Link>}
-            <Link className="btn" href={`/spark/${m.coin}`}>Open in the calculator</Link>
+            <Link className="btn" href={`/spark/${m.coin}?side=${w.side}&path=${w.path ?? "spot"}&usd=${Math.round(w.spark)}`}>Open in the calculator</Link>
             <a className="btn" href={`/api/v1/market/${m.coin}`}>This market as JSON</a>
           </div>
           <p className="note" style={{ marginTop: 14, display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+            <LivePrice coin={m.coin} symbol={m.symbol} price={m.underlying.price ?? null} at={m.at} />
             Solana mint <span className="num" title={m.mint}>{short(m.mint, 6)}</span> <CopyButton text={m.mint} label="Copy mint" />
             {m.mintInfo && <span>Decimals {m.mintInfo.decimals}. Mint authority {m.mintInfo.mintAuthority ? short(m.mintInfo.mintAuthority) : "none"}. Freeze authority {m.mintInfo.freezeAuthority ? short(m.mintInfo.freezeAuthority) : "none"}.</span>}
           </p>

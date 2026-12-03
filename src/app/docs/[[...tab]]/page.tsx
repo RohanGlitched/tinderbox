@@ -62,6 +62,7 @@ export default async function Docs({ params }: { params: Promise<{ tab?: string[
           {slug === "data" && <Data board={board} />}
           {slug === "api" && <Api m={ex} markets={(board?.slats ?? []).map((s) => ({ coin: s.coin, symbol: s.symbol }))} />}
           {slug === "audit" && <Audit />}
+          {slug === "v1-4" && <MdDoc file="MODEL-V1.4.md" when="3 Dec 2026" />}
           {slug === "v1-3" && <MdDoc file="MODEL-V1.3.md" when="3 Dec 2026" />}
           {slug === "retrospective" && <MdDoc file="RETROSPECTIVE.md" when="3 Dec 2026" />}
           {slug === "limits" && <Limits board={board} />}
@@ -210,7 +211,7 @@ function Data({ board }: { board: BoardT }) {
       <p>Every number on the board comes from one of these calls, stored with its fetch time. <a href="https://www.coingecko.com/en/api" rel="noopener">Data provided by Coingecko</a>; <a href="https://www.geckoterminal.com" rel="noopener">on-chain data provided by GeckoTerminal</a>.</p>
       <h2 id="coingecko">Coingecko (Analyst plan)</h2>
       <Call path="/derivatives/underlyings?underlying_type=coin&per_page=250" field="open_interest, open_interest_change_percentage_1h, funding_rate" note="Fuel: aggregate one-sided OI per coin, every 5 minutes. One call covers the universe." />
-      <Call path="/derivatives/exchanges/{id}?include_tickers=all" field="tickers[].open_interest_usd, funding_rate, coin_id" note="Fuel by venue for ten venues, every 15 minutes: Binance, Bybit, OKX, Hyperliquid, Bitget, Gate, MEXC, Pacifica, Phoenix, Backpack." />
+      <Call path="/derivatives/exchanges/{id}?include_tickers=all" field="tickers[].open_interest_usd, funding_rate, coin_id" note="Fuel by venue for the 13 venues we read, every 15 minutes: Binance, Bybit, OKX, Hyperliquid, Bitget, Gate, MEXC, KuCoin Futures, Aster, Bitunix, and the Solana venues Pacifica, Phoenix and Backpack. Jupiter Perps is read from the Solana program for SOL." />
       <Call path="/coins/{id}/tickers?depth=true&exchange_ids=binance,okex,bybit_spot,kraken,kucoin,gate,mxc,hyperliquid-spot" field="cost_to_move_up_usd, cost_to_move_down_usd" note="Firebreak on the oracle venues, every 2 hours. trust_score is null on every ticker, so venues are filtered by name." />
       <Call path="/onchain/networks/solana/tokens/{mint}/pools?include=dex" field="reserve_in_usd, relationships.dex" note="Solana pools: the universe filter (≥ $50k) and the reserve-math cross-check." />
       <Call path="/coins/{id}/market_chart?vs_currency=usd&days=14" field="prices, total_volumes" note="Entry prices and volume weights for the fuel map." />
@@ -290,7 +291,7 @@ function Limits({ board }: { board: BoardT }) {
         <li><b>Index constituents are public for few venues.</b> v1.3 reads every usable spot book instead of Hyperliquid&apos;s oracle set, and shows each venue&apos;s index constituents on the market page where they are published; where they are not, depth on the venues behind a perp&apos;s index is an approximation.</li>
         <li><b>Arbitrage lag.</b> We sum depth across linked venues; in fast squeezes arbitrage lags. POPCAT&apos;s perp ran about 20% over spot. The book spark is a second line for Hyperliquid markets only.</li>
         <li><b>Hyperliquid&apos;s open interest convention.</b> Its API reports {hl ? hl.median.toFixed(3) : "about 2"}× what Coingecko reports for the same markets (median of {hl?.n ?? "—"}, 10th–90th percentile {hl ? `${hl.p10.toFixed(3)}–${hl.p90.toFixed(3)}` : "—"}). We use Coingecko&apos;s one-sided figures everywhere and show the two-sided case on each market page.</li>
-        <li><b>Long-tail venues.</b> Coingecko&apos;s aggregate OI includes venues beyond the ten we scan, often about twice their sum. Each market page shows the class with only the ten.</li>
+        <li><b>Long-tail venues.</b> Coingecko&apos;s aggregate OI includes venues beyond the 13 we scan, often about twice their sum. Each market page shows the class with only the ten.</li>
         <li><b>trust_score is null</b> on every spot ticker today, so the venue filter is a fixed list.</li>
         <li><b>Reserve math fails on concentrated and bin pools.</b> That is why Jupiter quotes are the measurement.</li>
         <li><b>No history of OI or depth</b> exists in Coingecko, so the case files mix measured, cited and estimated inputs, each labelled.</li>

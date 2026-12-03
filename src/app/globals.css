@@ -1030,3 +1030,25 @@ tr.vmark td { background: var(--panel2); font: 500 11px var(--mono); letter-spac
 .pos-sel p{margin:0;color:var(--tx);max-width:70ch}
 .pos-list button[aria-pressed="true"]{border-color:var(--tx2)}
 @media (max-width:760px){.lnk{min-height:44px;display:inline-flex;align-items:center}}
+.sc-path{margin:0 0 6px;font:500 13px var(--mono);color:var(--tx2);letter-spacing:.02em}
+.lens-note{margin:0;padding:8px 14px 0;font-size:13px;color:var(--tx2);max-width:90ch}
+.kband{color:var(--tx2);white-space:nowrap}
+.dc-path{margin:6px 0 0;font-size:13.5px;color:var(--tx2)}
+.dc-paths [data-on="1"]{outline:1px solid var(--c, var(--tx2));border-radius:8px}
+.lastalert{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
+.dpreview{border-left:4px solid var(--x,#c0407f);background:var(--panel);border-radius:8px;padding:12px 14px;display:grid;gap:6px;max-width:520px}
+.dpreview .dp-h{font:600 15px var(--sans)}
+.dpreview p{margin:0;font-size:14px;color:var(--tx2)}
+.dpreview .dp-f{font:12px var(--mono);color:var(--tx2)}
+@media (max-width:820px){.lastalert{grid-template-columns:minmax(0,1fr)}}
+.lp{display:inline-flex;align-items:baseline;gap:8px;font-size:13px;color:var(--tx2)}
+.lp-v{font:600 15px var(--mono);color:var(--tx);border-radius:6px;padding:1px 6px;transition:background-color .9s ease-out}
+.lp-up .lp-v{background:color-mix(in srgb,var(--ok) 30%,transparent);transition:none}
+.lp-down .lp-v{background:color-mix(in srgb,var(--err) 30%,transparent);transition:none}
+.lp-a{font:12px var(--mono)}
+@media (prefers-reduced-motion:reduce){.lp-v{transition:none}}
+.i-px{margin:6px 0 0}
+@media (min-width:1000px){.ph-in.has-aside{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,.75fr);gap:44px;align-items:start}.ph-aside{padding-top:34px}}
+@media (max-width:999px){.ph-aside{margin-top:18px}}
+.metric.sol{grid-column:1/-1;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center}.metric.sol .lab{grid-column:1/-1}.metric.sol .v{font-size:30px}
+@media (min-width:821px){.lnk,.linkbtn{min-height:36px;display:inline-flex;align-items:center}}

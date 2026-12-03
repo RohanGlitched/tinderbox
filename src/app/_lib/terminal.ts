@@ -1,9 +1,11 @@
 // Server-side assembly of what the terminal needs: one row per rated market, with the liquidation
 // ladder curve computed from the stored inputs. Used by static/ISR pages only, so the 29 market
 // files are read at build or revalidation time, never per visitor.
+import { solanaOverall } from "./solana";
+import { kBandOf, type KBand } from "./kband";
 import { cache } from "react";
 import { getBoard, getMarket } from "@/lib/data";
-import { fuelAt, fuelMap, firebreak, invert, xMaxFor } from "@/lib/model/model";
+import { fuelAt, fuelMap, firebreak, indexPath, invert, perpPath, xMaxFor } from "@/lib/model/model";
 import { SCENARIOS, CLASSES, type ClassId, type Side } from "@/lib/model/params";
 import type { Board, Flag } from "@/lib/types";
 
@@ -42,14 +44,25 @@ export type TermRow = {
   solPerpOi: number;
   /** aggregate open interest divided by circulating market cap, when known */
   oiMcap: number | null;
+  /** k band across scenarios (or the model's own band) and the lower-bound flag */
+  kBand: KBand | null;
+  /** v1.5: an index result worse than the rating is only a lower bound (under 80% of the index weight is priced): shown, not used */
+  lowerBound: boolean;
+  indexMeasured: number | null;
+  price: number | null;
+  ratedAt: number;
+  indexVenue: string | null;
   /** [spot spent in USD, liquidations triggered in USD], log-spaced */
   curve: [number, number][];
 };
 export type SlimRow = Omit<TermRow, "curve">;
 
-export function curveFor(inputs: Parameters<typeof fuelMap>[0], side: Side, p: (typeof SCENARIOS)["central"], spark: number): [number, number][] {
-  const F = firebreak(inputs, side, p, "spot");
-  const f = fuelMap(inputs, side, p);
+export function curveFor(inputs: Parameters<typeof fuelMap>[0], side: Side, p: (typeof SCENARIOS)["central"], spark: number, path: "spot" | "perp" | "index" | null = "spot"): [number, number][] {
+  // the curve follows the path that set the rating, so a spend read off it matches the headline and the calculator
+  const pp = path === "perp" ? perpPath(inputs, side, p) : null;
+  const ip = path === "index" ? indexPath(inputs, side, p) : null;
+  const F = pp ? pp.F : ip ? ip.F : firebreak(inputs, side, p, "spot");
+  const f = pp ? pp.f : ip ? ip.f : fuelMap(inputs, side, p);
   const hi = Math.pow(10, Math.max(7, Math.ceil(Math.log10(Math.max(spark, 1) * 6))));
   const lo = 1e3;
   const n = 44;
@@ -76,14 +89,14 @@ export const getTerminal = cache(async () => {
       cls: w.cls, side: w.side, k: w.k, q: w.q, spark: w.spark, moveQ: w.moveQ, sparkSolana: w.sparkSolana,
       solanaShare: w.solanaShare, levOi: w.levOi, firebreak2: w.firebreak2, range: s.range,
       venues: s.venues, oiCap: m.oiCap.cap, stale: s.stale, cannot: Boolean(s.cannotRate), flags: s.flags ?? [],
-      kSpot: w.kSpot ?? null, kPerp: w.kPerp ?? null, kIndex: (w as { kIndex?: number | null }).kIndex ?? null, path: w.path ?? null,
-      cascadeCapped: Boolean(w.spread?.capped), solPerpOi: s.solanaPerp?.oi ?? 0, oiMcap: s.float?.oiToMcap ?? m.float?.oiToMcap ?? null,
-      curve: curveFor(m.inputs, w.side, p, w.spark),
+      kSpot: w.kSpot ?? null, kPerp: w.kPerp ?? null, kIndex: (w as { kIndex?: number | null }).kIndex ?? null, path: ((w as { pathUsed?: string }).pathUsed ?? w.path ?? null) as TermRow["path"],
+      cascadeCapped: Boolean(w.spread?.capped), solPerpOi: s.solanaPerp?.oi ?? 0, oiMcap: s.float?.oiToMcap ?? m.float?.oiToMcap ?? null, kBand: kBandOf(s), lowerBound: Boolean((w as { lowerBound?: boolean }).lowerBound), indexMeasured: (w as { indexMeasured?: number | null }).indexMeasured ?? null, price: m.underlying?.price ?? null, ratedAt: m.at, indexVenue: (w as { indexVenue?: string | null }).indexVenue ?? null,
+      curve: curveFor(m.inputs, w.side, p, w.spark, w.path ?? "spot"),
     });
   }
   rows.sort((a, b) => b.oi - a.oi);
   const rated = rows.filter((r) => !r.cannot);
-  return { board, rows, rated };
+  return { board, rows, rated, solana: solanaOverall(board) };
 });
 
 export const slim = (rows: TermRow[]): SlimRow[] => rows.map(({ curve: _c, ...r }) => r);

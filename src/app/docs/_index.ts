@@ -7,6 +7,7 @@ export const DOC_TABS = [
   { slug: "data", label: "Data sources", blurb: "Every call behind every number, and how often it runs" },
   { slug: "api", label: "API", blurb: "Endpoints you can call without a key, with a try-it panel" },
   { slug: "audit", label: "Numbers audit", blurb: "How we re-checked the headline numbers against the exchanges, and what it changed" },
+  { slug: "v1-4", label: "Model v1.4", blurb: "The index path, the coverage floor, float ratios and the per-venue cap, 3 Dec 2026" },
   { slug: "v1-3", label: "Model v1.3", blurb: "What changed in the model on 3 Dec 2026 after the first review, and why" },
   { slug: "retrospective", label: "Retrospective", blurb: "A first, honest check of the ranking against the last 14 days, and what it cannot show" },
   { slug: "limits", label: "Limits and changelog", blurb: "What the model cannot see, and what changed when" },

@@ -7,14 +7,6 @@ import { niceSpend } from "@/components/niceSpend";
 import type { TermRow } from "@/app/_lib/terminal";
 
 /** Liquidations set off by a spend, read off the stored ladder curve (log-linear between its points). */
-/** Spend at which the curve reaches a liquidation total (log-linear inverse), or null when it never does. */
-function spendAt(curve: [number, number][], q: number) {
-  for (let i = 1; i < curve.length; i++) {
-    const [a, fa] = curve[i - 1], [b, fb] = curve[i];
-    if (fb >= q && fb > fa) return a * Math.pow(b / a, Math.min(1, Math.max(0, (q - fa) / (fb - fa))));
-  }
-  return null;
-}
 export function liqAt(curve: [number, number][], spend: number) {
   if (!curve.length) return 0;
   if (spend <= curve[0][0]) return curve[0][1];
@@ -31,19 +23,19 @@ export function liqAt(curve: [number, number][], spend: number) {
 const kk = (v: number | null) => (v == null ? "n/a" : `${kfmt(v)}×`);
 
 /** The first thing a visitor sees: today's most dangerous market, its one-line claim, and a spend they can try. */
-export function DangerCard({ row, onOpen }: { row: TermRow; onOpen: () => void }) {
+type Sol = { share: number; median: number; some: number; n: number } | null;
+const PATH_WORD: Record<string, string> = { spot: "the exchange spot books and Solana", perp: "the perp order books", index: "the exchange index" };
+export function DangerCard({ row, onOpen, solana }: { row: TermRow; onOpen: () => void; solana?: Sol }) {
   const up = row.side === "up";
   const act = up ? "buying" : "selling";
   const out = up ? "short" : "long";
   const presets = useMemo(() => {
     const base = niceSpend(row.spark);
-    const set = [niceSpend(row.spark / 2.5), base, niceSpend(row.spark * 4)];
+    const set = [base, niceSpend(row.spark * 3), niceSpend(row.spark * 10)];
     return [...new Set(set)].slice(0, 3);
   }, [row.spark]);
-  const [spend, setSpend] = useState(presets[Math.min(1, presets.length - 1)]);
-  // the curve is the spot path; when the rating comes from the perp or index path, line the curve up on the headline spark
-  const sq = row.path && row.path !== "spot" ? spendAt(row.curve, row.q) : null;
-  const liq = liqAt(row.curve, sq ? spend * (sq / row.spark) : spend);
+  const [spend, setSpend] = useState(presets[0]);
+  const liq = liqAt(row.curve, spend);
   const below = spend < row.spark * 0.98;
   return (
     <div className="dcard" data-c={row.cls}>
@@ -52,7 +44,8 @@ export function DangerCard({ row, onOpen }: { row: TermRow; onOpen: () => void }
         <Chip c={row.cls} />
       </div>
       <p className="dc-big"><b>{usd(row.spark)}</b> of {act === "buying" ? "buying" : "selling"} sets off <b>{usd(row.q)}</b> of liquidations</p>
-      <p className="dc-sub">{row.symbol} perps on {row.venues.slice(0, 3).join(", ")}. That is {kfmt(row.k)} dollars of forced {out === "short" ? "buying" : "selling"} for every $1 of spot.</p>
+      <p className="dc-sub">{row.symbol} perps on {row.venues.slice(0, 3).join(", ")}. That is {kfmt(row.k)} dollars of forced {out === "short" ? "buying" : "selling"} for every $1 of spot{row.kBand ? <> <span className="kband" title={row.kBand.source === "scenarios" ? "Range of k across the Cautious, Central and Hot scenarios" : "The model's own band for k"}>(k {kfmt(row.k)}, band {kfmt(row.kBand.low)} to {kfmt(row.kBand.high)})</span></> : null}.</p>
+      <p className="dc-path">Rated on <b>{row.path === "index" ? `the ${row.indexVenue ?? "exchange"} index` : row.path === "perp" ? "the perp books" : "the spot books"}</b>, the cheapest route to the price. The spend buttons below run along the same path.</p>
       <div className="dc-try">
         <span className="dc-l" id="try-l">Try a different spend</span>
         <div className="dc-btns" role="group" aria-labelledby="try-l">
@@ -67,15 +60,19 @@ export function DangerCard({ row, onOpen }: { row: TermRow; onOpen: () => void }
         </p>
       </div>
       <dl className="dc-paths" aria-label="The three firebreak paths">
-        <div><dt>Spot</dt><dd>{kk(row.kSpot)}</dd></div>
-        <div><dt>Perp books</dt><dd>{kk(row.kPerp)}</dd></div>
-        <div><dt>Index</dt><dd>{kk(row.kIndex)}</dd></div>
+        <div data-on={row.path === "spot" ? "1" : undefined}><dt>Spot</dt><dd>{kk(row.kSpot)}</dd></div>
+        <div data-on={row.path === "perp" ? "1" : undefined}><dt>Perp books</dt><dd>{kk(row.kPerp)}</dd></div>
+        <div data-on={row.path === "index" ? "1" : undefined}><dt>Index{row.lowerBound ? " (lower bound)" : ""}</dt><dd>{kk(row.kIndex)}</dd></div>
       </dl>
+      {row.lowerBound && <p className="dc-path">The index figure is a lower bound: under 80% of its weight is priced, so it is shown but does not set the rating.</p>}
       <p className="dc-why">We rate the worst of the paths, because a cascade follows the cheapest route to the price.{row.cascadeCapped ? " The model stops a runaway at +300%, an assumption, not an observation." : ""}</p>
-      <p className="dc-sol"><b>{(row.solanaShare * 100).toFixed(0)}%</b> of this spark ({usd(row.sparkSolana)}) is Solana liquidity from Jupiter quotes; the rest is exchange spot. Solana perps hold {usd(row.solPerpOi)} of the open interest.</p>
+      <p className="dc-sol">{row.solanaShare >= 0.005
+        ? <><b>{(row.solanaShare * 100).toFixed(0)}%</b> of this spark ({usd(row.sparkSolana)}) is Solana liquidity from Jupiter quotes; the rest is exchange spot.</>
+        : <><b>0%</b> of this spark is Solana: {row.symbol}&apos;s spot and index trade on exchanges.</>}
+        {solana ? <> Across the board, Solana carries <b>{(solana.share * 100).toFixed(0)}%</b> of the spark ({solana.some} of {solana.n} markets have any).</> : null} Solana perps hold {usd(row.solPerpOi)} of this market&apos;s open interest.</p>
       <div className="dc-go">
         <button type="button" className="btn primary" onClick={onOpen}>Inspect {row.symbol}</button>
-        <Link className="btn" href={`/spark/${row.coin}`}>Open in the calculator</Link>
+        <Link className="btn" href={`/spark/${row.coin}?side=${row.side}&path=${row.path ?? "spot"}&usd=${Math.round(spend)}`}>Open in the calculator</Link>
       </div>
     </div>
   );

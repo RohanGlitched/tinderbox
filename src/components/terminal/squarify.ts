@@ -36,11 +36,12 @@ export function squarify<T>(items: { r: T; v: number }[], x: number, y: number, 
 }
 
 /** Tile weight: area follows the square root of open interest, floored so small markets stay legible. */
-export function weights<T extends { oi: number }>(rows: T[]) {
+export function weights<T extends { oi: number }>(rows: T[], rank?: (r: T) => number) {
   const items = rows.map((r) => ({ r, v: Math.pow(r.oi, 0.42) }));
   const tot = items.reduce((s, i) => s + i.v, 0);
   const floor = tot * 0.021;
   items.forEach((i) => { i.v = Math.max(i.v, floor); });
-  items.sort((a, b) => b.v - a.v);
+  // area always follows the weight; `rank` only decides which tiles are laid out first (top left)
+  items.sort((a, b) => (rank ? rank(b.r) - rank(a.r) || b.v - a.v : b.v - a.v));
   return items;
 }

@@ -48,7 +48,7 @@ export async function SparkView({ pick }: { pick?: string }) {
 
       <section className="body-sec" style={{ paddingTop: 36 }} aria-label={`Spark calculator for ${m.symbol}`}>
         <div className="body-in">
-          <SparkCalc key={coin} inputs={m.inputs} symbol={m.symbol} coin={m.coin} ladderAt={m.ladder?.at ?? null} params={m.params} cls={w.cls} initial={{ side, scenario: sc, spend, solanaOnly: false }} syncUrl />
+          <SparkCalc key={coin} inputs={m.inputs} symbol={m.symbol} coin={m.coin} ladderAt={m.ladder?.at ?? null} params={m.params} cls={w.cls} rated={(w as { pathUsed?: "spot" | "perp" | "index" }).pathUsed ?? w.path ?? "spot"} initial={{ side, scenario: sc, spend, solanaOnly: false, path: (w as { pathUsed?: "spot" | "perp" | "index" }).pathUsed ?? w.path ?? "spot" }} syncUrl />
           <CgCredit onchain jup />
           <p className="note" style={{ marginTop: 6 }}>Inputs for {m.symbol} rated {utc(m.at)}. <Link href={`/m/${m.coin}`}>Full market page</Link>.</p>
         </div>

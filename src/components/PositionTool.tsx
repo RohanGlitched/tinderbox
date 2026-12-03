@@ -79,7 +79,7 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
   useEffect(() => {
     try {
       const w = new URLSearchParams(window.location.search).get("wallet");
-      if (w) { setWallet(w); void load(w); }
+      if (w) { setWallet(w); void load(w); } else void loadExample();
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -106,6 +106,32 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
     if (p.tinderbox.rated) setCoin(p.tinderbox.coin);
     setSide(p.side); setLiqText(String(p.liquidationPrice)); setSel(p); setSample(false);
   }
+  // The example wallet comes from the API when it names one (a live open position it found); otherwise public leaderboard wallets are tried in turn.
+  const FALLBACK = ["CHq7sweZ5nvSsbAi43CaSd55zdoWwbZ77QFiHvTtSnVv", "AhHdYm4exzexzUdndkUoj9SQUGq3PA1ruFhTQD5LEKQ7"];
+  async function loadExample() {
+    setWstate({ s: "busy" });
+    let cands = FALLBACK;
+    try {
+      const j = await fetch("/api/v1/position").then((r) => r.json());
+      const ex = j?.liveExample?.wallet ?? j?.example?.wallet ?? j?.exampleWallet ?? j?.live?.wallet ?? (typeof j?.example === "string" ? j.example : null);
+      if (typeof ex === "string" && ex.length > 30) cands = [ex, ...FALLBACK];
+    } catch { /* use the fallbacks */ }
+    for (const w of cands) {
+      setWallet(w);
+      try {
+        const r = await fetch(`/api/v1/position?wallet=${w}`);
+        const j = await r.json().catch(() => ({}));
+        const pos: Pos[] = r.ok ? j.positions ?? [] : [];
+        if (pos.length) {
+          setWstate({ s: "idle", pos, msg: "An example: a public Jupiter Perps trader's open positions, read now from Solana mainnet." });
+          setSample(false);
+          use(pos.find((x) => x.tinderbox.rated) ?? pos[0]);
+          return;
+        }
+      } catch { /* next */ }
+    }
+    setWstate({ s: "none", msg: "None of the example wallets holds an open position right now." });
+  }
   function fillSample() {
     setSel(null); setSample(true);
     setSide("long");
@@ -123,6 +149,7 @@ export function PositionTool({ options, initial }: { options: Opt[]; initial: st
               <button type="button" className="btn" onClick={() => void load()} disabled={wstate.s === "busy"}>{wstate.s === "busy" ? "Reading…" : "Load"}</button>
             </span>
           </label>
+          <p className="note" style={{ margin: 0 }}>No wallet to hand? <button type="button" className="lnk" onClick={() => void loadExample()}>Load a live example</button>: a public trader with an open Jupiter Perps position.</p>
           {wstate.msg && <p className="note" role="status">{wstate.msg}</p>}
           {wstate.s === "none" && (
             <p className="note">Nothing to load for this wallet. Enter a liquidation price below, or <button type="button" className="lnk" onClick={fillSample}>see a sample</button> to get a feel for the answer. The sample is not a real position.</p>

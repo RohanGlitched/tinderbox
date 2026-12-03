@@ -21,7 +21,7 @@ export default async function BoardPage() {
         </div>
         <div className="row"><Link className="btn" href="/spark">Open the calculator</Link><Link className="btn" href="/docs">How to read it</Link></div>
       </header>
-      <Terminal rows={rows} dangerCoin={board.danger?.coin ?? null} variant="full" meta={{ at: board.at, calls: `Fuel ${utc(board.scanAt, false)} · ladders ${utc(board.ladderAt.max, false)}` }} />
+      <Terminal rows={rows} dangerCoin={board.danger?.coin ?? null} variant="full" meta={{ at: board.at, calls: `Fuel ${utc(board.scanAt, false)} · ladders ${utc(board.ladderAt.max, false)}`, solana: t.solana }} />
       <div className="wrap-wide" style={{ paddingBottom: 10 }}><CgCredit onchain jup hl /></div>
 
       {(board.unrated ?? []).length > 0 && (

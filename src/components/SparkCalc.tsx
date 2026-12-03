@@ -1,16 +1,21 @@
 "use client";
 import { niceSpend } from "./niceSpend";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { cascade, firebreak, fuelAt, fuelMap, invert, xMaxFor, type MarketInputs } from "@/lib/model/model";
+import { cascade, firebreak, fuelAt, fuelMap, indexPath, invert, perpPath, xMaxFor, type MarketInputs } from "@/lib/model/model";
 import { SCENARIOS, SCENARIO_LABEL, type ClassId, type Params, type ScenarioId, type Side } from "@/lib/model/params";
 import { kfmt, move, usd } from "@/lib/format";
 
+type PathId = "spot" | "perp" | "index";
+const PATH_NAME: Record<PathId, string> = { spot: "Spot books", perp: "Perp books", index: "Index" };
+
 type Props = {
+  /** the path that set the rating */
+  rated?: PathId;
   inputs: MarketInputs;
   symbol: string;
   coin: string;
   ladderAt: number | null;
-  initial?: { side?: Side; scenario?: ScenarioId; spend?: number; solanaOnly?: boolean };
+  initial?: { side?: Side; scenario?: ScenarioId; spend?: number; solanaOnly?: boolean; path?: PathId };
   /** the scenarios as applied to this market (per-token hedged share); falls back to the published sets */
   params?: Record<ScenarioId, Params>;
   cls?: ClassId;
@@ -24,12 +29,13 @@ const XMAX = 0.25;
 const toSlider = (v: number) => Math.round(((Math.log10(v) - 3) / 4) * 1000);
 const fromSlider = (s: number) => Math.round(Math.pow(10, 3 + (s / 1000) * 4) / 100) * 100;
 
-export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, params, cls = "extreme", compact, syncUrl }: Props) {
+export function SparkCalc({ rated, inputs, symbol, coin, ladderAt, initial, params, cls = "extreme", compact, syncUrl }: Props) {
   const SC = params ?? SCENARIOS;
   const [side, setSide] = useState<Side>(initial?.side ?? "up");
   const [sc, setSc] = useState<ScenarioId>(initial?.scenario ?? "central");
   const [spend, setSpend] = useState<number>(initial?.spend ?? 100_000);
   const [spendText, setSpendText] = useState<string>((initial?.spend ?? 100_000).toLocaleString("en-US"));
+  const [chosen, setPath] = useState<PathId>(initial?.path ?? "spot");
   const [solanaOnly, setSolanaOnly] = useState<boolean>(initial?.solanaOnly ?? false);
   const [adv, setAdv] = useState<Params>(SC[initial?.scenario ?? "central"]);
   const [shown, setShown] = useState(0);
@@ -57,18 +63,25 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, params, cls
     if (scq === "cautious" || scq === "central" || scq === "hot") setSc(scq);
     if (u >= 100 && u <= 1e9) { setSpend(Math.round(u)); setSpendText(Math.round(u).toLocaleString("en-US")); }
     if (q.get("sol") === "1") setSolanaOnly(true);
+    const pq = q.get("path");
+    if (pq === "spot" || pq === "perp" || pq === "index") setPath(pq);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => setAdv(SC[sc]), [sc]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!syncUrl) return;
-    const q = new URLSearchParams({ side, sc, usd: String(spend), ...(solanaOnly ? { sol: "1" } : {}) });
+    const q = new URLSearchParams({ side, sc, usd: String(spend), path: chosen, ...(solanaOnly ? { sol: "1" } : {}) });
     window.history.replaceState(null, "", `?${q.toString()}`);
-  }, [syncUrl, coin, side, sc, spend, solanaOnly]);
+  }, [syncUrl, coin, side, sc, spend, solanaOnly, chosen]);
 
-  const mode = solanaOnly ? "solana" : "spot";
+  // the three firebreak paths the rating can rest on; the calculator runs whichever is chosen, starting from the one that set the rating
+  const paths = useMemo(() => ({ perp: perpPath(inputs, side, adv), index: indexPath(inputs, side, adv) }), [inputs, side, adv]);
+  const avail: PathId[] = ["spot", ...(paths.perp ? (["perp"] as PathId[]) : []), ...(paths.index ? (["index"] as PathId[]) : [])];
+  const active: PathId = avail.includes(chosen) ? chosen : "spot";
+  const mode = solanaOnly && active === "spot" ? "solana" : "spot";
   const model = useMemo(() => {
-    const F = firebreak(inputs, side, adv, mode);
-    const f = fuelMap(inputs, side, adv);
+    const spotF = firebreak(inputs, side, adv, mode);
+    const F = active === "perp" && paths.perp ? paths.perp.F : active === "index" && paths.index ? paths.index.F : spotF;
+    const f = active === "perp" && paths.perp ? paths.perp.f : active === "index" && paths.index ? paths.index.f : fuelMap(inputs, side, adv);
     const xs = Array.from({ length: 251 }, (_, i) => (i / 250) * XMAX);
     const Fv = xs.map((x) => F(x));
     const Lv = xs.map((x) => fuelAt(f, x));
@@ -78,7 +91,7 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, params, cls
     const Fsol = firebreak(inputs, side, adv, "solana");
     const firstStep = F(adv.brink + 1e-6);
     return { F, f, xs, Fv, Lv, x, burn, casc, solLeg: Fsol(x), firstStep };
-  }, [inputs, side, adv, mode, spend]);
+  }, [inputs, side, adv, mode, spend, active, paths]);
 
   useEffect(() => {
     if (timer.current) clearInterval(timer.current);
@@ -151,13 +164,16 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, params, cls
 
   const act = side === "up" ? "bought" : "sold";
   const who = side === "up" ? "short" : "long";
-  const where = solanaOnly ? "on Solana alone" : "across Solana and the exchange spot books";
+  const where = active === "perp" ? "through the perp order books we read" : active === "index" ? `through the ${paths.index?.venue ?? "exchange"} index's constituent markets` : solanaOnly ? "on Solana alone" : "across Solana and the exchange spot books";
   const chartLabel = `Ignition chart for ${symbol}, ${side === "up" ? "short squeeze" : "long cascade"}: firebreak and fuel curves against the price move from 0 to 25 percent.`;
 
   return (
     <div data-c={cls}>
       <div className={compact ? "sc compact" : "sc"}>
         <div className="sc-main">
+          <p className="sc-path" role="note">
+            Path: <b>{PATH_NAME[active]}</b>{rated && rated === active ? " (the path that sets the rating)" : rated ? ` (the rating uses ${PATH_NAME[rated]})` : ""}
+          </p>
           <p className="sc-readout" aria-live="polite">
             <b className="num">{usd(spend, { exact: true })}</b> {act} {where} moves {symbol}{" "}
             <b className="num">{offChart ? `beyond ${move(XMAX, side, 0)}` : move(model.x, side)}</b> and triggers{" "}
@@ -230,8 +246,17 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, params, cls
               setSpend(v);
               setSpendText(v.toLocaleString("en-US"));
             }} />
-          <p id="spend-hint" className="note">Drag or type any amount from $100. The Solana leg of this spend is {usd(model.solLeg)}.</p>
+          <p id="spend-hint" className="note">Drag or type any amount from $100. {active === "spot" ? `The Solana leg of this spend is ${usd(model.solLeg)}.` : `On the spot books the Solana leg would be ${usd(model.solLeg)}.`}</p>
 
+          {avail.length > 1 && (
+            <div className="field">
+              Path
+              <div className="seg" role="group" aria-label="Firebreak path">
+                {avail.map((pth) => <button key={pth} aria-pressed={active === pth} onClick={() => setPath(pth)}>{PATH_NAME[pth]}{pth === "index" && paths.index?.lowerBound ? " (lower bound)" : ""}{rated === pth ? " ★" : ""}</button>)}
+              </div>
+              <span className="note">The rating takes the cheapest of these routes to move the price. ★ marks the one that set it.</span>
+            </div>
+          )}
           <div className="field">
             Side
             <div className="seg" role="group" aria-label="Side">
@@ -247,10 +272,10 @@ export function SparkCalc({ inputs, symbol, coin, ladderAt, initial, params, cls
               ))}
             </div>
           </div>
-          <label className="check">
+          {active === "spot" && <label className="check">
             <input type="checkbox" checked={solanaOnly} onChange={(e) => setSolanaOnly(e.target.checked)} />
             Solana spot only (no CEX depth)
-          </label>
+          </label>}
 
           {!compact && (
             <details className="sc-adv">
