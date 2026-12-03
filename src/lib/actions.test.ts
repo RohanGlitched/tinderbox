@@ -90,7 +90,7 @@ describe("liquidation text", () => {
     const s = describeRow(row(), 2);
     expect(s).toContain("SOL long at 4.78×");
     expect(s).toContain("liquidates at $60.23");
-    expect(s).toContain("$4.2M of spot selling reaches it");
+    expect(s).toContain("Measured: about $4.2M of spot selling moves the price that far");
     expect(s).toContain("+1 more open position");
   });
   it("says when a market is not rated, and when the price is already past", () => {

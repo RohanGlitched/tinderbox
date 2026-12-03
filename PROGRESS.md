@@ -307,3 +307,17 @@ Model v1.7 is frozen as addendum 6 (`docs/PREREGISTRATION-ADDENDUM-6.md`, `docs/
 
 **Freshness:** `worker/fast.ts` (VM) and the Cloud Run job `tinderbox-india-fast` (scheduler `tinderbox-india-fast-15m`, `MODE=fast`) re-read books and exchange OI for the top 6 markets every 15 minutes (hero first, then by class and Q). No Coingecko calls.
 Anchors need the depth job (2 h): BTC and ETH have `anchor: true` in `universe/latest.json`, no Jupiter ladder.
+
+## Solana Actions (Dec 3, Solana agent)
+
+Full map and 60-second tour: `docs/SOLANA.md`. Proof with a fresh external signer: `docs/actions-e2e-proof.json` (faucet, Check my liquidation, Fire Watch finalized, payment checker saw it; `/api/v1/watch` paymentsSeen 3). Devnet test-USDC mint `7njmtyKb…PUj9` is now the devnet payment token (`USDC_MINT_DEVNET` on Vercel and the VM; mint authority is the faucet key).
+
+**Links for the UI agent to surface** (all open in dial.to on devnet; cluster=devnet is already in them):
+- Faucet page: `/faucet` (new, owned by the Solana agent; link it from `/watch` and the footer as "Devnet faucet").
+- Get test-USDC: `https://dial.to/?action=solana-action%3Ahttps%3A%2F%2Ftinderbox-six.vercel.app%2Fapi%2Factions%2Ffaucet&cluster=devnet`
+- Fire Watch: `https://dial.to/?action=solana-action%3Ahttps%3A%2F%2Ftinderbox-six.vercel.app%2Fapi%2Factions%2Fwatch&cluster=devnet`
+- Check my liquidation: `https://dial.to/?action=solana-action%3Ahttps%3A%2F%2Ftinderbox-six.vercel.app%2Fapi%2Factions%2Fliquidation&cluster=devnet` (put it on `/position` next to the tool; `/position` also unfurls it through actions.json).
+- Raw: `solana-action:https://tinderbox-six.vercel.app/api/actions/{faucet,watch,liquidation}`; discovery `/actions.json`.
+- Proof file: `docs/actions-e2e-proof.json` (link the three Explorer URLs with `?cluster=devnet`); write-up: `docs/SOLANA.md`.
+
+Copy rule applied to every card: measured part first, then "Modelled: ...", never "would trigger". Mainnet is read-only; the only things signed are devnet.

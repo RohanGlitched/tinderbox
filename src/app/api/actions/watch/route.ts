@@ -37,7 +37,7 @@ export async function GET(req: Request) {
       type: "action",
       icon: `${base}/api/og/${m.coin}`,
       title: `${m.symbol} fire danger: ${label(s.worst.cls)}`,
-      description: `${s.sentence} Spark ${usd(s.worst.spark)}, k = ${s.worst.k.toFixed(2)}. Watch it for 30 days and get a message when the class rises or the spark falls.${devnote}`,
+      description: `${usd(s.worst.spark)} of spot ${s.worst.side === "up" ? "buying moves" : "selling moves"} ${m.symbol} ${s.worst.side === "up" ? "+" : "−"}${(s.worst.moveQ * 100).toFixed(1)}%. Modelled: that puts ${usd(s.worst.q)} of leveraged ${s.worst.side === "up" ? "shorts" : "longs"} inside the liquidation range, not what will liquidate. Rated ${label(s.worst.cls)}, k = ${s.worst.k.toFixed(2)}. Watch it for 30 days and get a message when the class rises or the spark falls.${devnote}`,
       label: `Watch ${m.symbol}`,
       links: {
         actions: [

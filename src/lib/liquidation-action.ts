@@ -29,9 +29,9 @@ export function describe(row: PositionRow, total = 1): string {
   const tb = row.tinderbox;
   if (!row.pastLiquidation) {
     if (!tb.rated) s += ` ${tb.reason}.`;
-    else if (tb.spotToReach.basis === "measured") s += ` About ${money(tb.spotToReach.usd ?? 0)} of spot ${act} reaches it.`;
-    else if (tb.spotToReach.basis === "extrapolated") s += ` More than ${money(tb.spotToReach.measuredUsd)} of spot ${act} reaches it (about ${money(tb.spotToReach.usd ?? 0)} on the model's extrapolation).`;
-    else s += ` More than ${money(tb.spotToReach.measuredUsd)} of spot ${act} reaches it, beyond the measured curve.`;
+    else if (tb.spotToReach.basis === "measured") s += ` Measured: about ${money(tb.spotToReach.usd ?? 0)} of spot ${act} moves the price that far.`;
+    else if (tb.spotToReach.basis === "extrapolated") s += ` Measured: more than ${money(tb.spotToReach.measuredUsd)} of spot ${act} (the books we can see). Modelled beyond that: about ${money(tb.spotToReach.usd ?? 0)}.`;
+    else s += ` Measured: more than ${money(tb.spotToReach.measuredUsd)} of spot ${act}; the rest is beyond the modelled curve.`;
   }
   if (total > 1) s += ` (+${total - 1} more open position${total === 2 ? "" : "s"}; showing the closest to liquidation.)`;
   return s;
