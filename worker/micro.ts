@@ -37,8 +37,8 @@ export async function refreshMicro() {
     const s0 = await st.getJSON<StoredInputs>(`inputs/${m.id}.json`);
     if (!s0) continue;
     const sy = (id: string) => linear(s0.venues.find((v) => v.id === id)?.symbols ?? []);
-    const spot: Record<string, [string, string]> = {};
-    for (const v of s0.depth?.venues ?? []) if ((v.id === "binance" || v.id === "bybit_spot") && v.pair.includes("/")) spot[v.id] = v.pair.split("/") as [string, string];
+    const spot: { id: string; pair: string }[] = [];
+    for (const v of s0.depth?.venues ?? []) if ((v.id === "binance" || v.id === "bybit_spot") && v.pair.includes("/")) spot.push({ id: v.id, pair: v.pair });
     tg.push({ id: m.id, binance: sy("binance_futures"), bybit: sy("bybit"), spot });
   }
   await st.putJSON("micro/targets.json", { at: Date.now(), coins: tg });
@@ -122,9 +122,9 @@ export async function refreshMicro() {
     for (const v of s.depth.venues ?? []) {
       // Binance and Bybit refuse the VM: their spot books come from the India job (ind.spot), others are read here
       if (v.id === "binance" || v.id === "bybit_spot") {
-        const o = ind?.spot?.[v.id];
+        const o = ind?.spot?.[`${v.id}:${v.pair}`];
         if (o) (v.own = o, ownN++);
-        else if (v.own && Date.now() - v.own.at > OWN_MAX_AGE_MS) v.own = null;
+        else v.own = null; // no fresh read for this pair: Coingecko's figure stands (never another pair's book)
         continue;
       }
       const f = spotOwn[v.id];

@@ -80,15 +80,16 @@ async function one(t, errors) {
     await attempt("bybit ls", async () => { const r = await j(`https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=${s}&period=1h&limit=1`); const v = Number(r.result.list[0]?.buyRatio); if (Number.isFinite(v)) out.ls.accountsLong.bybit = v; });
     await attempt("bybit index", async () => { const r = await j(`https://api.bybit.com/v5/market/index-price-components?indexName=${s}`); out.index.push({ venue: "Bybit", constituents: r.result.components.map((c) => ({ exchange: c.exchange, weight: Number(c.weight) })), at: Date.now() }); });
   }
-  // v1.6: the Binance and Bybit spot books behind the depth rows (the VM cannot read them): t.spot = { binance: [base, quote], bybit_spot: [base, quote] }
-  for (const [id, pair] of Object.entries(t.spot ?? {})) {
-    await attempt(`${id} spot book`, async () => {
-      const [b, q] = pair;
+  // v1.6: the Binance and Bybit spot books behind the depth rows (the VM cannot read them). t.spot = [{ id: "binance" | "bybit_spot", pair: "SOL/USDT" }, ...];
+  // the result is keyed "<id>:<pair>" because an exchange lists the token against several quote currencies and each is its own book
+  for (const { id, pair } of t.spot ?? []) {
+    await attempt(`${id} ${pair} spot book`, async () => {
+      const [b, q] = pair.split("/");
       let asks, bids;
       if (id === "binance") { const d = await j(`https://api.binance.com/api/v3/depth?symbol=${b}${q}&limit=1000`); asks = num(d.asks); bids = num(d.bids); }
       else { const d = (await j(`https://api.bybit.com/v5/market/orderbook?category=spot&symbol=${b}${q}&limit=200`)).result; asks = num(d.a); bids = num(d.b); }
       const o = own(asks, bids);
-      if (o) out.spot[id] = o;
+      if (o) out.spot[`${id}:${pair}`] = o;
     });
   }
   return out;
