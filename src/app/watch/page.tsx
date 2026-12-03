@@ -9,6 +9,7 @@ export const metadata = { title: "Fire Watch", description: "Watch a perp market
 
 export default async function Watch() {
   const [board, status] = await Promise.all([getBoard(), getWatchStatus()]);
+  const tg = Boolean(status?.telegram.enabled);
   const slats = board?.slats ?? [];
   const initial = board?.danger?.coin ?? slats[0]?.coin ?? "";
   const options = slats.map((s) => ({ coin: s.coin, symbol: s.symbol }));
@@ -22,7 +23,7 @@ export default async function Watch() {
         sub={`Pick a market and pay ${usdc} USDC for 30 days of watching. When its class rises, or its spark falls below your line, you get a message. Pay from any Solana wallet, or straight from a post on X where the card unfurls.`}
       >
         <div className="status" style={{ marginTop: 20, maxWidth: 760 }}>
-          During the build this runs on Solana devnet: the Action builds a devnet transaction paid in devnet USDC, and no real money moves. The Telegram bot and the payment checker are still being built, so a devnet payment does not yet start alerts. Mainnet switches on after review.
+          During the build this runs on Solana devnet: the Action builds a devnet transaction paid in devnet USDC, and no real money moves. The payment checker is live: it reads finalized payments to the treasury and records each watch. {tg ? "The Telegram bot is live, so a recorded watch sends alerts." : "The Telegram bot is switched off until its token is set, so a watch is recorded and its 30 days start now, but no message is sent yet. Alerts start when the bot goes live."} Mainnet switches on after review.
         </div>
       </PageHead>
 
@@ -37,9 +38,9 @@ export default async function Watch() {
             </ul>
             <h2>How it works</h2>
             <ol className="tl" style={{ margin: "18px 0 34px" }}>
-              <li><time>Step 1</time>Open the Tinderbox bot on Telegram and send /start. It replies with a link code of up to 12 letters and digits. <span className="note">The bot is not live yet; until it is, the code is optional and alerts start once the bot links your payment.</span></li>
+              <li><time>Step 1</time>Open the Tinderbox bot on Telegram and send /start. It replies with a link code of up to 12 letters and digits. {tg ? <span className="note">Use /line SYMBOL DOLLARS in the bot to set a spark line.</span> : <span className="note">The bot is off until its token is set. The code is optional for now; once the bot is live it links your payment to your chat, and you set a spark line there with /line SYMBOL DOLLARS.</span>}</li>
               <li><time>Step 2</time>Choose the market on the card and sign. The transaction sends {usdc} USDC to the Tinderbox treasury with a memo that names the market and your code, so the payment and the alert are tied together without an account.</li>
-              <li><time>Step 3</time>The scanner reads the treasury&apos;s payments each minute. A watch starts once the transaction is finalized and lasts 30 days from that block.</li>
+              <li><time>Step 3</time>The payment checker reads the treasury&apos;s USDC account, finalized transactions only, and records a watch once the transfer and the memo check out. A watch lasts 30 days from that block.</li>
             </ol>
             <h2>What the transaction contains</h2>
             <div className="tbl-wrap" style={{ marginTop: 14 }}>
@@ -49,7 +50,7 @@ export default async function Watch() {
                   <tr><td>Compute budget</td><td>A small priority fee so the payment lands in busy blocks.</td></tr>
                   <tr><td>Create the treasury&apos;s USDC account if missing</td><td>Idempotent; does nothing when the account exists.</td></tr>
                   <tr><td>Transfer {usdc} USDC (checked)</td><td>The payment, with the mint and decimals checked by the token program.</td></tr>
-                  <tr><td>Memo <code>tbx:watch:market:code</code></td><td>Which market you watch and which Telegram chat gets the alerts.</td></tr>
+                  <tr><td>Memo <code>tbx:watch:market:code</code></td><td>Which market you watch, and the code that ties it to your Telegram chat.</td></tr>
                 </tbody>
               </table>
             </div>
@@ -64,7 +65,8 @@ export default async function Watch() {
                 <dt>Price</dt><dd className="num">{status.priceUsdc} USDC</dd>
                 <dt>Active watches</dt><dd className="num">{status.activeSubscriptions}</dd>
                 <dt>Payments seen</dt><dd className="num">{status.paymentsSeen}</dd>
-                <dt>Telegram</dt><dd>{status.telegram.enabled ? "live" : `not live${status.telegram.reason ? `: ${status.telegram.reason}` : ""}`}</dd>
+                <dt>Payment checker</dt><dd>live</dd>
+                <dt>Telegram</dt><dd>{status.telegram.enabled ? "live" : "off until a token is set"}</dd>
                 <dt>Checked</dt><dd className="num">{status.lastCheckedAt ? utc(status.lastCheckedAt) : "not yet"}</dd>
               </dl>
             )}
@@ -99,7 +101,7 @@ export default async function Watch() {
           { q: "Why 1 USDC?", a: <p>It is the hackathon price. The list price will be 5 USDC for 30 days, which is still less than one bad squeeze.</p> },
           { q: "Can I get a refund?", a: <p>There are no refunds at 1 USDC. If the scanner misses a rating for more than a day during your watch, the watch is extended by the gap.</p> },
           { q: "Does a watch tell me what to trade?", a: <p>No. It tells you when a market&apos;s fire danger changed. A rating is a model of fragility, not a forecast or a recommendation.</p> },
-          { q: "Where can I see my watches?", a: <p>A lookup by wallet ships with the payment checker. Until then, your transaction on the Solana explorer is the receipt: the memo names the market.</p> },
+          { q: "Where can I see my watches?", a: <p>The count of active watches is on this page, and <code>/api/v1/watch?wallet=ADDRESS</code> lists the watches recorded for one wallet. Your transaction on the Solana explorer is also a receipt: the memo names the market.</p> },
         ]} />
       </Sec>
     </>

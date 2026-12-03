@@ -82,9 +82,9 @@ function Reading({ board }: { board: BoardT }) {
       <p>A rating answers one question for one perp market: how many dollars of liquidations does one dollar of spot buying (or selling) set off? That number is the ignition, k. The class is a band of k on the worse of the two sides.</p>
       <h2 id="classes">The five classes</h2>
       <div className="tbl-wrap">
-        <table className="tbl">
+        <table className="tbl stack">
           <thead><tr><th>Class</th><th className="r">k</th><th>Meaning</th>{board && <th className="r">Today</th>}</tr></thead>
-          <tbody>{CLASSES.map((c, i) => <tr key={c.id}><td><Chip c={c.id} /></td><td className="r num nw">{i === 4 ? "≥ 10" : `${c.min}–${CLASSES[i + 1].min}`}</td><td>{c.meaning}</td>{board && <td className="r num">{board.counts[c.id]}</td>}</tr>)}</tbody>
+          <tbody>{CLASSES.map((c, i) => <tr key={c.id}><td data-label="Class"><Chip c={c.id} /></td><td className="r num nw" data-label="k">{i === 4 ? "≥ 10" : `${c.min}–${CLASSES[i + 1].min}`}</td><td data-label="Meaning">{c.meaning}</td>{board && <td className="r num" data-label="Today">{board.counts[c.id]}</td>}</tr>)}</tbody>
         </table>
       </div>
       <p>Class is never shown by colour alone: every rating also carries its name and a row of five rising bars, one more lit for each step up. Extreme tiles on the map are also hatched.</p>

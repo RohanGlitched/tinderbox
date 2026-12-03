@@ -89,7 +89,8 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
           <h2 id="ladder">Liquidation ladder</h2>
           <p className="lede">How many dollars of liquidations each dollar of spot sets off, for the worse side ({up ? "spot buying" : "spot selling"}). The dashed line is Q, the white line is the spark.</p>
           <div className="chartbox" data-c={w.cls}>
-            <LadderChart curve={curve} q={w.q} spark={w.spark} side={w.side} cls={w.cls} W={760} H={300} big />
+            <div className="lc-d"><LadderChart curve={curve} q={w.q} spark={w.spark} side={w.side} cls={w.cls} W={760} H={300} big /></div>
+            <div className="lc-m"><LadderChart curve={curve} q={w.q} spark={w.spark} side={w.side} cls={w.cls} W={350} H={290} big /></div>
           </div>
           <h3 style={{ margin: "34px 0 6px", font: "600 22px var(--cond)" }}>Try your own spend</h3>
           <p className="note" style={{ marginBottom: 14 }}>Drag the spend or type one. The readout uses the same model as the rating, on the same stored inputs.</p>
@@ -262,7 +263,7 @@ export default async function MarketPage({ params }: { params: Promise<{ coin: s
             </div>
             <dl className="kv">
               <dt>Now</dt><dd className="num">{usd(m.oiCap.current)} open interest, k = {kv}</dd>
-              <dt>Cap</dt><dd className="num"><b style={{ fontSize: 22 }}>{usd(m.oiCap.cap)}</b> {m.oiCap.cap != null && m.oiCap.cap < m.oiCap.current ? `(${pct(1 - m.oiCap.cap / m.oiCap.current, 0)} below today)` : "(above today)"}</dd>
+              <dt>Cap</dt><dd className="num"><b style={{ fontSize: 22 }}>{usd(m.oiCap.cap)}</b> {m.oiCap.cap != null && m.oiCap.cap < m.oiCap.current ? `(${pct(1 - m.oiCap.cap / m.oiCap.current, m.oiCap.cap / m.oiCap.current < 0.02 ? 1 : 0)} below today)` : "(above today)"}</dd>
               <dt>Why it scales</dt><dd>The spark depends on the firebreak and on where positions were opened, not on how many there are. Double the open interest and k doubles.</dd>
             </dl>
           </div>

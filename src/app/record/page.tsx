@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getBoard, getCalibration, getCommits, getDrift, getForward, getHistory, getLedgerTotals, getPrereg } from "@/lib/data";
 import { PREREG } from "@/lib/forward";
+import { SCORING_STARTS } from "@/app/_lib/prereg";
 import { getStore } from "@/lib/store";
 import { VerifyRoot } from "@/components/VerifyRoot";
 import { CgCredit, Chip, PageHead, Sec } from "@/components/bits";
@@ -29,15 +30,15 @@ export default async function RecordPage() {
       <Sec id="roots" eyebrow="01 · Seal" title="Daily roots on Solana" sub={<>Each board is canonicalised (sorted-key JSON), one sha256 leaf per market, and the Merkle root goes into an SPL Memo signed by the lookout key{process.env.LOOKOUT_PUBKEY ? ` ${short(process.env.LOOKOUT_PUBKEY, 4)}` : ""}. During the build this runs on devnet.</>} first>
         {commits.length ? (
           <div className="tbl-wrap">
-            <table className="tbl">
+            <table className="tbl stack">
               <thead><tr><th>Board</th><th>Root</th><th>Transaction</th><th>Check</th></tr></thead>
               <tbody>
                 {[...commits].reverse().map((c) => (
                   <tr key={c.signature}>
-                    <td>{utc(c.boardAt)}<span className="note" style={{ display: "block" }}>{c.leaves} markets</span></td>
-                    <td className="num">{c.root.slice(0, 16)}…</td>
-                    <td><a href={`https://explorer.solana.com/tx/${c.signature}?cluster=${c.cluster}`} rel="noopener">{short(c.signature, 6)}</a> <span className="note">({c.cluster})</span></td>
-                    <td>{(c as typeof c & { archive?: string }).archive ? <VerifyRoot archive={(c as typeof c & { archive: string }).archive} root={c.root} /> : "—"}</td>
+                    <td data-label="Board">{utc(c.boardAt)}<span className="note" style={{ display: "block" }}>{c.leaves} markets</span></td>
+                    <td className="num" data-label="Root">{c.root.slice(0, 16)}…</td>
+                    <td data-label="Transaction"><a href={`https://explorer.solana.com/tx/${c.signature}?cluster=${c.cluster}`} rel="noopener">{short(c.signature, 6)}</a> <span className="note">({c.cluster})</span></td>
+                    <td data-label="Check">{(c as typeof c & { archive?: string }).archive ? <VerifyRoot archive={(c as typeof c & { archive: string }).archive} root={c.root} /> : "—"}</td>
                   </tr>
                 ))}
               </tbody>
@@ -50,17 +51,27 @@ export default async function RecordPage() {
         )}
       </Sec>
 
-      <Sec id="forward" eyebrow="02 · Forward test" title="Pre-registration" alt sub={`Frozen ${utc(PREREG.scoredFrom)}, in the repository and in a memo, before any scoring. We report counts, base rates and what the ratings did, whatever it shows.`}>
+      <Sec id="forward" eyebrow="02 · Forward test" title="Pre-registration" alt sub={frozen ? `Frozen ${utc(prereg!.frozenAt)}, in the repository and in a devnet memo, before any scoring. We report counts, base rates and what the ratings did, whatever it shows.` : "Frozen in the repository and in a memo before any scoring. We report counts, base rates and what the ratings did, whatever it shows."}>
         <div className="split even">
           <div className="prose">
             <p>A <b>flare-up</b> is a 1-hour move of at least {(PREREG.moveThreshold * 100).toFixed(0)}% (Coingecko hourly) together with an aggregate open-interest drop of at least {Math.abs(PREREG.oiDropThresholdPct)}% in the same hour (Coingecko derivatives underlyings, sampled every 5 minutes), within {PREREG.horizonsH[0]} hours of a rating (and, as a second horizon, {PREREG.horizonsH[1]}).</p>
             <p><b>Hypothesis:</b> flare-ups are more frequent for Very High and Extreme than for High, and for High than for Moderate and Low. We report counts, base rates and the Brier score of a logistic map from k. Ten days is short, so the test has little power, and we say so.</p>
-            <p className="status">{frozen ? <>Frozen. File sha256 <span className="num">{prereg!.sha256.slice(0, 16)}…</span>{prereg!.memoSignature ? <> in memo <a href={`https://explorer.solana.com/tx/${prereg!.memoSignature}?cluster=${prereg!.cluster}`} rel="noopener">{short(prereg!.memoSignature, 6)}</a> ({prereg!.cluster})</> : " (memo pending)"}.</> : <>Status: not frozen yet. The file is in the repository as <code>docs/PREREGISTRATION.md</code> and is hashed into a devnet memo at the freeze. Scoring starts after it; there are no forward results to show, and none will be backfilled.</>}</p>
+{frozen ? (
+              <dl className="kv freeze">
+                <dt>Frozen</dt><dd className="num">{utc(prereg!.frozenAt)}</dd>
+                <dt>File</dt><dd><code>{prereg!.file}</code></dd>
+                <dt>sha256</dt><dd className="num" style={{ wordBreak: "break-all" }}>{prereg!.sha256}</dd>
+                <dt>Memo</dt><dd>{prereg!.memoSignature ? <a href={`https://explorer.solana.com/tx/${prereg!.memoSignature}?cluster=${prereg!.cluster}`} rel="noopener">{short(prereg!.memoSignature, 8)} on {prereg!.cluster}, view on the explorer</a> : "pending"}</dd>
+                <dt>Scoring starts</dt><dd className="num">{utc(SCORING_STARTS)}</dd>
+              </dl>
+            ) : (
+              <p className="status">Status: not frozen yet. The file is in the repository as <code>docs/PREREGISTRATION.md</code> and is hashed into a devnet memo at the freeze. Scoring starts after it; there are no forward results to show, and none will be backfilled.</p>
+            )}
           </div>
           <div className="panel">
             <div className="bar"><div className="bar-t"><span className="dot" /><b>COUNTS SO FAR</b><span className="muted">{forward ? utc(forward.at) : "not started"}</span></div></div>
             <div className="commit-b">
-              {forward ? (
+              {forward && forward.summaries.some((sm) => sm.scored > 0) ? (
                 <div style={{ display: "grid", gap: 16 }}>
                   {forward.summaries.map((sm) => (
                     <div key={`${sm.kind}-${sm.horizonH}`}>
@@ -76,7 +87,8 @@ export default async function RecordPage() {
               ) : (
                 <>
                   <div className="bignum">0<small>scored windows</small></div>
-                  <p className="note" style={{ marginTop: 8 }}>Scoring starts {utc(PREREG.scoredFrom)}. Every board rated from then on is a unit; each is scored over its {PREREG.horizonsH[0]} h and {PREREG.horizonsH[1]} h windows once they close. This panel fills in on its own.</p>
+                  {forward && <p className="note" style={{ marginTop: 8 }}>{forward.units.length} board{forward.units.length === 1 ? "" : "s"} rated so far, none yet inside the scored period. Four measures will report here: flare-ups and hard moves, each over {PREREG.horizonsH[0]} h and {PREREG.horizonsH[1]} h.</p>}
+                  <p className="note" style={{ marginTop: 8 }}>Scoring starts {utc(SCORING_STARTS)}, when the first board after the freeze is sealed. Every board rated from then on is a unit; each is scored over its {PREREG.horizonsH[0]} h and {PREREG.horizonsH[1]} h windows once they close. This panel fills in on its own.</p>
                 </>
               )}
             </div>

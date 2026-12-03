@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { getCommits, getForward } from "@/lib/data";
+import { getCommits, getForward, getPrereg } from "@/lib/data";
 import { PREREG } from "@/lib/forward";
+import { SCORING_STARTS } from "@/app/_lib/prereg";
 import { CASES } from "@/lib/cases";
 import { kfmt, label, pct, usd, utc } from "@/lib/format";
 import { getTerminal, slim } from "@/app/_lib/terminal";
@@ -25,7 +26,7 @@ export default async function Home() {
   const sl = slim(rows);
   const danger = board.danger;
   const dangerRow = rows.find((r) => r.coin === danger?.coin) ?? [...rows].sort((a, b) => b.k - a.k)[0];
-  const [commits, forward] = await Promise.all([getCommits(), getForward()]);
+  const [commits, forward, prereg] = await Promise.all([getCommits(), getForward(), getPrereg()]);
   const last = commits[commits.length - 1] as (typeof commits)[number] & { archive?: string };
   const cal = board.calibration;
   const total = sl.reduce((s, r) => s + r.oi, 0);
@@ -100,7 +101,7 @@ export default async function Home() {
 
           <div className="record-r">
             <div className="panel" id="forward">
-              <div className="bar"><div className="bar-t"><span className="dot" /><b>FORWARD TEST</b><span className="muted">frozen {utc(PREREG.scoredFrom)}</span></div></div>
+              <div className="bar"><div className="bar-t"><span className="dot" /><b>FORWARD TEST</b><span className="muted">{prereg ? `frozen ${utc(prereg.frozenAt)}` : "freeze pending"}</span></div></div>
               <div className="commit-b">
                 <p>Pre-registered: do Very High and Extreme markets flare up more often than High, and High more than Moderate and Low? A flare-up is a 1-hour move of {(PREREG.moveThreshold * 100).toFixed(0)}% or more with open interest falling {Math.abs(PREREG.oiDropThresholdPct)}% or more.</p>
                 {fwd && fwd.scored > 0 ? (
@@ -111,7 +112,8 @@ export default async function Home() {
                 ) : (
                   <>
                     <div className="bignum">0<small>scored windows</small></div>
-                    <p className="note">Scoring starts {utc(PREREG.scoredFrom)}. Until then there is nothing to report, and we will not backfill it.</p>
+                    <p className="note">Scoring starts {utc(SCORING_STARTS)}. Until then there is nothing to report, and we will not backfill it.</p>
+                    {prereg?.memoSignature && <p className="note">The test is frozen: file hash <span className="num">{prereg.sha256.slice(0, 12)}…</span> in a <a href={`https://explorer.solana.com/tx/${prereg.memoSignature}?cluster=${prereg.cluster}`} rel="noopener">devnet memo</a>.</p>}
                   </>
                 )}
                 <p className="note">Ten days of data is little. A null result is published as prominently as a hit.</p>

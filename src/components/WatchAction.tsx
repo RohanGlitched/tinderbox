@@ -49,7 +49,7 @@ export function WatchAction({ options, initial }: { options: { coin: string; sym
             <div className="blink-b">
               <p>{st.a.title}</p>
               <p>{st.a.description}</p>
-              <input className="input" placeholder="Telegram link code from the bot (optional)" disabled aria-label="Telegram link code (the bot is not live yet)" />
+              <input className="input" placeholder="Telegram link code from the bot (optional)" disabled aria-label="Telegram link code (the bot is off until its token is set)" />
               {st.a.links.actions.map((l) => (
                 <span key={l.label} className={l.type === "transaction" ? "btn primary" : "btn"} aria-hidden="true">{l.label}</span>
               ))}

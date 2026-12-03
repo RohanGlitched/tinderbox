@@ -55,7 +55,7 @@ export function MethodLab({ rows, dangerCoin }: { rows: SlimRow[]; dangerCoin: s
           })}
           {[0.5, 1.5, 4, 10].map((v) => <div key={v} className="bl" style={{ left: `${pos(v)}%` }}>{v}</div>)}
           {rows.map((x) => (
-            <button key={x.coin} type="button" className={`rt-tick${x.coin === coin ? " sel" : ""}`} style={{ left: `${pos(x.k)}%` }} aria-label={`${x.symbol}, k ${kfmt(x.k)}`} aria-pressed={x.coin === coin} onClick={() => setCoin(x.coin)}>
+            <button key={x.coin} type="button" className={`rt-tick${x.coin === coin ? " sel" : ""}`} data-edge={pos(x.k) > 80 ? "r" : pos(x.k) < 14 ? "l" : undefined} style={{ left: `${pos(x.k)}%` }} aria-label={`${x.symbol}, k ${kfmt(x.k)}`} aria-pressed={x.coin === coin} onClick={() => setCoin(x.coin)}>
               <span className="tt">{x.symbol} {kfmt(x.k)}×</span>
             </button>
           ))}
