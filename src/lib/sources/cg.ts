@@ -60,6 +60,12 @@ export const cgApi = {
   coin: (id: string) =>
     cg<{ id: string; symbol: string; name: string; asset_platform_id: string | null; image: { small: string; large: string; thumb: string } }>(
       `/coins/${id}?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false`, 6 * 24 * HOUR),
+  /** the coin's identity plus its market data (market cap, FDV, circulating supply, 24 h volume), refreshed with the depth job */
+  coinMarket: (id: string) =>
+    cg<{
+      id: string; symbol: string; name: string; asset_platform_id: string | null; image: { small: string; large: string; thumb: string };
+      market_data?: { market_cap?: { usd?: number }; fully_diluted_valuation?: { usd?: number }; circulating_supply?: number; total_volume?: { usd?: number } };
+    }>(`/coins/${id}?localization=false&tickers=false&market_data=true&community_data=false&developer_data=false&sparkline=false`, 110 * MIN),
   depthTickers: (id: string, exchanges: string[]) =>
     cg<{ tickers: SpotTicker[] }>(`/coins/${id}/tickers?depth=true&order=volume_desc&exchange_ids=${exchanges.join(",")}`, 110 * MIN),
   /** every spot ticker Coingecko lists for the coin (page 1, by volume), with the +-2% cost to move */

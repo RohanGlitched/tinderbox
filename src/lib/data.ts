@@ -71,10 +71,10 @@ export async function getCgKey() {
   return getStore().getJSON<Record<string, number>>("record/cgkey.json");
 }
 
-/** Pre-registration addenda (addendum 1 = model v1.2, addendum 2 = model v1.3 and the scoring additions), each with its devnet memo. */
+/** Pre-registration addenda (addendum 1 = model v1.2, addendum 2 = model v1.3 and the scoring additions, addendum 3 = model v1.4 and the float baselines), each with its devnet memo. */
 export async function getAddenda() {
   const st = getStore();
-  const rows = await Promise.all([st.getJSON<Prereg>("record/prereg-addendum.json"), st.getJSON<Prereg>("record/prereg-addendum-2.json")]);
+  const rows = await Promise.all([st.getJSON<Prereg>("record/prereg-addendum.json"), st.getJSON<Prereg>("record/prereg-addendum-2.json"), st.getJSON<Prereg>("record/prereg-addendum-3.json")]);
   return rows.filter(Boolean) as Prereg[];
 }
 

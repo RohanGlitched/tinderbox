@@ -47,10 +47,12 @@ function book(venue, symbol, asks, bids) {
 const num = (r) => r.map((x) => [Number(x[0]), Number(x[1])]);
 
 async function one(t, errors) {
-  const out = { books: [], ls: { topPositionsLong: {}, accountsLong: {} }, index: [] };
+  const out = { books: [], ls: { topPositionsLong: {}, accountsLong: {} }, index: [], specs: {} };
   const attempt = async (label, f) => { try { await f(); } catch (e) { errors.push(`${t.id} ${label}: ${e.message}`); } };
   if (t.binance) {
     const s = t.binance;
+    const req = binanceMargin.get(s);
+    if (req > 0) out.specs.binance_futures = Math.round(100 / req);
     await attempt("binance book", async () => { const b = await j(`https://fapi.binance.com/fapi/v1/depth?symbol=${s}&limit=1000`); const k = book("binance_futures", s, num(b.asks), num(b.bids)); if (k) out.books.push(k); });
     await attempt("binance ls", async () => {
       const [p, a] = await Promise.all([j(`https://fapi.binance.com/futures/data/topLongShortPositionRatio?symbol=${s}&period=1h&limit=1`), j(`https://fapi.binance.com/futures/data/globalLongShortAccountRatio?symbol=${s}&period=1h&limit=1`)]);
@@ -62,6 +64,7 @@ async function one(t, errors) {
   }
   if (t.bybit) {
     const s = t.bybit;
+    await attempt("bybit spec", async () => { const r = await j(`https://api.bybit.com/v5/market/instruments-info?category=linear&symbol=${s}`); const m = Number(r.result.list[0]?.leverageFilter?.maxLeverage); if (m > 0) out.specs.bybit = m; });
     await attempt("bybit book", async () => { const b = await j(`https://api.bybit.com/v5/market/orderbook?category=linear&symbol=${s}&limit=500`); const k = book("bybit", s, num(b.result.a), num(b.result.b)); if (k) out.books.push(k); });
     await attempt("bybit ls", async () => { const r = await j(`https://api.bybit.com/v5/market/account-ratio?category=linear&symbol=${s}&period=1h&limit=1`); const v = Number(r.result.list[0]?.buyRatio); if (Number.isFinite(v)) out.ls.accountsLong.bybit = v; });
     await attempt("bybit index", async () => { const r = await j(`https://api.bybit.com/v5/market/index-price-components?indexName=${s}`); out.index.push({ venue: "Bybit", constituents: r.result.components.map((c) => ({ exchange: c.exchange, weight: Number(c.weight) })), at: Date.now() }); });
@@ -70,6 +73,9 @@ async function one(t, errors) {
 }
 
 const t0 = Date.now();
+// Binance publishes the required (initial) margin per contract: max leverage = 100 / requiredMarginPercent
+const binanceMargin = new Map();
+try { const x = await j("https://fapi.binance.com/fapi/v1/exchangeInfo"); for (const s of x.symbols) binanceMargin.set(s.symbol, Number(s.requiredMarginPercent)); } catch (e) { console.log("exchangeInfo: " + e.message); }
 const targets = await gcs("GET", "micro/targets.json");
 const coins = {};
 const errors = [];

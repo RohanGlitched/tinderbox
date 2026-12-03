@@ -30,6 +30,10 @@ export const VENUES: { id: string; name: string; solana: boolean }[] = [
   { id: "pacifica", name: "Pacifica", solana: true },
   { id: "phoenix", name: "Phoenix", solana: true },
   { id: "backpack-futures", name: "Backpack", solana: true },
+  // v1.4: three more venues that hold open interest on the rated markets (KuCoin Futures is Coingecko's "kumex")
+  { id: "kumex", name: "KuCoin Futures", solana: false },
+  { id: "aster", name: "Aster", solana: false },
+  { id: "bitunix_futures", name: "Bitunix", solana: false },
 ];
 // case-file tokens are always checked, even when they fall outside the top 250 by OI
 const ALWAYS = ["popcat", "jelly-my-jelly", "fartcoin", "dogwifcoin", "bonk", "1000bonk"];
@@ -211,9 +215,18 @@ export async function refreshVenues() {
     const venues = (venueRows.get(m.id) ?? []).sort((a, b) => b.oi - a.oi);
     // a venue that failed this round keeps its previous row (and the older timestamp says so)
     for (const prev of s.venues) if (failed.includes(prev.id) && !venues.some((v) => v.id === prev.id)) venues.push(prev);
+    // a published leverage cap read by the micro job survives the 15-minute rebuild of the rows
+    for (const v of venues) if (v.maxLev == null) v.maxLev = s.venues.find((p) => p.id === v.id)?.maxLev ?? null;
     const { hlRow, sym } = hlSymbolFor(venues, s.symbol);
     const h = hl.byName.get(sym);
     if (hlRow && h) hlRow.maxLev = h.maxLev;
+    // v1.4: Jupiter Perps (Solana-native) open interest for the markets the pool lists (SOL); one-sided OI = the mean of the long and short sides
+    const jp = (await store.getJSON<{ at: number; markets: { symbol: string; long: { oiUsd: number }; short: { oiUsd: number } }[] }>("solana/jupperps.json"));
+    const jm = jp?.markets.find((x) => x.symbol.toUpperCase() === s.symbol.toUpperCase());
+    if (jp && jm && Date.now() - jp.at < 6 * 3600_000) {
+      venues.push({ id: "jupiter_perps", name: "Jupiter Perps", oi: (jm.long.oiUsd + jm.short.oiUsd) / 2, maxLev: 500, solana: true, funding: null, symbols: [jm.symbol + "-PERP"] });
+      s.jupiterPerps = { longOi: jm.long.oiUsd, shortOi: jm.short.oiUsd, at: jp.at };
+    } else s.jupiterPerps = null;
     s.venues = venues;
     s.venuesAt = failed.length ? Math.min(s.venuesAt, ...Object.values(venueAt)) : Math.min(...Object.values(venueAt));
     s.hl = h ? { coin: h.name, maxLev: h.maxLev, oiApiUsd: h.oiApiUsd, oiCgUsd: hlRow?.oi ?? null, markPx: h.markPx, oraclePx: h.oraclePx, funding: h.funding, impactPxs: h.impactPxs, dayNtlVlm: h.dayNtlVlm, at: hl.at } : null;
@@ -262,9 +275,9 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
   log(`underlyings ${all.length}, with a Solana mint and OI ≥ $1M: ${cands.length}`);
 
   const excluded: Universe["excluded"] = [];
-  const markets: (Agg & { mint: string; image: string; pools: UniPool; dropped: UniPool })[] = [];
+  const markets: (Agg & { mint: string; image: string; pools: UniPool; dropped: UniPool; float: StoredInputs["float"] })[] = [];
   for (const c of cands.slice(0, limit)) {
-    const coin = await cgApi.coin(c.id);
+    const coin = await cgApi.coinMarket(c.id);
     const native = c.id === "solana" || coin.data.asset_platform_id === "solana";
     if (!native) {
       excluded.push({ id: c.id, symbol: c.symbol, oi: c.oi, reason: `bridged: home chain ${coin.data.asset_platform_id ?? "own L1"}, spot is not on Solana` });
@@ -281,7 +294,9 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
       excluded.push({ id: c.id, symbol: c.symbol, oi: c.oi, reason: `no Solana pool with ≥ $50k reserve (largest $${Math.round(pools[0]?.reserveUsd ?? 0).toLocaleString()})` });
       continue;
     }
-    markets.push({ ...c, mint, image: coin.data.image?.small ?? "", pools: sane.pools, dropped: sane.dropped });
+    const md = coin.data.market_data;
+    const float = { marketCap: md?.market_cap?.usd ?? null, fdv: md?.fully_diluted_valuation?.usd ?? null, circulating: md?.circulating_supply ?? null, volume24h: md?.total_volume?.usd ?? null, at: coin.fetchedAt };
+    markets.push({ ...c, mint, image: coin.data.image?.small ?? "", pools: sane.pools, dropped: sane.dropped, float });
   }
   log(`native Solana markets: ${markets.length}; excluded ${excluded.length}`);
   const ids = new Set(markets.map((m) => m.id));
@@ -297,6 +312,7 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
   for (const pg of [1, 2]) for (const e of (await cgApi.exchanges(pg)).data) if (e.trust_score != null) trust.set(e.id, e.trust_score);
   for (const m of markets) {
     const venues = (venueRows.get(m.id) ?? []).sort((a, b) => b.oi - a.oi);
+    { const old = await store.getJSON<StoredInputs>(`inputs/${m.id}.json`); for (const v of venues) if (v.maxLev == null) v.maxLev = old?.venues.find((p) => p.id === v.id)?.maxLev ?? null; }
     const { hlRow, sym } = hlSymbolFor(venues, m.symbol);
     const h = hl.byName.get(sym);
     if (hlRow && h) hlRow.maxLev = h.maxLev;
@@ -348,7 +364,7 @@ export async function refreshDepth(opts: { limit?: number } = {}) {
       chart: chart ? { prices: chart.prices, vols: chart.total_volumes } : null, chartAt,
       hl: h ? { coin: h.name, maxLev: h.maxLev, oiApiUsd: h.oiApiUsd, oiCgUsd: hlRow?.oi ?? null, markPx: h.markPx, oraclePx: h.oraclePx, funding: h.funding, impactPxs: h.impactPxs, dayNtlVlm: h.dayNtlVlm, at: hl.at } : null,
       book,
-      perp: prev?.perp ?? null, ls: prev?.ls ?? null, index: prev?.index ?? null,
+      perp: prev?.perp ?? null, ls: prev?.ls ?? null, index: prev?.index ?? null, float: m.float ?? prev?.float ?? null,
     };
     await store.putJSON(`inputs/${m.id}.json`, stored);
     log(`${m.symbol.padEnd(9)} OI $${(m.oi / 1e6).toFixed(1)}M  venues ${venues.length}  oracle ±2% $${Math.round(stored.depth.up / 1e3)}k/$${Math.round(stored.depth.down / 1e3)}k  pool $${Math.round(m.pools[0].reserveUsd / 1e3)}k ${m.pools[0].dex}  HL ${h ? h.name + " " + h.maxLev + "x" : "-"}`);

@@ -22,7 +22,12 @@ export type SideSummary = {
   spread: { finalMove: number; burn: number; steps: number; capped: boolean };
   solanaOnlyOverride: boolean;
   /** v1.3: which firebreak set the rating (the worse of the two), and both ks */
-  path?: "spot" | "perp";
+  path?: "spot" | "perp" | "index";
+  /** v1.4: the index path: k from the cost of moving the venue's index, the venue, and the cheapest door ("all legs" or one constituent, e.g. binance_alpha) */
+  kIndex?: number | null;
+  sparkIndex?: number | null;
+  indexVenue?: string | null;
+  indexLeg?: string | null;
   kSpot?: number;
   kPerp?: number | null;
   sparkPerp?: number | null;
@@ -52,13 +57,30 @@ export type Slat = {
   aggregateOi?: number;
   tracedShare?: number;
   /** v1.3: OI on Solana perp venues (Pacifica, Phoenix, Backpack) and their share of traced OI */
-  solanaPerp?: { oi: number; share: number; venues: { id: string; name: string; oi: number }[] };
+  solanaPerp?: { oi: number; share: number; venues: { id: string; name: string; oi: number }[]; /** v1.4: Jupiter Perps long and short OI read from the pool's custody accounts (mainnet, read-only) */ jupiter?: { longOi: number; shortOi: number; at: number } | null };
   /** v1.3: long/short skew was measured (source) or assumed 50/50 */
   skew?: { measured: boolean; longShare: number | null; source: string | null };
+  /** v1.4: circulating float. OI over market cap and over 24 h volume (Coingecko), traced and aggregate */
+  float?: FloatInfo | null;
+  /** v1.4: set when the aggregate OI sums more than one Coingecko underlying (BONK + 1000BONK), with the parts */
+  mergeNote?: string | null;
+  /** v1.4: the class on the liquid set only (de-duplicated books on exchanges with trust score 9 or more), published beside the headline */
+  liquid?: { cls: ClassId; k: number; up2: number; down2: number; worseThanHeadline: boolean } | null;
+  /** v1.4: traced coverage and the floor under which a market is not rated */
+  coverage?: { tracedShare: number; floor: number; rated: boolean };
   /** sanity-gate findings, each with a reason; empty means nothing was flagged */
   flags?: Flag[];
   /** true when a blocking flag applies: the market is shown as Cannot rate, not counted, not committed, not scored */
   cannotRate?: boolean;
+};
+
+export type FloatInfo = {
+  marketCap: number | null; fdv: number | null; circulating: number | null; volume24h: number | null;
+  /** traced OI divided by circulating market cap, and the aggregate OI divided by it */
+  oiToMcap: number | null; oiToMcapAggregate: number | null;
+  /** traced OI divided by Coingecko's 24 h volume for the coin (all markets) */
+  oiToVolume: number | null;
+  at: number | null;
 };
 
 export type BookSummary = { levOi: number; q: number; moveQ: number; spark: number; k: number; cls: ClassId };
@@ -119,7 +141,7 @@ export type MarketFile = {
   underlying: { oi: number; oiCh1h: number | null; oiCh24h: number | null; funding: number | null; volume: number | null; price: number; parts: { id: string; oi: number; multiplier: number }[]; at: number };
   venues: { id: string; name: string; oi: number; maxLev: number | null; solana: boolean; funding: number | null; symbols: string[] }[];
   depth: {
-    venues: { id: string; name: string; pair: string; up: number; down: number; volumeUsd: number; spreadPct: number | null; lastFetch: string; oracleSet?: boolean; trust?: number | null; weight?: number; dupOf?: string | null }[];
+    venues: { id: string; name: string; pair: string; up: number; down: number; volumeUsd: number; spreadPct: number | null; lastFetch: string; oracleSet?: boolean; trust?: number | null; weight?: number; dupOf?: string | null; dedup?: string | null; capped?: boolean }[];
     /** v1.3: deduplicated, trust-weighted sum over the usable CEX spot books (what the rating uses) */
     up: number; down: number; at: number;
     /** the same sum over Hyperliquid's oracle venue set only (the old rule, kept as an ablation) */
@@ -133,7 +155,26 @@ export type MarketFile = {
   ladder: { at: number; source: string; buy: { usd: number; impact: number; route: string[] }[]; sell: { usd: number; impact: number; route: string[] }[]; errors: string[] } | null;
   hl: { coin: string; maxLev: number; oiApiUsd: number; oiCgUsd: number | null; markPx: number; oraclePx: number; funding: number; at: number } | null;
   ablations: { label: string; up: { cls: ClassId; k: number }; down: { cls: ClassId; k: number } }[];
-  oiCap: { targetK: number; cap: number | null; capCautious: number | null; capHot: number | null; tracedOi: number; aggregateOi: number; current: number; basis: string };
+  oiCap: {
+    targetK: number; cap: number | null; capCautious: number | null; capHot: number | null; tracedOi: number; aggregateOi: number; current: number; basis: string;
+    /** v1.4: no cap is needed when the worse side already rates at or under the target (Low markets): cap is then null */
+    noCapNeeded?: boolean;
+    /** v1.4: the cap split by venue, in proportion to each venue's traced OI (a per-venue limit needs its own leverage tier and fee data; this is the share, not the tier) */
+    perVenue?: { id: string; name: string; oi: number; share: number; cap: number | null }[];
+    /** v1.4: lowest and highest cap over the three scenarios and every sensitivity row, null when no cap is needed in that row */
+    band?: { low: number | null; high: number | null; rows: number; saturated: number };
+  };
+  /** v1.4: float (circulating market cap, 24 h volume) and the OI ratios */
+  float?: FloatInfo | null;
+  /** v1.4: the index path per venue: legs, weights and the cost of moving the mark */
+  indexPath?: {
+    venue: string; oi: number; unmeasured: number;
+    legs: { id: string; name: string; w: number; kind: "cex" | "chain"; up2: number | null; down2: number | null }[];
+    up: { spark: number; k: number; door: string; chainShare: number; moveQ: number } | null;
+    down: { spark: number; k: number; door: string; chainShare: number; moveQ: number } | null;
+  }[];
+  /** v1.4: depth hygiene summary (what was dropped and why) */
+  hygiene?: { duplicates: number; capped: number; capShare: number; weakShare: { up: number; down: number }; liquidUp: number; liquidDown: number };
   /** v1.3: perp books of the venues we can read (the second firebreak) */
   perp?: { venues: { id: string; name: string; oi: number; up2: number; down2: number; reach: number; at: number }[]; oi: number; up2: number; down2: number } | null;
   /** v1.3: measured positioning where public */

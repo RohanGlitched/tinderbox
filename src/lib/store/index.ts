@@ -84,3 +84,10 @@ export function getStore(): Store {
   }
   return store;
 }
+
+/** True when this process reads the local files in data/store (the sealed snapshot shipped in the repository), not the live bucket. */
+export function isSealedSnapshot() {
+  getStore();
+  const useGcs = process.env.STORE === "gcs" || (process.env.STORE !== "local" && Boolean(process.env.VERCEL) && Boolean(process.env.GCS_BUCKET));
+  return !useGcs;
+}

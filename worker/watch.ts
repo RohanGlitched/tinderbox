@@ -4,12 +4,16 @@
 //     memo `tbx:watch:{coin}:{code}`. The watch lasts 30 days from the block time.
 //  2. With TELEGRAM_BOT_TOKEN set, the bot answers /start (link code) and /line (a spark line). Without
 //     the token this part is disabled cleanly and says so in watch/status.json.
-//  3. Alerts when a watched market's class rises (held for 10 minutes), or Spark@Q falls under the line.
+//  3. Alerts when a watched market's class rises (held for 10 minutes), or Spark@Q falls under the line,
+//     delivered to Telegram (with a token) and to each subscriber's own Discord or Slack webhook (src/lib/webhook.ts).
+//     Rises go to watch/alerts.json (public log), every attempt to watch/deliveries.json (no secrets).
 // Cluster comes from SOLANA_CLUSTER (devnet now). Reads only: nothing here signs.
 import { log } from "./env";
 import { getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { PublicKey } from "@solana/web3.js";
-import { getStore } from "../src/lib/store";
+import { getStore, type Store } from "../src/lib/store";
+import { ALERTS_KEY, DELIVERIES_KEY, addAlerts, addDeliveries, deliverySummary, emptyDeliveries, type Alert, type AlertsFile, type DeliveriesFile, type Delivery, type DeliveryChannel } from "../src/lib/alerts";
+import { deliveryAllowed, getWebhooks, postWebhook, sha256, webhookBody } from "../src/lib/webhook";
 import { cluster, usdcMint } from "../src/lib/solana-actions";
 import { rpc } from "../src/lib/sources/solana";
 import { CLASS_INDEX, CLASSES, type ClassId } from "../src/lib/model/params";
@@ -114,43 +118,99 @@ async function telegramUpdates(links: Links, board: Board | null) {
 }
 
 const label = (c: ClassId) => CLASSES[CLASS_INDEX[c]].label;
+const subTag = (id: string) => sha256(id).slice(0, 8);
 
-async function alerts(links: Links, subs: Subscription[], board: Board) {
-  const store = getStore();
+export type AlertRun = { store: Store; links: Links; subs: Subscription[]; board: Board; now?: number; telegram?: boolean; demo?: string };
+
+/**
+ * Class rises (held 10 minutes) and spark lines, delivered on every channel a subscription has:
+ * Telegram (only with a token and a linked chat), Discord or Slack (the subscriber's own webhook, rate-limited).
+ * Each rise is written once to watch/alerts.json (public) and every attempt to watch/deliveries.json (no secrets).
+ */
+export async function runAlerts(run: AlertRun) {
+  const { store, links, subs, board } = run;
+  const now = run.now ?? Date.now();
   const state = (await store.getJSON<Alerts>("watch/alert-state.json")) ?? {};
-  const now = Date.now();
-  const send = async (chat: number, text: string) => {
-    try { await tg("sendMessage", { chat_id: chat, text }); } catch (e) { log(`telegram send failed: ${(e as Error).message}`); }
+  const hooks = await getWebhooks(store);
+  const log0 = (await store.getJSON<DeliveriesFile>(DELIVERIES_KEY)) ?? emptyDeliveries();
+  const sentTimes = new Map<string, number[]>();
+  const times = (tag: string) => sentTimes.get(tag) ?? sentTimes.set(tag, []).get(tag)!;
+  for (const d of log0.items) if (d.ok && d.channel !== "telegram") times(d.sub).push(d.at);
+  const newAlerts: Alert[] = [];
+  const newDeliveries: Delivery[] = [];
+  const record = (slat: { coin: string; symbol: string }, kind: Delivery["kind"], channel: DeliveryChannel, sub: string, r: { ok: boolean; status: number | string; ms: number }) =>
+    newDeliveries.push({ id: `${now}-${slat.coin}-${sub}-${channel}-${kind}`, at: Date.now(), coin: slat.coin, symbol: slat.symbol, kind, channel, ok: r.ok, status: r.status, ms: r.ms, sub, ...(run.demo ? { demo: run.demo } : {}) });
+  const sendTg = async (chat: number, text: string) => {
+    try {
+      await tg("sendMessage", { chat_id: chat, text });
+      return { ok: true, status: 200, ms: 0 };
+    } catch (e) {
+      log(`telegram send failed: ${(e as Error).message.replace(/bot[^/\s]+/, "bot…")}`);
+      return { ok: false, status: "error", ms: 0 };
+    }
   };
+  const sendHook = async (sub: Subscription, slat: Board["slats"][number], kind: Delivery["kind"], title: string, text: string, fields: { name: string; value: string }[]) => {
+    const rec = hooks[sub.id];
+    if (!rec) return;
+    const tag = subTag(sub.id);
+    const gate = deliveryAllowed(times(tag), Date.now());
+    if (gate !== "ok") {
+      record(slat, kind, rec.kind, tag, { ok: false, status: gate, ms: 0 });
+      log(`webhook: ${slat.symbol} ${rec.kind} skipped (${gate}) for sub ${tag}`);
+      return;
+    }
+    const r = await postWebhook(rec, webhookBody(rec.kind, { symbol: slat.symbol, title, text, url: `${siteUrl()}/m/${slat.coin}`, fields, at: now, color: 0xc1442f }));
+    record(slat, kind, rec.kind, tag, r);
+    if (r.ok) times(tag).push(Date.now());
+    log(`webhook: ${slat.symbol} ${rec.kind} sub ${tag} -> ${r.ok ? "delivered" : "failed"} (${r.status})`);
+  };
+
   for (const slat of board.slats) {
     const st = (state[slat.coin] ??= { cls: slat.worst.cls });
     const cur = slat.worst.cls;
     let rose = false;
+    let prev = st.cls;
     if (cur === st.cls) st.pending = undefined;
     else if (!st.pending || st.pending.cls !== cur) st.pending = { cls: cur, since: now };
     else if (now - st.pending.since >= 10 * 60_000) {
       rose = CLASS_INDEX[cur] > CLASS_INDEX[st.cls];
-      const prev = st.cls;
+      prev = st.cls;
       st.cls = cur;
       st.pending = undefined;
       if (rose) log(`alert: ${slat.symbol} rose ${prev} → ${cur}`);
     }
-    const watchers = subs.filter((s) => s.coin === slat.coin && s.endsAt > now && s.code !== "none" && links.byCode[s.code]);
+    const message = `${slat.symbol} fire danger rose to ${label(cur)}. ${slat.sentence} k = ${slat.worst.k.toFixed(1)}.`;
+    if (rose) {
+      newAlerts.push({ id: `${slat.coin}-${now}`, coin: slat.coin, symbol: slat.symbol, kind: "class_rise", from: prev, to: cur, fromLabel: label(prev), toLabel: label(cur), k: slat.worst.k, spark: slat.worst.spark, message, url: `${siteUrl()}/m/${slat.coin}`, at: now, ...(run.demo ? { demo: run.demo } : {}) });
+    }
+    const watchers = subs.filter((s) => s.coin === slat.coin && s.endsAt > now);
     for (const w of watchers) {
-      const chat = links.byCode[w.code].chat;
-      if (rose) await send(chat, `${slat.symbol} fire danger rose to ${label(cur)}.\n${slat.sentence}\nk = ${slat.worst.k.toFixed(1)}. ${siteUrl()}/m/${slat.coin}`);
-      const line = links.lines[String(chat)]?.[slat.coin];
-      if (line) {
+      const tag = subTag(w.id);
+      const chat = w.code !== "none" && links.byCode[w.code] ? links.byCode[w.code].chat : null;
+      const fields = [{ name: "Class", value: label(cur) }, { name: "k", value: slat.worst.k.toFixed(1) }, { name: "Spark@Q", value: `$${Math.round(slat.worst.spark).toLocaleString("en-US")}` }];
+      if (rose) {
+        if (chat !== null && run.telegram) record(slat, "class_rise", "telegram", tag, await sendTg(chat, `${message}\n${siteUrl()}/m/${slat.coin}`));
+        await sendHook(w, slat, "class_rise", `${slat.symbol} fire danger rose to ${label(cur)}`, slat.sentence, fields);
+      }
+      // spark lines: a Telegram chat's /line, or the line stored with the webhook
+      const lines: { key: string; line: number; via: "telegram" | "hook" }[] = [];
+      if (chat !== null && run.telegram && links.lines[String(chat)]?.[slat.coin]) lines.push({ key: String(chat), line: links.lines[String(chat)][slat.coin], via: "telegram" });
+      if (hooks[w.id]?.line) lines.push({ key: `wh:${tag}`, line: hooks[w.id].line!, via: "hook" });
+      for (const l of lines) {
         const armed = (st.lineArmed ??= {});
-        const key = String(chat);
-        if (slat.worst.spark < line && armed[key] !== false) {
-          armed[key] = false;
-          await send(chat, `${slat.symbol}'s Spark@Q is $${Math.round(slat.worst.spark).toLocaleString("en-US")}, under your line of $${line.toLocaleString("en-US")}.\n${slat.sentence}\n${siteUrl()}/m/${slat.coin}`);
-        } else if (slat.worst.spark > line * 1.25) armed[key] = true;
+        if (slat.worst.spark < l.line && armed[l.key] !== false) {
+          armed[l.key] = false;
+          const text = `${slat.symbol}'s Spark@Q is $${Math.round(slat.worst.spark).toLocaleString("en-US")}, under your line of $${l.line.toLocaleString("en-US")}.`;
+          if (l.via === "telegram") record(slat, "spark_line", "telegram", tag, await sendTg(chat!, `${text}\n${slat.sentence}\n${siteUrl()}/m/${slat.coin}`));
+          else await sendHook(w, slat, "spark_line", `${slat.symbol} spark under your line`, `${text} ${slat.sentence}`, fields);
+        } else if (slat.worst.spark > l.line * 1.25) armed[l.key] = true;
       }
     }
   }
   await store.putJSON("watch/alert-state.json", state);
+  if (newAlerts.length) await store.putJSON(ALERTS_KEY, addAlerts((await store.getJSON<AlertsFile>(ALERTS_KEY)) ?? { total: 0, items: [] }, newAlerts));
+  if (newDeliveries.length) await store.putJSON(DELIVERIES_KEY, addDeliveries(log0, newDeliveries));
+  return { alerts: newAlerts, deliveries: newDeliveries };
 }
 
 let lastPay = 0;
@@ -169,17 +229,15 @@ export async function watchTick() {
       log(`watch: payment check failed: ${(e as Error).message}`);
     }
   }
-  if (enabled) {
-    try {
-      const links = (await store.getJSON<Links>("watch/telegram-links.json")) ?? { byCode: {}, lines: {}, offset: 0 };
-      const board = await store.getJSON<Board>("board/latest.json");
-      await telegramUpdates(links, board);
-      const subs = (await store.getJSON<Subscription[]>("watch/subscriptions.json")) ?? subs0;
-      if (board) await alerts(links, subs, board);
-      await store.putJSON("watch/telegram-links.json", links);
-    } catch (e) {
-      log(`watch: telegram failed: ${(e as Error).message}`);
-    }
+  try {
+    const links = (await store.getJSON<Links>("watch/telegram-links.json")) ?? { byCode: {}, lines: {}, offset: 0 };
+    const board = await store.getJSON<Board>("board/latest.json");
+    if (enabled) await telegramUpdates(links, board);
+    const subs = (await store.getJSON<Subscription[]>("watch/subscriptions.json")) ?? subs0;
+    if (board) await runAlerts({ store, links, subs, board, telegram: enabled });
+    if (enabled) await store.putJSON("watch/telegram-links.json", links);
+  } catch (e) {
+    log(`watch: alerts/telegram failed: ${(e as Error).message.replace(/bot[^/\s]+/, "bot…")}`);
   }
   const treasury = process.env.TREASURY_WALLET ?? null;
   const subs = (await store.getJSON<Subscription[]>("watch/subscriptions.json")) ?? [];
@@ -191,6 +249,8 @@ export async function watchTick() {
     paymentsVerified: subs.length,
     lastVerified: subs.length ? (() => { const l = [...subs].sort((a, b) => b.startsAt - a.startsAt)[0]; return { signature: l.id, coin: l.coin, amountUsdc: l.amountUsdc, mint: l.mint ?? null, testMint: Boolean(l.mint) && l.mint !== usdcMint().toBase58(), at: l.startsAt, cluster: l.cluster }; })() : null,
     lastCheckedAt: cur?.at ?? null, paymentsSeen: cur?.seen ?? seen, activeSubscriptions: subs.filter((s) => s.endsAt > Date.now()).length,
+    deliveries: deliverySummary((await store.getJSON<DeliveriesFile>(DELIVERIES_KEY)) ?? emptyDeliveries()),
+    webhooks: { kinds: ["discord", "slack"], registered: Object.keys(await getWebhooks(store)).length },
     telegram: enabled ? { enabled: true, reason: null, botUsername: process.env.TELEGRAM_BOT_USERNAME ?? null } : { enabled: false, reason: "TELEGRAM_BOT_TOKEN is not set, so no bot is running and no alerts are sent", botUsername: null },
   };
   await store.putJSON("watch/status.json", status);

@@ -8,11 +8,12 @@
 import type { StoredCurves, StoredInputs } from "./build";
 import type { SideSummary } from "./types";
 import { STALE_BY_SOURCE, STALE_MS } from "./model/params";
+import { COVERAGE_FLOOR, tracedOiOf } from "./oi";
 
 export type FlagCode =
   | "no_firebreak_evidence" | "no_spot_listing" | "few_spot_venues" | "perp_only_on_binance" | "depth_thin_vs_oi" | "depth_implausible"
   | "price_mismatch" | "price_gap" | "solana_route_exhausted" | "solana_only_firebreak" | "phantom_pool_dropped"
-  | "oi_mostly_unscanned" | "oi_unattributed" | "stale_input" | "no_oi" | "ladder_errors" | "perp_books_missing" | "skew_assumed" | "depth_deduplicated" | "price_stale";
+  | "oi_mostly_unscanned" | "coverage_below_floor" | "oi_unattributed" | "stale_input" | "no_oi" | "ladder_errors" | "perp_books_missing" | "skew_assumed" | "depth_deduplicated" | "price_stale";
 export type Flag = { code: FlagCode; severity: "block" | "warn" | "info"; message: string };
 
 export const GATE = {
@@ -36,8 +37,7 @@ const usd = (x: number) => (x >= 1e6 ? `$${(x / 1e6).toFixed(1)}M` : x >= 1e3 ? 
 
 export function gateMarket(s: StoredInputs, c: StoredCurves | null, worst: SideSummary, now: number, unscannedShare: number): Flag[] {
   const f: Flag[] = [];
-  const tv = s.venues.reduce((a, v) => a + v.oi, 0);
-  const oi = tv > 0 ? (s.underlying.oi > 0 ? Math.min(tv, s.underlying.oi) : tv) : 0; // traced OI, what the rating uses
+  const oi = tracedOiOf(s.venues, s.underlying.oi); // traced OI, what the rating uses
   if (!(oi > 0)) f.push({ code: "no_oi", severity: "block", message: "No open interest reported, so there is nothing to rate." });
 
   // --- spot listing and venue count
@@ -49,7 +49,7 @@ export function gateMarket(s: StoredInputs, c: StoredCurves | null, worst: SideS
   else if (usable < GATE.minSpotVenues) f.push({ code: "few_spot_venues", severity: "warn", message: `Only ${usable} usable spot book${usable === 1 ? "" : "s"} (${s.depth.venues.map((v) => v.name).join(", ")}); the spot firebreak rests on little.` });
   if (!hasLadder && usable === 0) f.push({ code: "no_firebreak_evidence", severity: "block", message: "No spot depth and no Jupiter ladder: the firebreak cannot be measured." });
   const binancePerp = s.venues.find((v) => v.id === "binance_futures" && v.oi > 0);
-  if (binancePerp && s.depth.binanceSpot === false) f.push({ code: "perp_only_on_binance", severity: "info", message: `Binance lists the perp (${usd(binancePerp.oi)} OI) but no spot market, so its index is built from other venues; those are the books counted.` });
+  if (binancePerp && s.depth.binanceSpot === false) f.push({ code: "perp_only_on_binance", severity: "info", message: `Binance lists the perp (${usd(binancePerp.oi)} OI) but no spot market, so its index is built from other exchanges' spot books and an on-chain leg. v1.4 rates that index path (the cost of moving the constituents, weighted as the venue publishes them) beside the spot and perp paths.` });
 
   // --- plausibility of depth against open interest
   const f2 = worst.firebreak2;
@@ -91,7 +91,8 @@ export function gateMarket(s: StoredInputs, c: StoredCurves | null, worst: SideS
   if (!(Object.keys(s.ls?.topPositionsLong ?? {}).length)) f.push({ code: "skew_assumed", severity: "info", message: "Long and short positioning is not available from a public API for this market: the long/short split is assumed even." });
   if ((s.depth.duplicates ?? 0) > 0) f.push({ code: "depth_deduplicated", severity: "info", message: `${s.depth.duplicates} spot book${s.depth.duplicates === 1 ? "" : "s"} counted once because they repeat another listing's book (white-label copies).` });
 
-  if (oi > 0 && unscannedShare > GATE.unscannedWarn) f.push({ code: "oi_mostly_unscanned", severity: "warn", message: `${Math.round(unscannedShare * 100)}% of the aggregate open interest (${usd(s.underlying.oi)}) cannot be traced to a venue Tinderbox reads. The rating uses the ${usd(oi)} it can trace; the rest is shown as context, and the true fuel may be larger.` });
+  if (oi > 0 && s.underlying.oi > 0 && oi / s.underlying.oi < COVERAGE_FLOOR) f.push({ code: "coverage_below_floor", severity: "block", message: `Only ${Math.round((oi / s.underlying.oi) * 100)}% of the open interest (${usd(oi)} of ${usd(s.underlying.oi)}) sits on venues Tinderbox reads. Under ${Math.round(COVERAGE_FLOOR * 100)}% a rating would rest on a sliver, so none is made: the market stays on the board as Cannot rate.` });
+  else if (oi > 0 && unscannedShare > GATE.unscannedWarn) f.push({ code: "oi_mostly_unscanned", severity: "warn", message: `${Math.round(unscannedShare * 100)}% of the aggregate open interest (${usd(s.underlying.oi)}) cannot be traced to a venue Tinderbox reads. The rating uses the ${usd(oi)} it can trace; the rest is shown as context, and the true fuel may be larger.` });
 
   // --- stale inputs: past the limit the rating is greyed; far past it, it is not made
   const ages: Record<string, number> = { underlyings: s.underlying.at, venues: s.venuesAt, depth: s.depth.at, pools: s.poolsAt, prices: s.chartAt, ...(c ? { jupiter: c.at } : {}), ...(s.hl ? { hyperliquid: s.hl.at } : {}) };

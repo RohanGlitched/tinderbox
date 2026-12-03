@@ -24,7 +24,7 @@ const tryOr = async <T>(label: string, f: () => Promise<T>): Promise<T | null> =
 };
 const store = (b: PerpBook): PerpBookStored => ({ venue: b.venue, symbol: b.symbol, mid: b.mid, up: b.up, down: b.down, reachUp: b.reachUp, reachDown: b.reachDown, at: b.at });
 
-type India = { at: number; coins: Record<string, { books: PerpBookStored[]; ls: { topPositionsLong: Record<string, number>; accountsLong: Record<string, number> }; index: { venue: string; constituents: { exchange: string; weight: number }[]; at: number }[] }> };
+type India = { at: number; coins: Record<string, { books: PerpBookStored[]; ls: { topPositionsLong: Record<string, number>; accountsLong: Record<string, number> }; index: { venue: string; constituents: { exchange: string; weight: number }[]; at: number }[]; specs?: Record<string, number> }> };
 
 export async function refreshMicro() {
   const st = getStore();
@@ -46,6 +46,7 @@ export async function refreshMicro() {
     const s = await st.getJSON<StoredInputs>(`inputs/${m.id}.json`);
     if (!s) continue;
     const sym = (id: string) => linear(s.venues.find((v) => v.id === id)?.symbols ?? []);
+    const ind = indiaFresh ? india!.coins[m.id] : undefined;
     const books = new Map((s.perp?.books ?? []).map((b) => [b.venue, b]));
     const got: [string, Promise<PerpBook | null>][] = [];
     const gs = sym("gate_futures"), bg = sym("bitget_futures"), bn = sym("binance_futures"), bb = sym("bybit");
@@ -82,13 +83,36 @@ export async function refreshMicro() {
       const c = await tryOr(`bybit index ${bb}`, () => exch.bybitIndex(bb));
       if (c?.length) idx.set("Bybit", { venue: "Bybit", constituents: c, at: Date.now() });
     }
-    const ind = indiaFresh ? india!.coins[m.id] : undefined;
     if (ind) {
       for (const b of ind.books) (books.set(b.venue, b), fresh++);
       Object.assign(ls.topPositionsLong, ind.ls.topPositionsLong);
       Object.assign(ls.accountsLong, ind.ls.accountsLong);
       for (const x of ind.index) idx.set(x.venue, x);
       if (Object.keys(ind.ls.topPositionsLong).length || Object.keys(ind.ls.accountsLong).length) any = true;
+    }
+    // v1.4: published maximum leverage per venue (public contract specs), which truncates the leverage mix on that venue
+    const spec = async (id: string, f: () => Promise<number | null>) => {
+      const row = s.venues.find((v) => v.id === id);
+      if (!row) return;
+      const v = await tryOr(`${id} spec`, f);
+      if (v && v > 0) row.maxLev = v;
+    };
+    const symOf = (id: string) => s.venues.find((v) => v.id === id)?.symbols[0];
+    if (symOf("gate_futures")) await spec("gate_futures", () => exch.gateSpec(symOf("gate_futures")!));
+    if (symOf("kumex")) await spec("kumex", () => exch.kucoinSpec(symOf("kumex")!));
+    if (symOf("mxc_futures")) await spec("mxc_futures", () => exch.mexcSpec(symOf("mxc_futures")!));
+    if (bg) await spec("bitget_futures", () => exch.bitgetSpec(bitgetSym(bg)));
+    if (ind?.specs) for (const [id, lev] of Object.entries(ind.specs)) { const row = s.venues.find((v) => v.id === id); if (row && lev > 0) row.maxLev = lev; }
+    // Gate's measured liquidations by hour (long_liq_usd, short_liq_usd): the ground truth the forward test compares Q with
+    if (gs) {
+      const rows = await tryOr(`gate liq ${gs}`, () => exch.gateLiq(gs, 48));
+      if (rows?.length) {
+        const key = `liq/gate/${m.id}.json`;
+        const have = (await st.getJSON<{ t: number; longLiqUsd: number; shortLiqUsd: number; mark: number; oiUsd: number }[]>(key)) ?? [];
+        const byT = new Map(have.map((x) => [x.t, x]));
+        for (const x of rows) byT.set(x.t, x);
+        await st.putJSON(key, [...byT.values()].sort((a, b) => a.t - b.t).slice(-24 * 21));
+      }
     }
     s.perp = { books: [...books.values()], at: Date.now() };
     s.ls = any || s.ls ? ls : null;

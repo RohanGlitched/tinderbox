@@ -1,0 +1,8 @@
+// Data terms carried by every Tinderbox API response that holds Coingecko-derived numbers.
+export const ATTRIBUTION = "Data provided by Coingecko (https://www.coingecko.com/en/api). On-chain data provided by GeckoTerminal (https://www.geckoterminal.com).";
+export const DATA_TERMS = {
+  source: "Coingecko API (derivatives, tickers with order-book depth, onchain pools, market data) and GeckoTerminal; exchange public APIs for perp books and index constituents; Jupiter for Solana quotes; Solana RPC for Jupiter Perps accounts.",
+  redistribution: "Tinderbox serves its own ratings and the inputs needed to recompute them, with attribution, and does not mirror Coingecko endpoints. The per-venue open-interest and depth tables in /api/v1/market are inputs to a rating, not a market-data feed: do not resell or re-serve them as one. For raw Coingecko data use the Coingecko API under your own plan.",
+  attribution: "Show \"Data provided by Coingecko\" with a link to https://www.coingecko.com/en/api wherever you display these figures.",
+  caching: "Responses are CDN-cached for about a minute; there is no key and no per-address quota, please be kind.",
+};

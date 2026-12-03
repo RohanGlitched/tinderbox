@@ -3,6 +3,7 @@
 //   venues      15 min   10 calls + Hyperliquid
 //   depth        2 h     universe, oracle depth, pools, prices (~60 calls) + HL book
 //   ladders      2 h     Jupiter quote ladders (no Coingecko calls)
+//   jupperps     2 h     Jupiter Perps open interest and position scan (mainnet, read-only RPC)
 //   key          1 h     Coingecko spend meter
 //   commit      daily    00:05 UTC, board Merkle root in a devnet SPL Memo
 //   score       30 min   forward-test scoring (worker/forward.ts)
@@ -13,6 +14,7 @@
 import { log } from "./env";
 import { refreshDepth, refreshUnderlyings, refreshVenues } from "./pipeline";
 import { refreshMicro } from "./micro";
+import { runJupiterPerps } from "./jupperps";
 import { runLadders } from "./ladders";
 import { rateAll } from "./rate";
 import { syncLedger } from "./ledger";
@@ -36,6 +38,7 @@ const jobs: Job[] = [
   { name: "depth", every: 120 * MIN, run: () => refreshDepth(), rate: true },
   { name: "micro", every: 120 * MIN, run: refreshMicro, rate: true },
   { name: "ladders", every: 120 * MIN, run: () => runLadders({ between: runFastJobs }), rate: true },
+  { name: "jupperps", every: 120 * MIN, run: () => runJupiterPerps(), rate: true },
   { name: "venues", every: 15 * MIN, run: refreshVenues, rate: true, fast: true },
   { name: "underlyings", every: 5 * MIN, run: refreshUnderlyings, rate: true, fast: true },
   {

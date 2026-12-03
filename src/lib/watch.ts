@@ -36,6 +36,9 @@ export type WatchStatus = {
   paymentsSeen: number;
   activeSubscriptions: number;
   telegram: { enabled: boolean; reason: string | null; botUsername: string | null };
+  /** delivered-alert counts by channel and the latest attempt (no secrets) */
+  deliveries?: { total: number; ok: number; failed: number; discord: number; slack: number; telegram: number; last: { at: number; coin: string; symbol: string; channel: string; ok: boolean; status: number | string; demo: string | null } | null };
+  webhooks?: { kinds: string[]; registered: number };
   /** finalized, verified payments on file (all mints), and the latest one: signature (look it up on the explorer), market, amount, mint, whether the mint is the configured USDC or a test mint */
   paymentsVerified?: number;
   lastVerified?: { signature: string; coin: string; amountUsdc: number; mint: string | null; testMint: boolean; at: number; cluster: "devnet" | "mainnet-beta" } | null;

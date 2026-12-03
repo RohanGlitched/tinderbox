@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { CG_DAILY_CAP, getBoard, getCallsOn, getCgKey } from "@/lib/data";
 import { getStore } from "@/lib/store";
+import { isSealedSnapshot } from "@/lib/store";
 import { STALE_BY_SOURCE } from "@/lib/model/params";
 
 export const revalidate = 30;
@@ -28,10 +29,15 @@ export async function GET() {
   }
   const jobs = Object.fromEntries(Object.entries(state?.lastRun ?? {}).map(([k, t]) => [k, { lastRun: t, ageMin: Math.round((now - t) / 60_000) }]));
   const cg = calls.coingecko ?? 0;
-  const ok = Object.values(sources).every((v) => v.ok) && (now - board.at) / 60_000 < 20;
+  const sealed = isSealedSnapshot();
+  // A local install reads the sealed snapshot shipped in data/store: its inputs are as old as the seal, so the freshness checks do not apply and ok means "the snapshot is complete".
+  const fresh = Object.values(sources).every((v) => v.ok) && (now - board.at) / 60_000 < 20;
+  const ok = sealed ? board.slats.length > 0 : fresh;
   return NextResponse.json(
     {
-      ok, now, boardAt: board.at, boardAgeMin: Math.round((now - board.at) / 60_000), version: board.version,
+      ok, status: sealed ? "sealed-snapshot" : fresh ? "live" : "stale",
+      note: sealed ? "This install reads the sealed snapshot in data/store (the board the repository was sealed with), not live data: input ages below are measured against the seal, so they exceed the live limits by design. The live service is at the URL in the README." : undefined,
+      now, boardAt: board.at, boardAgeMin: Math.round((now - board.at) / 60_000), version: board.version,
       sources, jobs,
       callsToday: calls,
       coingecko: { callsToday: cg, dailyCap: CG_DAILY_CAP, shareOfCap: Number((cg / CG_DAILY_CAP).toFixed(3)), key: key ?? null },

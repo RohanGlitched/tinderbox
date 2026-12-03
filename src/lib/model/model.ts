@@ -41,7 +41,16 @@ export type MarketInputs = {
   perp?: { oi: number; up: Curve; down: Curve } | null;
   /** v1.3: measured share of long positions among top traders; absent means assumed 50/50 */
   skew?: { longShare: number; source: string } | null;
+  /**
+   * v1.4: one index path per perp venue whose index constituents are public. A liquidation engine triggers off the mark, and the
+   * mark follows the index, so the cost of moving the index is the firebreak for that venue's own open interest. Each leg is a
+   * constituent exchange's spot book (up/down = its +-2% cost to move) or an on-chain leg (kind "chain": Binance Alpha, priced from
+   * Solana pools, read from the Jupiter curve in `dex`). `unmeasured` is the weight of constituents with no readable book.
+   */
+  index?: IndexSet[] | null;
 };
+export type IndexLeg = { id: string; w: number; kind: "cex" | "chain"; up: number; down: number };
+export type IndexSet = { venue: string; oi: number; legs: IndexLeg[]; unmeasured: number };
 
 /** Long/short skew applied to the unhedged share of one side: 1 when nothing is measured, else 2 x the side's share, clamped to 0.5..1.5. */
 export function skewFactor(inp: Pick<MarketInputs, "skew">, side: Side) {
@@ -265,6 +274,11 @@ export function classOf(k: number): ClassId {
 }
 
 export type SideResult = {
+  /** v1.4: the index path (cost to move the venue's index) and which door was cheapest */
+  kIndex?: number | null;
+  sparkIndex?: number | null;
+  indexVenue?: string | null;
+  indexLeg?: string | null;
   side: Side;
   levOi: number;
   q: number;
@@ -277,7 +291,7 @@ export type SideResult = {
   solanaShare: number;
   fuelRatio5: number;
   /** v1.3: the rating is the worse of two firebreaks: spot (CEX books + Solana) and the perp books of the venues we can read */
-  path: "spot" | "perp";
+  path: "spot" | "perp" | "index";
   kSpot: number;
   kPerp: number | null;
   sparkPerp: number | null;
@@ -330,17 +344,71 @@ export function perpPath(inp: MarketInputs, side: Side, p: Params) {
   return { f, Q, moveQ, spark, F, k: spark > 0 ? Q / spark : Infinity };
 }
 
+/**
+ * Cheapest way to move one venue's index by x (v1.4). Two doors, the cheaper counts:
+ *  A. every measured constituent moves by x (the index follows), cost = the sum of their costs;
+ *  B. the attacker moves the cheapest constituents only, each by at most p.legCap (a leg that strays further than that is dropped by the
+ *     index methodology), filled greedily by index move per dollar; feasible only when x <= legCap x the measured weight.
+ * The on-chain leg (Binance Alpha) costs what the Jupiter curve says. Unmeasured legs cost nothing here, so the cost is a lower bound.
+ */
+export function indexCost(set: IndexSet, dex: Curve, side: Side, p: Params, x: number) {
+  const cost = (l: IndexLeg, y: number) => (l.kind === "chain" ? curveAt(dex, y) : cexAt(side === "up" ? l.up : l.down, y, p.depthExp));
+  const legs = set.legs.filter((l) => l.w > 0 && (l.kind === "chain" ? dex.length > 1 : (side === "up" ? l.up : l.down) > 0));
+  if (!legs.length || !(x > 0)) return { cost: 0, door: "none", chain: 0 };
+  const A = { cost: legs.reduce((a, l) => a + cost(l, x), 0), door: "all legs", chain: legs.filter((l) => l.kind === "chain").reduce((a, l) => a + cost(l, x), 0) };
+  const W = legs.reduce((a, l) => a + l.w, 0);
+  if (x > p.legCap * W + 1e-12) return A;
+  const eff = legs.map((l) => ({ l, e: (l.w * p.legCap) / Math.max(cost(l, p.legCap), 1e-9) })).sort((u, v) => v.e - u.e);
+  let rem = x, c = 0, chain = 0;
+  const used: string[] = [];
+  for (const { l } of eff) {
+    if (rem <= 1e-12) break;
+    const take = Math.min(rem, l.w * p.legCap);
+    const cc = cost(l, take / l.w);
+    c += cc;
+    if (l.kind === "chain") chain += cc;
+    used.push(l.id);
+    rem -= take;
+  }
+  return c > 0 && c < A.cost ? { cost: c, door: used.join(" + "), chain } : A;
+}
+
+/** The index path: for each venue with a public index, that venue's OI against the cost of moving its own index. The worst venue sets the path. */
+export function indexPath(inp: MarketInputs, side: Side, p: Params) {
+  let out: null | { f: FuelMap; Q: number; moveQ: number; spark: number; k: number; F: (x: number) => number; venue: string; door: string; chainShare: number } = null;
+  for (const set of inp.index ?? []) {
+    if (!(set.oi > 0) || !set.legs.some((l) => (side === "up" ? l.up : l.down) > 0 || l.kind === "chain")) continue;
+    const dex = side === "up" ? inp.dex.up : inp.dex.down;
+    const f = fuelMap(inp, side, p, { oi: set.oi });
+    const Q = p.qShare * f.levOi;
+    const idx = f.cum.findIndex((c) => c >= Q);
+    const moveQ = idx >= 0 ? f.moves[idx] : xMaxFor(side);
+    const F = (x: number) => indexCost(set, dex, side, p, x).cost;
+    const at = indexCost(set, dex, side, p, moveQ);
+    const spark = at.cost;
+    const k = spark > 0 ? Q / spark : Infinity;
+    if (!out || k > out.k) out = { f, Q, moveQ, spark, k, F, venue: set.venue, door: at.door, chainShare: spark > 0 ? at.chain / spark : 0 };
+  }
+  return out;
+}
+
 export function rateSide(inp: MarketInputs, side: Side, p: Params): SideResult {
   const sp = sparkAt(inp, side, p);
   const kSpot = sp.spark > 0 ? sp.Q / sp.spark : Infinity;
   const pp = perpPath(inp, side, p);
-  const useP = pp != null && pp.k > kSpot;
-  const { f, Q, moveQ, spark, F } = useP ? pp : sp;
+  const ip = indexPath(inp, side, p);
+  // v1.4: the rating is the worst of three firebreaks: spot books, perp books and the venue index
+  let path: "spot" | "perp" | "index" = "spot";
+  let best: { f: FuelMap; Q: number; moveQ: number; spark: number; F: (x: number) => number } = sp;
+  let bestK = kSpot;
+  if (pp && pp.k > bestK) (path = "perp", best = pp, bestK = pp.k);
+  if (ip && ip.k > bestK) (path = "index", best = ip, bestK = ip.k);
+  const { f, Q, moveQ, spark, F } = best;
   const Fsol = firebreak(inp, side, p, "solana");
   const Fcex = firebreak(inp, side, p, "cex");
-  // the Solana / CEX split is always read on the spot path (at its own Q and move), also when the perp path sets the rating
-  const sparkSolana = Fsol(sp.moveQ);
-  const sparkCex = Fcex(sp.moveQ);
+  // the Solana / CEX split is read on the spot path, except when the index path sets the rating: then it is the share of the index cost that is the on-chain leg
+  const sparkSolana = path === "index" && ip ? spark * ip.chainShare : Fsol(sp.moveQ);
+  const sparkCex = path === "index" && ip ? spark * (1 - ip.chainShare) : Fcex(sp.moveQ);
   const k = spark > 0 ? Q / spark : Infinity;
   let cls = classOf(k);
   const d2 = side === "up" ? inp.cex.up : inp.cex.down;
@@ -357,8 +425,9 @@ export function rateSide(inp: MarketInputs, side: Side, p: Params): SideResult {
     sparkCex,
     k,
     cls,
-    solanaShare: sp.spark > 0 ? sparkSolana / sp.spark : 0,
-    path: useP ? "perp" : "spot",
+    solanaShare: path === "index" ? (ip?.chainShare ?? 0) : sp.spark > 0 ? sparkSolana / sp.spark : 0,
+    path,
+    kIndex: ip ? ip.k : null, sparkIndex: ip ? ip.spark : null, indexVenue: ip?.venue ?? null, indexLeg: ip?.door ?? null,
     kSpot,
     kPerp: pp ? pp.k : null,
     sparkPerp: pp ? pp.spark : null,

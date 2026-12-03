@@ -23,14 +23,16 @@ export type Params = {
   qShare: number;
   /** assumed max leverage on venues whose bracket table is not loaded (CEX perps) */
   cexCap: number;
+  /** v1.4 index path: the most one constituent's price may deviate from the others before the index methodology drops it (an assumption; the sensitivity table moves it) */
+  legCap: number;
 };
 
 const base = { brink: 0.01, qShare: 0.1, cexCap: 20, resilience: 2 };
 
 export const SCENARIOS: Record<ScenarioId, Params> = {
-  cautious: { ...base, hedged: 0.7, levMix: { 2: 0.45, 3: 0.25, 5: 0.18, 10: 0.09, 20: 0.03 }, entryDays: 14, depthExp: 0.8, alpha: 0.4 },
-  central: { ...base, hedged: 0.5, levMix: { 2: 0.35, 3: 0.25, 5: 0.2, 10: 0.12, 20: 0.08 }, entryDays: 7, depthExp: 0.5, alpha: 0.6 },
-  hot: { ...base, hedged: 0.3, levMix: { 2: 0.2, 3: 0.2, 5: 0.25, 10: 0.2, 20: 0.15 }, entryDays: 3, depthExp: 0.3, alpha: 0.9 },
+  cautious: { ...base, legCap: 0.03, hedged: 0.7, levMix: { 2: 0.45, 3: 0.25, 5: 0.18, 10: 0.09, 20: 0.03 }, entryDays: 14, depthExp: 0.8, alpha: 0.4 },
+  central: { ...base, legCap: 0.05, hedged: 0.5, levMix: { 2: 0.35, 3: 0.25, 5: 0.2, 10: 0.12, 20: 0.08 }, entryDays: 7, depthExp: 0.5, alpha: 0.6 },
+  hot: { ...base, legCap: 0.1, hedged: 0.3, levMix: { 2: 0.2, 3: 0.2, 5: 0.25, 10: 0.2, 20: 0.15 }, entryDays: 3, depthExp: 0.3, alpha: 0.9 },
 };
 
 /**
@@ -82,4 +84,4 @@ export const STALE_BY_SOURCE: Record<string, number> = {
   depth: 3 * 3600_000, pools: 3 * 3600_000, jupiter: 3 * 3600_000, prices: 8 * 3600_000,
 };
 
-export const MODEL_VERSION = "v1.3";
+export const MODEL_VERSION = "v1.4";

@@ -1,0 +1,73 @@
+{
+  "label": "end-to-end test, local receiver",
+  "at": "2026-12-03T12:07:02.684Z",
+  "note": "Written by scripts/alert-e2e.ts. A local receiver stood in for Discord. No real user, wallet or webhook is involved.",
+  "receiverPayload": {
+    "content": "FIGHT fire danger rose to Extreme",
+    "allowed_mentions": {
+      "parse": []
+    },
+    "embeds": [
+      {
+        "title": "FIGHT fire danger rose to Extreme",
+        "description": "FIGHT on Binance, Bybit and MEXC: $174k of spot selling would trigger $4.3M of long liquidations.",
+        "url": "https://tinderbox-six.vercel.app/m/fight-2",
+        "color": 12665903,
+        "fields": [
+          {
+            "name": "Class",
+            "value": "Extreme",
+            "inline": true
+          },
+          {
+            "name": "k",
+            "value": "25.0",
+            "inline": true
+          },
+          {
+            "name": "Spark@Q",
+            "value": "$173,764",
+            "inline": true
+          }
+        ],
+        "timestamp": "2026-12-03T12:07:02.684Z",
+        "footer": {
+          "text": "Tinderbox Fire Watch"
+        }
+      }
+    ]
+  },
+  "alerts": [
+    {
+      "id": "fight-2-1796299622684",
+      "coin": "fight-2",
+      "symbol": "FIGHT",
+      "kind": "class_rise",
+      "from": "low",
+      "to": "extreme",
+      "fromLabel": "Low",
+      "toLabel": "Extreme",
+      "k": 25.0252,
+      "spark": 173764,
+      "message": "FIGHT fire danger rose to Extreme. FIGHT on Binance, Bybit and MEXC: $174k of spot selling would trigger $4.3M of long liquidations. k = 25.0.",
+      "url": "https://tinderbox-six.vercel.app/m/fight-2",
+      "at": 1796299622684,
+      "demo": "end-to-end test, local receiver"
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "1796299622684-fight-2-79181a0a-discord-class_rise",
+      "at": 1796299622742,
+      "coin": "fight-2",
+      "symbol": "FIGHT",
+      "kind": "class_rise",
+      "channel": "discord",
+      "ok": true,
+      "status": 204,
+      "ms": 2,
+      "sub": "79181a0a",
+      "demo": "end-to-end test, local receiver"
+    }
+  ]
+}

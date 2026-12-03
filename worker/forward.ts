@@ -3,7 +3,7 @@
 // Usage: npx tsx worker/forward.ts
 import { log } from "./env";
 import { getStore } from "../src/lib/store";
-import { ADDENDUM2, KINDS2, PREREG, type ForwardResult, scoreWindow, seriesByCoin, summarise, summarise2, type DaySamples, type RatedLeaf, type WindowResult } from "../src/lib/forward";
+import { ADDENDUM2, ADDENDUM3, KINDS2, PREREG, type ForwardResult, gateLiqWindow, summariseLiq, scoreWindow, seriesByCoin, summarise, summarise2, type DaySamples, type RatedLeaf, type WindowResult } from "../src/lib/forward";
 
 export async function scoreForward(now = Date.now()) {
   const store = getStore();
@@ -23,6 +23,8 @@ export async function scoreForward(now = Date.now()) {
   for (const k of days) samples.push(...((await store.getJSON<DaySamples[]>(k)) ?? []));
   const series = seriesByCoin(samples);
 
+  const liqCache = new Map<string, Awaited<ReturnType<typeof readLiq>>>();
+  const readLiq = (coin: string) => store.getJSON<{ t: number; longLiqUsd: number; shortLiqUsd: number }[]>(`liq/gate/${coin}.json`);
   const windows: WindowResult[] = [];
   const units: ForwardResult["units"] = [];
   let dry = 0;
@@ -31,6 +33,10 @@ export async function scoreForward(now = Date.now()) {
     for (const leaf of u.leaves) {
       for (const h of PREREG.horizonsH) {
         const w = scoreWindow({ ...leaf, at: u.at }, series.get(leaf.coin) ?? [], h, now);
+        if (u.at >= PREREG.scoredFrom) {
+          if (!liqCache.has(leaf.coin)) liqCache.set(leaf.coin, await readLiq(leaf.coin));
+          w.gateLiq = gateLiqWindow(liqCache.get(leaf.coin) ?? [], { ...leaf, at: u.at }, h);
+        }
         if (u.at < PREREG.scoredFrom) dry++;
         else windows.push(w);
       }
@@ -47,6 +53,7 @@ export async function scoreForward(now = Date.now()) {
     dryRun: { windows: dry, note: "Boards committed before the scoring start are collected but never scored." },
     events,
     samples: { days: days.length, first: samples[0]?.t ?? null, last: samples[samples.length - 1]?.t ?? null, lines: samples.length },
+    v3: { version: ADDENDUM3.version, baselines: ADDENDUM3.baselines, groundTruth: ADDENDUM3.groundTruth, liq: PREREG.horizonsH.map((h) => ({ horizonH: h, groups: summariseLiq(windows, h) })) },
     v2: { version: ADDENDUM2.version, primary: ADDENDUM2.primary, draws: ADDENDUM2.draws, summaries: PREREG.horizonsH.flatMap((h) => KINDS2.map((k) => summarise2(windows, k, h))) },
   };
   await store.putJSON("record/forward.json", out);

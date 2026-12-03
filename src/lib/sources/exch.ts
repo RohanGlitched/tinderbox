@@ -58,6 +58,29 @@ export const exch = {
     return book("bybit", symbol, f(b.data.result.a), f(b.data.result.b));
   },
 
+  /** v1.4: each venue's published maximum leverage for the contract (public contract specs) */
+  async gateSpec(symbol: string) {
+    const r = await get<{ leverage_max: string }>("gate", `https://api.gateio.ws/api/v4/futures/usdt/contracts/${symbol}`, 6 * 3600_000);
+    return Number(r.data.leverage_max) || null;
+  },
+  async kucoinSpec(symbol: string) {
+    const r = await get<{ data: { maxLeverage?: number; initialMargin?: number } }>("kucoin", `https://api-futures.kucoin.com/api/v1/contracts/${symbol}`, 6 * 3600_000);
+    return r.data.data.maxLeverage || (r.data.data.initialMargin ? Math.round(1 / r.data.data.initialMargin) : null);
+  },
+  async mexcSpec(symbol: string) {
+    const r = await get<{ data: { maxLeverage?: number } }>("mexc", `https://contract.mexc.com/api/v1/contract/detail?symbol=${symbol}`, 6 * 3600_000);
+    return r.data.data.maxLeverage || null;
+  },
+  async bitgetSpec(symbol: string) {
+    const r = await get<{ data: { maxLever?: string }[] }>("bitget", `https://api.bitget.com/api/v2/mix/market/contracts?symbol=${symbol}&productType=USDT-FUTURES`, 6 * 3600_000);
+    return Number(r.data.data[0]?.maxLever) || null;
+  },
+  /** Gate's hourly measured liquidations (long_liq_usd, short_liq_usd) for a contract: the ground truth for the forward test */
+  async gateLiq(symbol: string, limit = 48) {
+    const r = await get<{ time: number; long_liq_usd: number; short_liq_usd: number; mark_price: number; open_interest_usd: number }[]>("gate", `https://api.gateio.ws/api/v4/futures/usdt/contract_stats?contract=${symbol}&interval=1h&limit=${limit}`, 20 * 60_000);
+    return r.data.map((x) => ({ t: x.time * 1000, longLiqUsd: Number(x.long_liq_usd) || 0, shortLiqUsd: Number(x.short_liq_usd) || 0, mark: Number(x.mark_price) || 0, oiUsd: Number(x.open_interest_usd) || 0 }));
+  },
+
   /** Binance's index constituents (exchange name and weight) */
   async binanceIndex(symbol: string) {
     const r = await get<{ constituents: { exchange: string; weight: string }[] }>("binance", `https://fapi.binance.com/fapi/v1/constituents?symbol=${symbol}`, 6 * 3600_000);

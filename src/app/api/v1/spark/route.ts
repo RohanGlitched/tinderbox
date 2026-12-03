@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getMarket } from "@/lib/data";
+import { ATTRIBUTION } from "@/lib/attribution";
 import { cascade, rateSide, spend } from "@/lib/model/model";
 import { SCENARIOS, type ScenarioId, type Side } from "@/lib/model/params";
 
@@ -11,6 +12,17 @@ export async function GET(req: Request) {
   const sc = (["cautious", "central", "hot"].includes(u.searchParams.get("scenario") ?? "") ? u.searchParams.get("scenario") : "central") as ScenarioId;
   const solanaOnly = u.searchParams.get("solana_only") === "true";
   const usdParam = u.searchParams.get("usd");
+  if (!coin.trim()) {
+    return NextResponse.json(
+      {
+        error: "Missing the coin parameter.",
+        usage: "GET /api/v1/spark?coin=<symbol or Coingecko id>[&side=up|down][&scenario=cautious|central|hot][&usd=<dollars of spot>][&solana_only=true]",
+        example: "/api/v1/spark?coin=SOL&side=down&usd=150000",
+        markets: "List the rated markets at /api/v1/board (slats[].symbol).",
+      },
+      { status: 400, headers: { "access-control-allow-origin": "*", "cache-control": "public, s-maxage=60" } },
+    );
+  }
   const m = await getMarket(coin);
   if (!m) return NextResponse.json({ error: `No rated perp market for “${coin}”.` }, { status: 404 });
   const p = m.params?.[sc] ?? SCENARIOS[sc];
@@ -27,5 +39,5 @@ export async function GET(req: Request) {
     const c = cascade(r.F, r.f, usd, p, side);
     body.spend = { usd, move: r.x, liquidated: r.burn, ignition: r.k, solanaLeg: r.solanaLeg, cascade: { finalMove: c.finalMove, burn: c.burn, steps: c.steps } };
   }
-  return NextResponse.json({ ...body, attribution: "Data provided by Coingecko (https://www.coingecko.com/en/api)" }, { headers: { "access-control-allow-origin": "*", "cache-control": "public, s-maxage=60, stale-while-revalidate=300" } });
+  return NextResponse.json({ ...body, attribution: ATTRIBUTION }, { headers: { "access-control-allow-origin": "*", "cache-control": "public, s-maxage=60, stale-while-revalidate=300" } });
 }

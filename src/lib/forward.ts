@@ -22,7 +22,11 @@ export const PREREG = {
 export type Sample = { t: number; price: number; ch1h: number | null };
 export type DaySamples = { t: number; rows: [string, number, number, number | null, number | null, number | null][] };
 /** oi and fb2 (traced OI and the 2% firebreak of the rated side) are in leaves from model v1.3; they feed the OI/depth baseline of addendum 2 */
-export type RatedLeaf = { coin: string; at: number; side: "up" | "down"; cls: ClassId; k: number; oi?: number | null; fb2?: number | null };
+export type RatedLeaf = {
+  coin: string; at: number; side: "up" | "down"; cls: ClassId; k: number; oi?: number | null; fb2?: number | null;
+  /** model v1.4 (addendum 3): traced OI over circulating market cap and over 24 h volume at rating time, and the OI held on Gate (whose measured liquidations are the ground truth) */
+  oiMcap?: number | null; oiVol?: number | null; gateOi?: number | null;
+};
 
 export type WindowResult = {
   coin: string; ratedAt: number; cls: ClassId; k: number; side: "up" | "down"; horizonH: number;
@@ -36,6 +40,10 @@ export type WindowResult = {
   /** addendum 2 baselines, known at rating time: OI over 2% depth, and realised hourly volatility over the 24 h before the rating */
   oiDepth?: number | null;
   vol24?: number | null;
+  /** addendum 3 baselines (OI / circulating market cap, OI / 24 h volume) and Gate's measured liquidations in the window */
+  oiMcap?: number | null;
+  oiVol?: number | null;
+  gateLiq?: { ratedSideUsd: number; otherSideUsd: number; hours: number; gateOi: number | null; share: number | null } | null;
 };
 
 export const GROUPS: { id: "hot" | "high" | "calm"; label: string; classes: ClassId[] }[] = [
@@ -71,7 +79,7 @@ function hourAgo(series: Sample[], idx: number): Sample | null {
 export function scoreWindow(leaf: RatedLeaf, series: Sample[], horizonH: number, now: number): WindowResult {
   const from = leaf.at;
   const to = from + horizonH * 3600_000;
-  const base: WindowResult = { coin: leaf.coin, ratedAt: leaf.at, cls: leaf.cls, k: leaf.k, side: leaf.side, horizonH, status: "scored", coverage: 0, move: null, flare: null, dirMove: null, dirFlare: null, oiDepth: leaf.oi && leaf.fb2 ? leaf.oi / leaf.fb2 : null, vol24: realisedVol(series, leaf.at) };
+  const base: WindowResult = { coin: leaf.coin, ratedAt: leaf.at, cls: leaf.cls, k: leaf.k, side: leaf.side, horizonH, status: "scored", coverage: 0, move: null, flare: null, dirMove: null, dirFlare: null, oiDepth: leaf.oi && leaf.fb2 ? leaf.oi / leaf.fb2 : null, vol24: realisedVol(series, leaf.at), oiMcap: leaf.oiMcap ?? null, oiVol: leaf.oiVol ?? null };
   const inWin = series.map((s, i) => ({ s, i })).filter(({ s }) => s.t > from && s.t <= to);
   const expected = Math.min(horizonH * 3600_000, Math.max(0, now - from)) / PREREG.sampleEveryMs;
   base.coverage = expected > 0 ? Math.min(1, inWin.length / expected) : 0;
@@ -215,6 +223,8 @@ export type ForwardResult = {
   samples: { days: number; first: number | null; last: number | null; lines: number };
   /** addendum 2 scoring (baselines, day-clustered intervals, directional primary event); primary is dirMove at 24 h */
   v2?: { version: string; primary: { kind: EventKind2; horizonH: number }; summaries: Summary2[]; draws: number };
+  /** addendum 3: Gate's measured liquidations by class group, per horizon (descriptive) */
+  v3?: { version: string; baselines: readonly string[]; groundTruth: string; liq: { horizonH: number; groups: LiqGroup[] }[] };
 };
 
 // ---------------------------------------------------------------------------------------------
@@ -225,6 +235,35 @@ export type ForwardResult = {
 // Nothing here changes an event definition of the original pre-registration.
 // ---------------------------------------------------------------------------------------------
 export const ADDENDUM2 = { version: "addendum-2", draws: 2000, seed: 20261205, primary: { kind: "dirMove" as const, horizonH: 24 } };
+/**
+ * Addendum 3 (frozen with model v1.4, before the first scored board). It adds to addendum 2, and changes none of its definitions:
+ *  - two baselines known at rating time, scored beside k, OI/depth and volatility: OI / circulating market cap and OI / 24 h volume;
+ *  - a measured ground truth: Gate's hourly long_liq_usd and short_liq_usd, summed over the window. For each class group the share of Gate's
+ *    open interest that was liquidated on the rated side is reported (descriptive, with the number of windows that have Gate data).
+ * Coverage floor, index path, depth hygiene and the other v1.4 changes are model changes, listed in docs/PREREGISTRATION-ADDENDUM-3.md.
+ */
+export const ADDENDUM3 = { version: "addendum-3", baselines: ["oiMcap", "oiVol"] as const, groundTruth: "gate long_liq_usd / short_liq_usd, 1 h" };
+export type GateLiqRow = { t: number; longLiqUsd: number; shortLiqUsd: number };
+/** Gate's measured liquidations over (from, to], on the rated side (a down rating is about longs liquidated, an up rating about shorts). */
+export function gateLiqWindow(rows: GateLiqRow[], leaf: RatedLeaf, horizonH: number): WindowResult["gateLiq"] {
+  const from = leaf.at, to = leaf.at + horizonH * 3600_000;
+  const inW = rows.filter((r) => r.t > from - 3600_000 + 1 && r.t <= to);
+  if (!inW.length) return null;
+  const rated = inW.reduce((a, r) => a + (leaf.side === "down" ? r.longLiqUsd : r.shortLiqUsd), 0);
+  const other = inW.reduce((a, r) => a + (leaf.side === "down" ? r.shortLiqUsd : r.longLiqUsd), 0);
+  const gateOi = leaf.gateOi ?? null;
+  return { ratedSideUsd: rated, otherSideUsd: other, hours: inW.length, gateOi, share: gateOi && gateOi > 0 ? rated / gateOi : null };
+}
+export type LiqGroup = { id: string; label: string; windows: number; medianShare: number | null; meanShare: number | null; totalRatedSideUsd: number };
+export function summariseLiq(wins: WindowResult[], horizonH: number): LiqGroup[] {
+  const w = wins.filter((x) => x.horizonH === horizonH && x.status === "scored" && x.gateLiq);
+  return GROUPS.map((g) => {
+    const rs = w.filter((x) => g.classes.includes(x.cls));
+    const sh = rs.map((x) => x.gateLiq!.share).filter((v): v is number => v != null).sort((a, b) => a - b);
+    return { id: g.id, label: g.label, windows: rs.length, medianShare: sh.length ? sh[Math.floor(sh.length / 2)] : null, meanShare: sh.length ? sh.reduce((a, b) => a + b, 0) / sh.length : null, totalRatedSideUsd: rs.reduce((a, x) => a + x.gateLiq!.ratedSideUsd, 0) };
+  });
+}
+
 export type EventKind2 = "move" | "flare" | "dirMove" | "dirFlare";
 export const KINDS2: EventKind2[] = ["dirMove", "dirFlare", "move", "flare"];
 
@@ -263,6 +302,8 @@ export type Summary2 = {
   groups: { id: string; label: string; n: number; events: number; rate: number; lo: number | null; hi: number | null }[];
   /** AUC of each score for this event, and the paired difference k minus volatility, all with day-clustered intervals */
   k: Score2; oiDepth: Score2; vol: Score2;
+  /** addendum 3: the two float baselines */
+  oiMcap?: Score2; oiVol?: Score2;
   kMinusVol: { est: number | null; lo: number | null; hi: number | null };
   note: string;
 };
@@ -298,7 +339,7 @@ export function summarise2(wins: WindowResult[], kind: EventKind2, horizonH: num
       const ci = clusterCI(rs, rate);
       return { id: g.id, label: g.label, n: rs.length, events: rs.reduce((s, x) => s + y(x), 0), rate: rs.length ? rate(rs) : NaN, lo: fin(ci.lo), hi: fin(ci.hi) };
     }),
-    k: score(gk), oiDepth: score(goi), vol: score(gv),
+    k: score(gk), oiDepth: score(goi), vol: score(gv), oiMcap: score((w) => w.oiMcap ?? null), oiVol: score((w) => w.oiVol ?? null),
     kMinusVol: { est: fin(d), lo: fin(dci.lo), hi: fin(dci.hi) },
     note: events < 5 ? "Fewer than 5 events: intervals are wide and the AUCs are not a result." : "Intervals resample whole UTC days (" + new Set(scored.map((w) => dayOf(w.ratedAt))).size + " days).",
   };
