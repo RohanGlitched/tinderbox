@@ -406,7 +406,7 @@ export function buildMarket(s: StoredInputs, c: StoredCurves | null, now: number
     slat.liquid = { cls: lw.cls, k: r4(lw.k), up2: r0(cd.liquidUp), down2: r0(cd.liquidDown), worseThanHeadline: CLASS_INDEX[lw.cls] > CLASS_INDEX[worstSum.cls] };
   }
 
-  // "without this source" ablations (PLAYBOOK N1): does each source change the class?
+  // "without this source" ablations: does each source change the class?
   const C = PS.central;
   const ab = (label: string, mod: (i: typeof inp) => typeof inp) => {
     const m = mod(inp);

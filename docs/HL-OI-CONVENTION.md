@@ -6,7 +6,7 @@ Question (SPEC 1.1, finding 1): Coingecko's Hyperliquid `open_interest_usd` is 0
 
 ## Evidence 1: single trades move the API figure by twice the trade
 
-Method (`data/evidence/hl-oi-delta-fogo-2026-12-03.json`, script in the PROGRESS notes): poll `metaAndAssetCtxs` for FOGO every 2.5 s and `recentTrades`. For each interval holding exactly one trade, fetch both counterparties' `userFillsByTime` fill (it carries `startPosition`), and compute the change in total long contracts: for a buyer going from s to s+sz and a seller from s to s-sz, the one-sided change is the sum of the changes in max(position, 0). Compare it with the observed change in the API's `openInterest`.
+Method (`data/evidence/hl-oi-delta-fogo-2026-12-03.json`, script described in this note): poll `metaAndAssetCtxs` for FOGO every 2.5 s and `recentTrades`. For each interval holding exactly one trade, fetch both counterparties' `userFillsByTime` fill (it carries `startPosition`), and compute the change in total long contracts: for a buyer going from s to s+sz and a seller from s to s-sz, the one-sided change is the sum of the changes in max(position, 0). Compare it with the observed change in the API's `openInterest`.
 
 Intervals where the OI tick landed in the same interval as the trade (the rest lagged the trade by one poll, so they show 0):
 

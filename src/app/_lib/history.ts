@@ -1,5 +1,5 @@
 // Rating history per market, read from the hourly board history snapshots the rater writes.
-// (A per-market loader would be cleaner; requested in PROGRESS.md under "UI rebuild".)
+// (A per-market loader would be cleaner.)
 import { cache } from "react";
 import { getStore } from "@/lib/store";
 import type { ClassId, Side } from "@/lib/model/params";

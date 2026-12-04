@@ -1,4 +1,4 @@
-// One-off probes for uncertain endpoint behaviour (kept for reproducibility of decisions in PROGRESS.md).
+// One-off probes for uncertain endpoint behaviour (kept for reproducibility of design decisions).
 import "./env";
 import { cgApi } from "../src/lib/sources/cg";
 import { jupQuote, USDC_MINT } from "../src/lib/sources/jup";

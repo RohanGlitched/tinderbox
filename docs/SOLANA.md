@@ -74,5 +74,5 @@ curl -s -X POST "https://tinderbox-six.vercel.app/api/actions/liquidation?wallet
 
 ## Validation
 
-- Official tooling used: the Blinks inspector and renderer at dial.to (`https://dial.to/?action=solana-action:<url>&cluster=devnet`) and the spec's `actions.json` rules; see the result in PROGRESS.md under "Solana Actions".
+- Official tooling used: the Blinks inspector and renderer at dial.to (`https://dial.to/?action=solana-action:<url>&cluster=devnet`) and the spec's `actions.json` rules; the result is recorded in the Solana Actions section above.
 - Automated: `src/lib/actions.test.ts` asserts the GET and POST shapes, the headers (`X-Action-Version`, `X-Blockchain-Ids`, CORS), the `actions.json` rules, the memo text and the message wording.
