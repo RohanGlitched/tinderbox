@@ -6,7 +6,7 @@ Live: **https://tinderbox-six.vercel.app** · numbers refresh every few minutes,
 
 ## Judge in 90 seconds
 
-1. **Demo video:** _(link goes here when the video is published; none yet)_
+1. **Demo video (2:52):** https://youtu.be/_CF7reWu9f4
 2. **Open the live board** (https://tinderbox-six.vercel.app): the first screen is the most dangerous market today, as one sentence ("about $X of spot selling puts $Y of leveraged longs inside the liquidation range") with the class, the worse side and which firebreak set it (spot books, perp books, or the index that triggers liquidations).
 3. **Open one market** (try FIGHT or SOON): fuel, firebreak, the Cautious-to-Hot range, the sensitivity table that marks where the class flips, the OI cap with its band, and the caveats the sanity gate raised.
 4. **Check it yourself, no install (10 seconds):** open `/record` and press **Verify** on the newest seal: your browser recomputes the Merkle root from the archived ratings and compares it with the devnet memo. For the full recomputation from raw inputs: `npm ci && npm run reproduce` (about a minute) recomputes the sealed board from raw inputs: it must end with `0 differences` and `MATCH`. The root is in a devnet memo (the record page shows the signature).
